@@ -1,67 +1,139 @@
-"""python gen.py ep1 ep2 ...  -> remotion/public/<ep>/timeline.json + mix.wav (giong edge-tts + SFX tong hop)."""
-import asyncio, json, os, subprocess, sys, time, wave
+"""python gen.py ep1 ep2 ...  -> remotion/public/<ep>/timeline.json + mix.wav
+Giong edge-tts + SFX tong hop. Moi dong co the co: text (noi), dur (dong cam), sfx=[(ten, giay)], phone=True (giong qua dien thoai)."""
+import asyncio, hashlib, json, os, subprocess, sys, time, wave
 import numpy as np
 import edge_tts
-from episodes import EPISODES
+from episodes import EPISODES, OUTRO, AMB
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SR, FPS = 24000, 24
 VOICE = dict(w="vi-VN-HoaiMyNeural", h="vi-VN-NamMinhNeural")
-KEEP = ("scene", "layout", "who", "text", "focus", "eH", "eW", "bH", "bW", "bg", "prop", "big", "floor", "set")
+SKIP = ("x", "rate", "pitch", "vol", "pad", "dur", "sfx", "phone")
 
 
 async def tts(l, path):
-    for k in range(4):
+    for k in range(5):
         try:
             await edge_tts.Communicate(l["text"], VOICE[l["who"]], rate=l["rate"], pitch=l["pitch"], volume=l["vol"]).save(path)
             if os.path.getsize(path) > 1000: return
         except Exception as e:
-            print("tts retry", k, e); time.sleep(2)
+            print("tts retry", k, str(e)[:80]); time.sleep(2)
     raise SystemExit("tts fail: " + l["text"])
 
 
+# ---------------------------------------------------------------- SFX tong hop
 def tone(f0, f1, dur, vol=0.4, decay=5.0):
     n = int(SR * dur); t = np.arange(n) / SR
     ph = 2 * np.pi * np.cumsum(np.linspace(f0, f1, n)) / SR
     return (np.sin(ph) * np.exp(-decay * t / dur) * vol).astype(np.float32)
 
 
-def noise(dur, vol=0.3, decay=8):
-    n = int(SR * dur); r = np.random.RandomState(1).randn(n).astype(np.float32)
+def noise(dur, vol=0.3, decay=8, seed=1):
+    n = int(SR * dur); r = np.random.RandomState(seed).randn(n).astype(np.float32)
     return r * np.exp(-decay * np.arange(n) / n) * vol
+
+
+def lp(x, m): return np.convolve(x, np.ones(m) / m, "same").astype(np.float32)
+def cat(*a, gap=0.0):
+    out = []
+    for x in a: out += [x, np.zeros(int(SR * gap), np.float32)]
+    return np.concatenate(out)
+def ad(*a):
+    n = max(len(x) for x in a); o = np.zeros(n, np.float32)
+    for x in a: o[:len(x)] += x
+    return o
+def mixin(base, x, t=0.0):
+    i = int(t * SR); n = max(0, min(len(x), len(base) - i)); base[i:i + n] += x[:n]; return base
+
+
+def s_whoosh(): n = noise(0.5, 0.5, 0, 2); e = np.sin(np.linspace(0, np.pi, len(n))) ** 2; return lp(n, 14) * e * 2.2
+def s_hit(): return ad(tone(120, 45, 0.35, 0.9, 6), noise(0.15, 0.5, 12))
+def s_bonk(): return ad(tone(260, 130, 0.25, 0.7, 7), tone(520, 260, 0.18, 0.3, 9))
+def s_ding(): return ad(tone(1318, 1318, 0.6, 0.3, 4), tone(1760, 1760, 0.6, 0.22, 5))
+def s_pop(): return tone(500, 900, 0.08, 0.5, 8)
+def s_boing():
+    n = int(SR * 0.6); t = np.arange(n) / SR
+    ph = 2 * np.pi * np.cumsum(260 + 120 * np.sin(2 * np.pi * 11 * t)) / SR
+    return (np.sin(ph) * np.exp(-4 * t / 0.6) * 0.5).astype(np.float32)
+def s_knock(): return cat(tone(180, 90, 0.12, 0.7, 7), tone(180, 90, 0.12, 0.7, 7), gap=0.12)
+def s_ring(): return np.concatenate([np.concatenate([tone(1800, 1800, 0.07, 0.35, 1), np.zeros(int(SR * 0.05), np.float32)]) for _ in range(10)])
+def s_buzz(): n = int(SR * 0.6); t = np.arange(n) / SR; return (np.sign(np.sin(2 * np.pi * 110 * t)) * 0.3 * (t < 0.5)).astype(np.float32)
+def s_tick(): return tone(1500, 1500, 0.04, 0.4, 12)
+def s_snore(): n = noise(1.4, 0.8, 0, 5); e = (np.sin(np.linspace(0, 2 * np.pi, len(n)) - 1.2) > 0) * np.sin(np.linspace(0, 2 * np.pi, len(n))) ** 2; return lp(n, 30) * e * 2.0
+def s_sizzle(): n = noise(1.3, 0.5, 1.5, 6); return (n - lp(n, 8)) * 0.8
+def s_water(): n = noise(1.8, 0.7, 1.2, 7); return lp(n, 5) * (1 + 0.4 * np.sin(np.linspace(0, 60, len(n)))) * 1.2
+def s_honk(): t = np.arange(int(SR * 0.7)) / SR; return ((np.sign(np.sin(2 * np.pi * 330 * t)) + np.sign(np.sin(2 * np.pi * 415 * t))) * 0.12 * (t < 0.55)).astype(np.float32)
+def s_cheer(): n = noise(1.8, 0.9, 0.6, 8); return lp(n, 9) * (0.6 + 0.4 * np.sin(np.linspace(0, 40, len(n)))) * 1.6
+def s_gasp(): n = noise(0.3, 0.6, 0, 9); return lp(n, 10) * np.linspace(0, 1, len(n)) ** 2
+def s_power(): return tone(300, 40, 0.8, 0.6, 3)
+def s_sparkle(): return cat(tone(1568, 1568, 0.2, 0.2, 5), tone(2093, 2093, 0.2, 0.2, 5), tone(2637, 2637, 0.4, 0.2, 4), gap=0.08)
+def s_type(): return np.concatenate([np.concatenate([noise(0.03, 0.4, 10, i), np.zeros(int(SR * (0.05 + 0.04 * (i % 3))), np.float32)]) for i in range(10)])
+def s_step(): return cat(tone(90, 60, 0.1, 0.3, 8), tone(80, 55, 0.1, 0.3, 8), tone(90, 60, 0.1, 0.3, 8), gap=0.3)
+def s_splash(): return lp(noise(0.7, 0.9, 3, 11), 4) * 1.5
+SFX = dict(whoosh=s_whoosh, hit=s_hit, bonk=s_bonk, ding=s_ding, pop=s_pop, boing=s_boing, knock=s_knock, ring=s_ring, buzz=s_buzz, tick=s_tick, snore=s_snore,
+           sizzle=s_sizzle, water=s_water, honk=s_honk, cheer=s_cheer, gasp=s_gasp, power=s_power, sparkle=s_sparkle, type=s_type, step=s_step, splash=s_splash)
+
+
+def outro(kind, mix, t):
+    if kind == "sad":
+        for k, f in enumerate((392, 370, 349, 311)): mixin(mix, tone(f, f * 0.97, 0.3 if k < 3 else 0.6, 0.22, 3), t + k * 0.28)
+    elif kind == "warm":
+        for k, f in enumerate((523, 659, 784, 1047)): mixin(mix, tone(f, f, 0.9, 0.2, 3) + tone(f * 2, f * 2, 0.9, 0.06, 4), t + k * 0.22)
+
+
+def ambience(kind, dur):
+    n = int(SR * dur); r = np.random.RandomState(4).randn(n).astype(np.float32); t = np.arange(n) / SR
+    if kind == "rain": return (r - lp(r, 6)) * 0.05
+    if kind == "crowd": return lp(r, 24) * (0.9 + 0.5 * np.sin(2 * np.pi * 0.7 * t)) * 0.5
+    if kind == "night": return (np.sin(2 * np.pi * 55 * t) * 0.02 + np.sin(2 * np.pi * 4200 * t) * (np.sin(2 * np.pi * 7 * t) > 0.6) * 0.012).astype(np.float32)
+    if kind == "traffic": return lp(r, 60) * 1.6
+    if kind == "hum": return (np.sin(2 * np.pi * 100 * t) * 0.03).astype(np.float32)
+    return np.zeros(n, np.float32)
+
+
+def phone(x): return (lp(x, 2) - lp(x, 20)) * 1.6
 
 
 def build(eid):
     out = os.path.join(HERE, "remotion", "public", eid); os.makedirs(out, exist_ok=True)
+    for fn in os.listdir(out):
+        if fn.startswith("l") and fn.endswith((".mp3", ".wav")): os.remove(os.path.join(out, fn))
     lines = [dict(l) for l in EPISODES[eid]]
     cur, win = 0.0, int(SR / FPS)
     for i, l in enumerate(lines):
-        mp3, wav = os.path.join(out, f"l{i}.mp3"), os.path.join(out, f"l{i}.wav")
-        if not os.path.exists(mp3) or os.path.getsize(mp3) < 1000: asyncio.run(tts(l, mp3))
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ac", "1", "-ar", str(SR), wav], check=True)
-        with wave.open(wav) as w: x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
-        l["x"], l["t0"], l["start"] = x, cur, cur + 0.15
-        l["end"] = l["start"] + len(x) / SR; l["t1"] = l["end"] + l["pad"]; cur = l["t1"]
-        rms = np.array([np.sqrt(np.mean(x[k:k + win] ** 2) + 1e-9) for k in range(0, len(x), win)])
-        l["env"] = np.clip(rms / (np.percentile(rms, 90) + 1e-6), 0, 1)
+        silent = not l.get("text")
+        if silent:
+            x = np.zeros(int(SR * l.get("dur", 1.0)), np.float32); l["who"] = "-"
+        else:
+            key = hashlib.md5(f'{l["text"]}{l["who"]}{l["rate"]}{l["pitch"]}{l["vol"]}'.encode()).hexdigest()[:8]
+            mp3, wav = os.path.join(out, f"l{i}_{key}.mp3"), os.path.join(out, f"l{i}_{key}.wav")
+            asyncio.run(tts(l, mp3))
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ac", "1", "-ar", str(SR), wav], check=True)
+            with wave.open(wav) as w: x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+            if l.get("phone"): x = phone(x)
+        l["x"], l["t0"], l["start"] = x, cur, cur + (0.0 if silent else 0.15)
+        l["end"] = l["start"] + len(x) / SR; l["t1"] = l["end"] + l.get("pad", 0.4); cur = l["t1"]
+        rms = np.array([np.sqrt(np.mean(x[k:k + win] ** 2) + 1e-9) for k in range(0, max(len(x), 1), win)])
+        l["env"] = np.clip(rms / (np.percentile(rms, 90) + 1e-6), 0, 1) if not silent else np.zeros(1)
     total = cur + 0.2
-    mix = np.zeros(int((total + 0.5) * SR), np.float32)
-    def put(t, a):
-        i = int(t * SR); mix[i:i + len(a)] += a[: len(mix) - i]
-    for l in lines: put(l["start"], l["x"] * 0.95)
-    seen = set()
+    mix = np.zeros(int((total + 1.5) * SR), np.float32)
+    for l in lines: mixin(mix, l["x"] * 0.95, l["start"])
     for l in lines:
-        if l["scene"] in seen: continue
-        seen.add(l["scene"]); t0 = l["t0"]
-        put(t0, tone(700, 250, 0.12, 0.25, 6))
-        if l["layout"] == "burst": put(t0, tone(90, 50, 0.5, 0.7, 4)); put(t0, noise(0.3, 0.35)); put(t0 + 0.05, tone(1200, 900, 0.25, 0.12, 5))
-        if l["layout"] == "panic": put(t0 + 0.3, tone(300, 120, 0.18, 0.3, 4))
-        if l["layout"] == "twist": put(t0, tone(1318, 1318, 0.6, 0.25, 4)); put(t0, tone(1760, 1760, 0.6, 0.2, 5))
-    for k, f in enumerate((392, 370, 349, 311)): put(lines[-1]["end"] + 0.1 + k * 0.28, tone(f, f * 0.97, 0.3 if k < 3 else 0.6, 0.22, 3))
+        for name, off in l.get("sfx", []): mixin(mix, SFX[name]() * 0.9, l["t0"] + off)
+    scenes = {}
+    for l in lines: scenes.setdefault(l["scene"], [l["t0"], l["t1"]])[1] = l["t1"]
+    for sc, (a, b) in scenes.items():
+        k = AMB.get((eid, sc))
+        if k: mixin(mix, ambience(k, b - a), a)
+    outro(OUTRO.get(eid), mix, lines[-1]["end"] + 0.1)
     mix = (mix / max(1.0, float(np.abs(mix).max())) * 0.9 * 32767).astype(np.int16)
     with wave.open(os.path.join(out, "mix.wav"), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(mix.tobytes())
-    data = [{**{k: l[k] for k in KEEP if k in l}, **{k: round(float(l[k]), 3) for k in ("t0", "start", "end", "t1")}, "env": [round(float(e), 2) for e in l["env"]]} for l in lines]
+    data = []
+    for l in lines:
+        d = {k: v for k, v in l.items() if k not in SKIP and k != "env" and not isinstance(v, np.ndarray)}
+        d.update({k: round(float(l[k]), 3) for k in ("t0", "start", "end", "t1")}); d["env"] = [round(float(e), 2) for e in l["env"]]
+        data.append(d)
     json.dump({"id": eid, "fps": FPS, "total": round(total, 3), "lines": data}, open(os.path.join(out, "timeline.json"), "w", encoding="utf-8"), ensure_ascii=False)
     print(eid, "ok", round(total, 1), "s")
 

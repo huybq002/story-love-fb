@@ -5,17 +5,21 @@ import { Char } from "./CharOtter";
 import { poseOf, smoothPose } from "./rig";
 import { SETS } from "./Sets";
 
+/** Moi canh tu khai bao "khung hinh" (set, may quay, vi tri nhan vat). Khong con 5 bo cuc co dinh. */
+export type Pos = number[]; // [x, y, scale] hoac [x0, y0, s0, x1, y1, s1] (di chuyen trong canh)
 export type Line = {
-  scene: string; layout: "wide" | "close" | "burst" | "panic" | "twist"; who: "h" | "w"; text: string;
-  t0: number; start: number; end: number; t1: number; env: number[];
-  focus?: "h" | "w"; eH?: string; eW?: string; bH?: string; bW?: string;
-  set?: string; bg?: [string, string]; prop?: [string, string]; big?: [string, string]; floor?: string;
+  scene: string; who: "h" | "w" | "-"; text: string; cap?: string; t0: number; start: number; end: number; t1: number; env: number[];
+  set?: string | string[]; cam?: string; h?: Pos; w?: Pos; flip?: string; hold?: string; order?: string;
+  card?: string; cardc?: string; cy?: number; cs?: number; cc?: string; tr?: string; dim?: number; ccap?: boolean;
+  eH?: string; eW?: string; bH?: string; bW?: string; ah?: string; aw?: string; lookH?: [number, number]; lookW?: [number, number];
+  pop?: [string, number, number];
 };
 export type Timeline = { id: string; fps: number; total: number; lines: Line[] };
 
 const Ctx = createContext<Timeline>(null as unknown as Timeline);
 const FONT = "Arial, 'Segoe UI', sans-serif";
 const LINE = "#6b3a2a";
+const ease = (p: number) => p * p * (3 - 2 * p);
 
 const activeAt = (ls: Line[], t: number) => ls.find((l) => t >= l.t0 && t < l.t1) ?? ls[ls.length - 1];
 
@@ -55,51 +59,66 @@ const useAct = (who: "h" | "w", ls: Line[], t0: number, delay = 0) => {
   };
 };
 
-const Cam: React.FC<{ dur: number; children: React.ReactNode; shake?: number }> = ({ dur, children, shake = 0 }) => {
+const CAMS: Record<string, { z0: number; z1: number; px0: number; px1: number; shake: number }> = {
+  still: { z0: 1, z1: 1, px0: 0, px1: 0, shake: 0 },
+  drift: { z0: 1, z1: 1.05, px0: 0, px1: 0, shake: 0 },
+  push: { z0: 1, z1: 1.14, px0: 0, px1: 0, shake: 0 },
+  slam: { z0: 1, z1: 1.32, px0: 0, px1: 0, shake: 0 },
+  pull: { z0: 1.18, z1: 1, px0: 0, px1: 0, shake: 0 },
+  panL: { z0: 1.12, z1: 1.12, px0: 60, px1: -60, shake: 0 },
+  panR: { z0: 1.12, z1: 1.12, px0: -60, px1: 60, shake: 0 },
+  shake: { z0: 1.04, z1: 1.04, px0: 0, px1: 0, shake: 18 },
+  hand: { z0: 1.06, z1: 1.08, px0: 0, px1: 0, shake: 5 },
+};
+
+const Cam: React.FC<{ dur: number; cam?: string; children: React.ReactNode }> = ({ dur, cam = "drift", children }) => {
   const f = useCurrentFrame();
-  const z = interpolate(f, [0, dur], [1, 1.06]);
-  const sx = shake ? (random(`x${f}`) - 0.5) * shake : 0;
-  const sy = shake ? (random(`y${f}`) - 0.5) * shake : 0;
+  const c = CAMS[cam] ?? CAMS.drift;
+  const p = ease(Math.min(1, f / Math.max(1, dur)));
+  const z = c.z0 + (c.z1 - c.z0) * p;
+  const px = c.px0 + (c.px1 - c.px0) * p + (c.shake ? (random(`x${f}`) - 0.5) * c.shake : 0);
+  const py = c.shake ? (random(`y${f}`) - 0.5) * c.shake : 0;
   return <svg viewBox="0 0 1080 1920" width="1080" height="1920" style={{ position: "absolute" }}>
-    <g transform={`translate(${540 + sx} ${960 + sy}) scale(${z}) translate(-540 -960)`}>{children}</g>
+    <g transform={`translate(${540 + px} ${960 + py}) scale(${z}) translate(-540 -960)`}>{children}</g>
   </svg>;
 };
 
-const Bg: React.FC<{ a: string; b: string }> = ({ a, b }) => (
-  <><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient></defs><rect width="1080" height="1920" fill="url(#g)" /></>
-);
-
-const Caption: React.FC<{ text: string; y: number; size?: number; color?: string; stroke?: string; shake?: number }> = ({ text, y, size = 74, color = "#fff", stroke = "#3c1e28", shake = 0 }) => {
+const Caption: React.FC<{ text: string; y: number; size?: number; color?: string; stroke?: string }> = ({ text, y, size = 70, color = "#fff", stroke = "#3c1e28" }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = spring({ frame: f, fps, config: { damping: 11, stiffness: 220 } });
   const lines: string[] = [];
   let cur = "";
-  for (const w of text.split(" ")) { const n = (cur + " " + w).trim(); if (n.length * size * 0.56 > 820 && cur) { lines.push(cur); cur = w; } else cur = n; }
+  for (const w of text.split(" ")) { const n = (cur + " " + w).trim(); if (n.length * size * 0.56 > 860 && cur) { lines.push(cur); cur = w; } else cur = n; }
   lines.push(cur);
-  return <div style={{ position: "absolute", left: 0, right: 0, top: y - (lines.length * size * 1.25) / 2, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 1.25, color, WebkitTextStroke: `${size * 0.16}px ${stroke}`, paintOrder: "stroke fill", transform: `translate(${(random(`cx${f}`) - 0.5) * shake}px, ${(random(`cy${f}`) - 0.5) * shake}px) scale(${0.7 + 0.3 * s})` }}>{lines.map((l, i) => <div key={i}>{l}</div>)}</div>;
+  return <div style={{ position: "absolute", left: 0, right: 0, top: y - (lines.length * size * 1.25) / 2, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 1.25, color, WebkitTextStroke: `${size * 0.16}px ${stroke}`, paintOrder: "stroke fill", transform: `scale(${0.7 + 0.3 * s})` }}>{lines.map((l, i) => <div key={i}>{l}</div>)}</div>;
 };
 
-const Phone: React.FC<{ x: number; y: number; w: number; h: number; label?: string }> = ({ x, y, w, h, label }) => (
-  <g>
-    <rect x={x} y={y} width={w} height={h} rx={30} fill="#282840" stroke={LINE} strokeWidth={8} />
-    <rect x={x + 16} y={y + 16} width={w - 32} height={h - 32} rx={20} fill="#82beff" />
-    {label && <text x={x + w / 2} y={y + h / 2} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={52} fill="#fff" stroke="#1e3c78" strokeWidth={6} paintOrder="stroke">{label}</text>}
-  </g>
+const PopText: React.FC<{ text: string; x: number; y: number }> = ({ text, x, y }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const s = spring({ frame: f, fps, config: { damping: 7, stiffness: 260 } });
+  return <div style={{ position: "absolute", left: x - 400, width: 800, top: y - 90, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 170, color: "#ffe36a", WebkitTextStroke: "24px #6e1414", paintOrder: "stroke fill", transform: `rotate(${-10 + Math.sin(f * 0.8) * 3}deg) scale(${0.3 + 0.9 * s})` }}>{text}</div>;
+};
+
+const TimeCard: React.FC<{ text: string; color?: string; dur: number }> = ({ text, color = "#ffe36a", dur }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const s = spring({ frame: f, fps, config: { damping: 12, stiffness: 160 } });
+  const out = interpolate(f, [dur - 8, dur], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return <div style={{ position: "absolute", left: 0, right: 0, top: 120, textAlign: "center", opacity: out, transform: `translateY(${(1 - s) * -160}px) rotate(-2deg)` }}>
+    <span style={{ display: "inline-block", padding: "16px 46px", background: color, border: `10px solid ${LINE}`, borderRadius: 18, fontFamily: FONT, fontWeight: 900, fontSize: 72, color: "#3a1a10" }}>{text}</span>
+  </div>;
+};
+
+const Vignette: React.FC<{ a: number }> = ({ a }) => (
+  <svg viewBox="0 0 1080 1920" width="1080" height="1920" style={{ position: "absolute", pointerEvents: "none" }}>
+    <defs><radialGradient id="vgn" cx="0.5" cy="0.45" r="0.75"><stop offset="0.5" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity={a} /></radialGradient></defs>
+    <rect width="1080" height="1920" fill="url(#vgn)" />
+  </svg>
 );
-const Card: React.FC<{ x: number; y: number; w: number; h: number; label: string; size?: number }> = ({ x, y, w, h, label, size = 56 }) => (
-  <g>
-    <rect x={x} y={y} width={w} height={h} rx={22} fill="#965f3c" stroke={LINE} strokeWidth={8} />
-    <rect x={x + 18} y={y + 18} width={w - 36} height={h * 0.4} rx={10} fill="#ebe1be" stroke={LINE} strokeWidth={5} />
-    <text x={x + w / 2} y={y + h * 0.84} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={size} fill="#fff" stroke="#502814" strokeWidth={6} paintOrder="stroke">{label}</text>
-  </g>
-);
-const Sparkle: React.FC<{ x: number; y: number; r: number; rot: number }> = ({ x, y, r, rot }) => (
-  <polygon transform={`translate(${x} ${y}) rotate(${rot})`} fill="#fff078" points={`0,${-r} ${r * 0.25},${-r * 0.25} ${r},0 ${r * 0.25},${r * 0.25} 0,${r} ${-r * 0.25},${r * 0.25} ${-r},0 ${-r * 0.25},${-r * 0.25}`} />
-);
-const Heart: React.FC<{ x: number; y: number; r: number }> = ({ x, y, r }) => (
-  <path transform={`translate(${x} ${y}) scale(${r / 30})`} fill="#ff78a0" d="M0 30 C-45 -5 -30 -40 0 -18 C30 -40 45 -5 0 30Z" />
-);
+
+type Act = ReturnType<typeof useAct>;
 
 const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
   const tl = useContext(Ctx);
@@ -108,81 +127,56 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
   const t0 = first.t0;
   const a = useAct("w", ls, t0, 0);
   const b = useAct("h", ls, t0, 6);
-  const [c1, c2] = first.bg ?? ["#bed7f5", "#7896d2"];
-  const prop = first.prop;
-  const fw = first.focus ?? "h";
-  const focusAct = fw === "w" ? a : b;
-  const S = first.set && SETS[first.set] ? SETS[first.set](a.f) : null;
+  const f = a.f;
+  const split = Array.isArray(first.set);
+  const setNames = (split ? first.set : [first.set]) as (string | undefined)[];
+  const outs = setNames.map((n) => (n && SETS[n === undefined ? "" : n] ? SETS[n](f) : null));
+  const acts = { h: b, w: a };
 
-  const ch = (who: "h" | "w", act: ReturnType<typeof useAct>, x: number, y: number, sc: number, extra: Partial<React.ComponentProps<typeof Char>> = {}) => (
-    <Char who={who} x={x} y={y} sc={sc * act.s} sx={act.sx} sy={act.sy} rot={act.rot} mouth={act.amp} pose={act.pose} tear={act.tear}
-      blink={act.blink} earRot={act.earRot} arm={act.arm} tilt={act.tilt} tailRot={act.tailRot} {...extra} />
-  );
+  const char = (who: "h" | "w", panelDy = 0) => {
+    const pos = first[who];
+    if (!pos) return null;
+    const act = acts[who];
+    const p = ease(Math.min(1, f / Math.max(1, dur)));
+    const [x0, y0, s0] = pos;
+    const [x1, y1, s1] = pos.length >= 6 ? [pos[3], pos[4], pos[5]] : [x0, y0, s0];
+    let x = x0 + (x1 - x0) * p, y = y0 + (y1 - y0) * p;
+    const sc = s0 + (s1 - s0) * p;
+    let rot = act.rot;
+    const an = who === "h" ? first.ah : first.aw;
+    if (an === "sneak") { rot += Math.sin(f * 0.18) * 4; y += Math.abs(Math.sin(f * 0.18)) * -14; }
+    if (an === "walk") { rot += Math.sin(f * 0.35) * 5; y += Math.abs(Math.sin(f * 0.35)) * -26; }
+    if (an === "hop") y -= Math.abs(Math.sin(f * 0.3)) * 70;
+    if (an === "shiver") x += Math.sin(f * 2.3) * 6;
+    if (an === "sleep") { rot += 6; y += 20 + Math.sin(f * 0.1) * 6; }
+    const look = who === "h" ? first.lookH : first.lookW;
+    return <Char who={who} x={x} y={y + act.bob * (an ? 0 : 1) + panelDy} sc={sc * act.s} sx={act.sx} sy={act.sy} rot={rot} mouth={act.amp} pose={act.pose} tear={act.tear}
+      blink={act.blink} earRot={act.earRot} arm={act.arm} tilt={act.tilt} tailRot={act.tailRot} flip={(first.flip ?? "").includes(who)}
+      holdPhone={(first.hold ?? "").includes(who)} look={look} shadowY={null} />;
+  };
 
-  if (first.layout === "wide") {
-    const hasPhone = !!prop;
-    return <Cam dur={dur}>
-      {S ? S.back : <>
-      <Bg a={c1} b={c2} />
-      <rect y="1250" width="1080" height="670" fill={first.floor ?? "#a0cd7d"} /><line x1="0" y1="1250" x2="1080" y2="1250" stroke={LINE} strokeWidth="8" />
-      <rect x="700" y="250" width="300" height="270" rx="20" fill="#fff" stroke={LINE} strokeWidth="8" /><rect x="720" y="270" width="260" height="230" fill="#96d2f0" /><circle cx="850" cy="420" r="55" fill="#ffffe6" />
-      <rect x="40" y="820" width="1000" height="560" rx="60" fill="#cd7846" stroke={LINE} strokeWidth="8" /></>}
-      {ch("w", a, 320, 1010 + a.bob, 0.82, { look: [8, 0] })}
-      {ch("h", b, 770, 1030, 0.82, { holdPhone: hasPhone })}
-      {hasPhone && <Phone x={690} y={1180} w={160} h={150} />}
-      {S ? S.front : <rect x="40" y="1230" width="1000" height="290" rx="60" fill="#e68c55" stroke={LINE} strokeWidth="8" />}
-    </Cam>;
+  const order = (first.order ?? "wh").split("") as ("h" | "w")[];
+
+  if (split) {
+    return <svg viewBox="0 0 1080 1920" width="1080" height="1920" style={{ position: "absolute" }}>
+      <defs><clipPath id="ptop"><rect width="1080" height="950" /></clipPath><clipPath id="pbot"><rect width="1080" height="950" /></clipPath></defs>
+      <g clipPath="url(#ptop)">{outs[0]?.back}{char("w")}{outs[0]?.front}</g>
+      <g transform="translate(0 970)" clipPath="url(#pbot)">{outs[1]?.back}{char("h")}{outs[1]?.front}</g>
+      <rect y="950" width="1080" height="20" fill="#111" />
+      {ci(540, 960, 16, f % 30 < 15 ? "#ff5a5a" : "#5a1a1a")}
+    </svg>;
   }
-  if (first.layout === "close") {
-    return <Cam dur={dur}>
-      {S ? S.back : <Bg a={c1} b={c2} />}
-      {ch(fw, focusAct, 540, 850, 1.55, { holdPhone: !!prop })}
-      {prop && (prop[1] === "phone" ? <Phone x={330} y={1480} w={420} h={420} label={prop[0]} /> : <Card x={270} y={1500} w={540} h={340} label={prop[0]} />)}
+  const S = outs[0];
+  return <>
+    <Cam dur={dur} cam={first.cam}>
+      {S?.back}
+      {order.map((w) => <g key={w}>{char(w)}</g>)}
       {S?.front}
-    </Cam>;
-  }
-  if (first.layout === "burst") {
-    const f = focusAct.f;
-    return <>
-      <Cam dur={dur} shake={26}>
-        <rect width="1080" height="1920" fill="#ff7850" />
-        {Array.from({ length: 24 }).map((_, k) => {
-          const a0 = (k * Math.PI * 2) / 24 + f * 0.012, a1 = ((k + 0.5) * Math.PI * 2) / 24 + f * 0.012;
-          return <polygon key={k} fill="#ffa064" points={`540,800 ${540 + 2600 * Math.cos(a0)},${800 + 2600 * Math.sin(a0)} ${540 + 2600 * Math.cos(a1)},${800 + 2600 * Math.sin(a1)}`} />;
-        })}
-        {S?.back}
-        {ch(fw, focusAct, 540, 860, 1.6 * (1 + 0.05 * Math.sin(f)), { mouth: Math.max(focusAct.amp, 0.2), arm: 30, earRot: focusAct.earRot * 2.5 })}
-      </Cam>
-      <Caption text={first.big?.[0] ?? ""} y={1520} size={150} color="#ffeb46" stroke="#6e1414" shake={18} />
-      <Caption text={first.big?.[1] ?? ""} y={1700} size={150} color="#ffeb46" stroke="#6e1414" shake={18} />
-    </>;
-  }
-  if (first.layout === "panic") {
-    const f = focusAct.f;
-    return <Cam dur={dur}>
-      {S ? S.back : <Bg a={c1} b={c2} />}
-      {ch(fw, focusAct, 540 + Math.sin(f * 1.8) * 7, 880, 1.45, { look: [(random(`lx${f}`) - 0.5) * 20, 0], earRot: focusAct.earRot * 2 })}
-      {[0, 1, 2].map((k) => {
-        const ph = ((f / 30) * 0.9 + k * 0.33) % 1;
-        return <path key={k} opacity={Math.min(1, ph * 6) * (1 - ph)} transform={`translate(${540 + (k - 1) * 150} ${650 + ph * 200})`} d="M0 -28 Q22 6 0 22 Q-22 6 0 -28Z" fill="#8fd6ff" stroke={LINE} strokeWidth={5} />;
-      })}
-      <text x="840" y="640" textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={120} fill="#ff6a6a" stroke="#6b2a2a" strokeWidth={14} paintOrder="stroke" transform={`rotate(${10 + Math.sin(f * 0.9) * 5} 840 600)`}>!</text>
-    </Cam>;
-  }
-  // twist: nguoi thang (focus) lon ben trai, nguoi thua nho ben phai kem vat pham
-  const win = fw === "w" ? a : b, lose = fw === "w" ? b : a;
-  const loser = fw === "w" ? "h" : "w";
-  const f = win.f;
-  return <Cam dur={dur}>
-    {S ? S.back : <Bg a={c1} b={c2} />}
-    {Array.from({ length: 8 }).map((_, k) => <Sparkle key={k} x={80 + random(`sx${k}`) * 920} y={150 + random(`sy${k}`) * 650 + Math.sin(f * 0.15 + k) * 20} r={30 + 14 * Math.sin(f * 0.25 + k)} rot={f * 2 + k * 40} />)}
-    {Array.from({ length: 5 }).map((_, k) => <Heart key={k} x={80 + random(`hx${k}`) * 920} y={1700 - ((f * 3 + random(`hy${k}`) * 1500) % 1500)} r={30} />)}
-    {ch(fw, win, 330, 1010 + win.bob, 1.12, { shadowY: 1480 })}
-    {ch(loser, lose, 790, 1290 + (lose.tear ? Math.sin(f * 0.5) * 4 : 0), 0.6, { shadowY: 1560 })}
-    {prop && <Card x={680} y={1560} w={220} h={140} label={prop[0]} size={prop[0].length > 4 ? 34 : 52} />}
-    {S?.front}
-  </Cam>;
+    </Cam>
+    {first.dim ? <Vignette a={first.dim} /> : null}
+  </>;
 };
+const ci = (x: number, y: number, r: number, fill: string) => <circle cx={x} cy={y} r={r} fill={fill} stroke="#000" strokeWidth={4} />;
 
 export const Video: React.FC<{ tl: Timeline }> = ({ tl }) => {
   const { fps } = useVideoConfig();
@@ -191,9 +185,12 @@ export const Video: React.FC<{ tl: Timeline }> = ({ tl }) => {
   const ids = Array.from(new Set(tl.lines.map((l) => l.scene)));
   const scenes = ids.map((id) => {
     const ls = tl.lines.filter((l) => l.scene === id);
-    return { id, t0: ls[0].t0, t1: ls[ls.length - 1].t1 };
+    return { id, first: ls[0], t0: ls[0].t0, t1: ls[ls.length - 1].t1 };
   });
-  const capY = (l: Line) => (l.layout === "twist" ? 480 : l.layout === "close" ? 270 : l.layout === "panic" ? 1720 : 1560);
+  const capY = (l: Line) => l.cy ?? (Array.isArray(scenes.find((s) => s.id === l.scene)?.first.set) ? 960 : 1560);
+  const flash = scenes.reduce((m, s) => (s.first.tr === "flash" && t >= s.t0 ? Math.max(m, interpolate(t - s.t0, [0, 0.12], [0.8, 0], { extrapolateRight: "clamp" })) : m), 0);
+  const fade = scenes.reduce((m, s) => (s.first.tr === "fade" && t >= s.t0 ? Math.max(m, interpolate(t - s.t0, [0, 0.45], [1, 0], { extrapolateRight: "clamp" })) : m), 0);
+  const wipe = scenes.reduce((m, s) => (s.first.tr === "wipe" && t >= s.t0 && t - s.t0 < 0.35 ? (t - s.t0) / 0.35 : m), -1);
   return (
     <Ctx.Provider value={tl}>
       <AbsoluteFill style={{ background: "#000" }}>
@@ -201,13 +198,17 @@ export const Video: React.FC<{ tl: Timeline }> = ({ tl }) => {
           const from = Math.round(s.t0 * fps), dur = Math.round(s.t1 * fps) - from;
           return <Sequence key={s.id} from={from} durationInFrames={dur + (i === scenes.length - 1 ? 12 : 0)}>
             <AbsoluteFill><Scene sid={s.id} dur={dur} /></AbsoluteFill>
+            {s.first.card && <TimeCard text={s.first.card} color={s.first.cardc} dur={Math.min(dur, 42)} />}
           </Sequence>;
         })}
-        {tl.lines.filter((l) => l.layout !== "burst").map((l, i) => {
-          const a = Math.round(l.start * fps), b = Math.round((l.end + 0.15) * fps);
-          return <Sequence key={i} from={a} durationInFrames={b - a}><Caption text={l.text} y={capY(l)} /></Sequence>;
+        {tl.lines.filter((l) => (l.cap ?? l.text) && !l.ccap).map((l, i) => {
+          const a = Math.round(l.start * fps), b = Math.round((l.end + (l.who === "-" ? 0.1 : 0.15)) * fps);
+          return <Sequence key={i} from={a} durationInFrames={Math.max(6, b - a)}><Caption text={l.cap ?? l.text} y={capY(l)} size={l.cs ?? 70} color={l.cc ?? "#fff"} /></Sequence>;
         })}
-        <AbsoluteFill style={{ background: "#fff", opacity: scenes.reduce((m, s) => (t >= s.t0 ? Math.max(m, interpolate(t - s.t0, [0, 0.1], [0.5, 0], { extrapolateRight: "clamp" })) : m), 0) }} />
+        {tl.lines.filter((l) => l.pop).map((l, i) => <Sequence key={`p${i}`} from={Math.round(l.start * fps)} durationInFrames={20}><PopText text={l.pop![0]} x={l.pop![1]} y={l.pop![2]} /></Sequence>)}
+        <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
+        <AbsoluteFill style={{ background: "#000", opacity: fade }} />
+        {wipe >= 0 && <div style={{ position: "absolute", top: 0, bottom: 0, left: `${wipe * 130 - 30}%`, width: "30%", background: "#000" }} />}
         <Audio src={staticFile(`${tl.id}/mix.wav`)} />
       </AbsoluteFill>
     </Ctx.Provider>
