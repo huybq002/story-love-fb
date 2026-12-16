@@ -3,12 +3,13 @@ import { AbsoluteFill, Audio, Sequence, interpolate, random, spring, staticFile,
 import type { Eyes, Brow } from "./Char";
 import { Char } from "./CharOtter";
 import { poseOf, smoothPose } from "./rig";
+import { SETS } from "./Sets";
 
 export type Line = {
   scene: string; layout: "wide" | "close" | "burst" | "panic" | "twist"; who: "h" | "w"; text: string;
   t0: number; start: number; end: number; t1: number; env: number[];
   focus?: "h" | "w"; eH?: string; eW?: string; bH?: string; bW?: string;
-  bg?: [string, string]; prop?: [string, string]; big?: [string, string]; floor?: string;
+  set?: string; bg?: [string, string]; prop?: [string, string]; big?: [string, string]; floor?: string;
 };
 export type Timeline = { id: string; fps: number; total: number; lines: Line[] };
 
@@ -111,6 +112,7 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
   const prop = first.prop;
   const fw = first.focus ?? "h";
   const focusAct = fw === "w" ? a : b;
+  const S = first.set && SETS[first.set] ? SETS[first.set](a.f) : null;
 
   const ch = (who: "h" | "w", act: ReturnType<typeof useAct>, x: number, y: number, sc: number, extra: Partial<React.ComponentProps<typeof Char>> = {}) => (
     <Char who={who} x={x} y={y} sc={sc * act.s} sx={act.sx} sy={act.sy} rot={act.rot} mouth={act.amp} pose={act.pose} tear={act.tear}
@@ -120,21 +122,23 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
   if (first.layout === "wide") {
     const hasPhone = !!prop;
     return <Cam dur={dur}>
+      {S ? S.back : <>
       <Bg a={c1} b={c2} />
       <rect y="1250" width="1080" height="670" fill={first.floor ?? "#a0cd7d"} /><line x1="0" y1="1250" x2="1080" y2="1250" stroke={LINE} strokeWidth="8" />
       <rect x="700" y="250" width="300" height="270" rx="20" fill="#fff" stroke={LINE} strokeWidth="8" /><rect x="720" y="270" width="260" height="230" fill="#96d2f0" /><circle cx="850" cy="420" r="55" fill="#ffffe6" />
-      <rect x="40" y="820" width="1000" height="560" rx="60" fill="#cd7846" stroke={LINE} strokeWidth="8" />
+      <rect x="40" y="820" width="1000" height="560" rx="60" fill="#cd7846" stroke={LINE} strokeWidth="8" /></>}
       {ch("w", a, 320, 1010 + a.bob, 0.82, { look: [8, 0] })}
       {ch("h", b, 770, 1030, 0.82, { holdPhone: hasPhone })}
       {hasPhone && <Phone x={690} y={1180} w={160} h={150} />}
-      <rect x="40" y="1230" width="1000" height="290" rx="60" fill="#e68c55" stroke={LINE} strokeWidth="8" />
+      {S ? S.front : <rect x="40" y="1230" width="1000" height="290" rx="60" fill="#e68c55" stroke={LINE} strokeWidth="8" />}
     </Cam>;
   }
   if (first.layout === "close") {
     return <Cam dur={dur}>
-      <Bg a={c1} b={c2} />
+      {S ? S.back : <Bg a={c1} b={c2} />}
       {ch(fw, focusAct, 540, 850, 1.55, { holdPhone: !!prop })}
       {prop && (prop[1] === "phone" ? <Phone x={330} y={1480} w={420} h={420} label={prop[0]} /> : <Card x={270} y={1500} w={540} h={340} label={prop[0]} />)}
+      {S?.front}
     </Cam>;
   }
   if (first.layout === "burst") {
@@ -146,6 +150,7 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
           const a0 = (k * Math.PI * 2) / 24 + f * 0.012, a1 = ((k + 0.5) * Math.PI * 2) / 24 + f * 0.012;
           return <polygon key={k} fill="#ffa064" points={`540,800 ${540 + 2600 * Math.cos(a0)},${800 + 2600 * Math.sin(a0)} ${540 + 2600 * Math.cos(a1)},${800 + 2600 * Math.sin(a1)}`} />;
         })}
+        {S?.back}
         {ch(fw, focusAct, 540, 860, 1.6 * (1 + 0.05 * Math.sin(f)), { mouth: Math.max(focusAct.amp, 0.2), arm: 30, earRot: focusAct.earRot * 2.5 })}
       </Cam>
       <Caption text={first.big?.[0] ?? ""} y={1520} size={150} color="#ffeb46" stroke="#6e1414" shake={18} />
@@ -155,7 +160,7 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
   if (first.layout === "panic") {
     const f = focusAct.f;
     return <Cam dur={dur}>
-      <Bg a={c1} b={c2} />
+      {S ? S.back : <Bg a={c1} b={c2} />}
       {ch(fw, focusAct, 540 + Math.sin(f * 1.8) * 7, 880, 1.45, { look: [(random(`lx${f}`) - 0.5) * 20, 0], earRot: focusAct.earRot * 2 })}
       {[0, 1, 2].map((k) => {
         const ph = ((f / 30) * 0.9 + k * 0.33) % 1;
@@ -169,12 +174,13 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
   const loser = fw === "w" ? "h" : "w";
   const f = win.f;
   return <Cam dur={dur}>
-    <Bg a={c1} b={c2} />
+    {S ? S.back : <Bg a={c1} b={c2} />}
     {Array.from({ length: 8 }).map((_, k) => <Sparkle key={k} x={80 + random(`sx${k}`) * 920} y={150 + random(`sy${k}`) * 650 + Math.sin(f * 0.15 + k) * 20} r={30 + 14 * Math.sin(f * 0.25 + k)} rot={f * 2 + k * 40} />)}
     {Array.from({ length: 5 }).map((_, k) => <Heart key={k} x={80 + random(`hx${k}`) * 920} y={1700 - ((f * 3 + random(`hy${k}`) * 1500) % 1500)} r={30} />)}
     {ch(fw, win, 330, 1010 + win.bob, 1.12, { shadowY: 1480 })}
     {ch(loser, lose, 790, 1290 + (lose.tear ? Math.sin(f * 0.5) * 4 : 0), 0.6, { shadowY: 1560 })}
     {prop && <Card x={680} y={1560} w={220} h={140} label={prop[0]} size={prop[0].length > 4 ? 34 : 52} />}
+    {S?.front}
   </Cam>;
 };
 

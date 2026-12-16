@@ -7,7 +7,7 @@ from episodes import EPISODES
 HERE = os.path.dirname(os.path.abspath(__file__))
 SR, FPS = 24000, 24
 VOICE = dict(w="vi-VN-HoaiMyNeural", h="vi-VN-NamMinhNeural")
-KEEP = ("scene", "layout", "who", "text", "focus", "eH", "eW", "bH", "bW", "bg", "prop", "big", "floor")
+KEEP = ("scene", "layout", "who", "text", "focus", "eH", "eW", "bH", "bW", "bg", "prop", "big", "floor", "set")
 
 
 async def tts(l, path):

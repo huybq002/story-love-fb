@@ -67,6 +67,17 @@ Hài: vợ hỏi lặp đi lặp lại, chồng trả lời cho có, bị bắt 
 | D | Nền xanh lá | Chồng quăng điện thoại, ôm tay vợ, mồ hôi | Hoảng | "!" , giọt mồ hôi | Lạch cạch rơi | Điện thoại rơi |
 | E | Sofa đầy tim, bảng đếm | Vợ ôm gối hả hê, chồng ngồi cuối ghế thở dài | Vợ hạnh phúc, chồng kiệt | Tim bay, bảng "99 lần" | Ding, kèn buồn | Bảng đếm 99 lần |
 
+## Bối cảnh (set) theo cảnh, không lặp giữa các tập
+Mỗi cảnh có một `set` riêng trong `episodes.py`, vẽ ở `remotion/src/Sets.tsx` (30 set cho 6 tập, không set nào dùng lại):
+- Tập 1: fitting, glow, scaleburst, mirror, teashop
+- Tập 2: bedroom, lamp, blanket, alarm, tent
+- Tập 3: livingwall, gamescreen, hammerburst, ladder, fullwall
+- Tập 4: dinner, calendar, heartburst, pockets, cake
+- Tập 5: kitchen, stove, fridgenight, redcalendar, bill
+- Tập 6: tvroom, pitch, storm, wedding, tally
+
+Quy tắc cho tập mới: bối cảnh phải suy ra từ lời thoại của cảnh, có vật thể chuyển động theo khung hình, và tên set chưa có trong danh sách trên.
+
 ---
 ## Rà soát sau khi dựng (mỗi tập, trước khi gửi)
 1. Xem bảng khung hình mỗi 1 giây: bố cục, đè chữ, nhân vật bị cắt, lệch.
