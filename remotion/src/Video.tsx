@@ -83,15 +83,37 @@ const Cam: React.FC<{ dur: number; cam?: string; children: React.ReactNode }> = 
   </svg>;
 };
 
-const Caption: React.FC<{ text: string; y: number; size?: number; color?: string; stroke?: string }> = ({ text, y, size = 70, color = "#fff", stroke = "#3c1e28" }) => {
+const SUB_COL: Record<string, string> = { h: "#7ad0ff", w: "#ff8ac8", "-": "#ffe36a" };
+const SUB_Y = 1810;   // vach phu de co dinh o day duoi khung hinh, khong che vat the
+const SUB_MAX = 26;   // toi da ky tu tren MOT dong, dai hon thi tach thanh cum lan luot
+
+/** Phu de 1 dong, chay tung chu theo nhip noi, mau theo nguoi noi (Bo = xanh, Mit = hong, dan/chu giai = vang). */
+const Sub: React.FC<{ l: Line }> = ({ l }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const s = spring({ frame: f, fps, config: { damping: 11, stiffness: 220 } });
-  const lines: string[] = [];
-  let cur = "";
-  for (const w of text.split(" ")) { const n = (cur + " " + w).trim(); if (n.length * size * 0.56 > 860 && cur) { lines.push(cur); cur = w; } else cur = n; }
-  lines.push(cur);
-  return <div style={{ position: "absolute", left: 0, right: 0, top: y - (lines.length * size * 1.25) / 2, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 1.25, color, WebkitTextStroke: `${size * 0.16}px ${stroke}`, paintOrder: "stroke fill", transform: `scale(${0.7 + 0.3 * s})` }}>{lines.map((l, i) => <div key={i}>{l}</div>)}</div>;
+  const t = f / fps;
+  const words = (l.cap ?? l.text).split(" ").filter(Boolean);
+  const chunks: string[][] = [];
+  let cur: string[] = [];
+  for (const w of words) {
+    if (cur.length && [...cur, w].join(" ").length > SUB_MAX) { chunks.push(cur); cur = []; }
+    cur.push(w);
+  }
+  if (cur.length) chunks.push(cur);
+  const flat = chunks.flat();
+  const weight = flat.map((w) => w.length + 1);
+  const total = weight.reduce((a, b) => a + b, 0);
+  const span = Math.max(0.3, l.end - l.start) * 0.92;
+  let acc = 0;
+  const at = weight.map((w) => { const v = (acc / total) * span; acc += w; return v; });
+  let idx = 0, ci = 0, seen = 0;
+  for (let i = 0; i < chunks.length; i++) { if (t >= at[seen]) ci = i; seen += chunks[i].length; }
+  const base = chunks.slice(0, ci).reduce((a, c) => a + c.length, 0);
+  idx = base;
+  const color = l.cc ?? SUB_COL[l.who] ?? "#fff";
+  return <div style={{ position: "absolute", left: 0, right: 0, top: SUB_Y - 40, height: 80, textAlign: "center", whiteSpace: "nowrap", fontFamily: FONT, fontWeight: 900, fontSize: 56, lineHeight: "80px", color, WebkitTextStroke: "10px #1a0a14", paintOrder: "stroke fill" }}>
+    {chunks[ci].map((w, k) => <span key={k} style={{ opacity: t >= at[idx + k] ? 1 : 0 }}>{w}{k < chunks[ci].length - 1 ? " " : ""}</span>)}
+  </div>;
 };
 
 const PopText: React.FC<{ text: string; x: number; y: number }> = ({ text, x, y }) => {
@@ -187,7 +209,6 @@ export const Video: React.FC<{ tl: Timeline }> = ({ tl }) => {
     const ls = tl.lines.filter((l) => l.scene === id);
     return { id, first: ls[0], t0: ls[0].t0, t1: ls[ls.length - 1].t1 };
   });
-  const capY = (l: Line) => l.cy ?? (Array.isArray(scenes.find((s) => s.id === l.scene)?.first.set) ? 960 : 1560);
   const flash = scenes.reduce((m, s) => (s.first.tr === "flash" && t >= s.t0 ? Math.max(m, interpolate(t - s.t0, [0, 0.12], [0.8, 0], { extrapolateRight: "clamp" })) : m), 0);
   const fade = scenes.reduce((m, s) => (s.first.tr === "fade" && t >= s.t0 ? Math.max(m, interpolate(t - s.t0, [0, 0.45], [1, 0], { extrapolateRight: "clamp" })) : m), 0);
   const wipe = scenes.reduce((m, s) => (s.first.tr === "wipe" && t >= s.t0 && t - s.t0 < 0.35 ? (t - s.t0) / 0.35 : m), -1);
@@ -202,8 +223,8 @@ export const Video: React.FC<{ tl: Timeline }> = ({ tl }) => {
           </Sequence>;
         })}
         {tl.lines.filter((l) => (l.cap ?? l.text) && !l.ccap).map((l, i) => {
-          const a = Math.round(l.start * fps), b = Math.round((l.end + (l.who === "-" ? 0.1 : 0.15)) * fps);
-          return <Sequence key={i} from={a} durationInFrames={Math.max(6, b - a)}><Caption text={l.cap ?? l.text} y={capY(l)} size={l.cs ?? 70} color={l.cc ?? "#fff"} /></Sequence>;
+          const a = Math.round(l.start * fps), b = Math.round((l.end + 0.2) * fps);
+          return <Sequence key={i} from={a} durationInFrames={Math.max(6, b - a)}><Sub l={l} /></Sequence>;
         })}
         {tl.lines.filter((l) => l.pop).map((l, i) => <Sequence key={`p${i}`} from={Math.round(l.start * fps)} durationInFrames={20}><PopText text={l.pop![0]} x={l.pop![1]} y={l.pop![2]} /></Sequence>)}
         <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
