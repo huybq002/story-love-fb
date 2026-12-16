@@ -57,6 +57,16 @@ Hài: "ngày cuối" lặp lại mỗi ngày.
 | D | Cận chồng, tờ lịch sau lưng đầy vòng đỏ "ngày cuối" | Chồng chỉ lịch, vỡ lẽ | Hoảng | Vòng đỏ hiện lần lượt, "!" | Bút đỏ vẽ, tick | Lịch 7 vòng đỏ |
 | E | Bàn ăn chồng đĩa trống, hóa đơn dài chạm sàn | Vợ cáu chỉ chồng; chồng cầm hóa đơn cuộn xuống sàn | Vợ giận, chồng khóc | Hóa đơn tuôn ra, sao | In hóa đơn rẹt rẹt, kèn buồn | Chồng đĩa, hóa đơn 450k |
 
+## Tập 6: "Anh có yêu em không?" , thế giới: phòng khách tối + trận bóng đá trên TV
+Hài: vợ hỏi lặp đi lặp lại, chồng trả lời cho có, bị bắt lỗi "qua loa" rồi phải khai báo tình yêu đến lần thứ 99.
+| Cảnh | Bối cảnh | Chuyển động nhân vật | Cảm xúc | Hiệu ứng | Âm thanh | Vật thể |
+|---|---|---|---|---|---|---|
+| A | Sofa hồng, TV chiếu bóng đá hắt sáng | Vợ nghiêng đầu chớp mắt hỏi, tay ôm gối tim; chồng cầm điện thoại xem bóng | Vợ mong chờ, chồng hờ hững | Ánh TV nhấp nháy, tim bay chậm quanh vợ | Tiếng khán giả bóng đá xa | Gối tim, TV, điện thoại |
+| B | Cận chồng, mặt hắt ánh màn hình | Gật máy móc, mắt dán trận bóng | Vô tâm | Tỉ số nhấp nháy | Còi trọng tài nhỏ | Điện thoại "BÓNG ĐÁ" |
+| C | Nền tia cam, tim vỡ bay | Vợ phình to, bắt lỗi "qua loa" | Giận bùng nổ | Rung màn hình, chữ vàng | Thump + phụt hơi | Tim vỡ |
+| D | Nền xanh lá | Chồng quăng điện thoại, ôm tay vợ, mồ hôi | Hoảng | "!" , giọt mồ hôi | Lạch cạch rơi | Điện thoại rơi |
+| E | Sofa đầy tim, bảng đếm | Vợ ôm gối hả hê, chồng ngồi cuối ghế thở dài | Vợ hạnh phúc, chồng kiệt | Tim bay, bảng "99 lần" | Ding, kèn buồn | Bảng đếm 99 lần |
+
 ---
 ## Rà soát sau khi dựng (mỗi tập, trước khi gửi)
 1. Xem bảng khung hình mỗi 1 giây: bố cục, đè chữ, nhân vật bị cắt, lệch.

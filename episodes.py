@@ -57,4 +57,12 @@ EPISODES = {
         L("E", "twist", "w", "ANH NÓI GÌ CƠ?!", 0.3, SHOUT, focus="w", eW="angry", bW="angry", eH="wide", bH="worry", prop=["450k", "card"], bg=["#ffb0a0", "#ff6e5a"]),
         L("E", "twist", "h", "Dạ, không có gì.", 1.0, SAD_H, eW="angry", bW="angry", eH="cry", bH="worry"),
     ],
+    "ep6": [  # Anh co yeu em khong
+        L("A", "wide", "w", "Anh ơi, anh có yêu em không?", 0.35, eH="half", eW="open", bW="up", prop=["", "phone"], bg=["#ffe3ec", "#f5c6d8"]),
+        L("B", "close", "h", "Có.", 0.5, FLAT_H, focus="h", eH="down", prop=["BÓNG ĐÁ", "phone"], bg=["#bed7f5", "#7896d2"]),
+        L("C", "burst", "w", "ANH TRẢ LỜI QUA LOA!", 0.4, SHOUT, focus="w", eW="angry", big=["TRẢ LỜI", "QUA LOA!"]),
+        L("D", "panic", "h", "Anh yêu em nhất trên đời! Nhất luôn!", 0.4, FAST_H, focus="h", eH="wide", bH="worry", bg=["#d7f5d7", "#8cc8a0"]),
+        L("E", "twist", "w", "Ngoan lắm. Mười phút nữa em hỏi lại nha!", 0.3, SWEET_W, focus="w", eW="happy", eH="wide", bH="worry", prop=["99 lần", "card"], bg=["#ffcde1", "#ff96be"]),
+        L("E", "twist", "h", "Dạ, anh chờ.", 1.0, SAD_H, eW="happy", eH="cry", bH="worry"),
+    ],
 }
