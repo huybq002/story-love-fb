@@ -12,7 +12,7 @@ export type Line = {
   set?: string | string[]; cam?: string; h?: Pos; w?: Pos; flip?: string; hold?: string; order?: string;
   card?: string; cardc?: string; cy?: number; cs?: number; cc?: string; tr?: string; dim?: number; ccap?: boolean;
   eH?: string; eW?: string; bH?: string; bW?: string; ah?: string; aw?: string; lookH?: [number, number]; lookW?: [number, number];
-  pop?: [string, number, number]; bw?: boolean;
+  pop?: [string, number, number]; bw?: boolean; hook?: string; endq?: string;
 };
 export type Timeline = { id: string; fps: number; total: number; lines: Line[] };
 
@@ -153,6 +153,25 @@ const Grain: React.FC = () => {
   </svg>;
 };
 
+/** Chu hook 2 giay dau va cau hoi keo binh luan o khung cuoi. */
+const HookText: React.FC<{ text: string; dur: number }> = ({ text, dur }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const s = spring({ frame: f, fps, config: { damping: 9, stiffness: 220 } });
+  const out = interpolate(f, [dur - 8, dur], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return <div style={{ position: "absolute", left: 40, right: 40, top: 150, textAlign: "center", opacity: out, transform: `scale(${0.5 + 0.5 * s}) rotate(${-2 + Math.sin(f * 0.5) * 0.8}deg)` }}>
+    <span style={{ display: "inline-block", padding: "14px 40px", background: "#ffe36a", border: "10px solid #6b3a2a", borderRadius: 22, fontFamily: FONT, fontWeight: 900, fontSize: 78, lineHeight: 1.1, color: "#3a1a10" }}>{text}</span>
+  </div>;
+};
+const EndQ: React.FC<{ text: string }> = ({ text }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const s = spring({ frame: f, fps, config: { damping: 12, stiffness: 160 } });
+  return <div style={{ position: "absolute", left: 50, right: 50, top: 200, textAlign: "center", transform: `translateY(${(1 - s) * -200}px)` }}>
+    <span style={{ display: "inline-block", padding: "18px 38px", background: "#fff", border: "10px solid #6b3a2a", borderRadius: 24, fontFamily: FONT, fontWeight: 900, fontSize: 60, lineHeight: 1.15, color: "#3a1a10" }}>{text}<br /><span style={{ fontSize: 44, color: "#d83a7a" }}>Bình luận cho mình biết nhé ♥</span></span>
+  </div>;
+};
+
 type Act = ReturnType<typeof useAct>;
 
 const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
@@ -240,6 +259,8 @@ export const Video: React.FC<{ tl: Timeline }> = ({ tl }) => {
           const a = Math.round(l.start * fps), b = Math.round((l.end + 0.2) * fps);
           return <Sequence key={i} from={a} durationInFrames={Math.max(6, b - a)}><Sub l={l} /></Sequence>;
         })}
+        {tl.lines[0].hook && <Sequence from={0} durationInFrames={Math.round(2.3 * fps)}><HookText text={tl.lines[0].hook} dur={Math.round(2.3 * fps)} /></Sequence>}
+        {tl.lines[tl.lines.length - 1].endq && <Sequence from={Math.max(0, Math.round((tl.total - 2.6) * fps))}><EndQ text={tl.lines[tl.lines.length - 1].endq!} /></Sequence>}
         {tl.lines.filter((l) => l.pop).map((l, i) => <Sequence key={`p${i}`} from={Math.round(l.start * fps)} durationInFrames={20}><PopText text={l.pop![0]} x={l.pop![1]} y={l.pop![2]} /></Sequence>)}
         <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
         <AbsoluteFill style={{ background: "#000", opacity: fade }} />

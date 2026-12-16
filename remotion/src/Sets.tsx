@@ -674,6 +674,7 @@ const shared_umb: Fn = (f) => ({
       <path d="M-60 20 q20 30 40 10" fill="none" stroke="#222" strokeWidth="4" />{ci(70, 40, 16, "#14161c", 0)}
       <line x1="0" y1="90" x2="0" y2="470" stroke="#222" strokeWidth="14" strokeLinecap="round" />
     </g>
+    <g transform="translate(700 1190) rotate(-14)">{[-30, 0, 30].map((x) => <g key={x}>{rc(x - 3, -10, 6, 90, "#3a5a3a", 0, 0)}{ci(x, -26 + Math.abs(x) * 0.3, 22, "#e8e8e8", 4)}{ci(x, -26 + Math.abs(x) * 0.3, 8, "#888", 0)}</g>)}</g>
     {rain(f, 70, 40, 0.1, 0.5)}
   </>,
 });
@@ -720,7 +721,7 @@ const rotary: Fn = (f) => {
       {rc(cx - 14, cy - 40, 28, 70, "#6a4a2a", 0, 0)}{ci(cx, cy - 60, 60, "#2f8a3a", 0)}{ci(cx - 40, cy - 30, 40, "#3a9a4a", 0)}
       {tx(cx, cy + 100, 34, "VÒNG XUYẾN", "#fff", "#1a4a1a", 0)}
       {rc(120, 160, 840, 150, "#101830", 24)}{tx(540, 212, 40, "GPS", "#6aa8ff", "#101830", 0)}{tx(540, 280, 50, f % 36 < 24 ? "ĐANG TÍNH LẠI LỘ TRÌNH..." : "LỘ TRÌNH MỚI?", "#fff", "#101830", 0)}
-      {rc(330, 1440, 420, 120, "#101830", 24)}{tx(540, 1524, 70, `VÒNG ${Math.min(lap, 9)}`, "#ffe36a", "#101830", 0)}
+      {rc(330, 1440, 420, 120, "#101830", 24)}{tx(540, 1524, 70, `VÒNG ${Math.min(lap, 9)}${lap >= 3 ? " ♥" : ""}`, "#ffe36a", "#101830", 0)}
     </>,
     front: <g transform={`translate(${px} ${py}) rotate(${rot})`}>
       {rc(-34, -62, 68, 124, "#e0302a", 18)}{rc(-26, -34, 52, 30, "#8ecaee", 8, 5)}{rc(-26, 12, 52, 26, "#8ecaee", 8, 5)}{rc(-12, -62, 24, 8, "#ffe36a", 3, 0)}
@@ -818,6 +819,54 @@ const roach_hit: Fn = (f) => {
   };
 };
 
+// =============================================================== v2: canh moi cho tap 7-11 ban moi
+const sockspin: Fn = (f) => ({
+  back: <>
+    <G id="skp" a="#0c2a5a" b="#04122e" />
+    <RG id="skg" cx={540} cy={820} r={700} c="#5aa0ff" o={0.35} />
+    {ci(540, 820, 380, "#9aa8b8", 14)}{ci(540, 820, 330, "#10304e", 8)}
+    <clipPath id="skc"><circle cx="540" cy="820" r="326" /></clipPath>
+    <g clipPath="url(#skc)">
+      <g transform={`rotate(${f * 9} 540 820)`}>
+        {[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M540 820 Q${620 + i * 6} ${700 - i * 30} ${540 + Math.cos(i * 1.05) * 330} ${820 + Math.sin(i * 1.05) * 330}`} fill="none" stroke="#5aa0ff" strokeWidth="10" opacity="0.45" strokeLinecap="round" />)}
+      </g>
+      {Array.from({ length: 14 }).map((_, i) => ci(300 + ((i * 97) % 480), 520 + ((i * 53 + f * 4) % 600), 12 + (i % 3) * 7, "#fff", 0))}
+      <g transform={`rotate(${f * 12} 540 820) translate(0 -150) rotate(${-f * 24})`}>
+        <path d="M-34 -90 L34 -90 L34 20 Q34 60 90 70 Q120 100 70 116 L-22 116 Q-40 110 -34 70Z" fill="#8ac8ff" stroke={LINE} strokeWidth="7" strokeLinejoin="round" />
+        {rc(-34, -90, 68, 26, "#fff", 0, 4)}{rc(-34, -40, 68, 14, "#fff", 0, 0)}{rc(-34, -10, 68, 14, "#fff", 0, 0)}
+      </g>
+    </g>
+    {poly("250,640 330,600 300,690", "#fff", 0, 0.3)}
+    {rc(340, 1260, 400, 90, "#e8eef5", 20)}{tx(540, 1326, 46, "MÁY GIẶT", "#1a2a4a", "#e8eef5", 0)}
+  </>,
+});
+const fridge_note: Fn = (f) => {
+  const k = 1 + 0.025 * Math.sin(f * 0.18);
+  return {
+    back: <>
+      <G id="frn" a="#fff2c8" b="#f4dca0" />
+      {rc(0, 1240, 1080, 680, "#d8b078", 0, 0)}{rc(0, 1230, 1080, 22, "#b88c52", 0, 0)}
+      {rc(300, 180, 480, 1070, "#e8eef2", 26)}{rc(300, 560, 480, 12, "#aab4c0", 0, 0)}{rc(330, 300, 18, 130, "#8a96a6", 8, 0)}{rc(330, 640, 18, 160, "#8a96a6", 8, 0)}
+      {ci(400, 260, 22, "#ff5a3a", 4)}{ci(690, 330, 22, "#3a8aff", 4)}{heart(430, 480, 24, "#ff4a7a")}
+      <g transform={`translate(540 760) rotate(-4) scale(${k})`}>
+        {rc(-170, -150, 340, 300, "#ffc0d8", 10)}{poly("170,110 170,150 130,150", "#e89ab8", 0)}
+        {tx(0, -80, 52, "để đó,", "#a8305a", "#ffd9e8", 0)}{tx(0, -20, 52, "anh yêu,", "#a8305a", "#ffd9e8", 0)}{tx(0, 40, 44, "hôm nay", "#a8305a", "#ffd9e8", 0)}{tx(0, 96, 44, "em rửa", "#a8305a", "#ffd9e8", 0)}
+        {heart(110, -112, 26, "#ff4a7a", 14)}
+      </g>
+      {rc(380, 660, 120, 14, "#ffe36a", 0, 0)}
+    </>,
+  };
+};
+const shadowwall: Fn = (f) => ({
+  back: kitchenBg(f),
+  front: <><rect width="1080" height="1920" fill="#fff" opacity={f % 40 < 3 ? 0.28 : 0} /><defs><radialGradient id="swv" cx="0.5" cy="0.5" r="0.7"><stop offset="0.4" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.85" /></radialGradient></defs><rect width="1080" height="1920" fill="url(#swv)" /></>,
+});
+const roach2: Fn = (f) => ({
+  back: kitchenBg(f),
+  front: <>{roach(300, 1500, 0.6, f, true)}{roach(820 - Math.min(80, f * 2), 1480 + Math.sin(f * 0.15) * 5, 0.8, f)}
+    <defs><radialGradient id="r2v" cx="0.5" cy="0.5" r="0.7"><stop offset="0.45" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.75" /></radialGradient></defs><rect width="1080" height="1920" fill="url(#r2v)" /></>,
+});
+
 export const SETS: Record<string, Fn> = {
   gameshow, quizclose, audience, confetti, question2,
   home_nightP, office_deskP, lobby, corridor_door, office_night,
@@ -826,4 +875,5 @@ export const SETS: Record<string, Fn> = {
   hall_night, kitchen_dark, fridge_glow, fridge_inside, floorshare,
   kitchen_am, ride, bath, bed3am, tvcorner,
   newsdesk, newsend, livewash, courtroom, dishtower, sinkwash, eave_rain, street_run, shared_umb, car_int, rotary, market, bedroom_moon, hall_flash, kitchen_roach, roach_hit,
+  sockspin, fridge_note, shadowwall, roach2,
 };

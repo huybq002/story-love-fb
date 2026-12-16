@@ -184,7 +184,7 @@ CFG = {
             bass=[S("C2 . G2 . C3 . G2 ."), S("F2 . C3 . F2 . C3 ."), S("G2 . D3 . G2 . D3 ."), S("C2 . G2 . C3 . . .")],
             mel=[S("G5 . E5 . C5 E5 G5 ."), S("A5 . F5 . C5 F5 A5 ."), S("B5 . G5 . D5 G5 B5 ."), S("C6 . . . . . . .")],
             drums="rock", ins=dict(c="brass", b="bass", m="marimba"))},
-        scenes={"A": ("main", "dbcm"), "B": ("main", "dbm"), "C": ("main", "bcm")}),
+        scenes={"H": ("main", "dbm"), "A": ("main", "dbcm"), "B": ("main", "dbm"), "C": ("main", "bcm"), "D": ("main", "bcm")}),
     # --- TAP 8: phien toa, G truong, 84 bpm, pad nhu organ + chuong, vui nghiem
     "ep8": dict(bpm=84, final="Gmaj",
         pat={"main": dict(
@@ -197,7 +197,7 @@ CFG = {
             bass=[S("G2 . . . D3 . . ."), S("C2 . . . G2 . . ."), S("D2 . . . A2 . . ."), S("G2 . . . . . . .")],
             mel=[S("B4 . D5 . G5 . D5 ."), S("C5 . E5 . A5 . E5 ."), S("D5 . F#5 . B5 . F#5 ."), S("G5 . . . . . . .")],
             drums="none", ins=dict(c="epiano", b="bass", m="vibes"))},
-        scenes={"A": ("main", "dbcm"), "B": ("main", "dbm"), "C": ("warm", "bcmp")}),
+        scenes={"A": ("main", "dbcm"), "B": ("main", "dbm"), "C": ("main", "bcm"), "D": ("warm", "bcmp")}),
     # --- TAP 9: phim cam, F truong, 120 bpm, piano rap hat co (khong loi thoai)
     "ep9": dict(bpm=120, final="Fmaj",
         pat={"main": dict(
@@ -237,7 +237,7 @@ CFG = {
           "bump": dict(
             chords=[[(0, "A2 E3 A3", 4)]], bass=[S("A1 . A1 . A1 . A1 ."), S("A1 . A1 . A1 . Bb1 ."), S("A1 . A1 . Bb1 . B1 ."), S("C2 . C2 . C#2 . D2 .")],
             mel=[S(". . . . . . . .")], drums="pulse", ins=dict(c="pad", b="bass", m="bell"))},
-        scenes={"A": ("dark", "bpm"), "B": ("bump", "bpd"), "C": ("dark", "bpmd"), "D": ("bump", "b")}),
+        scenes={"H": ("dark", "bp"), "A": ("dark", "bpm"), "B": ("bump", "bpd"), "F": ("dark", "bpm"), "C": ("dark", "bpmd"), "D": ("bump", "b"), "E": ("dark", "bpm")}),
 }
 
 FINAL = {"Cmaj": ["C3 E3 G3 C4"], "Fmaj": ["F3 A3 C4 F4"], "Gmaj": ["G3 B3 D4 G4"], "Amaj": ["A3 C#4 E4 A4"], "sting": []}

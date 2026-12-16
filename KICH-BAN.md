@@ -58,3 +58,6 @@ Mỗi mood đổi tốc độ/cao độ/âm lượng của edge-tts, rồi uốn
 
 ## Tập 7–11 (đã dựng theo KICH-BAN-TAP-7-11.md)
 7 Bản tin (đoạn tin + máy giặt) · 8 Phiên tòa (thẩm phán, tháp chén, bồn rửa) · 9 Phim câm đen trắng (hạt nhiễu, không thoại, chữ intertitle; kết thúc "Em có dù từ sáng") · 10 Trong xe + GPS (giọng thứ ba `who="g"` = Mai Anh) · 11 Kinh dị nhại (bóng gián, dép bay).
+
+## Bản 2 của tập 7–11 (dài ~30s, hook + giữ chân gọn)
+Mỗi tập có chữ hook trên đầu khung 2 giây đầu (`hook=` trên dòng đầu), nhịp im tình tứ (trái tim `pop=["♥",...]`, nhân vật xích lại gần), cú đảo chiều ở cuối và khung câu hỏi bình luận (`endq=` trên dòng cuối). Không dùng thanh tiến độ và "chát" ở mỗi lần cắt.
