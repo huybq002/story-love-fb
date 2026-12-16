@@ -217,6 +217,6 @@ def build(eid, out_id=None, engine="edge"):
 
 
 if __name__ == "__main__":
-    if os.environ.get("TTS") == "vieneu": build(sys.argv[1], sys.argv[1] + "vn", "vieneu")
-    else:
-        for e in sys.argv[1:] or list(EPISODES): build(e)
+    eng = os.environ.get("TTS", "vieneu")  # mac dinh: VieNeu (can VN_PY); TTS=edge de dung edge-tts cu
+    if eng == "vieneu" and not VN_PY: raise SystemExit("Dat VN_PY=<python trong venv co vieneu>")
+    for e in sys.argv[1:] or list(EPISODES): build(e, None, eng)
