@@ -48,3 +48,7 @@ Trong cùng một tập được quay lại một địa điểm (ví dụ tập
 | 6 Anh có yêu em không | 96 bpm, G trưởng | Ukulele tươi; ru bằng hộp nhạc lúc 3h sáng | uke, music box |
 
 Nhạc tự hạ âm (ducking) khi có giọng nói. Vật thể được vẽ lại chi tiết: xe máy, xe tải, cúp, pizza, hộp đồ nghề + búa, mì ly, bắp rang, chảo trứng, thang máy.
+
+## Giọng cảm xúc (tham số `mood=` trên mỗi câu thoại, xử lý trong gen.py)
+nung (nũng nịu: chậm, cao, nhún nhảy, lên giọng cuối) · gian (tức: nhanh, to, gắt) · don (dỗi: chậm, xuống giọng) · nghi (nghi ngờ: lên giọng) · hoang (hoảng: nhanh, cao, run) · diu (dịu dàng) · vui · lanh (lạnh lùng) · buon (buồn).
+Mỗi mood đổi tốc độ/cao độ/âm lượng của edge-tts, rồi uốn ngữ điệu, rung giọng, làm gắt hoặc làm mềm bằng DSP.

@@ -9,7 +9,41 @@ from music import build_music
 HERE = os.path.dirname(os.path.abspath(__file__))
 SR, FPS = 24000, 24
 VOICE = dict(w="vi-VN-HoaiMyNeural", h="vi-VN-NamMinhNeural")
-SKIP = ("x", "rate", "pitch", "vol", "pad", "dur", "sfx", "phone")
+SKIP = ("mood", "x", "rate", "pitch", "vol", "pad", "dur", "sfx", "phone")
+
+
+# ---------------------------------------------------------------- cam xuc: doi toc do/cao do/to nho + duong ngu dieu + rung giong
+import re
+def _num(v): return int(re.sub(r"[^0-9+-]", "", v) or 0)
+def _fmt(v, u): return f"{v:+d}{u}"
+# ten: (d_rate %, d_pitch Hz, d_vol %, rise (ngu dieu cuoi cau), sing (nhun nhay), vibrato Hz-depth, saturation, mem)
+MOODS = dict(
+    nung=(-14, 16, -4, 0.16, 0.045, 0.6, 0.0, True),    # nung nich: cham, cao, keo dai, len giong cuoi
+    gian=(12, 6, 28, -0.05, 0.0, 0.0, 2.2, False),      # tuc gian: nhanh, to, gat, hoi mang
+    don=(-16, -4, -8, -0.12, 0.0, 0.0, 0.0, True),      # doi: cham, xuong giong, nho
+    nghi=(-8, 4, 0, 0.14, 0.0, 0.0, 0.0, False),        # nghi ngo: len giong cuoi cau
+    hoang=(22, 16, 8, 0.10, 0.0, 1.0, 0.0, False),      # hoang hot: nhanh, cao, run
+    diu=(-12, -2, -8, -0.03, 0.02, 0.3, 0.0, True),     # diu dang
+    vui=(6, 12, 6, 0.08, 0.05, 0.0, 0.0, False),        # vui: nhun nhay
+    lanh=(-10, -12, -4, -0.05, 0.0, 0.0, 0.0, False),   # lanh lung: thap, deu
+    buon=(-20, -8, -10, -0.14, 0.0, 0.3, 0.0, True),    # buon: cham, tut xuong
+)
+
+
+def shape(x, mood):
+    """Uon ngu dieu bang bien thien toc do doc (giu nguyen do dai), them rung/mang/mem."""
+    _, _, _, rise, sing, vib, sat, soft = MOODS[mood]
+    n = len(x)
+    if n < 2000: return x
+    v = np.linspace(0, 1, n)
+    sp = 1 + rise * np.clip((v - 0.7) / 0.3, 0, 1) ** 2 + sing * np.sin(2 * np.pi * v * max(2, n / SR * 1.8))
+    sp += 0.012 * np.sin(2 * np.pi * v * n / SR * 0.5)
+    pos = np.cumsum(sp); pos = (pos - pos[0]) / (pos[-1] - pos[0]) * (n - 1)
+    if vib: pos = pos + 14 * vib * np.sin(2 * np.pi * 5.5 * np.arange(n) / SR)
+    y = np.interp(np.clip(pos, 0, n - 1), np.arange(n), x).astype(np.float32)
+    if sat: y = np.tanh(y * sat * 3) / np.tanh(sat * 3) * 0.9
+    if soft: y = np.convolve(y, [0.25, 0.5, 0.25], "same").astype(np.float32)
+    return y
 
 
 async def tts(l, path):
@@ -106,11 +140,16 @@ def build(eid):
         if silent:
             x = np.zeros(int(SR * l.get("dur", 1.0)), np.float32); l["who"] = "-"
         else:
+            mo = l.get("mood")
+            if mo:
+                dr, dp, dv = MOODS[mo][:3]
+                l["rate"], l["pitch"], l["vol"] = _fmt(_num(l["rate"]) + dr, "%"), _fmt(_num(l["pitch"]) + dp, "Hz"), _fmt(_num(l["vol"]) + dv, "%")
             key = hashlib.md5(f'{l["text"]}{l["who"]}{l["rate"]}{l["pitch"]}{l["vol"]}'.encode()).hexdigest()[:8]
             mp3, wav = os.path.join(out, f"l{i}_{key}.mp3"), os.path.join(out, f"l{i}_{key}.wav")
             asyncio.run(tts(l, mp3))
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ac", "1", "-ar", str(SR), wav], check=True)
             with wave.open(wav) as w: x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+            if l.get("mood"): x = shape(x, l["mood"])
             if l.get("phone"): x = phone(x)
         l["x"], l["t0"], l["start"] = x, cur, cur + (0.0 if silent else 0.15)
         l["end"] = l["start"] + len(x) / SR; l["t1"] = l["end"] + l.get("pad", 0.4); cur = l["t1"]
