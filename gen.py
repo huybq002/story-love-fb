@@ -3,7 +3,8 @@ Giong edge-tts + SFX tong hop. Moi dong co the co: text (noi), dur (dong cam), s
 import asyncio, hashlib, json, os, subprocess, sys, time, wave
 import numpy as np
 import edge_tts
-from episodes import EPISODES, OUTRO, AMB
+from episodes import EPISODES, AMB
+from music import build_music
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SR, FPS = 24000, 24
@@ -125,7 +126,13 @@ def build(eid):
     for sc, (a, b) in scenes.items():
         k = AMB.get((eid, sc))
         if k: mixin(mix, ambience(k, b - a), a)
-    outro(OUTRO.get(eid), mix, lines[-1]["end"] + 0.1)
+    # nhac nen: ha nho khi co loi thoai
+    voice = np.zeros(len(mix), np.float32)
+    for l in lines: mixin(voice, np.abs(l["x"]), l["start"])
+    env = np.convolve(voice, np.ones(int(SR * 0.25)) / int(SR * 0.25), "same")
+    env = np.clip(env / 0.04, 0, 1)
+    mus = build_music(eid, total, [(sc, a, b) for sc, (a, b) in scenes.items()], lines[-1]["end"], env)
+    n = min(len(mix), len(mus)); mix[:n] += mus[:n] * 0.9
     mix = (mix / max(1.0, float(np.abs(mix).max())) * 0.9 * 32767).astype(np.int16)
     with wave.open(os.path.join(out, "mix.wav"), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(mix.tobytes())

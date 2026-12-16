@@ -35,7 +35,6 @@ def Z(scene, dur, cap=None, pad=0.0, **kw):
     return dict(scene=scene, who="-", text="", dur=dur, pad=pad, cap=cap, **kw)
 
 
-OUTRO = {"ep1": None, "ep2": "warm", "ep3": "warm", "ep4": "warm", "ep5": "warm", "ep6": "warm"}
 AMB = {("ep5", "A"): "night", ("ep5", "B"): "night", ("ep5", "E"): "night", ("ep6", "B"): "traffic", ("ep6", "D"): "night", ("ep1", "C"): "crowd", ("ep2", "C"): "hum"}
 
 TWO_W, TWO_H = [300, 880, 0.88], [790, 880, 0.88]

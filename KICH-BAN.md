@@ -35,3 +35,16 @@ Trong cùng một tập được quay lại một địa điểm (ví dụ tập
 1. Xem khung hình giữa mỗi cảnh: bố cục, đè chữ, nhân vật bị cắt.
 2. Không hai tập nào cùng định dạng, cùng cái kết, cùng kiểu mở.
 3. Mỗi sự kiện hình khớp tiếng của nó.
+
+## Nhạc nền (music.py — tổng hợp bằng numpy, mỗi tập một bài riêng)
+
+| Tập | Nhịp / giọng | Phong cách | Nhạc cụ |
+|---|---|---|---|
+| 1 Đoán ý vợ | 128 bpm, C trưởng | Game show; cảnh quiz căng thẳng; kết bằng "wah" trombone | brass, marimba |
+| 2 Anh đang ở đâu | 80 bpm, F, swing | Lo-fi jazz; cảnh cuối dịu lại | epiano, vibes |
+| 3 Đóng đinh | 112 bpm, A thứ | Pizzicato rón rén → C trưởng vui | pluck, woodblock |
+| 4 Ngày kỷ niệm | 88 bpm, D thứ | Noir trinh thám → F trưởng ngọt | vibes, bass |
+| 5 Nửa đêm | 100 bpm, E thứ | Gián điệp lén lút → G trưởng êm | pizzicato, tick |
+| 6 Anh có yêu em không | 96 bpm, G trưởng | Ukulele tươi; ru bằng hộp nhạc lúc 3h sáng | uke, music box |
+
+Nhạc tự hạ âm (ducking) khi có giọng nói. Vật thể được vẽ lại chi tiết: xe máy, xe tải, cúp, pizza, hộp đồ nghề + búa, mì ly, bắp rang, chảo trứng, thang máy.

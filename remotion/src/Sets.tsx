@@ -32,6 +32,64 @@ const heart = (x: number, y: number, r: number, fill = "#ff78a0", rot = 0) =>
 const loop = (f: number, speed: number, off: number, span: number) => (f * speed + off) % span;
 const poly = (pts: string, fill: string, sw = 8, op = 1) => <polygon points={pts} fill={fill} stroke={sw ? LINE : "none"} strokeWidth={sw} opacity={op} />;
 
+
+// ---- vat the dung chung, co do sang toi va bong de bot "phang" ----
+const shad = (x: number, y: number, rx: number, op = 0.22) => <ellipse cx={x} cy={y} rx={rx} ry={rx * 0.1} fill="#000" opacity={op} />;
+const wheel = (x: number, y: number, r: number, f: number, sp = 0.5) => (
+  <g>
+    {ci(x, y, r, "#23232b", 8)}{ci(x, y, r * 0.64, "#c9ccd6", 5)}
+    {[0, 1, 2, 3, 4].map((k) => <line key={k} x1={x} y1={y} x2={x + r * 0.58 * Math.cos(f * sp + k * 1.2566)} y2={y + r * 0.58 * Math.sin(f * sp + k * 1.2566)} stroke="#7a7f90" strokeWidth={r * 0.07} strokeLinecap="round" />)}
+    {ci(x, y, r * 0.17, "#444", 4)}
+    <path d={`M${x - r * 0.86} ${y - r * 0.18} A${r * 0.88} ${r * 0.88} 0 0 1 ${x - r * 0.2} ${y - r * 0.86}`} fill="none" stroke="#fff" strokeWidth={r * 0.05} opacity="0.28" strokeLinecap="round" />
+  </g>
+);
+const pizza = (x: number, y: number, s: number, rot = 0) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+    <path d="M0 -120 L-72 100 Q0 138 72 100Z" fill="#ffd45a" stroke={LINE} strokeWidth="6" strokeLinejoin="round" />
+    <path d="M-72 100 Q0 138 72 100 L66 80 Q0 112 -66 80Z" fill="#d9954a" stroke={LINE} strokeWidth="5" strokeLinejoin="round" />
+    <path d="M-30 -30 Q-26 -6 -36 14 M20 -50 Q26 -20 16 0" fill="none" stroke="#fff0a0" strokeWidth="9" strokeLinecap="round" />
+    {ci(-14, 8, 17, "#d8402a", 4)}{ci(22, 44, 16, "#d8402a", 4)}{ci(-34, 62, 15, "#d8402a", 4)}{ci(-6, -52, 12, "#d8402a", 4)}
+    <path d="M-10 70 Q-8 96 -18 104" fill="none" stroke="#ffe36a" strokeWidth="9" strokeLinecap="round" />
+  </g>
+);
+const trophy = (x: number, y: number, s: number) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M-70 -90 L70 -90 Q72 24 0 44 Q-72 24 -70 -90Z" fill="#ffd45a" stroke={LINE} strokeWidth="7" strokeLinejoin="round" />
+    <path d="M-70 -70 Q-124 -70 -104 -20 Q-92 6 -58 6 M70 -70 Q124 -70 104 -20 Q92 6 58 6" fill="none" stroke="#e8b020" strokeWidth="14" strokeLinecap="round" />
+    {rc(-14, 40, 28, 50, "#e8b020", 4, 6)}{rc(-62, 90, 124, 28, "#b08a20", 10, 6)}{rc(-44, 118, 88, 20, "#7a5a10", 6, 6)}
+    <path d="M-44 -70 Q-48 -10 -20 18" fill="none" stroke="#fff6c0" strokeWidth="9" strokeLinecap="round" opacity="0.8" />
+    <polygon transform="translate(0 -34)" points="0,-24 7,-8 24,-8 10,2 15,19 0,9 -15,19 -10,2 -24,-8 -7,-8" fill="#fff" stroke={LINE} strokeWidth="4" />
+  </g>
+);
+const hammer = (x: number, y: number, s: number, rot: number) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+    {rc(-12, -20, 24, 250, "#c88a50", 10)}{rc(-14, 150, 28, 80, "#8a5a30", 10, 6)}
+    {rc(-70, -62, 140, 62, "#8f95a3", 10)}{rc(-70, -62, 40, 62, "#6b7080", 10, 6)}<path d="M70 -52 L110 -64 L110 -8 L70 -10Z" fill="#6b7080" stroke={LINE} strokeWidth="6" />
+    <line x1="-52" y1="-48" x2="30" y2="-48" stroke="#fff" strokeWidth="6" opacity="0.5" strokeLinecap="round" />
+  </g>
+);
+const noodle = (x: number, y: number, s: number, f: number, label = "MÌ") => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    {shad(0, 130, 100, 0.25)}
+    <path d="M-90 -10 L90 -10 L62 124 Q0 138 -62 124Z" fill="#ff8a3a" stroke={LINE} strokeWidth="7" strokeLinejoin="round" />
+    <path d="M-80 30 L80 30 L72 74 L-72 74Z" fill="#ffe36a" />{tx(0, 66, 40, label, "#c8281a", "#ffe36a")}
+    <ellipse cx="0" cy="-10" rx="90" ry="22" fill="#fff3d8" stroke={LINE} strokeWidth="7" />
+    <ellipse cx="0" cy="-10" rx="72" ry="15" fill="#e8b868" />
+    <path d="M-60 -16 Q-30 -34 0 -16 Q30 -2 60 -18" fill="none" stroke="#ffd98a" strokeWidth="7" strokeLinecap="round" />
+    <path d="M40 -14 Q120 -40 96 -92 Q74 -50 36 -26Z" fill="#fff" stroke={LINE} strokeWidth="6" strokeLinejoin="round" />
+    <line x1="-28" y1="-70" x2="22" y2="2" stroke="#c88a50" strokeWidth="9" strokeLinecap="round" /><line x1="-8" y1="-76" x2="40" y2="-4" stroke="#c88a50" strokeWidth="9" strokeLinecap="round" />
+    {[0, 1, 2].map((k) => { const p = loop(f, 1.5, k * 25, 75); return <g key={k} opacity={Math.max(0, 0.7 - p / 100)}>{ci(-24 + k * 24 + Math.sin(f * 0.15 + k) * 8, -50 - p * 1.3, 15 + p * 0.1, "#fff", 0)}</g>; })}
+  </g>
+);
+const popcorn = (x: number, y: number, s: number, c: string) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    {Array.from({ length: 9 }).map((_, k) => <g key={k}>{ci(-62 + k * 15 + (k % 2) * 6, -22 - (k % 3) * 14 - (k % 4) * 4, 22, "#fff6d0", 4)}{ci(-56 + k * 15 + (k % 2) * 6, -28 - (k % 3) * 14 - (k % 4) * 4, 7, "#ffe9a0", 0)}</g>)}
+    <path d="M-92 0 L92 0 L66 100 Q0 112 -66 100Z" fill={c} stroke={LINE} strokeWidth="7" strokeLinejoin="round" />
+    {[-52, -17, 18, 53].map((bx, i) => <path key={i} d={`M${bx} 6 L${bx * 0.78} 98`} stroke="#fff" strokeWidth="14" opacity="0.55" />)}
+    <path d="M-80 12 Q-90 40 -62 70" fill="none" stroke="#fff" strokeWidth="6" opacity="0.4" strokeLinecap="round" />
+  </g>
+);
+
 // =============================================================== TAP 1: game show "Doan y vo"
 const gameshow: Fn = (f) => ({
   back: <>
@@ -80,10 +138,10 @@ const confetti: Fn = (f) => ({
     {rc(0, 0, 240, 1920, "#c0262d", 0)}{rc(840, 0, 240, 1920, "#c0262d", 0)}
     {[0, 1, 2, 3].map((i) => <g key={i}><line x1={60 + i * 55} y1="0" x2={60 + i * 55} y2="1920" stroke="#8a1a22" strokeWidth="10" /><line x1={880 + i * 55} y1="0" x2={880 + i * 55} y2="1920" stroke="#8a1a22" strokeWidth="10" /></g>)}
     {rc(236, 0, 14, 1920, "#ffd45a", 0, 0)}{rc(830, 0, 14, 1920, "#ffd45a", 0, 0)}
-    <ellipse cx="540" cy="1380" rx="440" ry="90" fill="#ffe36a" opacity="0.25" />
+    <ellipse cx="540" cy="1420" rx="470" ry="100" fill="#ffe36a" opacity="0.22" />
     {Array.from({ length: 46 }).map((_, i) => <g key={i} transform={`translate(${random(`cx${i}`) * 1080} ${loop(f, 5 + (i % 5), i * 70, 2100) - 100}) rotate(${f * 8 + i * 30})`}>{rc(-9, -15, 18, 30, ["#ffe36a", "#ff5a9a", "#6ac8ff", "#9be08a", "#fff"][i % 5], 0, 0)}</g>)}
   </>,
-  front: <>{poly("500,1500 580,1500 600,1580 480,1580", "#ffd45a")}{poly("440,1360 640,1360 610,1500 470,1500", "#ffd45a")}{rc(470, 1580, 140, 30, "#b08a20", 6)}{tx(540, 1450, 44, "1", "#a07a10", "#ffd45a")}</>,
+  front: <>{shad(540, 1585, 150, 0.3)}{trophy(540, 1470, 1.15)}{rc(430, 1590, 220, 44, "#8a3a2a", 8)}{tx(540, 1625, 28, "THẮNG", "#ffe36a", "#3a1a10")}</>,
 });
 
 const question2: Fn = (f) => ({
@@ -128,7 +186,7 @@ const lobby: Fn = (f) => {
       <G id="lby" a="#1b2a4a" b="#0e1830" />
       {[0, 1, 2].map((i) => el(180 + i * 360, 80, 120, 30, "#fff6c0", 0))}
       {rc(40, 1100, 420, 260, "#c9a46a", 16)}{tx(250, 1250, 56, "LỄ TÂN", "#fff", "#5a3a1a")}
-      {rc(600, 330, 420, 780, "#aab4c4", 10)}{rc(610 - open * 90, 340, 200, 760, "#c8d0dc", 4, 6)}{rc(810 + open * 90, 340, 200, 760, "#c8d0dc", 4, 6)}
+      {rc(580, 310, 460, 820, "#6a7488", 14)}{rc(600, 330, 420, 780, "#fff3c0", 6)}{rc(610 - open * 90, 340, 200, 760, "#c8d0dc", 4, 6)}{rc(810 + open * 90, 340, 200, 760, "#c8d0dc", 4, 6)}{poly("640,360 700,360 660,1080 620,1080", "#fff", 0, 0.35)}{rc(1050, 640, 24, 120, "#333", 8, 5)}{ci(1062, 676, 7, f % 40 < 20 ? "#ff5a3a" : "#7a2a1a", 0)}{ci(1062, 724, 7, "#ffe36a", 0)}
       {rc(690, 220, 240, 90, "#111", 12)}{tx(810, 295, 70, `${fl}`, "#ff5a3a", "#300")}
       <rect y="1250" width="1080" height="670" fill="#d8d0c0" />{Array.from({ length: 7 }).map((_, i) => <line key={i} x1={i * 180} y1="1250" x2={540 + (i - 3) * 380} y2="1920" stroke="#b0a890" strokeWidth="6" />)}
       {rc(930, 1180, 110, 160, "#8a5a3a", 10)}{[0, 1, 2].map((i) => el(985 + (i - 1) * 40, 1160 - (i % 2) * 40, 48, 70, "#4a9a4a"))}
@@ -165,9 +223,14 @@ const paintwall: Fn = (f) => ({
     {rc(0, 160, 1080, 1090, "#cfe6d8", 0, 0)}{rc(0, 1180, 1080, 70, "#fff", 0)}
     <circle cx="540" cy="360" r="58" fill="none" stroke="#e84a4a" strokeWidth="8" strokeDasharray="16 12" transform={`rotate(${f} 540 360)`} />{ci(540, 360, 9, "#222", 0)}{tx(540, 260, 52, "đóng ở đây", "#7a6a5a", "#cfe6d8", -3)}
     <rect y="1250" width="1080" height="670" fill="#b88858" />{Array.from({ length: 6 }).map((_, i) => <line key={i} x1={i * 216} y1="1250" x2={540 + (i - 2.5) * 600} y2="1920" stroke="#9a6e44" strokeWidth="6" />)}
-    {rc(70, 1000, 160, 20, "#a8703a", 4)}{rc(80, 1020, 16, 230, "#a8703a", 4)}{rc(204, 1020, 16, 230, "#a8703a", 4)}
+    {rc(70, 1000, 160, 20, "#a8703a", 4)}{rc(80, 1020, 16, 230, "#a8703a", 4)}{rc(204, 1020, 16, 230, "#a8703a", 4)}{rc(86, 960, 140, 40, "#3a7ac8", 8)}
   </>,
-  front: <>{rc(780, 1330, 240, 130, "#d8402a", 16)}{rc(850, 1298, 100, 38, "none", 14, 8)}{rc(120, 1380, 110, 30, "#a8703a", 8)}</>,
+  front: <>
+    {shad(900, 1470, 160, 0.28)}{rc(790, 1350, 230, 118, "#d8402a", 14)}{rc(790, 1350, 230, 34, "#e85a3a", 14)}<line x1="790" y1="1396" x2="1020" y2="1396" stroke={LINE} strokeWidth="6" />{rc(886, 1384, 28, 28, "#ffd45a", 6, 5)}
+    {rc(850, 1308, 110, 52, "none", 16, 9)}
+    {shad(240, 1440, 120, 0.25)}{hammer(250, 1420, 0.55, -78)}
+    {[0, 1, 2].map((i) => <g key={i}>{rc(140 + i * 46, 1450 + (i % 2) * 14, 10, 34, "#9aa0ac", 2, 3)}{rc(134 + i * 46, 1446 + (i % 2) * 14, 22, 8, "#9aa0ac", 2, 3)}</g>)}
+  </>,
 });
 
 const pipe_burst: Fn = (f) => ({
@@ -258,9 +321,9 @@ const candle: Fn = (f) => ({
     <RG id="cdr2" cx={540} cy={1180} r={560} c="#ffcf70" o={0.4} />
   </>,
   front: <>
-    {rc(0, 1250, 1080, 400, "#5a3a2a", 0)}
+    {rc(0, 1250, 1080, 400, "#5a3a2a", 0)}{rc(0, 1244, 1080, 22, "#7a5238", 0, 0)}
     {[490, 590].map((x, i) => <g key={i}>{rc(x - 14, 1130, 28, 130, "#fff", 6, 5)}<ellipse cx={x} cy={1100 + Math.sin(f * 0.9 + i) * 3} rx="17" ry={36 + Math.sin(f * 1.3 + i) * 6} fill="#ffb347" stroke="#ff7a00" strokeWidth="4" /></g>)}
-    {[170, 900].map((x, i) => <g key={i}>{poly(`${x - 80},1190 ${x + 80},1190 ${x + 56},1370 ${x - 56},1370`, "#ff8a3a")}{rc(x - 86, 1166, 172, 34, "#fff", 10)}{tx(x, 1300, 34, "MÌ", "#fff", "#7a3a10")}{[0, 1, 2].map((k) => <g key={k} opacity={0.5}>{ci(x - 20 + k * 20, 1130 - loop(f, 1.6, k * 25, 70), 14, "#fff", 0)}</g>)}</g>)}
+    {noodle(170, 1300, 1.05, f)}{noodle(900, 1300, 1.05, f + 20)}
   </>,
 });
 
@@ -305,8 +368,9 @@ const fridge_inside: Fn = (f) => ({
     {[560, 1000, 1440].map((y, i) => <g key={i}>{rc(0, y, 1080, 26, "#9ab8d0", 0)}</g>)}
     {rc(70, 190, 160, 360, "#fff", 18)}{rc(70, 190, 160, 60, "#6ac8ff", 18)}{tx(150, 420, 34, "SỮA", "#2a6a9a", "#fff")}
     {[0, 1, 2].map((i) => ci(400 + i * 120, 480, 56, "#7ac860", 6))}{rc(800, 440, 220, 110, "#ffe9a0", 12)}{[0, 1, 2].map((i) => ci(850 + i * 60, 495, 20, "#fff", 4))}
-    <RG id="fpz" cx={540} cy={920} r={420 + 40 * Math.sin(f * 0.3)} c="#ffe36a" o={0.8} />
-    {rc(200, 880, 680, 120, "#e8c9a0", 10)}{poly("390,940 690,940 540,720", "#ffd45a")}{ci(500, 850, 18, "#e84a4a", 0)}{ci(580, 830, 18, "#e84a4a", 0)}{ci(540, 780, 16, "#e84a4a", 0)}
+    <RG id="fpz" cx={540} cy={900} r={420 + 40 * Math.sin(f * 0.3)} c="#ffe36a" o={0.8} />
+    {shad(540, 1010, 280, 0.3)}{el(540, 960, 260, 56, "#fff")}{el(540, 956, 206, 36, "#e8eef8", 4)}
+    <g transform={`translate(0 ${Math.sin(f * 0.2) * -5})`}>{pizza(540, 840, 1.15, 0)}</g>
     <g transform={`rotate(${-8 + Math.sin(f * 0.1) * 3} 150 80)`}>{rc(50, 90, 240, 120, "#fffbe8", 6, 6)}{tx(170, 150, 40, "ĂN KIÊNG", "#e84a4a", "#fffbe8")}{tx(170, 192, 30, "!!!", "#e84a4a", "#fffbe8")}</g>
     {rc(0, 1440, 1080, 26, "#9ab8d0", 0)}{rc(120, 1100, 200, 340, "#ffd0e0", 16)}{rc(700, 1200, 260, 240, "#fff", 16)}{tx(830, 1340, 44, "RAU", "#4a9a4a", "#fff")}
   </>,
@@ -321,8 +385,9 @@ const floorshare: Fn = (f) => ({
     {tx(700, 260, 54, "ngày mai ăn kiêng", "#5a6aa0", "#131c30", -4)}
   </>,
   front: <>
-    {el(540, 1480, 230, 56, "#fff")}{poly("430,1470 520,1470 475,1400", "#ffd45a")}{poly("560,1470 650,1470 605,1400", "#ffd45a")}
-    {[0, 1, 2, 3, 4].map((i) => ci(380 + i * 80, 1540 + (i % 2) * 14, 6, "#f2d3a8", 0))}
+    {shad(540, 1540, 260, 0.3)}{el(540, 1490, 240, 60, "#fff")}{el(540, 1486, 190, 38, "#e8eef8", 4)}
+    {pizza(450, 1470, 0.42, -8)}{pizza(630, 1472, 0.42, 10)}
+    {[0, 1, 2, 3, 4].map((i) => ci(330 + i * 90, 1560 + (i % 2) * 14, 6, "#f2d3a8", 0))}
   </>,
 });
 
@@ -335,26 +400,66 @@ const kitchen_am: Fn = (f) => ({
     {rc(40, 130, 440, 230, "#8fc8a0", 10)}<rect y="1250" width="1080" height="670" fill="#e8c9a0" />
   </>,
   front: <>
-    {rc(0, 1230, 1080, 300, "#c78d5a", 0)}
-    {el(790, 1180, 150, 36, "#222")}{rc(920, 1160, 180, 34, "#222", 14)}{ci(750, 1170, 36, "#fff", 4)}{ci(750, 1170, 12, "#ffb347", 0)}{ci(830, 1176, 30, "#fff", 4)}{ci(830, 1176, 10, "#ffb347", 0)}
-    {Array.from({ length: 7 }).map((_, i) => { const p = loop(f, 4, i * 60, 520); return <g key={i} opacity={Math.max(0, 0.75 - p / 700)}>{ci(760 + Math.sin(f * 0.1 + i) * 40 + i * 6, 1150 - p, 34 + p * 0.12, "#555", 0)}</g>; })}
+    {rc(0, 1230, 1080, 300, "#c78d5a", 0)}{rc(0, 1224, 1080, 22, "#dba070", 0, 0)}
+    {shad(790, 1262, 190, 0.3)}{rc(920, 1156, 190, 30, "#2a2a30", 14)}
+    {el(790, 1180, 160, 44, "#2a2a30")}{el(790, 1176, 140, 34, "#3d3d46", 0)}
+    <path d="M706 1170 Q690 1130 740 1128 Q790 1118 810 1140 Q850 1146 836 1178 Q800 1200 740 1196 Q706 1190 706 1170Z" fill="#fff" stroke="#c8c0b0" strokeWidth="4" />{ci(754, 1160, 20, "#ffb347", 0)}{ci(744, 1152, 7, "#ffe9a0", 0)}
+    <path d="M826 1186 Q860 1170 874 1186 Q878 1204 846 1204 Q820 1200 826 1186Z" fill="#fff" stroke="#c8c0b0" strokeWidth="4" />{ci(850, 1188, 12, "#ffb347", 0)}
+    {Array.from({ length: 7 }).map((_, i) => { const p = loop(f, 4, i * 60, 520); return <g key={i} opacity={Math.max(0, 0.75 - p / 700)}>{ci(760 + Math.sin(f * 0.1 + i) * 40 + i * 6, 1140 - p, 34 + p * 0.12, "#555", 0)}</g>; })}
   </>,
 });
 
-const ride: Fn = (f) => ({
-  back: <>
-    <G id="rid" a="#9ad8ff" b="#e8f6ff" />
-    {ci(860, 260, 100, "#fff6a0", 0)}
-    {[0, 1].map((k) => <g key={k} transform={`translate(${-(f * 4) % 1080 + k * 1080} 0)`}>{poly("0,1000 220,700 460,1000", "#9ad8a0", 0)}{poly("400,1000 700,640 1000,1000", "#88c890", 0)}{poly("900,1000 1080,800 1300,1000", "#9ad8a0", 0)}</g>)}
-    {[0, 1].map((k) => <g key={k} transform={`translate(${-(f * 12) % 1080 + k * 1080} 0)`}>{[100, 560].map((x, i) => <g key={i}>{rc(x, 840, 22, 220, "#7a5a3a", 4, 0)}{ci(x + 11, 820, 70, "#4a9a4a", 0)}</g>)}</g>)}
-    <rect y="1050" width="1080" height="870" fill="#5a5a66" />{[0, 1, 2, 3, 4].map((i) => <g key={i}>{rc(-((f * 34) % 360) + i * 360, 1500, 200, 22, "#fff", 0, 0)}</g>)}
-    <g transform={`translate(${1500 - f * 20} 0)`}>{rc(0, 760, 520, 320, "#e8a020", 10)}{rc(520, 860, 190, 220, "#d88a10", 10)}{rc(560, 890, 110, 90, "#bfe6ff", 6)}{ci(120, 1090, 70, "#222", 6)}{ci(600, 1090, 70, "#222", 6)}</g>
-  </>,
-  front: <>
-    {rc(240, 1290, 660, 80, "#d8402a", 36)}{rc(760, 1240, 130, 60, "#a02a18", 18)}{rc(700, 1150, 220, 22, "#222", 10)}{rc(880, 1160, 24, 140, "#222", 10)}
-    {[260, 880].map((x, i) => <g key={i}>{ci(x, 1560, 120, "#222", 8)}{ci(x, 1560, 66, "#bbb", 6)}{[0, 1, 2, 3].map((k) => <line key={k} x1={x} y1="1560" x2={x + 66 * Math.cos(f * 0.5 + k * 1.57)} y2={1560 + 66 * Math.sin(f * 0.5 + k * 1.57)} stroke="#555" strokeWidth="6" />)}</g>)}
-  </>,
-});
+const ride: Fn = (f) => {
+  const px = (sp: number, off: number, span: number) => -((f * sp + off) % span);
+  return {
+    back: <>
+      <G id="rid" a="#8fd3ff" b="#e6f6ff" />
+      {ci(880, 250, 130, "#fff6c0", 0)}{ci(880, 250, 92, "#ffe97a", 0)}
+      {[0, 1, 2].map((i) => { const x = ((f * 1.1 + i * 520) % 1500) - 200; const y = 220 + i * 150; return <g key={i} opacity="0.95">{el(1080 - x, y, 120, 44, "#fff", 0)}{el(1080 - x - 70, y + 14, 80, 36, "#fff", 0)}{el(1080 - x + 70, y + 16, 90, 38, "#fff", 0)}</g>; })}
+      {[0, 1].map((k) => <g key={k} transform={`translate(${px(2, k * 1080, 1080) + k * 0} 0)`}>
+        {[[40, 340, 120], [180, 260, 90], [300, 400, 130], [460, 300, 100], [590, 460, 140], [760, 330, 110], [890, 420, 120], [1010, 290, 90]].map(([x, h, w], i) => <g key={i}>{rc(x as number, 1030 - (h as number), w as number, h as number, i % 2 ? "#9ab2d8" : "#8aa4cc", 0, 0)}{Array.from({ length: 6 }).map((_, wi) => rc((x as number) + 14 + (wi % 2) * 40, 1030 - (h as number) + 30 + Math.floor(wi / 2) * 60, 22, 30, wi % 3 ? "#d8ecff" : "#ffe9a0", 3, 0))}</g>)}
+      </g>)}
+      {[0, 1].map((k) => <g key={k} transform={`translate(${px(5, k * 1080, 1080) + k * 1080} 0)`}>{poly("0,1040 240,780 480,1040", "#8fd19a", 0)}{poly("400,1040 700,740 1000,1040", "#7cc488", 0)}{poly("900,1040 1100,860 1300,1040", "#8fd19a", 0)}</g>)}
+      {rc(0, 1030, 1080, 70, "#d9d0bf", 0, 0)}<line x1="0" y1="1098" x2="1080" y2="1098" stroke={LINE} strokeWidth="8" />
+      <rect y="1100" width="1080" height="820" fill="#4d4d5a" />
+      <line x1="0" y1="1130" x2="1080" y2="1130" stroke="#fff" strokeWidth="10" />
+      {[0, 1, 2, 3, 4].map((i) => <g key={i}>{rc(((i * 360 - f * 34) % 1800 + 1800) % 1800 - 360, 1430, 210, 24, "#fff", 8, 0)}</g>)}
+      {[0, 1, 2].map((i) => { const x = ((i * 520 - f * 14) % 1560 + 1560) % 1560 - 240; return <g key={i}>{rc(x, 760, 20, 330, "#5a5a66", 4, 0)}{rc(x - 4, 748, 110, 18, "#5a5a66", 6, 0)}{rc(x + 80, 760, 50, 22, "#fff3a0", 8, 0)}{poly(`${x + 80},782 ${x + 130},782 ${x + 190},1040 ${x + 20},1040`, "#fff3a0", 0, 0.12)}</g>; })}
+      {[0, 1, 2].map((i) => { const x = ((i * 520 + 260 - f * 14) % 1560 + 1560) % 1560 - 240; return <g key={i}>{rc(x, 900, 26, 150, "#7a5a3a", 6, 0)}{ci(x + 13, 860, 84, "#3f9a4c", 0)}{ci(x - 30, 900, 58, "#4aab58", 0)}{ci(x + 58, 902, 58, "#4aab58", 0)}{ci(x - 6, 826, 26, "#7ccf86", 0)}</g>; })}
+      <g transform={`translate(${1400 - f * 21} 0)`}>
+        {shad(350, 1196, 380)}
+        {rc(250, 770, 480, 340, "#f4f4f8", 14)}{rc(250, 920, 480, 56, "#e8a020", 0, 0)}{tx(490, 890, 62, "RAU CỦ SẠCH", "#2a7a2a", "#f4f4f8")}
+        {[0, 1, 2].map((i) => <line key={i} x1={320 + i * 150} y1="780" x2={320 + i * 150} y2="1100" stroke="#d6d6de" strokeWidth="6" />)}
+        <path d="M0 1130 L0 980 Q0 940 40 934 L120 800 Q136 772 168 772 L250 772 L250 1130Z" fill="#e8483a" stroke={LINE} strokeWidth="8" strokeLinejoin="round" />
+        <polygon points="46,940 128,812 220,812 220,940" fill="#bfe6ff" stroke={LINE} strokeWidth="6" />{poly("60,930 118,846 140,846 96,930", "#fff", 0, 0.55)}
+        {rc(-14, 1086, 76, 44, "#3a3a44", 8)}{ci(22, 1030, 20, "#fff6a0", 5)}{rc(14, 976, 60, 40, "#c93a2e", 6, 5)}
+        {rc(0, 1110, 730, 28, "#2d2d36", 4, 0)}{rc(218, 640, 20, 150, "#6a6a74", 6, 5)}
+        {[0, 1, 2].map((k) => { const p = loop(f, 2, k * 30, 90); return <g key={k} opacity={Math.max(0, 0.7 - p / 130)}>{ci(228 + Math.sin(f * 0.1 + k) * 12, 640 - p * 1.4, 22 + p * 0.3, "#444", 0)}</g>; })}
+        {wheel(110, 1146, 58, f, 0.3)}{wheel(430, 1146, 58, f, 0.3)}{wheel(590, 1146, 58, f, 0.3)}
+      </g>
+      {[0, 1, 2, 3].map((i) => <g key={i} opacity="0.5">{rc(((i * 330 - f * 60) % 1320 + 1320) % 1320 - 240, 1220 + i * 90, 200, 6, "#fff", 3, 0)}</g>)}
+    </>,
+    front: <>
+      {shad(560, 1704, 520, 0.3)}
+      {poly("960,1262 1400,1130 1400,1400 960,1290", "#fff6a0", 0, 0.22)}
+      <path d="M126 1586 A134 134 0 0 1 394 1586" fill="none" stroke="#b3222a" strokeWidth="22" strokeLinecap="round" />
+      <path d="M736 1586 A134 134 0 0 1 1004 1586" fill="none" stroke="#b3222a" strokeWidth="22" strokeLinecap="round" />
+      {wheel(260, 1590, 108, f, 0.55)}{wheel(870, 1590, 108, f, 0.55)}
+      {rc(70, 1556, 170, 28, "#9aa0ac", 12)}
+      <path d="M168 1520 Q160 1250 330 1196 L620 1196 Q692 1204 702 1284 L692 1480Z" fill="#d8402a" stroke={LINE} strokeWidth="8" strokeLinejoin="round" />
+      {rc(190, 1330, 490, 26, "#fff", 12, 0)}{rc(164, 1328, 22, 44, "#ff2a3a", 6, 5)}{rc(110, 1388, 70, 34, "#fff", 6, 4)}{tx(145, 1414, 22, "59-X1", "#333", "#fff")}
+      <path d="M200 1260 Q250 1218 330 1214" fill="none" stroke="#fff" strokeWidth="9" opacity="0.4" strokeLinecap="round" />
+      {rc(296, 1148, 340, 60, "#2a2a33", 28)}{rc(310, 1156, 300, 14, "#4a4a56", 7, 0)}
+      {rc(560, 1424, 270, 40, "#b3222a", 16)}
+      <path d="M756 1500 L788 1210 Q800 1156 850 1166 L912 1190 Q944 1270 930 1500Z" fill="#d8402a" stroke={LINE} strokeWidth="8" strokeLinejoin="round" />
+      <path d="M800 1250 L822 1190" stroke="#fff" strokeWidth="9" opacity="0.4" strokeLinecap="round" />
+      {rc(806, 1036, 24, 170, "#333", 8)}{rc(756, 1020, 150, 28, "#333", 14)}{ci(910, 1034, 16, "#555", 5)}
+      <line x1="776" y1="1022" x2="742" y2="962" stroke="#333" strokeWidth="8" strokeLinecap="round" />{el(728, 946, 28, 18, "#cfe6ff")}
+      {ci(930, 1268, 36, "#fff6a0", 6)}{ci(930, 1268, 16, "#fff", 0)}
+      {[0, 1, 2].map((i) => <g key={i} opacity="0.5">{rc(((i * 420 - f * 70) % 1260 + 1260) % 1260 - 200, 1760 + i * 40, 260, 6, "#fff", 3, 0)}</g>)}
+    </>,
+  };
+};
 
 const bath: Fn = (f) => ({
   back: <>
@@ -392,8 +497,8 @@ const tvcorner: Fn = (f) => ({
     {rc(60, 620, 110, 640, "#5a4a3a", 8)}{poly("20,620 210,620 170,480 60,480", "#ffcf70")}
   </>,
   front: <>
-    {rc(0, 1280, 1080, 400, "#6a4a3a", 0)}
-    {[220, 560, 880].map((x, i) => <g key={i}>{poly(`${x - 90},1230 ${x + 90},1230 ${x + 60},1330 ${x - 60},1330`, ["#ff8a8a", "#ffe36a", "#9ad8ff"][i])}{Array.from({ length: 6 }).map((_, k) => ci(x - 50 + k * 20, 1220 - (k % 2) * 16, 18, "#fff6d0", 4))}</g>)}
+    {rc(0, 1280, 1080, 400, "#6a4a3a", 0)}{rc(0, 1274, 1080, 22, "#8a6248", 0, 0)}
+    {popcorn(210, 1290, 0.95, "#ff8a8a")}{popcorn(540, 1300, 0.95, "#ffe36a")}{popcorn(870, 1290, 0.95, "#9ad8ff")}
   </>,
 });
 
