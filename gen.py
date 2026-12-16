@@ -133,13 +133,22 @@ VN_VOICE = dict(w="Trúc Ly", h="Hải Đăng")
 VN_PY = os.environ.get("VN_PY", "")
 
 
+# VieNeu chi ho tro 3 the cam xuc trong van ban: [cười] [thở dài] [hắng giọng]
+VN_CUE = dict(vui=("", " [cười]"), nung=("", " [cười]"), buon=("[thở dài] ", ""), don=("[thở dài] ", ""), lanh=("[hắng giọng] ", ""), gian=("[hắng giọng] ", ""))
+
+
+def vn_text(l):
+    pre, post = VN_CUE.get(l.get("mood"), ("", ""))
+    return pre + l["text"] + post
+
+
 def vn_prepare(lines, out):
     """Tong hop truoc moi cau bang VieNeu (venv rieng), ghi vn_<i>.wav 48k."""
     jobs = []
     for i, l in enumerate(lines):
         if l.get("text"):
-            l["vn"] = os.path.join(out, f"vn_{i}_{hashlib.md5((l['text'] + VN_VOICE[l['who']]).encode()).hexdigest()[:8]}.wav")
-            if not os.path.exists(l["vn"]): jobs.append(dict(text=l["text"], voice=VN_VOICE[l["who"]], out=l["vn"]))
+            l["vn"] = os.path.join(out, f"vn_{i}_{hashlib.md5((vn_text(l) + VN_VOICE[l['who']]).encode()).hexdigest()[:8]}.wav")
+            if not os.path.exists(l["vn"]): jobs.append(dict(text=vn_text(l), voice=VN_VOICE[l["who"]], out=l["vn"]))
     if jobs:
         jf = os.path.join(out, "vn_jobs.json"); json.dump(jobs, open(jf, "w", encoding="utf-8"), ensure_ascii=False)
         subprocess.run([VN_PY, os.path.join(HERE, "vn_tts.py"), jf], check=True)
@@ -158,20 +167,19 @@ def build(eid, out_id=None, engine="edge"):
             x = np.zeros(int(SR * l.get("dur", 1.0)), np.float32); l["who"] = "-"
         else:
             mo = l.get("mood")
-            if mo:
+            if mo and engine != "vieneu":
                 dr, dp, dv = MOODS[mo][:3]
                 l["rate"], l["pitch"], l["vol"] = _fmt(_num(l["rate"]) + dr, "%"), _fmt(_num(l["pitch"]) + dp, "Hz"), _fmt(_num(l["vol"]) + dv, "%")
             key = hashlib.md5(f'{l["text"]}{l["who"]}{l["rate"]}{l["pitch"]}{l["vol"]}'.encode()).hexdigest()[:8]
             mp3, wav = os.path.join(out, f"l{i}_{key}.mp3"), os.path.join(out, f"l{i}_{key}.wav")
             if engine == "vieneu":
-                sp = 1 + _num(l["rate"]) / 100
                 vol = max(0.1, 1 + _num(l["vol"]) / 100)
-                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", l["vn"], "-ac", "1", "-ar", str(SR), "-af", f"atempo={min(2.0, max(0.5, sp)):.3f},volume={vol:.2f}", wav], check=True)
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", l["vn"], "-ac", "1", "-ar", str(SR), "-af", f"volume={vol:.2f}", wav], check=True)
             else:
                 asyncio.run(tts(l, mp3))
                 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ac", "1", "-ar", str(SR), wav], check=True)
             with wave.open(wav) as w: x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
-            if l.get("mood"): x = shape(x, l["mood"])
+            if l.get("mood") and engine != "vieneu": x = shape(x, l["mood"])
             if l.get("phone"): x = phone(x)
         l["x"], l["t0"], l["start"] = x, cur, cur + (0.0 if silent else 0.15)
         l["end"] = l["start"] + len(x) / SR; l["t1"] = l["end"] + l.get("pad", 0.4); cur = l["t1"]

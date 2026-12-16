@@ -54,4 +54,4 @@ nung (nũng nịu: chậm, cao, nhún nhảy, lên giọng cuối) · gian (tứ
 Mỗi mood đổi tốc độ/cao độ/âm lượng của edge-tts, rồi uốn ngữ điệu, rung giọng, làm gắt hoặc làm mềm bằng DSP.
 
 ## Thử giọng VieNeu (tập 2, bản `Ep2VN`)
-`TTS=vieneu VN_PY=<python-trong-venv-co-vieneu> python3 gen.py ep2` → `public/ep2vn/`. Giọng: vợ = Trúc Ly, chồng = Hải Đăng (VieNeu v3 Turbo, ONNX/CPU, `pip install vieneu "tokenizers<0.23"`). Tốc độ/âm lượng/mood vẫn áp dụng bằng DSP; cao độ thì VieNeu không chỉnh được.
+`TTS=vieneu VN_PY=<python-trong-venv-co-vieneu> python3 gen.py ep2` → `public/ep2vn/`. Giọng: vợ = Trúc Ly, chồng = Hải Đăng (VieNeu v3 Turbo, ONNX/CPU, `pip install vieneu "tokenizers<0.23"`). Cảm xúc chỉ dùng cue gốc của VieNeu ([cười] [thở dài] [hắng giọng], ánh xạ từ `mood` trong gen.py `VN_CUE`); không áp DSP/tốc độ/cao độ tự chế.
