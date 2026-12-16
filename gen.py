@@ -129,11 +129,28 @@ def ambience(kind, dur):
 def phone(x): return (lp(x, 2) - lp(x, 20)) * 1.6
 
 
-def build(eid):
-    out = os.path.join(HERE, "remotion", "public", eid); os.makedirs(out, exist_ok=True)
+VN_VOICE = dict(w="Trúc Ly", h="Hải Đăng")
+VN_PY = os.environ.get("VN_PY", "")
+
+
+def vn_prepare(lines, out):
+    """Tong hop truoc moi cau bang VieNeu (venv rieng), ghi vn_<i>.wav 48k."""
+    jobs = []
+    for i, l in enumerate(lines):
+        if l.get("text"):
+            l["vn"] = os.path.join(out, f"vn_{i}_{hashlib.md5((l['text'] + VN_VOICE[l['who']]).encode()).hexdigest()[:8]}.wav")
+            if not os.path.exists(l["vn"]): jobs.append(dict(text=l["text"], voice=VN_VOICE[l["who"]], out=l["vn"]))
+    if jobs:
+        jf = os.path.join(out, "vn_jobs.json"); json.dump(jobs, open(jf, "w", encoding="utf-8"), ensure_ascii=False)
+        subprocess.run([VN_PY, os.path.join(HERE, "vn_tts.py"), jf], check=True)
+
+
+def build(eid, out_id=None, engine="edge"):
+    out = os.path.join(HERE, "remotion", "public", out_id or eid); os.makedirs(out, exist_ok=True)
     for fn in os.listdir(out):
         if fn.startswith("l") and fn.endswith((".mp3", ".wav")): os.remove(os.path.join(out, fn))
     lines = [dict(l) for l in EPISODES[eid]]
+    if engine == "vieneu": vn_prepare(lines, out)
     cur, win = 0.0, int(SR / FPS)
     for i, l in enumerate(lines):
         silent = not l.get("text")
@@ -146,8 +163,13 @@ def build(eid):
                 l["rate"], l["pitch"], l["vol"] = _fmt(_num(l["rate"]) + dr, "%"), _fmt(_num(l["pitch"]) + dp, "Hz"), _fmt(_num(l["vol"]) + dv, "%")
             key = hashlib.md5(f'{l["text"]}{l["who"]}{l["rate"]}{l["pitch"]}{l["vol"]}'.encode()).hexdigest()[:8]
             mp3, wav = os.path.join(out, f"l{i}_{key}.mp3"), os.path.join(out, f"l{i}_{key}.wav")
-            asyncio.run(tts(l, mp3))
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ac", "1", "-ar", str(SR), wav], check=True)
+            if engine == "vieneu":
+                sp = 1 + _num(l["rate"]) / 100
+                vol = max(0.1, 1 + _num(l["vol"]) / 100)
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", l["vn"], "-ac", "1", "-ar", str(SR), "-af", f"atempo={min(2.0, max(0.5, sp)):.3f},volume={vol:.2f}", wav], check=True)
+            else:
+                asyncio.run(tts(l, mp3))
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ac", "1", "-ar", str(SR), wav], check=True)
             with wave.open(wav) as w: x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
             if l.get("mood"): x = shape(x, l["mood"])
             if l.get("phone"): x = phone(x)
@@ -182,9 +204,11 @@ def build(eid):
         d = {k: v for k, v in l.items() if k not in SKIP and k != "env" and not isinstance(v, np.ndarray)}
         d.update({k: round(float(l[k]), 3) for k in ("t0", "start", "end", "t1")}); d["env"] = [round(float(e), 2) for e in l["env"]]
         data.append(d)
-    json.dump({"id": eid, "fps": FPS, "total": round(total, 3), "lines": data}, open(os.path.join(out, "timeline.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump({"id": out_id or eid, "fps": FPS, "total": round(total, 3), "lines": data}, open(os.path.join(out, "timeline.json"), "w", encoding="utf-8"), ensure_ascii=False)
     print(eid, "ok", round(total, 1), "s")
 
 
 if __name__ == "__main__":
-    for e in sys.argv[1:] or list(EPISODES): build(e)
+    if os.environ.get("TTS") == "vieneu": build(sys.argv[1], sys.argv[1] + "vn", "vieneu")
+    else:
+        for e in sys.argv[1:] or list(EPISODES): build(e)
