@@ -8,7 +8,7 @@ from music import build_music
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SR, FPS = 24000, 24
-VOICE = dict(w="vi-VN-HoaiMyNeural", h="vi-VN-NamMinhNeural")
+VOICE = dict(w="vi-VN-HoaiMyNeural", h="vi-VN-NamMinhNeural", g="vi-VN-HoaiMyNeural")
 SKIP = ("mood", "x", "rate", "pitch", "vol", "pad", "dur", "sfx", "phone")
 
 
@@ -105,8 +105,18 @@ def s_sparkle(): return cat(tone(1568, 1568, 0.2, 0.2, 5), tone(2093, 2093, 0.2,
 def s_type(): return np.concatenate([np.concatenate([noise(0.03, 0.4, 10, i), np.zeros(int(SR * (0.05 + 0.04 * (i % 3))), np.float32)]) for i in range(10)])
 def s_step(): return cat(tone(90, 60, 0.1, 0.3, 8), tone(80, 55, 0.1, 0.3, 8), tone(90, 60, 0.1, 0.3, 8), gap=0.3)
 def s_splash(): return lp(noise(0.7, 0.9, 3, 11), 4) * 1.5
+def s_wash(): n = noise(2.0, 0.6, 0, 12); t = np.arange(len(n)) / SR; return lp(n, 40) * (0.7 + 0.3 * np.sin(2 * np.pi * 3 * t)) * 1.4
+def s_gavel(): return ad(tone(200, 110, 0.18, 0.9, 9), noise(0.05, 0.6, 10, 3), tone(420, 300, 0.1, 0.3, 10))
+def s_dish(): return ad(tone(2400, 2200, 0.3, 0.25, 6), tone(3100, 2900, 0.25, 0.2, 7), noise(0.25, 0.5, 6, 13), tone(1800, 1500, 0.4, 0.2, 5))
+def s_thunder(): n = noise(1.8, 0.9, 2, 14); return lp(n, 60) * 2.2 * np.minimum(1, np.arange(len(n)) / (SR * 0.15))
+def s_creak(): n = int(SR * 1.0); t = np.arange(n) / SR; ph = 2 * np.pi * np.cumsum(220 + 90 * np.sin(2 * np.pi * 3 * t) + 60 * t) / SR; return (np.sign(np.sin(ph)) * 0.12 * np.sin(np.pi * t)).astype(np.float32)
+def s_heart(): return cat(tone(70, 45, 0.15, 0.9, 6), tone(60, 40, 0.15, 0.6, 6), gap=0.12)
+def s_nav(): return cat(tone(880, 880, 0.18, 0.3, 3), tone(1175, 1175, 0.3, 0.3, 3), gap=0.02)
+def s_slap(): return ad(noise(0.09, 0.9, 6, 15), tone(300, 120, 0.12, 0.6, 7))
+def s_squeak(): return tone(1400, 2200, 0.15, 0.3, 4)
+def s_wind(): n = noise(1.6, 0.6, 0, 16); t = np.arange(len(n)) / SR; return lp(n, 18) * (0.6 + 0.4 * np.sin(2 * np.pi * 1.2 * t)) * 1.6
 SFX = dict(whoosh=s_whoosh, hit=s_hit, bonk=s_bonk, ding=s_ding, pop=s_pop, boing=s_boing, knock=s_knock, ring=s_ring, buzz=s_buzz, tick=s_tick, snore=s_snore,
-           sizzle=s_sizzle, water=s_water, honk=s_honk, cheer=s_cheer, gasp=s_gasp, power=s_power, sparkle=s_sparkle, type=s_type, step=s_step, splash=s_splash)
+           sizzle=s_sizzle, water=s_water, honk=s_honk, cheer=s_cheer, gasp=s_gasp, power=s_power, sparkle=s_sparkle, type=s_type, step=s_step, splash=s_splash, wash=s_wash, gavel=s_gavel, dish=s_dish, thunder=s_thunder, creak=s_creak, heart=s_heart, nav=s_nav, slap=s_slap, squeak=s_squeak, wind=s_wind)
 
 
 def outro(kind, mix, t):
@@ -122,6 +132,9 @@ def ambience(kind, dur):
     if kind == "crowd": return lp(r, 24) * (0.9 + 0.5 * np.sin(2 * np.pi * 0.7 * t)) * 0.5
     if kind == "night": return (np.sin(2 * np.pi * 55 * t) * 0.02 + np.sin(2 * np.pi * 4200 * t) * (np.sin(2 * np.pi * 7 * t) > 0.6) * 0.012).astype(np.float32)
     if kind == "traffic": return lp(r, 60) * 1.6
+    if kind == "wash": return (lp(r, 30) * (0.5 + 0.4 * np.sin(2 * np.pi * 2.2 * t)) * 0.9).astype(np.float32)
+    if kind == "car": return (lp(r, 80) * 1.2 + np.sin(2 * np.pi * 70 * t) * 0.03).astype(np.float32)
+    if kind == "heart": return (np.sin(2 * np.pi * 50 * t) * 0.1 * (np.sin(2 * np.pi * 1.3 * t) > 0.8)).astype(np.float32)
     if kind == "hum": return (np.sin(2 * np.pi * 100 * t) * 0.03).astype(np.float32)
     return np.zeros(n, np.float32)
 
@@ -129,7 +142,7 @@ def ambience(kind, dur):
 def phone(x): return (lp(x, 2) - lp(x, 20)) * 1.6
 
 
-VN_VOICE = dict(w="Trúc Ly", h="Hải Đăng")
+VN_VOICE = dict(w="Trúc Ly", h="Hải Đăng", g="Mai Anh")  # g = giọng GPS / loa thông báo
 VN_PY = os.environ.get("VN_PY", "")
 
 

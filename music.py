@@ -43,6 +43,9 @@ def inst(kind, f, d, v=1.0):
         y = np.sin(2 * np.pi * f * t) * np.exp(-3.5 * t) + 0.3 * np.sin(2 * np.pi * 2.76 * f * t) * np.exp(-6 * t) + 0.15 * np.sin(2 * np.pi * 5.4 * f * t) * np.exp(-10 * t)
     elif kind == "uke":
         y = sum(np.sin(2 * np.pi * h * f * t) * np.exp(-(3 + 1.8 * h) * t) / h ** 1.2 for h in range(1, 5)); y *= np.minimum(1, t / 0.004)
+    elif kind == "piano":
+        y = sum(np.sin(2 * np.pi * h * f * t) * np.exp(-(1.6 + 1.5 * h) * t) / h ** 1.1 for h in range(1, 7)) * np.minimum(1, t / 0.003)
+        y += 0.4 * np.sin(2 * np.pi * f * 1.004 * t) * np.exp(-2.2 * t)
     elif kind == "vibes":
         y = np.sin(2 * np.pi * f * t) * np.exp(-1.8 * t) * (1 + 0.25 * np.sin(2 * np.pi * 5 * t)) + 0.2 * np.sin(2 * np.pi * 4 * f * t) * np.exp(-8 * t)
     else:
@@ -173,9 +176,71 @@ CFG = {
             mel=[S("D5 G5 B5 G5 D5 G5 B5 G5"), S("D5 G5 B5 G5 A5 G5 B5 D6"), S("E5 G5 C6 G5 E5 G5 C6 G5"), S("F#5 A5 D6 A5 F#5 A5 D6 .")],
             drums="rock", ins=dict(c="uke", b="bass", m="marimba"))},
         scenes={"A": ("main", "bcm"), "B": ("lively", "dbcm"), "C": ("main", "bc"), "D": ("lullaby", "mpb"), "E": ("main", "bcm"), "F": ("main", "bcmp")}),
+    # --- TAP 7: ban tin truyen hinh, C truong, 100 bpm, brass fanfare + marimba
+    "ep7": dict(bpm=100, final="Cmaj",
+        pat={"main": dict(
+            chords=[[(0, "C4 E4 G4", 0.5), (2, "C4 E4 G4", 0.5), (4, "C4 E4 G4", 0.5), (6, "E4 G4 C5", 0.5)], [(0, "C4 F4 A4", 0.5), (2, "C4 F4 A4", 0.5), (4, "C4 F4 A4", 0.5), (6, "F4 A4 C5", 0.5)],
+                    [(0, "B3 D4 G4", 0.5), (2, "B3 D4 G4", 0.5), (4, "B3 D4 G4", 0.5), (6, "D4 G4 B4", 0.5)], [(0, "C4 E4 G4", 0.5), (2, "B3 D4 G4", 0.5), (4, "C4 E4 G4", 1.0)]],
+            bass=[S("C2 . G2 . C3 . G2 ."), S("F2 . C3 . F2 . C3 ."), S("G2 . D3 . G2 . D3 ."), S("C2 . G2 . C3 . . .")],
+            mel=[S("G5 . E5 . C5 E5 G5 ."), S("A5 . F5 . C5 F5 A5 ."), S("B5 . G5 . D5 G5 B5 ."), S("C6 . . . . . . .")],
+            drums="rock", ins=dict(c="brass", b="bass", m="marimba"))},
+        scenes={"A": ("main", "dbcm"), "B": ("main", "dbm"), "C": ("main", "bcm")}),
+    # --- TAP 8: phien toa, G truong, 84 bpm, pad nhu organ + chuong, vui nghiem
+    "ep8": dict(bpm=84, final="Gmaj",
+        pat={"main": dict(
+            chords=[[(0, "G3 B3 D4", 4)], [(0, "C4 E4 G4", 4)], [(0, "D4 F#4 A4", 4)], [(0, "G3 B3 D4", 4)]],
+            bass=[S("G2 . . . D3 . . ."), S("C2 . . . G2 . . ."), S("D2 . . . A2 . . ."), S("G2 . D3 . G2 . . .")],
+            mel=[S("D5 . . . B4 . D5 ."), S("E5 . . . G5 . E5 ."), S("F#5 . . . A5 . F#5 ."), S("G5 . . . . . . .")],
+            drums="brush", ins=dict(c="pad", b="bass", m="bell")),
+          "warm": dict(
+            chords=[[(0, "G3 B3 D4 E4", 4)], [(0, "C4 E4 G4 A4", 4)], [(0, "D4 F#4 A4 B4", 4)], [(0, "G3 B3 D4", 4)]],
+            bass=[S("G2 . . . D3 . . ."), S("C2 . . . G2 . . ."), S("D2 . . . A2 . . ."), S("G2 . . . . . . .")],
+            mel=[S("B4 . D5 . G5 . D5 ."), S("C5 . E5 . A5 . E5 ."), S("D5 . F#5 . B5 . F#5 ."), S("G5 . . . . . . .")],
+            drums="none", ins=dict(c="epiano", b="bass", m="vibes"))},
+        scenes={"A": ("main", "dbcm"), "B": ("main", "dbm"), "C": ("warm", "bcmp")}),
+    # --- TAP 9: phim cam, F truong, 120 bpm, piano rap hat co (khong loi thoai)
+    "ep9": dict(bpm=120, final="Fmaj",
+        pat={"main": dict(
+            chords=[[(1, "A3 C4", 0.3), (3, "A3 C4", 0.3), (5, "A3 C4", 0.3), (7, "A3 C4", 0.3)], [(1, "A3 D4", 0.3), (3, "A3 D4", 0.3), (5, "G3 Bb3", 0.3), (7, "G3 Bb3", 0.3)],
+                    [(1, "A3 C4", 0.3), (3, "A3 C4", 0.3), (5, "A3 C4", 0.3), (7, "A3 C4", 0.3)], [(1, "G3 B3 D4", 0.3), (3, "G3 B3 D4", 0.3), (5, "A3 C4", 0.3), (7, "A3 C4", 0.3)]],
+            bass=[S("F2 . C3 . F2 . C3 ."), S("D2 . A2 . G2 . D3 ."), S("F2 . C3 . F2 . C3 ."), S("G2 . D3 . C3 . . .")],
+            mel=[S("A4 C5 F5 C5 A4 C5 F5 ."), S("D5 F5 A5 F5 G5 Bb5 D6 ."), S("C5 F5 A5 F5 C5 F5 A5 ."), S("G5 B5 D6 B5 C6 . . .")],
+            drums="none", ins=dict(c="piano", b="piano", m="piano")),
+          "sad": dict(
+            chords=[[(0, "D3 F3 A3", 4)], [(0, "Bb2 D3 F3", 4)], [(0, "G2 Bb2 D3", 4)], [(0, "A2 C#3 E3", 4)]],
+            bass=[S("D2 . . . A2 . . ."), S("Bb1 . . . F2 . . ."), S("G1 . . . D2 . . ."), S("A1 . . . E2 . . .")],
+            mel=[S("A4 . D5 . F5 . E5 ."), S("D5 . F5 . Bb5 . A5 ."), S("G5 . Bb5 . D6 . C6 ."), S("A5 . . . . . . .")],
+            drums="none", ins=dict(c="piano", b="piano", m="piano"))},
+        scenes={"A": ("sad", "bcm"), "B": ("main", "bcm"), "C": ("main", "bcm")}),
+    # --- TAP 10: duong truong, C truong, 108 bpm, uke + marimba, khi roi cong gian
+    "ep10": dict(bpm=108, final="Cmaj",
+        pat={"main": dict(
+            chords=[[(0, "E4 G4 C5", 1), (2, "E4 G4 C5", 1), (4, "E4 G4 C5", 1), (6, "E4 G4 C5", 1)], [(0, "F4 A4 C5", 1), (2, "F4 A4 C5", 1), (4, "F4 A4 C5", 1), (6, "F4 A4 C5", 1)],
+                    [(0, "D4 G4 B4", 1), (2, "D4 G4 B4", 1), (4, "D4 G4 B4", 1), (6, "D4 G4 B4", 1)], [(0, "E4 G4 C5", 1), (2, "E4 G4 C5", 1), (4, "E4 G4 C5", 1), (6, "E4 G4 C5", 1)]],
+            bass=[S("C2 . G2 . C3 . G2 ."), S("F2 . C3 . F2 . C3 ."), S("G2 . D3 . G2 . D3 ."), S("C2 . G2 . C3 . . .")],
+            mel=[S("E5 G5 C6 G5 E5 G5 C6 ."), S("F5 A5 C6 A5 F5 A5 C6 ."), S("D5 G5 B5 G5 D5 G5 B5 ."), S("C6 . G5 . E5 . C5 .")],
+            drums="shake", ins=dict(c="uke", b="bass", m="marimba")),
+          "lively": dict(
+            chords=[[(0, "E4 G4 C5", 1), (1, "E4 G4 C5", 1), (2, "E4 G4 C5", 1), (3, "E4 G4 C5", 1), (4, "E4 G4 C5", 1), (5, "E4 G4 C5", 1), (6, "E4 G4 C5", 1), (7, "E4 G4 C5", 1)]] * 2 +
+                   [[(0, "F4 A4 C5", 1), (1, "F4 A4 C5", 1), (2, "F4 A4 C5", 1), (3, "F4 A4 C5", 1), (4, "D4 G4 B4", 1), (5, "D4 G4 B4", 1), (6, "D4 G4 B4", 1), (7, "D4 G4 B4", 1)]] * 2,
+            bass=[S("C2 . C2 . G2 . G2 ."), S("C2 . C2 . G2 . G2 ."), S("F2 . F2 . C3 . C3 ."), S("G2 . G2 . D3 . D3 .")],
+            mel=[S("C5 E5 G5 E5 C5 E5 G5 E5"), S("C5 E5 G5 C6 G5 E5 C5 ."), S("F5 A5 C6 A5 F5 A5 C6 ."), S("G5 B5 D6 B5 G5 B5 D6 .")],
+            drums="rock", ins=dict(c="uke", b="bass", m="marimba"))},
+        scenes={"A": ("main", "dbcm"), "B": ("lively", "dbcm"), "C": ("main", "bcm")}),
+    # --- TAP 11: kinh di nhai, A thu, 90 bpm, drone + chuong tha, tim dap
+    "ep11": dict(bpm=90, final="sting",
+        pat={"dark": dict(
+            chords=[[(0, "A2 E3 A3", 4)], [(0, "A2 E3 A3", 4)], [(0, "F2 C3 F3", 4)], [(0, "E2 B2 E3", 4)]],
+            bass=[S("A1 . . . A1 . . ."), S("A1 . . . A1 . . ."), S("F1 . . . F1 . . ."), S("E1 . . . E1 . . .")],
+            mel=[S(". . . . E5 . . ."), S(". . . . . . D#5 ."), S(". . C5 . . . . ."), S("B4 . . . . . . .")],
+            drums="pulse", ins=dict(c="pad", b="bass", m="bell")),
+          "bump": dict(
+            chords=[[(0, "A2 E3 A3", 4)]], bass=[S("A1 . A1 . A1 . A1 ."), S("A1 . A1 . A1 . Bb1 ."), S("A1 . A1 . Bb1 . B1 ."), S("C2 . C2 . C#2 . D2 .")],
+            mel=[S(". . . . . . . .")], drums="pulse", ins=dict(c="pad", b="bass", m="bell"))},
+        scenes={"A": ("dark", "bpm"), "B": ("bump", "bpd"), "C": ("dark", "bpmd"), "D": ("bump", "b")}),
 }
 
-FINAL = {"Fmaj": ["F3 A3 C4 F4"], "Gmaj": ["G3 B3 D4 G4"], "Amaj": ["A3 C#4 E4 A4"], "sting": []}
+FINAL = {"Cmaj": ["C3 E3 G3 C4"], "Fmaj": ["F3 A3 C4 F4"], "Gmaj": ["G3 B3 D4 G4"], "Amaj": ["A3 C#4 E4 A4"], "sting": []}
 
 
 def build_music(eid, total, scenes, end_t, voice_env=None):

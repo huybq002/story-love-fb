@@ -8,11 +8,11 @@ import { SETS } from "./Sets";
 /** Moi canh tu khai bao "khung hinh" (set, may quay, vi tri nhan vat). Khong con 5 bo cuc co dinh. */
 export type Pos = number[]; // [x, y, scale] hoac [x0, y0, s0, x1, y1, s1] (di chuyen trong canh)
 export type Line = {
-  scene: string; who: "h" | "w" | "-"; text: string; cap?: string; t0: number; start: number; end: number; t1: number; env: number[];
+  scene: string; who: "h" | "w" | "g" | "-"; text: string; cap?: string; t0: number; start: number; end: number; t1: number; env: number[];
   set?: string | string[]; cam?: string; h?: Pos; w?: Pos; flip?: string; hold?: string; order?: string;
   card?: string; cardc?: string; cy?: number; cs?: number; cc?: string; tr?: string; dim?: number; ccap?: boolean;
   eH?: string; eW?: string; bH?: string; bW?: string; ah?: string; aw?: string; lookH?: [number, number]; lookW?: [number, number];
-  pop?: [string, number, number];
+  pop?: [string, number, number]; bw?: boolean;
 };
 export type Timeline = { id: string; fps: number; total: number; lines: Line[] };
 
@@ -83,7 +83,7 @@ const Cam: React.FC<{ dur: number; cam?: string; children: React.ReactNode }> = 
   </svg>;
 };
 
-const SUB_COL: Record<string, string> = { h: "#7ad0ff", w: "#ff8ac8", "-": "#ffe36a" };
+const SUB_COL: Record<string, string> = { h: "#7ad0ff", w: "#ff8ac8", g: "#ffe36a", "-": "#ffe36a" };
 const SUB_Y = 1810;   // vach phu de co dinh o day duoi khung hinh, khong che vat the
 const SUB_MAX = 26;   // toi da ky tu tren MOT dong, dai hon thi tach thanh cum lan luot
 
@@ -139,6 +139,19 @@ const Vignette: React.FC<{ a: number }> = ({ a }) => (
     <rect width="1080" height="1920" fill="url(#vgn)" />
   </svg>
 );
+
+/** Hieu ung phim cu: hat nhieu, soc doc, nhap nhay sang (tap phim cam). */
+const Grain: React.FC = () => {
+  const f = useCurrentFrame();
+  const flick = 0.06 * Math.sin(f * 1.7) + 0.04 * (random(`fk${f}`) - 0.5);
+  return <svg viewBox="0 0 1080 1920" width="1080" height="1920" style={{ position: "absolute", pointerEvents: "none" }}>
+    <filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed={f % 11} /><feColorMatrix type="saturate" values="0" /></filter>
+    <rect width="1080" height="1920" filter="url(#gr)" opacity="0.22" style={{ mixBlendMode: "overlay" }} />
+    {[0, 1, 2].map((i) => random(`sc${f}${i}`) > 0.55 ? <line key={i} x1={random(`sx${f}${i}`) * 1080} y1={0} x2={random(`sx${f}${i}`) * 1080 + 6} y2={1920} stroke="#fff" strokeWidth={2} opacity={0.35} /> : null)}
+    <rect width="1080" height="1920" fill={flick > 0 ? "#fff" : "#000"} opacity={Math.abs(flick)} />
+    <rect width="1080" height="1920" fill="url(#vgn)" opacity="0.9" />
+  </svg>;
+};
 
 type Act = ReturnType<typeof useAct>;
 
@@ -218,7 +231,8 @@ export const Video: React.FC<{ tl: Timeline }> = ({ tl }) => {
         {scenes.map((s, i) => {
           const from = Math.round(s.t0 * fps), dur = Math.round(s.t1 * fps) - from;
           return <Sequence key={s.id} from={from} durationInFrames={dur + (i === scenes.length - 1 ? 12 : 0)}>
-            <AbsoluteFill><Scene sid={s.id} dur={dur} /></AbsoluteFill>
+            <AbsoluteFill style={s.first.bw ? { filter: "grayscale(1) contrast(1.18) brightness(1.04)" } : undefined}><Scene sid={s.id} dur={dur} /></AbsoluteFill>
+            {s.first.bw && <><Vignette a={0.55} /><Grain /></>}
             {s.first.card && <TimeCard text={s.first.card} color={s.first.cardc} dur={Math.min(dur, 42)} />}
           </Sequence>;
         })}

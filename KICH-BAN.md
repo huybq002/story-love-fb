@@ -55,3 +55,6 @@ Mỗi mood đổi tốc độ/cao độ/âm lượng của edge-tts, rồi uốn
 
 ## Giọng VieNeu (đã chốt cho cả 6 tập)
 `VN_PY=<python-trong-venv-co-vieneu> python3 gen.py` (mặc định VieNeu; `TTS=edge` để dùng edge-tts cũ). Giọng: vợ = Trúc Ly, chồng = Hải Đăng (VieNeu v3 Turbo, ONNX/CPU, `pip install vieneu "tokenizers<0.23"`). Cảm xúc chỉ dùng cue gốc của VieNeu ([cười] [thở dài] [hắng giọng], ánh xạ từ `mood` trong gen.py `VN_CUE`); không áp DSP/tốc độ/cao độ tự chế.
+
+## Tập 7–11 (đã dựng theo KICH-BAN-TAP-7-11.md)
+7 Bản tin (đoạn tin + máy giặt) · 8 Phiên tòa (thẩm phán, tháp chén, bồn rửa) · 9 Phim câm đen trắng (hạt nhiễu, không thoại, chữ intertitle; kết thúc "Em có dù từ sáng") · 10 Trong xe + GPS (giọng thứ ba `who="g"` = Mai Anh) · 11 Kinh dị nhại (bóng gián, dép bay).

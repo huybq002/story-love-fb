@@ -6,6 +6,7 @@ Chu y: tranh dau '...' (edge-tts loi)."""
 VOICE = {
     "w": dict(rate="+0%", pitch="+8Hz", vol="+0%"),
     "h": dict(rate="-5%", pitch="-12Hz", vol="+0%"),
+    "g": dict(rate="+0%", pitch="+0Hz", vol="+0%"),
 }
 HOST = dict(rate="+8%", pitch="+22Hz", vol="+15%")
 SWEET_W = dict(rate="+0%", pitch="+20Hz", vol="+0%")
@@ -35,7 +36,8 @@ def Z(scene, dur, cap=None, pad=0.0, **kw):
     return dict(scene=scene, who="-", text="", dur=dur, pad=pad, cap=cap, **kw)
 
 
-AMB = {("ep5", "A"): "night", ("ep5", "B"): "night", ("ep5", "E"): "night", ("ep6", "B"): "traffic", ("ep6", "D"): "night", ("ep1", "C"): "crowd", ("ep2", "C"): "hum"}
+AMB = {("ep5", "A"): "night", ("ep5", "B"): "night", ("ep5", "E"): "night", ("ep6", "B"): "traffic", ("ep6", "D"): "night", ("ep1", "C"): "crowd", ("ep2", "C"): "hum",
+       ("ep7", "B"): "wash", ("ep9", "A"): "rain", ("ep9", "B"): "rain", ("ep9", "C"): "rain", ("ep10", "A"): "car", ("ep10", "B"): "car", ("ep11", "A"): "night", ("ep11", "B"): "heart", ("ep11", "C"): "night"}
 
 TWO_W, TWO_H = [300, 880, 0.88], [790, 880, 0.88]
 
@@ -127,5 +129,60 @@ EPISODES = {
         L("F", "h", "Thì ra cảm giác nó như vậy.", 0.7, SOFT_H, set="tvcorner", cam="slam", h=[540, 860, 1.3], w=[940, 1250, 0.5], lookW=[-18, 0], tr="cut", eH="half", bH="worry", eW="open", mood="diu"),
         L("F", "w", "Anh vừa nói gì cơ?", 0.4, SWEET_W, eW="wide", eH="half", bH="worry", mood="nung"),
         L("F", "h", "Anh yêu em.", 1.0, SOFT_H, eH="happy", eW="happy", sfx=[("ding", 0.1)], mood="diu"),
+    ],
+    # ---------------------------------------------------------------- tap 7: BAN TIN TRUYEN HINH (tat mat tich -> phong vien chinh la thu pham)
+    "ep7": [
+        L("A", "w", "Thưa quý vị, một chiếc tất đã mất tích bí ẩn trong đêm.", 0.3, None, set="newsdesk", cam="push", w=[540, 900, 0.92], card="BẢN TIN 19 GIỜ", cardc="#ff9a9a", tr="fade", eW="happy", bW="up", mood="vui", sfx=[("ding", 0.0)]),
+        L("A", "w", "Phóng viên Bo, tình hình hiện trường thế nào?", 0.4, None, eW="open", bW="up"),
+        L("B", "h", "Tôi đang ở trước máy giặt, nghi phạm đang xoay rất nhanh!", 0.3, None, set="livewash", cam="hand", h=[790, 900, 0.9], ah="shiver", tr="wipe", eH="wide", bH="worry", mood="hoang", sfx=[("wash", 0.2)]),
+        L("B", "w", "Anh có manh mối nào không?", 0.3, None, eH="wide", bH="worry", mood="nghi"),
+        L("B", "h", "Có. Chỉ còn một chiếc tất, và nó là tất của tôi.", 0.4, None, eH="open", bH="worry", sfx=[("pop", 2.6)]),
+        L("C", "w", "Vậy chiếc tất kia nằm trong túi áo anh.", 0.3, None, set="newsend", cam="push", w=[300, 880, 0.88], h=[790, 900, 0.88], tr="flash", eW="angry", bW="angry", eH="wide", bH="worry", mood="lanh", pop=["TẤT!", 540, 640], sfx=[("buzz", 0.0)]),
+        L("C", "h", "Tôi xin rút lại bản tin.", 1.0, None, eH="cry", bH="worry", mood="buon"),
+    ],
+    # ---------------------------------------------------------------- tap 8: PHIEN TOA GIA DINH (vo la tham phan, chong nhan toi de duoc rua bang nuoc am)
+    "ep8": [
+        L("A", "w", "Bị cáo Bo bị cáo buộc không rửa chén năm ngày.", 0.3, None, set="courtroom", cam="push", w=[540, 760, 0.82], h=[540, 1370, 0.66], card="PHIÊN TÒA", cardc="#ffd45a", tr="fade", eW="angry", bW="angry", eH="open", bH="worry", mood="lanh", sfx=[("gavel", 0.1)]),
+        L("A", "h", "Tôi xin phản đối!", 0.3, None, eH="wide", bH="worry", ah="hop", eW="angry", bW="angry", mood="hoang", sfx=[("gasp", 0.0)]),
+        L("A", "w", "Phản đối vì lý do gì?", 0.4, None, eW="angry", bW="angry", eH="wide", mood="nghi"),
+        L("B", "h", "Vì chén đó của em dùng, anh chỉ dùng ly.", 0.3, None, set="dishtower", cam="drift", h=[210, 900, 0.8], w=[870, 900, 0.8], tr="wipe", eH="wide", bH="worry", eW="open", mood="hoang", sfx=[("dish", 2.4)]),
+        L("B", "w", "Ly cũng chưa rửa!", 0.5, None, eW="angry", bW="angry", eH="wide", mood="gian", sfx=[("gavel", 0.0)]),
+        L("C", "h", "Vậy tôi xin nhận tội, đổi lại được rửa bằng nước ấm.", 0.3, None, set="sinkwash", cam="push", h=[300, 880, 0.88], w=[790, 880, 0.88], tr="flash", eH="cry", bH="worry", eW="open", sfx=[("water", 2.8)]),
+        L("C", "w", "Chấp thuận. Phiên tòa bế mạc. Em rửa nốt phần còn lại.", 0.4, None, eW="happy", bW="up", eH="wide", mood="diu", sfx=[("gavel", 0.2)]),
+        Z("C", 1.2, None, sfx=[("water", 0.0)]),
+    ],
+    # ---------------------------------------------------------------- tap 9: PHIM CAM den trang, chi co piano + chu (khong thoai)
+    "ep9": [
+        Z("A", 2.8, "Anh đã hứa đón em.", set="eave_rain", cam="push", w=[360, 900, 0.9], bw=True, card="CHIỀU MƯA", cardc="#ffffff", tr="fade", cc="#ff8ac8", eW="open", bW="worry", sfx=[("thunder", 0.3)]),
+        Z("A", 2.0, "Mưa ngày càng nặng hạt.", cc="#ffe36a", eW="half", bW="worry"),
+        Z("B", 2.6, "Anh mang dù rồi mà!", set="street_run", cam="hand", h=[100, 960, 0.9, 900, 960, 0.9], ah="walk", bw=True, tr="flash", cc="#7ad0ff", eH="wide", bH="worry", sfx=[("wind", 0.0), ("thunder", 0.8)]),
+        Z("B", 1.8, "Dù đang bay về phía chân trời.", cc="#ffe36a", eH="cry", bH="worry"),
+        Z("C", 2.4, "Em có dù từ sáng.", set="shared_umb", cam="push", w=[400, 900, 0.9], h=[700, 900, 0.9], bw=True, tr="wipe", cc="#ff8ac8", eW="happy", bW="up", eH="wide", bH="worry"),
+        Z("C", 2.6, "Sao em không nói sớm?", cc="#7ad0ff", eW="happy", eH="happy", bH="up"),
+        Z("C", 1.4, None, eW="happy", eH="happy", sfx=[("sparkle", 0.0)]),
+    ],
+    # ---------------------------------------------------------------- tap 10: TRONG XE + GIONG GPS (nguoi thu ba)
+    "ep10": [
+        L("A", "g", "Quẹo phải.", 0.3, None, set="car_int", cam="hand", w=[790, 900, 0.88], h=[300, 900, 0.88], card="TRÊN ĐƯỜNG", cardc="#ffd45a", tr="fade", eH="open", eW="open", sfx=[("nav", 0.0)]),
+        L("A", "w", "Anh quẹo trái làm gì?", 0.3, None, eW="angry", bW="angry", eH="wide", bH="worry", mood="gian", sfx=[("honk", 0.3)]),
+        L("A", "h", "Anh biết đường tắt.", 0.3, None, eH="wide", bH="worry", eW="angry", mood="hoang"),
+        L("A", "g", "Đang tính lại lộ trình.", 0.5, None, eH="wide", eW="angry", sfx=[("nav", 0.0)]),
+        L("B", "w", "Anh nói biết đường tắt hôm qua rồi.", 0.3, None, set="rotary", cam="drift", tr="wipe", mood="don", sfx=[("honk", 0.0)]),
+        L("B", "h", "Hôm qua anh đi bộ.", 0.3, None, mood="hoang", sfx=[("honk", 1.0)]),
+        L("B", "w", "Thôi để em lái, anh giữ GPS.", 0.5, None, mood="diu"),
+        L("C", "g", "Bạn đã đến nơi.", 0.3, None, set="market", cam="push", w=[790, 900, 0.88], h=[300, 900, 0.88], tr="flash", eW="happy", eH="wide", bH="up", sfx=[("nav", 0.0), ("ding", 0.6)]),
+        L("C", "h", "Đường tắt đó, anh nói rồi mà.", 0.4, None, eH="happy", bH="up", eW="half", mood="vui"),
+        L("C", "w", "Ừ. Đường tắt dài hơn một tiếng.", 1.0, None, eW="happy", bW="up", eH="happy", mood="diu"),
+    ],
+    # ---------------------------------------------------------------- tap 11: KINH DI NHAI (vo la nguoi xu ly con gian)
+    "ep11": [
+        L("A", "w", "Anh nghe thấy không? Có tiếng gì đó.", 0.3, WH_W, set="bedroom_moon", cam="push", w=[790, 900, 0.85], h=[300, 900, 0.85], card="ĐÊM KHUYA", cardc="#9ad8ff", tr="fade", eW="wide", bW="worry", eH="wide", aw="shiver", mood="hoang", sfx=[("heart", 0.2), ("thunder", 1.6)]),
+        L("A", "h", "Em ở yên đây, anh đi xem.", 0.5, WH_H, eH="half", bH="worry", eW="wide", mood="diu"),
+        L("B", "h", "Nếu anh không về, đừng mở tủ lạnh.", 0.7, WH_H, set="hall_flash", cam="push", h=[540, 900, 0.9], ah="walk", tr="wipe", eH="wide", bH="worry", sfx=[("creak", 0.2), ("step", 0.0)]),
+        L("C", "w", "Là con gián. Tụi nó có cánh.", 0.4, None, set="kitchen_roach", cam="drift", w=[740, 880, 0.88], h=[290, 980, 0.75], tr="flash", eW="half", bW="angry", eH="wide", bH="worry", ah="shiver", mood="lanh", sfx=[("gasp", 0.0)]),
+        L("C", "h", "Cho anh hít thở một chút.", 0.3, None, eH="cry", bH="worry", ah="shiver", mood="buon"),
+        L("C", "w", "Để em.", 0.4, None, eW="angry", bW="angry", mood="gian"),
+        Z("D", 1.8, None, set="roach_hit", cam="shake", w=[740, 880, 0.88], h=[290, 980, 0.75], tr="flash", eW="angry", bW="angry", eH="wide", bH="worry", pop=["BỐP!", 540, 760], sfx=[("whoosh", 0.0), ("slap", 0.14)]),
+        Z("D", 1.0, None, eW="happy", eH="wide", bH="worry"),
     ],
 }
