@@ -61,3 +61,9 @@ Mỗi mood đổi tốc độ/cao độ/âm lượng của edge-tts, rồi uốn
 
 ## Bản 2 của tập 7–11 (dài ~30s, hook + giữ chân gọn)
 Mỗi tập có chữ hook trên đầu khung 2 giây đầu (`hook=` trên dòng đầu), nhịp im tình tứ (trái tim `pop=["♥",...]`, nhân vật xích lại gần), cú đảo chiều ở cuối và khung câu hỏi bình luận (`endq=` trên dòng cuối). Không dùng thanh tiến độ và "chát" ở mỗi lần cắt.
+
+
+## PHIM DÀI 16:9 (NHÀ RÁI CÁ)
+- Kịch bản: `films.py` (FILMS["film1"]), cảnh: `remotion/src/FilmSets.tsx`, engine: `remotion/src/Film.tsx` (composition `Film1`, 1920x1080), trang phục/phụ kiện: `remotion/src/Costumes.tsx`, bản mô tả: `PHIM-DAI-NHA-RAI-CA-TAP-1-BAN-DUNG.md`.
+- Sinh âm thanh: `VN_PY=... python3 gen.py film1`, render: `npx remotion render src/index.ts Film1 out/film1.mp4`.
+- Mỗi cảnh khai báo ở dòng đầu: set, cam, cast={tên:[x,y,scale]}, cos={tên:trang phục}, emo, anim, card, title, arr, cont. Shorts 9:16 giữ nguyên.

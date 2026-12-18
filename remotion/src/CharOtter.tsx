@@ -1,24 +1,34 @@
 import React from "react";
 import type { Eyes, Brow } from "./Char";
 import { Pose, poseOf } from "./rig";
+import { Clothes, HeadBack, HeadFront, SLEEVE } from "./Costumes";
 
 // Phong cach: vien nau day deu, dau vom rong, mat to tron sat nhau, mom nho, than hat dau, tay la net manh + ban tay.
 // Nhan vat goc: ca sau nau (chong) va ca sau tim oai huong (vo), khac mau/phu kien voi nguon.
 const LINE = "#6b3a2a";
-const COL = {
-  h: { head: "#c9946a", dark: "#b07d55", muzzle: "#f6e4cf", belly: "#f6e4cf", blush: "#e8a08a" },
-  w: { head: "#c8b4ee", dark: "#b09ad9", muzzle: "#fbefff", belly: "#fbefff", blush: "#ff9db8" },
+type Sty = { head: string; dark: string; muzzle: string; belly: string; blush: string; lash?: boolean; cheeks?: boolean; tuft?: boolean; bow?: boolean; hippo?: boolean };
+const H: Sty = { head: "#c9946a", dark: "#b07d55", muzzle: "#f6e4cf", belly: "#f6e4cf", blush: "#e8a08a", tuft: true };
+const W: Sty = { head: "#c8b4ee", dark: "#b09ad9", muzzle: "#fbefff", belly: "#fbefff", blush: "#ff9db8", lash: true, cheeks: true, bow: true };
+export const CAST: Record<string, Sty> = {
+  h: H, w: W, bo: H, mit: W,
+  tu: { head: "#b9a088", dark: "#9a8268", muzzle: "#f0e6d6", belly: "#f0e6d6", blush: "#e8a08a", lash: true, cheeks: true },
+  ti: { head: "#d6aa78", dark: "#bc905c", muzzle: "#f8e8d0", belly: "#f8e8d0", blush: "#e8a08a" },
+  lan: { head: "#e2a47a", dark: "#c88a62", muzzle: "#fbeadb", belly: "#fbeadb", blush: "#ff9d88", lash: true, cheeks: true },
+  ha: { head: "#9eaabc", dark: "#8492a8", muzzle: "#dfe6ee", belly: "#dfe6ee", blush: "#c8a0a0", hippo: true },
+  ba: { head: "#8e7e6e", dark: "#766656", muzzle: "#e6dccb", belly: "#e6dccb", blush: "#c8a090" },
 };
 
 type P = {
-  who: "h" | "w"; x: number; y: number; sc: number; mouth?: number; eyes?: Eyes; brow?: Brow;
+  who: string; cast?: string; cos?: string; x: number; y: number; sc: number; mouth?: number; eyes?: Eyes; brow?: Brow;
   look?: [number, number]; tear?: boolean; rot?: number; sx?: number; sy?: number; blink?: number;
   earRot?: number; arm?: number; holdPhone?: boolean; shadowY?: number | null;
   pose?: Pose; tilt?: number; tailRot?: number; flip?: boolean; bags?: number;
 };
 
-export const Char: React.FC<P> = ({ who, x, y, sc, mouth = 0, eyes = "open", brow = "none", look = [0, 0], tear, rot = 0, sx = 1, sy = 1, blink = 1, earRot = 0, arm = 0, holdPhone, shadowY = null, pose, tilt = 0, tailRot = 0, flip = false, bags = 0 }) => {
-  const c = COL[who];
+export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = "open", brow = "none", look = [0, 0], tear, rot = 0, sx = 1, sy = 1, blink = 1, earRot = 0, arm = 0, holdPhone, shadowY = null, pose, tilt = 0, tailRot = 0, flip = false, bags = 0 }) => {
+  const key = cast ?? who;
+  const c = CAST[key] ?? CAST.h;
+  const ck = cos ? `${key === "h" ? "bo" : key === "w" ? "mit" : key}:${cos}` : "";
   const ps = pose ?? poseOf(eyes, brow, look);
   const mid = (a: number, b: number, w: number) => a + (b - a) * w;
   const L = { stroke: LINE, strokeWidth: 9, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
@@ -50,7 +60,7 @@ export const Char: React.FC<P> = ({ who, x, y, sc, mouth = 0, eyes = "open", bro
         <path opacity={arcs * (ps.happy / Math.max(0.001, hc))} d={`M${ex - 44} ${ey + 22} Q${ex} ${ey - 38} ${ex + 44} ${ey + 22}`} fill="none" {...L} strokeWidth={13} />
         <path opacity={arcs * (ps.cry / Math.max(0.001, hc))} d={`M${ex - 44} ${ey - 8} Q${ex} ${ey + 40} ${ex + 44} ${ey - 8}`} fill="none" {...L} strokeWidth={13} />
         {tear && ps.cry > 0.4 && <path opacity={ps.cry} d={`M${ex - 12} ${ey + 8} Q${ex} ${ey + 160} ${ex + 12} ${ey + 8} Z`} fill="#8fd0ff" />}
-        {who === "w" && <path transform={`translate(0 ${58 * hc})`} d={`M${s * (74 + 44)} -48 q${s * 26} -6 ${s * 30} -34 M${s * (74 + 56)} -26 q${s * 28} 0 ${s * 38} -22`} fill="none" {...L} strokeWidth={6} opacity={0.9} />}
+        {c.lash && <path transform={`translate(0 ${58 * hc})`} d={`M${s * (74 + 44)} -48 q${s * 26} -6 ${s * 30} -34 M${s * (74 + 56)} -26 q${s * 28} 0 ${s * 38} -22`} fill="none" {...L} strokeWidth={6} opacity={0.9} />}
       </g>
     );
   };
@@ -107,11 +117,14 @@ export const Char: React.FC<P> = ({ who, x, y, sc, mouth = 0, eyes = "open", bro
         {/* than hat dau */}
         <path d="M-122 310 Q-140 205 -92 172 Q0 148 92 172 Q140 205 122 310 Q132 418 0 420 Q-132 418 -122 310 Z" fill={c.head} {...L} />
         <ellipse cx={0} cy={322} rx={70} ry={84} fill={c.belly} />
+        {ck && <Clothes k={ck} id={id} />}
         {/* tay: net manh + ban tay */}
         {[-1, 1].map((s) => {
           const a = holdPhone ? s * -26 : s === 1 ? 18 + arm : -18 - arm * 0.6;
           return <g key={s} transform={`translate(${s * 104} 225) rotate(${a})`}>
+            {SLEEVE[ck] && <path d={`M0 0 Q${-s * 18} 50 0 70`} fill="none" stroke={LINE} strokeWidth={34} strokeLinecap="round" />}
             <path d={`M0 0 Q${-s * 18} 50 0 96`} fill="none" stroke={LINE} strokeWidth={12} strokeLinecap="round" />
+            {SLEEVE[ck] && <path d={`M0 0 Q${-s * 18} 50 0 70`} fill="none" stroke={SLEEVE[ck]} strokeWidth={24} strokeLinecap="round" />}
             <circle cx={0} cy={104} r={22} fill={c.head} {...L} strokeWidth={8} />
           </g>;
         })}
@@ -119,18 +132,19 @@ export const Char: React.FC<P> = ({ who, x, y, sc, mouth = 0, eyes = "open", bro
         {/* tai nho hai ben, tre theo dau */}
         {[-1, 1].map((s) => (
           <g key={s} transform={`rotate(${earRot * s} ${s * 205} -40)`}>
-            <path d={`M${s * 188} -60 Q${s * 252} -78 ${s * 240} -10 Q${s * 228} 22 ${s * 196} 10 Z`} fill={c.head} {...L} />
+            <path d={c.hippo ? `M${s * 150} -150 Q${s * 214} -196 ${s * 206} -128 Q${s * 196} -96 ${s * 160} -110 Z` : `M${s * 188} -60 Q${s * 252} -78 ${s * 240} -10 Q${s * 228} 22 ${s * 196} 10 Z`} fill={c.head} {...L} />
             <path d={`M${s * 205} -42 Q${s * 232} -48 ${s * 226} -14`} fill="none" stroke={c.dark} strokeWidth={8} strokeLinecap="round" />
           </g>
         ))}
+        {!cos ? null : <HeadBack k={key} layer="behind" />}
         {/* dau vom rong, day phang */}
         <path d="M-232 40 C-240 -120 -125 -190 0 -190 C125 -190 240 -120 232 40 C228 128 120 168 0 168 C-120 168 -228 128 -232 40Z" fill={c.head} {...L} />
         {/* mang mat sang o duoi, bien nhu giot */}
         <path d="M-165 70 Q-150 20 -90 35 Q-40 40 0 45 Q40 40 90 35 Q150 20 165 70 Q150 140 0 150 Q-150 140 -165 70Z" fill={c.muzzle} />
         <path d="M-120 -6 q-12 40 8 56 q22 -16 16 -56 Z M120 -6 q12 40 -8 56 q-22 -16 -16 -56 Z" fill={c.head} />
-        {who === "w" && [-1, 1].map((s) => <ellipse key={s} cx={s * 150} cy={78} rx={30} ry={20} fill={c.blush} opacity={0.75} />)}
-        {who === "h" && <path d="M-30 -186 q8 22 0 40 M0 -190 q8 26 0 46 M30 -186 q8 22 0 40" fill="none" stroke={c.dark} strokeWidth={9} strokeLinecap="round" />}
-        {who === "w" && (
+        {c.cheeks && [-1, 1].map((s) => <ellipse key={s} cx={s * 150} cy={78} rx={30} ry={20} fill={c.blush} opacity={0.75} />)}
+        {c.tuft && !ck.startsWith("ba:") && <path d="M-30 -186 q8 22 0 40 M0 -190 q8 26 0 46 M30 -186 q8 22 0 40" fill="none" stroke={c.dark} strokeWidth={9} strokeLinecap="round" />}
+        {c.bow && (
           <g transform={`rotate(${earRot * 0.6} 0 -190)`}>
             <path d="M0 -186 L-78 -240 Q-100 -190 -78 -142 Z" fill="#ffd45e" {...L} strokeWidth={7} />
             <path d="M0 -186 L78 -240 Q100 -190 78 -142 Z" fill="#ffd45e" {...L} strokeWidth={7} />
@@ -138,10 +152,12 @@ export const Char: React.FC<P> = ({ who, x, y, sc, mouth = 0, eyes = "open", bro
           </g>
         )}
         {bags > 0.02 && [-1, 1].map((s) => <path key={s} opacity={0.75 * bags} d={`M${s * 74 - 46} 52 Q${s * 74} 92 ${s * 74 + 46} 52 Q${s * 74} 76 ${s * 74 - 46} 52Z`} fill="#6a5a9a" />)}
+        {!cos ? null : <HeadBack k={key} layer="over" />}
         {[-1, 1].map(eye)}
         {[-1, 1].map(browPath)}
         <ellipse cx={0} cy={52} rx={20} ry={13} fill="#4a2a22" />
         <Mouth />
+        {!cos ? null : <HeadFront k={key} />}
         </g>
       </g>
     </g>

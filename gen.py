@@ -4,6 +4,9 @@ import asyncio, hashlib, json, os, subprocess, sys, time, wave
 import numpy as np
 import edge_tts
 from episodes import EPISODES, AMB
+from films import FILMS, AMBF
+EPISODES = {**EPISODES, **FILMS}
+AMB = {**AMB, **AMBF}
 from music import build_music
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -142,7 +145,7 @@ def ambience(kind, dur):
 def phone(x): return (lp(x, 2) - lp(x, 20)) * 1.6
 
 
-VN_VOICE = dict(w="Trúc Ly", h="Hải Đăng", g="Mai Anh")  # g = giọng GPS / loa thông báo
+VN_VOICE = dict(w="Trúc Ly", h="Hải Đăng", g="Mai Anh", mit="Trúc Ly", bo="Hải Đăng", tu="Thục Đoan", ti="Quốc Tuấn", lan="Ngọc Huyền", ha="Thái Sơn", ba="Minh Đức", chu="Minh Triết")  # g = giọng GPS / loa thông báo
 VN_PY = os.environ.get("VN_PY", "")
 
 
@@ -232,4 +235,4 @@ def build(eid, out_id=None, engine="edge"):
 if __name__ == "__main__":
     eng = os.environ.get("TTS", "vieneu")  # mac dinh: VieNeu (can VN_PY); TTS=edge de dung edge-tts cu
     if eng == "vieneu" and not VN_PY: raise SystemExit("Dat VN_PY=<python trong venv co vieneu>")
-    for e in sys.argv[1:] or list(EPISODES): build(e, None, eng)
+    for e in sys.argv[1:] or [k for k in EPISODES if k not in FILMS]: build(e, None, eng)

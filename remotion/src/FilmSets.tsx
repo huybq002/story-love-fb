@@ -1,0 +1,203 @@
+import React from "react";
+import { rc, ci, el, tx, heart, poly, shad, LINE, FONT } from "./Sets";
+import type { SetOut } from "./Sets";
+
+/** Bối cảnh khổ ngang 1920x1080 cho phim dài. Sàn ở y=800. */
+const W = 1920, H = 1080, FL = 800;
+const BG: React.FC<{ id: string; a: string; b: string; h?: number }> = ({ id, a, b, h = FL }) => (
+  <><defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient></defs>
+    <rect width={W} height={h} fill={`url(#${id})`} /></>
+);
+const floor = (c1: string, c2: string, lines = true) => <>
+  <rect y={FL} width={W} height={H - FL} fill={c1} />
+  {lines && Array.from({ length: 16 }).map((_, i) => <line key={i} x1={i * 130} y1={FL} x2={i * 130 + (i - 7.5) * 60} y2={H} stroke={c2} strokeWidth="5" />)}
+  <line x1="0" y1={FL} x2={W} y2={FL} stroke={LINE} strokeWidth="8" />
+</>;
+const win = (x: number, y: number, w: number, h: number, sky = "#bfe6ff", night = false) => <g>
+  {rc(x - 12, y - 12, w + 24, h + 24, "#f4ead6", 10)}{rc(x, y, w, h, sky, 0, 6)}
+  {night && Array.from({ length: 12 }).map((_, i) => <circle key={i} cx={x + 30 + (i * 53) % (w - 40)} cy={y + 30 + (i * 37) % (h - 60)} r={3} fill="#fff" />)}
+  <line x1={x + w / 2} y1={y} x2={x + w / 2} y2={y + h} stroke="#f4ead6" strokeWidth="10" /><line x1={x} y1={y + h / 2} x2={x + w} y2={y + h / 2} stroke="#f4ead6" strokeWidth="10" />
+</g>;
+const plant = (x: number, y: number, s = 1) => <g transform={`translate(${x} ${y}) scale(${s})`}>
+  {poly("-40,0 40,0 30,-70 -30,-70", "#d8794a", 6)}
+  {[-50, -20, 10, 40].map((a, i) => <ellipse key={i} cx={a * 0.7} cy={-120 - (i % 2) * 30} rx={16} ry={52} transform={`rotate(${a} ${a * 0.3} -70)`} fill="#4cae5c" stroke={LINE} strokeWidth="5" />)}
+</g>;
+const door = (x: number, y: number, w: number, h: number, c: string, label?: string, open = false) => <g>
+  {rc(x - 14, y - 14, w + 28, h + 14, "#f4ead6", 8)}{rc(x, y, w, h, c, 4, 7)}
+  {open && poly(`${x},${y} ${x + w * 0.35},${y + 20} ${x + w * 0.35},${y + h - 10} ${x},${y + h}`, "#ffe9a0", 0, 0.5)}
+  {rc(x + w * 0.12, y + h * 0.1, w * 0.76, h * 0.34, "#00000022", 6, 5)}{rc(x + w * 0.12, y + h * 0.52, w * 0.76, h * 0.38, "#00000022", 6, 5)}
+  {ci(x + w - 22, y + h * 0.52, 8, "#f2c14e", 4)}
+  {label && <>{rc(x + w / 2 - 38, y - 70, 76, 44, "#f4ead6", 8)}{tx(x + w / 2, y - 36, 34, label, "#3a1a10", "#f4ead6")}</>}
+</g>;
+const box = (x: number, y: number, w: number, h: number, f: number, shake = true) => {
+  const s = shake && f % 70 < 10 ? Math.sin(f * 2.6) * 6 : 0;
+  return <g transform={`translate(${x + s} ${y})`}>
+    {rc(0, 0, w, h, "#d9a45f", 6, 8)}{rc(w / 2 - 28, 0, 56, h, "#f2dfa4", 0, 0)}
+    {rc(w * 0.12, h * 0.55, w * 0.34, h * 0.26, "#fff", 4, 5)}{tx(w * 0.29, h * 0.72, 26, "BO", "#222", "#fff")}
+    {tx(w * 0.7, h * 0.3, 34, "DỄ VỠ", "#c62828", "#d9a45f")}
+    {heart(w * 0.78, h * 0.62, 26, "#e04a6a")}
+    {shake && f % 70 < 10 && tx(w / 2, -22, 40, "ting ting ♪", "#ffe36a", "#6e1414")}
+  </g>;
+};
+const cake = (x: number, y: number, s = 1, bite = false) => <g transform={`translate(${x} ${y}) scale(${s})`}>
+  {el(0, 40, 150, 24, "#f5d0dc")}
+  <path d="M0 110 C-170 30 -120 -90 0 -40 C120 -90 170 30 0 110Z" fill="#ff8fb0" stroke={LINE} strokeWidth="8" strokeLinejoin="round" />
+  <path d="M-110 -20 Q-60 -10 -30 -30 M30 -30 Q70 -10 110 -20" fill="none" stroke="#fff" strokeWidth="9" strokeLinecap="round" opacity="0.8" />
+  {bite ? <>{ci(-96, 20, 40, "#f4ead6", 0)}{ci(-70, 60, 30, "#f4ead6", 0)}</> : null}
+  {tx(0, 14, 28, bite ? "Cảm ơn   ♥ Lan" : "Cảm ơn Bo ♥ Lan", "#6b2a1a", "#ffd0e0")}
+  {heart(0, -62, 20, "#d83a5a")}
+</g>;
+
+const hallBase = (id: string, f: number, extra?: React.ReactNode, am = true): SetOut => ({
+  back: <>
+    <BG id={id} a={am ? "#ffe9c4" : "#c8d2f0"} b={am ? "#ffd9a8" : "#a8b4e0"} />
+    {rc(0, 640, W, 160, "#e8c89a", 0, 0)}{rc(0, 636, W, 8, "#b88a5a", 0, 0)}
+    {win(1580, 150, 220, 300, am ? "#bfe6ff" : "#f9b56b")}
+    {door(240, 250, 230, 550, "#6e8fd8", "12", true)}{door(780, 250, 230, 550, "#d8946e", "13")}
+    {rc(1060, 330, 220, 140, "#fff", 8)}{tx(1170, 420, 40, "NGÕ CÁ", "#1a6aa8", "#fff")}
+    {plant(700, 800, 1)}{plant(1840, 800, 1.1)}
+    {floor("#c9a06a", "#b88a55")}
+    {Array.from({ length: 7 }).map((_, i) => <line key={i} x1={100 + i * 280} y1={FL} x2={100 + i * 280 + 10} y2={H} stroke="#b88a55" strokeWidth="4" />)}
+    {extra}
+  </>,
+});
+const hall = (f: number) => hallBase("hl1", f, box(1330, 380, 330, 420, f));
+const hall_am = (f: number) => hallBase("hl2", f, <>{shad(1500, 810, 150)}</>, true);
+
+const hall_cake = (f: number): SetOut => {
+  const h = hallBase("hl3", f);
+  return { back: h.back, front: <>{rc(1560, 600, 200, 200, "#d9a45f", 6)}{rc(1470, 580, 380, 30, "#f4ead6", 8)}{cake(1660, 520, 0.55, true)}</> };
+};
+const kitchen = (f: number): SetOut => ({
+  back: <>
+    <BG id="kt" a="#fff0cf" b="#ffe1a6" />
+    {win(220, 150, 300, 260, "#bfe6ff")}
+    {rc(700, 120, 520, 120, "#e8a860", 8)}{[0, 1, 2].map((i) => rc(716 + i * 168, 134, 152, 92, "#f6c27d", 6, 5))}
+    {rc(1500, 160, 260, 640, "#e8eef6", 14)}{rc(1500, 160, 260, 250, "#d6e2f0", 14)}{rc(1730, 220, 12, 70, "#8a96a8", 4, 3)}{rc(1730, 470, 12, 90, "#8a96a8", 4, 3)}
+    {rc(1530, 190, 90, 40, "#ffd45a", 6, 4)}{tx(1575, 220, 24, "NHÀ", "#6b3a2a", "#ffd45a")}
+    {rc(560, 520, 820, 280, "#d99a5a", 10)}{rc(540, 500, 860, 40, "#f4ead6", 8)}
+    {[0, 1, 2].map((i) => rc(590 + i * 260, 570, 240, 200, "#eeb675", 6, 5))}
+    {floor("#e3b578", "#c99a5e")}
+    {rc(1000, 430, 70, 70, "#fff", 8)}{rc(1010, 440, 50, 18, "#6b3a2a", 4, 0)}
+    {[0, 1].map((i) => <path key={i} d={`M${1030 + i * 14} 400 q-14 -26 0 -46 q14 -20 0 -40`} fill="none" stroke="#fff" strokeWidth="6" opacity={0.7} strokeLinecap="round" transform={`translate(0 ${Math.sin(f * 0.1 + i) * 6})`} />)}
+  </>,
+  front: box(1180, 440, 330, 420, f, f % 140 < 12),
+});
+
+const desk = (f: number): SetOut => ({
+  back: <>
+    <BG id="dk" a="#efe3ff" b="#d9c8f5" />
+    {win(1360, 140, 400, 330, "#bfe6ff")}
+    {rc(100, 130, 300, 200, "#fff", 8)}{[0, 1, 2, 3].map((i) => <g key={i}>{rc(120 + (i % 2) * 140, 150 + Math.floor(i / 2) * 90, 120, 70, ["#ff8ac8", "#ffe36a", "#7ad0ff", "#8aff9a"][i], 6, 4)}</g>)}
+    {rc(700, 120, 420, 220, "#fff6e0", 10)}{tx(910, 200, 44, "LOGO TRÀ SỮA", "#a8326e", "#fff6e0")}{ci(910, 270, 40, "#e6a85a")}{rc(900, 238, 20, 50, "#f4ead6", 6, 4)}
+    {floor("#b894e0", "#a07ad0")}
+    {rc(560, 560, 800, 36, "#f4ead6", 8)}{rc(600, 596, 40, 204, "#c9a06a", 4)}{rc(1280, 596, 40, 204, "#c9a06a", 4)}
+    {rc(700, 330, 300, 200, "#1a1a2a", 12)}{rc(716, 346, 268, 160, "#fff6f9", 6, 0)}{ci(850, 426, 46, "#e6a85a", 6)}{tx(850, 436, 26, "TRÀ?", "#6b3a2a", "#fff6f9")}
+    {rc(830, 530, 40, 30, "#8a8aa0", 4)}
+    {plant(480, 800, 1)}
+  </>,
+});
+
+const office = (f: number): SetOut => ({
+  back: <>
+    <BG id="of" a="#eaf4ff" b="#cfe3f5" />
+    {win(1300, 120, 520, 330, "#bfe6ff")}
+    {[0, 1, 2, 3, 4].map((i) => rc(1330 + i * 90, 300 + (i * 37) % 90, 60, 150 - (i * 37) % 90, "#8ab4d8", 0, 0))}
+    {rc(120, 170, 250, 160, "#fff", 8)}{tx(245, 220, 30, "BÁO CÁO", "#c62828", "#fff")}{tx(245, 265, 40, "17:00", "#3a1a10", "#fff")}{tx(245, 305, 22, "HẠN CHÓT", "#c62828", "#fff")}
+    {ci(900, 150, 80, "#fff", 8)}<line x1="900" y1="150" x2="900" y2="100" stroke="#333" strokeWidth="8" strokeLinecap="round" /><line x1="900" y1="150" x2={900 + 40} y2="150" stroke="#333" strokeWidth="8" strokeLinecap="round" />
+    {floor("#a8b8c8", "#8a9aaa")}
+    {rc(520, 560, 520, 28, "#9a6a3a", 6)}{rc(550, 588, 30, 212, "#8a5a2a", 4)}{rc(980, 588, 30, 212, "#8a5a2a", 4)}
+    {rc(1220, 600, 460, 28, "#c99a5a", 6)}{rc(1250, 628, 30, 172, "#b58a4a", 4)}{rc(1620, 628, 30, 172, "#b58a4a", 4)}
+    {rc(1320, 440, 200, 160, "#1a1a2a", 10)}{rc(1332, 452, 176, 120, "#7ad0ff", 4, 0)}
+    {rc(1100, 530, 90, 70, "#7aa24a", 8)}{[0, 1, 2].map((i) => <line key={i} x1={1130 + i * 16} y1={530} x2={1130 + i * 16} y2={500 - i * 8} stroke="#4cae5c" strokeWidth="8" strokeLinecap="round" />)}
+  </>,
+  front: <>{rc(600, 540, 160, 20, "#fff", 4, 0)}{rc(1340, 580, 90, 22, "#ffe36a", 4, 4)}</>,
+});
+const office2 = (f: number): SetOut => {
+  const o = office(f);
+  return { back: o.back, front: <>{o.front}
+    <g transform={`translate(1500 ${620 + Math.sin(f * 0.1) * 4}) rotate(-6)`}>{rc(0, 0, 210, 340, "#1a1a2a", 26)}{rc(14, 20, 182, 290, "#ffeaf3", 12, 0)}
+      {ci(105, 110, 56, "#a58bd8", 5)}{ci(88, 100, 8, "#222", 0)}{ci(122, 100, 8, "#222", 0)}<path d="M82 128 Q105 150 128 128" fill="none" stroke="#222" strokeWidth="6" strokeLinecap="round" />
+      {tx(105, 220, 30, "MÍT ♥", "#a8326e", "#ffeaf3")}{tx(105, 270, 24, "đang gọi...", "#6b3a2a", "#ffeaf3")}</g></> };
+};
+
+const shelves = (id: string, night: boolean) => <>
+  <BG id={id} a={night ? "#2a2440" : "#fff0d0"} b={night ? "#1a1430" : "#ffd9a0"} />
+  {[0, 1].map((r) => <g key={r}>{rc(60, 220 + r * 180, 760, 16, "#9a6a3a", 4)}
+    {Array.from({ length: 11 }).map((_, i) => rc(80 + i * 66, 140 + r * 180 + ((i * 13) % 20), 48, 80 - ((i * 13) % 20), ["#e86a5a", "#5ab4e8", "#ffd45a", "#8ad86a", "#c88ae8"][(i + r) % 5], 6, 4))}</g>)}
+  {rc(60, 580, 760, 16, "#9a6a3a", 4)}{Array.from({ length: 7 }).map((_, i) => ci(120 + i * 100, 556, 28, ["#e86a5a", "#8ad86a", "#ffd45a"][i % 3], 5))}
+  {rc(900, 90, 360, 120, "#c62828", 14)}{tx(1080, 170, 60, "TẠP HÓA", "#fff6c0", "#6e1414")}
+  <g transform="translate(1500 280)">{ci(0, 0, 100, night ? "#4a4a60" : "#e8eef6", 8)}{[0, 1, 2, 3].map((i) => <ellipse key={i} cx={0} cy={-50} rx={26} ry={52} fill="#9fb4d8" stroke={LINE} strokeWidth="5" transform={`rotate(${i * 90} 0 0)`} />)}</g>
+  {floor(night ? "#4a3a5a" : "#d9b07a", night ? "#3a2a4a" : "#c0965f")}
+  {rc(900, 520, 860, 280, "#b8793a", 10)}{rc(880, 500, 900, 40, "#e8c89a", 8)}{rc(1580, 380, 120, 120, "#fff", 8)}{tx(1640, 450, 28, "CASH", "#2a7a3a", "#fff")}
+</>;
+const grocery = (f: number): SetOut => ({
+  back: <>{shelves("gr1", false)}
+    {rc(1790, 300, 100, 500, "#bfe6ff", 10)}{rc(1810, 560, 60, 200, "#8a5a2a", 8)}{ci(1840, 480, 42, "#8e7e6e", 6)}{rc(1802, 440, 76, 22, "#3a4a6a", 6, 5)}{rc(1810, 460, 60, 8, "#222", 4, 0)}</>,
+  front: <>{box(900, 520, 300, 340, f, f % 160 < 8)}</>,
+});
+const grocery_cake = (f: number): SetOut => ({
+  back: <>{shelves("gr2", false)}
+    {rc(1790, 300, 100, 500, "#bfe6ff", 10)}{rc(1810, 560, 60, 200, "#8a5a2a", 8)}{ci(1840, 480, 42, "#8e7e6e", 6)}{rc(1802, 440, 76, 22, "#3a4a6a", 6, 5)}{rc(1810, 460, 60, 8, "#222", 4, 0)}</>,
+  front: <>{rc(930, 760, 320, 40, "#d9a45f", 6)}{cake(1090, 700, 1.1)}
+    <g transform="translate(1500 250) rotate(-3)">{rc(0, 0, 240, 150, "#fff6c0", 8)}{tx(120, 44, 24, "KẾ HOẠCH", "#c62828", "#fff6c0")}{tx(120, 78, 24, "BẮT CÁ", "#c62828", "#fff6c0")}
+      <path d="M30 100 H100 M120 100 H190" stroke="#3a1a10" strokeWidth="6" strokeLinecap="round" /></g></>,
+});
+const grocery_night = (f: number): SetOut => ({
+  back: <>{shelves("gr3", true)}{win(1650, 150, 200, 280, "#241a48", true)}{rc(1050, 380, 500, 120, "#ffe9a0", 10, 0)}</>,
+  front: <>{rc(1100, 740, 110, 100, "#f6c27d", 8)}
+    <g transform="translate(1260 650)">{[0, 1, 2].map((i) => <ellipse key={i} cx={i * 34 - 34} cy={-20 + (i % 2) * 8} rx={20} ry={30} fill={["#ff6a8a", "#ffb84a", "#ff6a8a"][i]} stroke={LINE} strokeWidth="5" />)}
+      <line x1="-34" y1="10" x2="-6" y2="70" stroke="#4cae5c" strokeWidth="7" /><line x1="34" y1="10" x2="6" y2="70" stroke="#4cae5c" strokeWidth="7" />{rc(-26, 60, 60, 46, "#fff6c0", 6, 5)}{heart(4, 84, 12, "#e04a6a")}</g></>,
+});
+
+const dining = (f: number): SetOut => ({
+  back: <>
+    <BG id="dn" a="#4a2a3a" b="#2e1828" />
+    {win(1380, 140, 400, 330, "#1a2048", true)}
+    <defs><radialGradient id="dnl" cx="0.5" cy="0.45" r="0.5"><stop offset="0" stopColor="#ffd890" stopOpacity="0.6" /><stop offset="1" stopColor="#ffd890" stopOpacity="0" /></radialGradient></defs>
+    <rect width={W} height={H} fill="url(#dnl)" />
+    {rc(180, 150, 280, 200, "#6e3a4a", 8)}{heart(320, 250, 60, "#ff8ac8")}
+    {floor("#6e4a4a", "#5a3a3a")}
+  </>,
+  front: <>
+    {rc(520, 660, 880, 36, "#f4ead6", 10)}{rc(560, 696, 40, 104, "#8a5a3a", 4)}{rc(1320, 696, 40, 104, "#8a5a3a", 4)}
+    {el(800, 648, 90, 18, "#fff")}{el(1120, 648, 90, 18, "#fff")}{el(800, 638, 40, 10, "#e8883a", 5)}
+    {el(960, 640, 70, 14, "#fff")}<path d="M900 636 q40 -40 80 0" fill="#c97a4a" stroke={LINE} strokeWidth="5" />
+    {[0, 1].map((i) => <g key={i}>{rc(1000 + i * 90 - 10, 580, 20, 66, "#ffe9d0", 4, 4)}<ellipse cx={1000 + i * 90} cy={568 + Math.sin(f * 0.3 + i) * 2} rx={9} ry={16} fill="#ffb02a" stroke="#ff7a1a" strokeWidth="3" /></g>)}
+  </>,
+});
+
+const bedroom = (f: number, open = false): SetOut => ({
+  back: <>
+    <BG id={open ? "bd2" : "bd1"} a="#1a2048" b="#2e2a5a" />
+    {win(1350, 120, 400, 330, "#0e1440", true)}{ci(1560, 220, 40, "#fff6c0", 0)}
+    <rect width={W} height={H} fill="#0a0a30" opacity={open ? 0.35 : 0.2} />
+    {floor("#4a3a5a", "#3a2a4a", false)}
+    {rc(150, 460, 700, 340, "#8a6aa0", 14)}{rc(150, 380, 90, 420, "#6a4a80", 12)}{rc(240, 470, 580, 130, "#e8d8f0", 20)}{rc(240, 590, 580, 210, "#ff8ac8", 14, 7)}
+    {rc(900, 560, 170, 240, "#c9a06a", 8)}{rc(920, 520, 130, 40, "#f4ead6", 8)}
+    {rc(1130, 420, 360, 380, "#b88a5a", 12)}
+    {[0, 1, 2].map((i) => <g key={i}>{rc(1150, 440 + i * 120, 320, 104, i === 2 && open ? "#ffe9a0" : "#d9a85a", 8, 6)}{rc(1290, 480 + i * 120, 40, 14, "#6b3a2a", 6, 0)}</g>)}
+    {open && <>{rc(1130, 545, 360, 10, "#6b3a2a", 0, 0)}{poly("1150,680 1470,680 1520,800 1100,800", "#ffe9a0", 0, 0.28)}
+      {rc(1190, 690, 100, 54, "#4a8ad8", 4, 5)}{tx(1240, 724, 18, "SỔ TK", "#fff", "#2a5aa8")}
+      <g transform="translate(1340 700) rotate(-8)">{rc(0, 0, 100, 70, "#fff6c0", 4, 5)}{tx(50, 24, 14, "BIÊN NHẬN", "#c62828", "#fff6c0")}{tx(50, 44, 14, "ÁNH VÀNG", "#a07a10", "#fff6c0")}{tx(50, 62, 12, "T12", "#3a1a10", "#fff6c0")}</g></>}
+  </>,
+});
+const bedroom_open = (f: number) => bedroom(f, true);
+
+const balcony = (f: number): SetOut => ({
+  back: <>
+    <BG id="bl" a="#7a5aa8" b="#ffb878" h={H} />
+    {ci(1500, 560, 100, "#fff0b0", 0)}
+    {Array.from({ length: 16 }).map((_, i) => <g key={i}>{rc(i * 125, 420 + (i * 71) % 180, 100, 400, "#3a2a5a", 0, 0)}{Array.from({ length: 6 }).map((_, j) => ((i * 7 + j * 3) % 4 ? <rect key={j} x={i * 125 + 16 + (j % 2) * 40} y={450 + (i * 71) % 180 + Math.floor(j / 2) * 60} width={22} height={28} fill="#ffe9a0" /> : null))}</g>)}
+    {rc(0, 780, W, 300, "#7a5a4a", 0, 0)}{floor("#8a6a5a", "#6a4a3a", false)}
+  </>,
+  front: <>
+    {rc(0, 640, W, 24, "#f4ead6", 8)}{Array.from({ length: 24 }).map((_, i) => rc(i * 84 + 20, 664, 14, 140, "#f4ead6", 4, 4))}
+    {plant(160, 800, 1.1)}{plant(1760, 800, 1)}
+    {[0, 1, 2].map((i) => <g key={i} opacity={0.8}>{heart(1100 + i * 90, 300 - ((f * 0.6 + i * 40) % 160), 14, "#ff8ac8")}</g>)}
+  </>,
+});
+
+export const FSETS: Record<string, (f: number) => SetOut> = {
+  hall, hall_am, hall_cake, kitchen, desk, office, office2, grocery, grocery_cake, grocery_night, dining, bedroom, bedroom_open, balcony,
+};

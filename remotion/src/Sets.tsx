@@ -877,3 +877,5 @@ export const SETS: Record<string, Fn> = {
   newsdesk, newsend, livewash, courtroom, dishtower, sinkwash, eave_rain, street_run, shared_umb, car_int, rotary, market, bedroom_moon, hall_flash, kitchen_roach, roach_hit,
   sockspin, fridge_note, shadowwall, roach2,
 };
+
+export { G, RG, rc, ci, el, tx, heart, loop, poly, shad, LINE, FONT };

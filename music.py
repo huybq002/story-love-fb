@@ -313,3 +313,10 @@ def build_music(eid, total, scenes, end_t, voice_env=None):
     if voice_env is not None:
         n = min(len(out), len(voice_env)); out[:n] *= (1 - 0.68 * np.clip(voice_env[:n], 0, 1))
     return out
+
+
+# --- PHIM DAI: dung lai giai dieu am ap cua tap 2, doi phoi theo canh
+CFG["film1"] = dict(CFG["ep2"], final="Fmaj", scenes={
+    "O": ("main", "dbcm"), "O2": ("main", "dbcm"), "K1": ("main", "bc"), "K2": ("main", "bcm"), "K3": ("main", "bcm"), "K4": ("main", "dbcm"), "W": ("main", "bc"),
+    "F1": ("main", "dbc"), "F2": ("main", "dbcm"), "G1": ("main", "bc"), "G2": ("main", "bcm"), "D1": ("tender", "bcmp"), "N1": ("tender", "bp"), "N2": ("tender", "bpm"),
+    "H1": ("main", "dbcm"), "H2": ("main", "dbcm"), "B": ("tender", "bcmp"), "T": ("tender", "bcm")})
