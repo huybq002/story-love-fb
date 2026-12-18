@@ -190,7 +190,9 @@ FILMS = {"film1": [
     Z("B", 1.5, "(Bo đứng hình)", emo=dict(bo=("wide", "worry"), mit=("happy", "up")), anim=dict(bo="shiver"), sfx=[("heart", 0.2)]),
     L("B", "mit", "Em sẽ chờ anh tự nói.", 0.5, emo=dict(mit=("happy", "up"), bo=("open", "worry")), anim=dict(bo=""), mood="diu"),
     L("B", "bo", "Cho anh thêm một chút thời gian nhé. Anh hứa là chuyện tốt.", 0.4, emo=dict(bo=("happy", "none"), mit=("happy", "none")), go=dict(mit=P(960, 0.64)), mv=1.0, mood="diu"),
-    L("B", "mit", "Dạ. Em tin anh.", 0.9, emo=dict(mit=("happy", "none"), bo=("happy", "none")), pop=["♥", 900, 300], mood="diu"),
+    L("B", "mit", "Dạ. Em tin anh.", 0.5, emo=dict(mit=("happy", "none"), bo=("happy", "none")), pop=["♥", 900, 300], mood="diu"),
+    L("B", "bo", "Anh thương em nhất trên đời.", 0.4, emo=dict(bo=("happy", "up"), mit=("happy", "none")), go=dict(bo=P(900, 0.64)), mv=1.0, mood="diu"),
+    L("B", "mit", "Em cũng vậy. Mà tháng mười hai là em hết kiên nhẫn đó nha.", 0.9, emo=dict(mit=("happy", "up"), bo=("wide", "worry")), pop=["♥", 1000, 300], mood="nung"),
     # ---------------- TAG
     Z("T", 2.2, "(Đêm. Chú Ba rón rén bước vào, đặt bó hoa và lá thư lên quầy, rồi vội vã bỏ đi)", set="grocery_night", cam="drift", cast=dict(tu=P(1500, 0.6), ba=[300, 556, 0.56]), go=dict(ba=P(1150, 0.56)), mv=1.6,
       cos=dict(tu="main", ba="main"), emo=dict(tu=("half", "none"), ba=("down", "worry")), card="TIỆM TẠP HÓA · ĐÊM", tr="fade", sfx=[("step", 0.2)],
@@ -203,3 +205,17 @@ FILMS = {"film1": [
       props=[PR("letter", on="tu", dx=-100, dy=250, s=1.0), PR("flowers", at=[1180, 480], s=1.0)]),
     L("T", "tu", "Cái ông già này!", 1.0, emo=dict(tu=("happy", "up")), mood="vui", endq="TẬP SAU: AI GỬI THƯ TÌNH CHO BÀ TƯ? Theo bạn, Bà Tư sẽ trả lời thế nào?"),
 ]}
+
+
+# ---- am thanh hanh dong: tieng buoc khi di chuyen, tieng dat do, mo cua...
+_EXTRA = {"O:Anh mua cái gì": [("creak", 0.0)], "F1:Bo. Báo cáo": [("slap", 1.6)], "G3:(Mít kéo": [("whoosh", 0.1)], "N2:(Mít bật": [("tick", 0.3)],
+          "G1:(Mít xé": [("squeak", 0.2), ("whoosh", 0.7)], "D1:(Mít gắp": [("pop", 1.2)], "T:(Đêm.": [("creak", 0.0)]}
+for _l in FILMS["film1"]:
+    sfx = list(_l.get("sfx", []))
+    if _l.get("go") and not any(n == "step" for n, _ in sfx) and _l["who"] != "-" or (_l.get("go") and _l["who"] == "-" and not any(n == "step" for n, _ in sfx)):
+        sfx.append(("step", 0.1))
+    key = _l["scene"] + ":" + (_l["text"] or _l.get("cap") or "")[:12]
+    for k, v in _EXTRA.items():
+        if key.startswith(k[:k.index(":") + 1]) and key[len(k.split(":")[0]) + 1:].startswith(k.split(":", 1)[1][:10]):
+            sfx += v
+    if sfx: _l["sfx"] = sfx

@@ -106,7 +106,7 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
     let an: string | undefined;
     for (const l of ls) if (l.t0 <= t && l.anim && n in l.anim) an = l.anim[n] || undefined;
     let { x, y } = pos;
-    const base = (SCALE[n] ?? 1) * pos.s;
+    const base = (SCALE[n] ?? 1) * pos.s * (speaking ? 1.035 : 1);
     y += 420 * (pos.s - base);
     let rot = speaking ? Math.sin(f * 0.4) * 1.8 : Math.sin(f * 0.08 + i) * 0.8;
     const bob = Math.sin(f * 0.25 + i) * (speaking ? 6 : 2);
