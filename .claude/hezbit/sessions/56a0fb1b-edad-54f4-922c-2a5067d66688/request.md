@@ -1,1 +1,1 @@
-hiện tại tôi đang đăng facebook tuy nhiên chỉ video short thì không thể có doanh thu vậy nên tôi cần tạo video dài nữa
+vì là phim dài thì dùng 16:9 và dịch bản phải từ 3p trở lên, tôi muốn xây dựng seri cuộc sống hằng ngày và những tính huống hằng ngày của 2 vợ chồng, và sẽ có cả những nhân vật phụ, tình tiết phụ, nó giống như một bộ phim thực thụ, hãy viết thử kịch bản để tôi đọc thử
