@@ -10,7 +10,7 @@ import { PropSpec, renderProp } from "./FilmProps";
 export type FLine = {
   scene: string; who: string; text: string; cap?: string; t0: number; start: number; end: number; t1: number; env: number[];
   set?: string; cam?: string; cast?: Record<string, number[]>; cos?: Record<string, string>; emo?: Record<string, [string, string]>;
-  anim?: Record<string, string>; flip?: string[]; card?: string; title?: [string, string]; tr?: string; cont?: boolean; arr?: string[]; go?: Record<string, number[]>; props?: PropSpec[]; mv?: number; hook?: string; endq?: string;
+  anim?: Record<string, string>; flip?: string[]; card?: string; title?: [string, string]; tr?: string; cont?: boolean; arr?: string[]; scr?: string; scrn?: string; scrw?: string; go?: Record<string, number[]>; props?: PropSpec[]; mv?: number; hook?: string; endq?: string;
   pop?: [string, number, number]; phone?: boolean; zoom?: number;
 };
 export type FTimeline = { id: string; fps: number; total: number; lines: FLine[] };
@@ -171,6 +171,47 @@ const Sub: React.FC<{ l: FLine }> = ({ l }) => {
   </div>;
 };
 
+
+/** Màn hình điện thoại toàn khung: hiện suốt cuộc gọi, hết cuộc gọi mới quay lại nhân vật. */
+const PhoneScreen: React.FC<{ kind: string; name: string; who: string; t0: number; lines: FLine[] }> = ({ kind, name, who, t0, lines }) => {
+  const tl = useContext(Ctx);
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = t0 + f / fps;
+  const s = spring({ frame: f, fps, config: { damping: 12, stiffness: 150 } });
+  const amp = ampAt(lines, tl.fps, who, t);
+  const cur = lines.find((l) => t >= l.t0 && t < l.t1);
+  const ring = cur?.who === "-";
+  const listening = cur && cur.who !== who && cur.who !== "-";
+  const mm = Math.floor((f / fps) % 60);
+  const pose = poseOf((listening ? "wide" : "open") as Eyes, (listening ? "up" : "none") as Brow);
+  return <AbsoluteFill style={{ background: "rgba(8,6,24,0.88)" }}>
+    <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} style={{ position: "absolute" }}>
+      <defs><clipPath id="scrclip"><rect x="730" y="150" width="460" height="780" rx="26" /></clipPath></defs>
+      <g transform={`translate(960 540) scale(${0.6 + 0.4 * s}) rotate(${(1 - s) * 8}) translate(-960 -540)`}>
+        <rect x="700" y="100" width="520" height="880" rx="60" fill="#14141f" stroke="#555" strokeWidth="8" />
+        <rect x="730" y="150" width="460" height="780" rx="26" fill={kind === "video" ? "#ffeaf3" : "#243a5a"} />
+        <g clipPath="url(#scrclip)">
+          {kind === "video" ? <>
+            <rect x="730" y="150" width="460" height="780" fill="#f9d6e8" />
+            <Char who={who} cast={who} cos="home" x={960} y={500} sc={0.78} mouth={amp} pose={pose} blink={(f % 100 < 4) ? 0.1 : 1} earRot={Math.sin(f * 0.4) * 4} tilt={Math.sin(f * 0.15) * 3} />
+            <rect x="1050" y="190" width="120" height="170" rx="14" fill="#7ad0ff" stroke="#fff" strokeWidth="4" />
+            <circle cx="1110" cy="250" r="26" fill="#c9915a" /><rect x="1082" y="280" width="56" height="60" rx="14" fill="#fff" />
+          </> : <>
+            {[0, 1, 2].map((i) => <circle key={i} cx={960} cy={420} r={90 + ((f * 2 + i * 40) % 120)} fill="none" stroke="#7ad0ff" strokeWidth="5" opacity={ring ? 0.6 - ((f * 2 + i * 40) % 120) / 200 : 0.15} />)}
+            <circle cx={960} cy={420} r={96} fill="#e8c98a" stroke="#fff" strokeWidth="6" />
+            <rect x="915" y="395" width="90" height="62" rx="14" fill="#fff" /><path d="M1005 410 q36 4 0 34" fill="none" stroke="#fff" strokeWidth="9" /><path d="M940 380 q8 -22 0 -38 M970 380 q8 -22 0 -38" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" opacity="0.8" />
+            {!ring && Array.from({ length: 21 }).map((_, i) => <rect key={i} x={800 + i * 15} y={620 - (4 + amp * 50 * Math.abs(Math.sin(f * 0.4 + i))) } width="8" height={8 + amp * 100 * Math.abs(Math.sin(f * 0.4 + i))} rx="4" fill="#7ad0ff" />)}
+          </>}
+          <text x="960" y="215" textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize="38" fill={kind === "video" ? "#a8326e" : "#fff"}>{name}</text>
+          <text x="960" y={kind === "video" ? 890 : 590} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize="30" fill={kind === "video" ? "#a8326e" : "#bfe6ff"}>{ring ? "Đang gọi đến..." : `00:${String(mm + 8).padStart(2, "0")}`}</text>
+          {ring && <><circle cx="840" cy="830" r="44" fill="#e84a4a" /><circle cx="1080" cy="830" r={44 + Math.sin(f * 0.5) * 4} fill="#3ac85a" /></>}
+        </g>
+      </g>
+    </svg>
+  </AbsoluteFill>;
+};
+
 const Card: React.FC<{ text: string; dur: number }> = ({ text, dur }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -236,6 +277,21 @@ export const Film: React.FC<{ tl: FTimeline }> = ({ tl }) => {
             {s.first.title && <Title a={s.first.title[0]} b={s.first.title[1]} dur={Math.min(dur, 90)} />}
           </Sequence>;
         })}
+        {(() => {
+          const out: JSX.Element[] = [];
+          let i = 0;
+          while (i < tl.lines.length) {
+            const l = tl.lines[i];
+            if (!l.scr) { i++; continue; }
+            let j = i;
+            while (j + 1 < tl.lines.length && tl.lines[j + 1].scr === l.scr && tl.lines[j + 1].scene === l.scene) j++;
+            const a = Math.round(l.t0 * fps), b = Math.round(tl.lines[j].t1 * fps);
+            const grp = tl.lines.slice(i, j + 1);
+            out.push(<Sequence key={`ph${i}`} from={a} durationInFrames={Math.max(10, b - a)}><PhoneScreen kind={l.scr} name={l.scrn ?? ""} who={l.scrw ?? "mit"} t0={l.t0} lines={grp} /></Sequence>);
+            i = j + 1;
+          }
+          return out;
+        })()}
         {tl.lines.filter((l) => (l.cap ?? l.text)).map((l, i) => {
           const a = Math.round(l.start * fps), b = Math.round((l.end + 0.2) * fps);
           return <Sequence key={i} from={a} durationInFrames={Math.max(6, b - a)}><Sub l={l} /></Sequence>;
