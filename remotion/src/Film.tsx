@@ -4,12 +4,13 @@ import type { Eyes, Brow } from "./Char";
 import { Char } from "./CharOtter";
 import { poseOf, smoothPose } from "./rig";
 import { FSETS } from "./FilmSets";
+import { PropSpec, renderProp } from "./FilmProps";
 
 /** Phim dai 16:9 (1920x1080). Nhieu nhan vat trong mot khung, trang phuc, nhan vat tu nhin ve nguoi dang noi. */
 export type FLine = {
   scene: string; who: string; text: string; cap?: string; t0: number; start: number; end: number; t1: number; env: number[];
   set?: string; cam?: string; cast?: Record<string, number[]>; cos?: Record<string, string>; emo?: Record<string, [string, string]>;
-  anim?: Record<string, string>; flip?: string[]; card?: string; title?: [string, string]; tr?: string; cont?: boolean; arr?: string[]; hook?: string; endq?: string;
+  anim?: Record<string, string>; flip?: string[]; card?: string; title?: [string, string]; tr?: string; cont?: boolean; arr?: string[]; go?: Record<string, number[]>; props?: PropSpec[]; mv?: number; hook?: string; endq?: string;
   pop?: [string, number, number]; phone?: boolean; zoom?: number;
 };
 export type FTimeline = { id: string; fps: number; total: number; lines: FLine[] };
@@ -73,16 +74,32 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
   const cast = first.cast ?? {};
   const names = Object.keys(cast);
   const speaker = activeAt(ls, t).who;
-  const sp = speaker in cast ? posAt(cast[speaker], p) : null;
+  const sp = null as null | { x: number };
 
+  const posOf = (n: string) => {
+    let cur = posAt(cast[n], p);
+    let moving = false;
+    for (const l of ls) {
+      const g = l.go?.[n];
+      if (!g || l.t0 > t) continue;
+      const k = Math.min(1, (t - l.t0) / (l.mv ?? 0.9));
+      const e = ease(k);
+      cur = { x: cur.x + (g[0] - cur.x) * e, y: cur.y + (g[1] - cur.y) * e, s: cur.s + (g[2] - cur.s) * e };
+      if (k < 1) moving = true;
+    }
+    return { ...cur, moving };
+  };
+  const pm: Record<string, { x: number; y: number; s: number; moving: boolean }> = {};
+  names.forEach((n) => { pm[n] = posOf(n); });
   const items = names.map((n, i) => {
-    const pos = posAt(cast[n], p);
+    const pos = pm[n];
     const amp = ampAt(ls, tl.fps, n, t);
     const speaking = amp > 0.05;
     const pose = smoothPose((tt) => {
       let e: [string, string] | undefined;
       for (const l of ls) if (l.t0 <= tt && l.emo && l.emo[n]) e = l.emo[n];
-      const lookX = sp && speaker !== n ? Math.max(-18, Math.min(18, (sp.x - pos.x) / 16)) : 0;
+      const spp = speaker in pm && speaker !== n ? pm[speaker] : null;
+      const lookX = spp ? Math.max(-18, Math.min(18, (spp.x - pos.x) / 16)) : 0;
       return poseOf(((e?.[0]) ?? "open") as Eyes, ((e?.[1]) ?? "none") as Brow, [lookX, 0]);
     }, t, 30);
     const popv = first.cont && !first.arr?.includes(n) ? 1 : spring({ frame: f - i * 4, fps, config: { damping: 8, stiffness: 170, mass: 0.7 } });
@@ -93,6 +110,7 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
     y += 420 * (pos.s - base);
     let rot = speaking ? Math.sin(f * 0.4) * 1.8 : Math.sin(f * 0.08 + i) * 0.8;
     const bob = Math.sin(f * 0.25 + i) * (speaking ? 6 : 2);
+    if (pos.moving && !an) { rot += Math.sin(f * 0.35) * 5; y -= Math.abs(Math.sin(f * 0.35)) * 18; }
     if (an === "sneak") { rot += Math.sin(f * 0.18) * 4; y -= Math.abs(Math.sin(f * 0.18)) * 12; }
     if (an === "walk") { rot += Math.sin(f * 0.35) * 5; y -= Math.abs(Math.sin(f * 0.35)) * 18; }
     if (an === "hop") y -= Math.abs(Math.sin(f * 0.3)) * 50;
@@ -114,6 +132,17 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
     {items.map((it) => it.shadow)}
     {items.map((it) => it.node)}
     {S?.front}
+    {(() => {
+      let list: PropSpec[] = [], lt0 = 0, lt1 = 1;
+      for (const l of ls) if (l.t0 <= t && l.props) { list = l.props; lt0 = l.t0; lt1 = l.t1; }
+      const prog = ease(Math.max(0, Math.min(1, (t - lt0) / Math.max(0.3, lt1 - lt0 - 0.2))));
+      return list.map((pr) => {
+        if (pr.on && pm[pr.on]) { const c = pm[pr.on]; const b = (SCALE[pr.on] ?? 1) * c.s; const bob = Math.sin(f * 0.25) * 2;
+          return renderProp(f, pr, c.x + (pr.dx ?? 0) * b, c.y + bob + (pr.dy ?? 0) * b, b, prog); }
+        if (pr.at) return renderProp(f, pr, pr.at[0], pr.at[1], 1, prog);
+        return null;
+      });
+    })()}
   </Cam>;
 };
 

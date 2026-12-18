@@ -163,7 +163,7 @@ def vn_prepare(lines, out):
     jobs = []
     for i, l in enumerate(lines):
         if l.get("text"):
-            l["vn"] = os.path.join(out, f"vn_{i}_{hashlib.md5((vn_text(l) + VN_VOICE[l['who']]).encode()).hexdigest()[:8]}.wav")
+            l["vn"] = os.path.join(out, f"vn_{hashlib.md5((vn_text(l) + VN_VOICE[l['who']]).encode()).hexdigest()[:8]}.wav")
             if not os.path.exists(l["vn"]): jobs.append(dict(text=vn_text(l), voice=VN_VOICE[l["who"]], out=l["vn"]))
     if jobs:
         jf = os.path.join(out, "vn_jobs.json"); json.dump(jobs, open(jf, "w", encoding="utf-8"), ensure_ascii=False)

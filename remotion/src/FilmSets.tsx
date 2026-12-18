@@ -66,7 +66,7 @@ const hall_am = (f: number) => hallBase("hl2", f, <>{shad(1500, 810, 150)}</>, t
 
 const hall_cake = (f: number): SetOut => {
   const h = hallBase("hl3", f);
-  return { back: h.back, front: <>{rc(1560, 600, 200, 200, "#d9a45f", 6)}{rc(1470, 580, 380, 30, "#f4ead6", 8)}{cake(1660, 520, 0.55, true)}</> };
+  return { back: h.back, front: <>{rc(1650, 600, 120, 200, "#d9a45f", 6)}{rc(1590, 580, 240, 30, "#f4ead6", 8)}{cake(1710, 520, 0.5, true)}</> };
 };
 const kitchen = (f: number): SetOut => ({
   back: <>
@@ -81,7 +81,7 @@ const kitchen = (f: number): SetOut => ({
     {rc(1000, 430, 70, 70, "#fff", 8)}{rc(1010, 440, 50, 18, "#6b3a2a", 4, 0)}
     {[0, 1].map((i) => <path key={i} d={`M${1030 + i * 14} 400 q-14 -26 0 -46 q14 -20 0 -40`} fill="none" stroke="#fff" strokeWidth="6" opacity={0.7} strokeLinecap="round" transform={`translate(0 ${Math.sin(f * 0.1 + i) * 6})`} />)}
   </>,
-  front: box(1180, 440, 330, 420, f, f % 140 < 12),
+  front: box(780, 440, 330, 420, f, f % 140 < 12),
 });
 
 const desk = (f: number): SetOut => ({
@@ -89,10 +89,10 @@ const desk = (f: number): SetOut => ({
     <BG id="dk" a="#efe3ff" b="#d9c8f5" />
     {win(1360, 140, 400, 330, "#bfe6ff")}
     {rc(100, 130, 300, 200, "#fff", 8)}{[0, 1, 2, 3].map((i) => <g key={i}>{rc(120 + (i % 2) * 140, 150 + Math.floor(i / 2) * 90, 120, 70, ["#ff8ac8", "#ffe36a", "#7ad0ff", "#8aff9a"][i], 6, 4)}</g>)}
-    {rc(700, 120, 420, 220, "#fff6e0", 10)}{tx(910, 200, 44, "LOGO TRÀ SỮA", "#a8326e", "#fff6e0")}{ci(910, 270, 40, "#e6a85a")}{rc(900, 238, 20, 50, "#f4ead6", 6, 4)}
+    {rc(700, 120, 420, 220, "#fff6e0", 10)}{tx(910, 200, 44, "LOGO TRÀ SỮA", "#a8326e", "#fff6e0")}{ci(910, 270, 40, "#e6a85a")}{tx(910, 282, 26, "TRÀ", "#fff", "#8a5a2a")}
     {floor("#b894e0", "#a07ad0")}
     {rc(560, 560, 800, 36, "#f4ead6", 8)}{rc(600, 596, 40, 204, "#c9a06a", 4)}{rc(1280, 596, 40, 204, "#c9a06a", 4)}
-    {rc(700, 330, 300, 200, "#1a1a2a", 12)}{rc(716, 346, 268, 160, "#fff6f9", 6, 0)}{ci(850, 426, 46, "#e6a85a", 6)}{tx(850, 436, 26, "TRÀ?", "#6b3a2a", "#fff6f9")}
+    {rc(700, 330, 300, 200, "#1a1a2a", 12)}{rc(716, 346, 268, 160, "#fff6f9", 6, 0)}{el(850, 436, 70, 50, "#fff0d8", 6)}<path d="M800 420 q50 -50 100 0" fill="none" stroke="#c9a06a" strokeWidth="5" />{[-20, 0, 20].map((x) => <line key={x} x1={850 + x} y1="395" x2={850 + x} y2="420" stroke="#c9a06a" strokeWidth="5" />)}{tx(850, 520, 24, "BÁNH BAO?", "#c62828", "#fff6f9")}
     {rc(830, 530, 40, 30, "#8a8aa0", 4)}
     {plant(480, 800, 1)}
   </>,
@@ -133,21 +133,20 @@ const shelves = (id: string, night: boolean) => <>
 </>;
 const grocery = (f: number): SetOut => ({
   back: <>{shelves("gr1", false)}
-    {rc(1790, 300, 100, 500, "#bfe6ff", 10)}{rc(1810, 560, 60, 200, "#8a5a2a", 8)}{ci(1840, 480, 42, "#8e7e6e", 6)}{rc(1802, 440, 76, 22, "#3a4a6a", 6, 5)}{rc(1810, 460, 60, 8, "#222", 4, 0)}</>,
+    {rc(1790, 300, 130, 500, "#bfe6ff", 10)}</>,
   front: <>{box(900, 520, 300, 340, f, f % 160 < 8)}</>,
 });
 const grocery_cake = (f: number): SetOut => ({
   back: <>{shelves("gr2", false)}
-    {rc(1790, 300, 100, 500, "#bfe6ff", 10)}{rc(1810, 560, 60, 200, "#8a5a2a", 8)}{ci(1840, 480, 42, "#8e7e6e", 6)}{rc(1802, 440, 76, 22, "#3a4a6a", 6, 5)}{rc(1810, 460, 60, 8, "#222", 4, 0)}</>,
+    {rc(1790, 300, 130, 500, "#bfe6ff", 10)}</>,
   front: <>{rc(930, 760, 320, 40, "#d9a45f", 6)}{cake(1090, 700, 1.1)}
-    <g transform="translate(1500 250) rotate(-3)">{rc(0, 0, 240, 150, "#fff6c0", 8)}{tx(120, 44, 24, "KẾ HOẠCH", "#c62828", "#fff6c0")}{tx(120, 78, 24, "BẮT CÁ", "#c62828", "#fff6c0")}
-      <path d="M30 100 H100 M120 100 H190" stroke="#3a1a10" strokeWidth="6" strokeLinecap="round" /></g></>,
+</>,
 });
+const grocery_cake2 = (f: number): SetOut => { const o = grocery_cake(f); return { back: o.back, front: <>{rc(930, 760, 320, 40, "#d9a45f", 6)}{cake(1090, 700, 1.1, true)}</> }; };
 const grocery_night = (f: number): SetOut => ({
   back: <>{shelves("gr3", true)}{win(1650, 150, 200, 280, "#241a48", true)}{rc(1050, 380, 500, 120, "#ffe9a0", 10, 0)}</>,
   front: <>{rc(1100, 740, 110, 100, "#f6c27d", 8)}
-    <g transform="translate(1260 650)">{[0, 1, 2].map((i) => <ellipse key={i} cx={i * 34 - 34} cy={-20 + (i % 2) * 8} rx={20} ry={30} fill={["#ff6a8a", "#ffb84a", "#ff6a8a"][i]} stroke={LINE} strokeWidth="5" />)}
-      <line x1="-34" y1="10" x2="-6" y2="70" stroke="#4cae5c" strokeWidth="7" /><line x1="34" y1="10" x2="6" y2="70" stroke="#4cae5c" strokeWidth="7" />{rc(-26, 60, 60, 46, "#fff6c0", 6, 5)}{heart(4, 84, 12, "#e04a6a")}</g></>,
+</>,
 });
 
 const dining = (f: number): SetOut => ({
@@ -156,7 +155,7 @@ const dining = (f: number): SetOut => ({
     {win(1380, 140, 400, 330, "#1a2048", true)}
     <defs><radialGradient id="dnl" cx="0.5" cy="0.45" r="0.5"><stop offset="0" stopColor="#ffd890" stopOpacity="0.6" /><stop offset="1" stopColor="#ffd890" stopOpacity="0" /></radialGradient></defs>
     <rect width={W} height={H} fill="url(#dnl)" />
-    {rc(180, 150, 280, 200, "#6e3a4a", 8)}{heart(320, 250, 60, "#ff8ac8")}
+    {rc(180, 150, 280, 200, "#6e3a4a", 8)}{heart(320, 250, 60, "#ff8ac8")}{ci(760, 170, 70, "#fff6e0", 8)}<line x1="760" y1="170" x2="760" y2="120" stroke="#333" strokeWidth="7" strokeLinecap="round" /><line x1="760" y1="170" x2={760 + 36 * Math.cos((f * 0.5) / 5)} y2={170 + 36 * Math.sin((f * 0.5) / 5)} stroke="#333" strokeWidth="6" strokeLinecap="round" />
     {floor("#6e4a4a", "#5a3a3a")}
   </>,
   front: <>
@@ -199,5 +198,5 @@ const balcony = (f: number): SetOut => ({
 });
 
 export const FSETS: Record<string, (f: number) => SetOut> = {
-  hall, hall_am, hall_cake, kitchen, desk, office, office2, grocery, grocery_cake, grocery_night, dining, bedroom, bedroom_open, balcony,
+  hall, hall_am, hall_cake, kitchen, desk, office, office2, grocery, grocery_cake, grocery_cake2, grocery_night, dining, bedroom, bedroom_open, balcony,
 };

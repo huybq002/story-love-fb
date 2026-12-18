@@ -30,3 +30,14 @@ Bản này thay cho bản đọc thử `PHIM-DAI-NHA-RAI-CA-TAP-1.md` (phần s�
 - Phụ đề một dòng chạy từng chữ, đổi màu theo người nói; nhân vật tự quay mắt về người đang nói.
 - Nhạc: giai điệu ấm của tập 2 phối lại theo cảnh. Hiệu ứng âm thanh hạ nhỏ khi có thoại.
 - Hạn chế đã biết: cuộc gọi video hiển thị bằng khung điện thoại với avatar đơn giản, chưa dùng nhân vật Mít thật.
+
+## Bản v2: hành động và đạo cụ khớp kịch bản
+- Engine thêm di chuyển theo từng câu thoại (`go`) và đạo cụ cầm tay / bay (`props`, `remotion/src/FilmProps.tsx`).
+- Hành lang: Mít bước ra từ cửa, Bo ngậm bánh mì, cầm một chiếc giày, đi tới đọc nhãn thùng.
+- Bếp: Mít cầm hộp cơm đưa cho Bo rồi chỉnh cà vạt; Bà Tư xách làn rau đi vào, Tí đeo balo đi vào; Bo vấp, giày bay ra hành lang.
+- Mít làm việc: điện thoại reo, màn hình hiện logo bánh bao.
+- Văn phòng: Sếp Hà giấu bánh quy sau tờ báo, đẩy xấp hồ sơ cho Bo; Lan ôm bao thư, Bo giơ điện thoại gọi video.
+- Tiệm tạp hóa: Chú Ba đứng cửa đọc báo, Mít xé băng keo, kế hoạch "bắt cá" chỉ hiện khi Bà Tư viết, Tí cắn bánh (bánh mất một góc từ lúc đó), Mít phủ vải lên bánh.
+- Bữa tối: Bo bước vào mệt lử mang cặp và hồ sơ, đút cá bằng đũa, đồng hồ treo tường, Mít dọn bát vào bếp.
+- Đêm: Bo ngáy (Zzz), Mít rón rén dậy, soi đèn pin điện thoại vào ngăn kéo, đắp chăn lại.
+- Sáng: Mít ra từ cửa, Bà Tư và Tí thò đầu xem, bánh mở nắp trên bàn. Tag: Chú Ba mang hoa và thư tới, để trên quầy rồi chạy đi.
