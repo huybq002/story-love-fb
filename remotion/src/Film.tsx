@@ -10,7 +10,7 @@ import { PropSpec, renderProp } from "./FilmProps";
 export type FLine = {
   scene: string; who: string; text: string; cap?: string; t0: number; start: number; end: number; t1: number; env: number[];
   set?: string; cam?: string; cast?: Record<string, number[]>; cos?: Record<string, string>; emo?: Record<string, [string, string]>;
-  anim?: Record<string, string>; flip?: string[]; card?: string; title?: [string, string]; tr?: string; cont?: boolean; arr?: string[]; scr?: string; scrn?: string; scrw?: string; go?: Record<string, number[]>; props?: PropSpec[]; mv?: number; hook?: string; endq?: string;
+  anim?: Record<string, string>; flip?: string[]; card?: string; title?: [string, string]; tr?: string; cont?: boolean; arr?: string[]; scr?: string; scrn?: string; scrw?: string; go?: Record<string, number[]>; cf?: number[]; cz?: number; lean?: Record<string, number>; props?: PropSpec[]; mv?: number; hook?: string; endq?: string;
   pop?: [string, number, number]; phone?: boolean; zoom?: number;
 };
 export type FTimeline = { id: string; fps: number; total: number; lines: FLine[] };
@@ -33,15 +33,17 @@ const CAMS: Record<string, { z0: number; z1: number; px0: number; px1: number; s
   shake: { z0: 1.03, z1: 1.03, px0: 0, px1: 0, shake: 12 },
 };
 
-const Cam: React.FC<{ dur: number; cam?: string; children: React.ReactNode }> = ({ dur, cam = "drift", children }) => {
+const Cam: React.FC<{ dur: number; cam?: string; cf?: number[]; cz?: number; children: React.ReactNode }> = ({ dur, cam = "drift", cf, cz, children }) => {
   const f = useCurrentFrame();
-  const c = CAMS[cam] ?? CAMS.drift;
+  const c0 = CAMS[cam] ?? CAMS.drift;
+  const c = cz ? { ...c0, z0: 1, z1: cz } : c0;
+  const [fx, fy] = cf ?? [W / 2, H / 2];
   const p = ease(Math.min(1, f / Math.max(1, dur)));
   const z = c.z0 + (c.z1 - c.z0) * p;
   const px = c.px0 + (c.px1 - c.px0) * p + (c.shake ? (random(`x${f}`) - 0.5) * c.shake : 0);
   const py = c.shake ? (random(`y${f}`) - 0.5) * c.shake : 0;
   return <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} style={{ position: "absolute" }}>
-    <g transform={`translate(${W / 2 + px} ${H / 2 + py}) scale(${z}) translate(${-W / 2} ${-H / 2})`}>{children}</g>
+    <g transform={`translate(${fx + px} ${fy + py}) scale(${z}) translate(${-fx} ${-fy})`}>{children}</g>
   </svg>;
 };
 
@@ -117,17 +119,19 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
     if (an === "shiver") x += Math.sin(f * 2.3) * 4;
     if (an === "sleep") { rot += 6; y += 14; }
     if (an === "nod") rot += Math.sin(f * 0.5) * 4;
+    let leanv = 0;
+    for (const l of ls) if (l.t0 <= t && l.lean && n in l.lean) leanv = l.lean[n];
     const talk = speaking ? Math.sin(f * 0.9) * 0.02 + amp * 0.05 : 0;
     return {
       n, feet: y + 420 * base, node: <Char key={n} who={n} cast={n} cos={first.cos?.[n]} x={x} y={y + (an ? 0 : bob)} sc={base * (0.8 + 0.2 * popv)} sx={1 - talk} sy={1 + talk}
         rot={rot} mouth={amp} pose={pose} tear={pose.cry > 0.5} blink={(f + i * 37) % 100 < 4 ? 0.1 : 1} earRot={Math.sin(f * 0.4 - 1.2) * (speaking ? 9 : 3)}
-        arm={speaking ? Math.sin(f * 0.5) * 14 : 0} tilt={Math.sin(f * 0.12 + i) * (speaking ? 5 : 2) + (speaking ? amp * 3 : 0)} tailRot={Math.sin(f * 0.18 + i) * 9}
+        arm={speaking ? Math.sin(f * 0.5) * 14 : 0} tilt={Math.sin(f * 0.12 + i) * (speaking ? 5 : 2) + (speaking ? amp * 3 : 0) + leanv} tailRot={Math.sin(f * 0.18 + i) * 9}
         flip={first.flip?.includes(n)} holdPhone={false} shadowY={null} />,
       shadow: <ellipse key={`sh${n}`} cx={x} cy={y + 420 * base + 6} rx={150 * base} ry={16 * base} fill="#000" opacity={0.22} />,
     };
   }).sort((a, b) => a.feet - b.feet);
 
-  return <Cam dur={dur} cam={first.cam}>
+  return <Cam dur={dur} cam={first.cam} cf={first.cf} cz={first.cz}>
     {S?.back}
     {items.map((it) => it.shadow)}
     {items.map((it) => it.node)}
