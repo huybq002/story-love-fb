@@ -1,1 +1,1 @@
-ở cảnh 1 có môt chi tiết chiếc giày đang thừa or phi logic, cần fix và rà soát lại các cảnh xem có chi tiết thừa không và fix
+viết title, description, tag, comment ghim của video trên để tôi đăng ytb, phải đảm bảo đẩy view của thuật toán ytb
