@@ -32,11 +32,13 @@ export const PROPS: Record<string, (f: number, p: PropSpec) => React.ReactNode> 
   sign: (f, p) => <g>{rc(-80, -34, 160, 68, "#c62828", 8, 6)}{tx(0, 10, 32, p.txt ?? "ĐÓNG CỬA", "#fff", "#6e1414")}</g>,
 };
 
+const BIG = 1.65;
+const BOOST = new Set(["bread","cookie","phone","torch","folder","paper","lunch","basket","letter","flowers","fork","chop","plates","tape","mail","news"]);
 export const renderProp = (f: number, p: PropSpec, x: number, y: number, sc: number, prog: number) => {
   const fn = PROPS[p.k];
   if (!fn) return null;
   let px = x, py = y;
   if (p.to) { px = x + (p.to[0] - x) * prog; py = y + (p.to[1] - y) * prog + (p.arc ?? 0) * Math.sin(Math.PI * prog); }
   const rot = (p.rot ?? 0) + (p.spin ?? 0) * prog;
-  return <g key={p.k + (p.on ?? "") + (p.at ?? []).join()} transform={`translate(${px} ${py}) rotate(${rot}) scale(${sc * (p.s ?? 1)})`}>{fn(f, p)}</g>;
+  return <g key={p.k + (p.on ?? "") + (p.at ?? []).join()} transform={`translate(${px} ${py}) rotate(${rot}) scale(${sc * (p.s ?? 1) * (BOOST.has(p.k) ? BIG : 1)})`}>{fn(f, p)}</g>;
 };

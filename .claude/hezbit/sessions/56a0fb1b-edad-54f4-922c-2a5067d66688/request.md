@@ -1,1 +1,1 @@
-tiếp tục phân tích lại video để ra soát và đề xuất nâng cấp video ở các cảnh, lời nói của 2 vợ chồng cần nũng nịu và dễ thương hơn ở các cảnh và thêm rule vào tạo kịch bản nên có những câu nói ẩn dụ or lóng or các câu thói thuần địa phương của ngôn ngữ Việt Nam để lời thoại nghe gần gũi với người xem Việt Nam
+ở cảnh 1 có môt chi tiết chiếc giày đang thừa or phi logic, cần fix và rà soát lại các cảnh xem có chi tiết thừa không và fix
