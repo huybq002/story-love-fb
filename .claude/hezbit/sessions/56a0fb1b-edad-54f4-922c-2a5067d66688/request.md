@@ -1,1 +1,1 @@
-viết title, description, tag, comment ghim của video trên để tôi đăng ytb, phải đảm bảo đẩy view của thuật toán ytb
+viết prompt tạo ảnh thumbnail cho video, đặc biệt thumbnail không chứa text nhưng phải gợi được sự tò mò
