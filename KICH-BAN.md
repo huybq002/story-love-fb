@@ -71,3 +71,6 @@ Mỗi tập có chữ hook trên đầu khung 2 giây đầu (`hook=` trên dòn
 ## Âm thanh (v5)
 - Mọi SFX qua `post()` trong gen.py: lọc thông thấp theo từng loại, fade vào/ra, chuẩn hóa đỉnh; ambience qua `amb_soft()`. Nguyên nhân tiếng chói ở 3:16 là SFX "water" (nhiễu trắng) trong cảnh dọn bát.
 - Công cụ tham khảo để nâng cấp sau: ACE-Step 1.5 (nhạc nền, MIT), YuE (Apache 2.0), Stable Audio Open (SFX, giấy phép phi thương mại), pyfxr/jsfxr (bleep kiểu game, không hợp phim này).
+
+## Luật viết thoại
+Mọi kịch bản mới phải theo `LUAT-VIET-THOAI-VIET-HOA.md`: xưng hô thân mật, trợ từ nũng (nha, nè, hông), thành ngữ/ẩn dụ mỗi cảnh, tiếng lóng vừa phải, giọng vùng miền nhất quán, lượt thoại ngắn.

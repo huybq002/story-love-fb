@@ -1,1 +1,1 @@
-cốt truyện cũng khá OK tuy nhiên phần sound effect đang có một số điểm nghe rất chói tai 3:16 hãy ra soát lại toàn bộ sound effect để âm thanh nghe hay hơn, hãy research xem có tool or repo github hỗ trợ việc tạo sound effect và nhạc nền khôgn
+tiếp tục phân tích lại video để ra soát và đề xuất nâng cấp video ở các cảnh, lời nói của 2 vợ chồng cần nũng nịu và dễ thương hơn ở các cảnh và thêm rule vào tạo kịch bản nên có những câu nói ẩn dụ or lóng or các câu thói thuần địa phương của ngôn ngữ Việt Nam để lời thoại nghe gần gũi với người xem Việt Nam
