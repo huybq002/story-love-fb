@@ -122,6 +122,33 @@ SFX = dict(whoosh=s_whoosh, hit=s_hit, bonk=s_bonk, ding=s_ding, pop=s_pop, boin
            sizzle=s_sizzle, water=s_water, honk=s_honk, cheer=s_cheer, gasp=s_gasp, power=s_power, sparkle=s_sparkle, type=s_type, step=s_step, splash=s_splash, wash=s_wash, gavel=s_gavel, dish=s_dish, thunder=s_thunder, creak=s_creak, heart=s_heart, nav=s_nav, slap=s_slap, squeak=s_squeak, wind=s_wind)
 
 
+# ---- Hau xu ly SFX: loc thong thap, fade vao/ra, chuan hoa dinh, de am thanh mem, khong choi tai ----
+def fft_lp(x, fc, order=4):
+    X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR)
+    return np.fft.irfft(X / np.sqrt(1 + (f / fc) ** (2 * order)), len(x)).astype(np.float32)
+
+
+def fft_hp(x, fc):
+    return (x - fft_lp(x, fc, 2)).astype(np.float32)
+
+
+SOFT = dict(whoosh=(1600, 0.28), hit=(1400, 0.45), bonk=(2800, 0.4), ding=(4500, 0.35), pop=(3200, 0.35), boing=(3200, 0.35), knock=(1700, 0.4), ring=(2600, 0.25), buzz=(1300, 0.22),
+            tick=(2800, 0.25), snore=(800, 0.3), sizzle=(3000, 0.14), water=(1100, 0.16), honk=(2000, 0.22), cheer=(1800, 0.22), gasp=(1400, 0.2), power=(1400, 0.35), sparkle=(4800, 0.3),
+            type=(2800, 0.22), step=(600, 0.3), splash=(1800, 0.25), wash=(1200, 0.16), gavel=(1700, 0.4), dish=(4200, 0.25), thunder=(500, 0.4), creak=(1600, 0.2), heart=(280, 0.4),
+            nav=(3800, 0.3), slap=(2300, 0.3), squeak=(3000, 0.22), wind=(800, 0.18))
+
+
+def post(name, x):
+    fc, pk = SOFT.get(name, (3500, 0.3))
+    x = fft_lp(np.asarray(x, np.float32), fc)
+    if name in ("whoosh", "sizzle", "water", "wash", "cheer", "wind", "splash", "gasp"): x = fft_hp(x, 150)
+    n_in, n_out = int(0.008 * SR), min(len(x) // 2, int(0.08 * SR))
+    if len(x) > n_in + n_out:
+        x[:n_in] *= np.linspace(0, 1, n_in); x[-n_out:] *= np.linspace(1, 0, n_out) ** 1.5
+    peak = float(np.abs(x).max()) + 1e-6
+    return (x / peak * pk).astype(np.float32)
+
+
 def outro(kind, mix, t):
     if kind == "sad":
         for k, f in enumerate((392, 370, 349, 311)): mixin(mix, tone(f, f * 0.97, 0.3 if k < 3 else 0.6, 0.22, 3), t + k * 0.28)
@@ -133,13 +160,20 @@ def ambience(kind, dur):
     n = int(SR * dur); r = np.random.RandomState(4).randn(n).astype(np.float32); t = np.arange(n) / SR
     if kind == "rain": return (r - lp(r, 6)) * 0.05
     if kind == "crowd": return lp(r, 24) * (0.9 + 0.5 * np.sin(2 * np.pi * 0.7 * t)) * 0.5
-    if kind == "night": return (np.sin(2 * np.pi * 55 * t) * 0.02 + np.sin(2 * np.pi * 4200 * t) * (np.sin(2 * np.pi * 7 * t) > 0.6) * 0.012).astype(np.float32)
+    if kind == "night": return (np.sin(2 * np.pi * 55 * t) * 0.02 + np.sin(2 * np.pi * 2900 * t) * (np.sin(2 * np.pi * 7 * t) > 0.6) * 0.005).astype(np.float32)
     if kind == "traffic": return lp(r, 60) * 1.6
     if kind == "wash": return (lp(r, 30) * (0.5 + 0.4 * np.sin(2 * np.pi * 2.2 * t)) * 0.9).astype(np.float32)
     if kind == "car": return (lp(r, 80) * 1.2 + np.sin(2 * np.pi * 70 * t) * 0.03).astype(np.float32)
     if kind == "heart": return (np.sin(2 * np.pi * 50 * t) * 0.1 * (np.sin(2 * np.pi * 1.3 * t) > 0.8)).astype(np.float32)
     if kind == "hum": return (np.sin(2 * np.pi * 100 * t) * 0.03).astype(np.float32)
     return np.zeros(n, np.float32)
+
+
+def amb_soft(x):
+    x = fft_lp(x, 2200)
+    k = min(len(x) // 2, int(0.8 * SR))
+    if k > 1: x[:k] *= np.linspace(0, 1, k); x[-k:] *= np.linspace(1, 0, k)
+    return x
 
 
 def phone(x): return (lp(x, 2) - lp(x, 20)) * 1.6
@@ -206,12 +240,12 @@ def build(eid, out_id=None, engine="edge"):
     for l in lines: mixin(mix, l["x"] * 0.95, l["start"])
     fx = np.zeros_like(mix)
     for l in lines:
-        for name, off in l.get("sfx", []): mixin(fx, SFX[name]() * 0.5, l["t0"] + off)
+        for name, off in l.get("sfx", []): mixin(fx, post(name, SFX[name]()), l["t0"] + off)
     scenes = {}
     for l in lines: scenes.setdefault(l["scene"], [l["t0"], l["t1"]])[1] = l["t1"]
     for sc, (a, b) in scenes.items():
         k = AMB.get((eid, sc))
-        if k: mixin(fx, ambience(k, b - a) * 0.4, a)
+        if k: mixin(fx, amb_soft(ambience(k, b - a)) * 0.4, a)
     # nhac nen: ha nho khi co loi thoai
     voice = np.zeros(len(mix), np.float32)
     for l in lines: mixin(voice, np.abs(l["x"]), l["start"])

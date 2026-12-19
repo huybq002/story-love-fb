@@ -67,3 +67,7 @@ Mỗi tập có chữ hook trên đầu khung 2 giây đầu (`hook=` trên dòn
 - Kịch bản: `films.py` (FILMS["film1"]), cảnh: `remotion/src/FilmSets.tsx`, engine: `remotion/src/Film.tsx` (composition `Film1`, 1920x1080), trang phục/phụ kiện: `remotion/src/Costumes.tsx`, bản mô tả: `PHIM-DAI-NHA-RAI-CA-TAP-1-BAN-DUNG.md`.
 - Sinh âm thanh: `VN_PY=... python3 gen.py film1`, render: `npx remotion render src/index.ts Film1 out/film1.mp4`.
 - Mỗi cảnh khai báo ở dòng đầu: set, cam, cast={tên:[x,y,scale]}, cos={tên:trang phục}, emo, anim, card, title, arr, cont. Shorts 9:16 giữ nguyên.
+
+## Âm thanh (v5)
+- Mọi SFX qua `post()` trong gen.py: lọc thông thấp theo từng loại, fade vào/ra, chuẩn hóa đỉnh; ambience qua `amb_soft()`. Nguyên nhân tiếng chói ở 3:16 là SFX "water" (nhiễu trắng) trong cảnh dọn bát.
+- Công cụ tham khảo để nâng cấp sau: ACE-Step 1.5 (nhạc nền, MIT), YuE (Apache 2.0), Stable Audio Open (SFX, giấy phép phi thương mại), pyfxr/jsfxr (bleep kiểu game, không hợp phim này).

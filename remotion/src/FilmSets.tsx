@@ -98,28 +98,32 @@ const desk = (f: number): SetOut => ({
   </>,
 });
 
-const office = (f: number): SetOut => ({
-  back: <>
-    <BG id="of" a="#eaf4ff" b="#cfe3f5" />
-    {win(1300, 120, 520, 330, "#bfe6ff")}
-    {[0, 1, 2, 3, 4].map((i) => rc(1330 + i * 90, 300 + (i * 37) % 90, 60, 150 - (i * 37) % 90, "#8ab4d8", 0, 0))}
-    {rc(120, 170, 250, 160, "#fff", 8)}{tx(245, 220, 30, "BÁO CÁO", "#c62828", "#fff")}{tx(245, 265, 40, "17:00", "#3a1a10", "#fff")}{tx(245, 305, 22, "HẠN CHÓT", "#c62828", "#fff")}
-    {ci(900, 150, 80, "#fff", 8)}<line x1="900" y1="150" x2="900" y2="100" stroke="#333" strokeWidth="8" strokeLinecap="round" /><line x1="900" y1="150" x2={900 + 40} y2="150" stroke="#333" strokeWidth="8" strokeLinecap="round" />
-    {floor("#a8b8c8", "#8a9aaa")}
-    {rc(520, 560, 520, 28, "#9a6a3a", 6)}{rc(550, 588, 30, 212, "#8a5a2a", 4)}{rc(980, 588, 30, 212, "#8a5a2a", 4)}
-    {rc(1220, 600, 460, 28, "#c99a5a", 6)}{rc(1250, 628, 30, 172, "#b58a4a", 4)}{rc(1620, 628, 30, 172, "#b58a4a", 4)}
-    {rc(1320, 440, 200, 160, "#1a1a2a", 10)}{rc(1332, 452, 176, 120, "#7ad0ff", 4, 0)}
-    {rc(1100, 530, 90, 70, "#7aa24a", 8)}{[0, 1, 2].map((i) => <line key={i} x1={1130 + i * 16} y1={530} x2={1130 + i * 16} y2={500 - i * 8} stroke="#4cae5c" strokeWidth="8" strokeLinecap="round" />)}
+const officeBase = (id: string) => <>
+  <BG id={id} a="#eaf4ff" b="#cfe3f5" />
+  {win(1300, 120, 520, 330, "#bfe6ff")}
+  {[0, 1, 2, 3, 4].map((i) => rc(1330 + i * 90, 300 + (i * 37) % 90, 60, 150 - (i * 37) % 90, "#8ab4d8", 0, 0))}
+  {rc(120, 170, 250, 160, "#fff", 8)}{tx(245, 220, 30, "BÁO CÁO", "#c62828", "#fff")}{tx(245, 265, 40, "17:00", "#3a1a10", "#fff")}{tx(245, 305, 22, "HẠN CHÓT", "#c62828", "#fff")}
+  {ci(760, 140, 70, "#fff", 8)}<line x1="760" y1="140" x2="760" y2="96" stroke="#333" strokeWidth="8" strokeLinecap="round" /><line x1="760" y1="140" x2="796" y2="140" stroke="#333" strokeWidth="8" strokeLinecap="round" />
+  {floor("#a8b8c8", "#8a9aaa")}
+</>;
+/** Văn phòng sếp: bàn sếp ở trước, sếp ngồi sau bàn; chỗ trống bên phải cho Bo đứng. */
+const office_boss = (f: number): SetOut => ({
+  back: <>{officeBase("ofb")}{plant(1620, 800, 1.1)}</>,
+  front: <>
+    {rc(330, 640, 800, 30, "#b07a45", 8)}{rc(350, 670, 760, 130, "#9a6a3a", 6)}{rc(380, 700, 330, 80, "#8a5a2a", 6, 5)}{rc(760, 700, 330, 80, "#8a5a2a", 6, 5)}
+    {rc(430, 612, 150, 30, "#ffe36a", 6, 5)}{tx(505, 636, 20, "SẾP HÀ", "#3a1a10", "#ffe36a")}
+    {rc(900, 590, 70, 50, "#bfe6ff", 8)}{rc(1000, 612, 90, 28, "#f4ead6", 4, 5)}
   </>,
-  front: <>{rc(600, 540, 160, 20, "#fff", 4, 0)}{rc(1340, 580, 90, 22, "#ffe36a", 4, 4)}</>,
 });
-const office2 = (f: number): SetOut => {
-  const o = office(f);
-  return { back: o.back, front: <>{o.front}
-    <g transform={`translate(1500 ${620 + Math.sin(f * 0.1) * 4}) rotate(-6)`}>{rc(0, 0, 210, 340, "#1a1a2a", 26)}{rc(14, 20, 182, 290, "#ffeaf3", 12, 0)}
-      {ci(105, 110, 56, "#a58bd8", 5)}{ci(88, 100, 8, "#222", 0)}{ci(122, 100, 8, "#222", 0)}<path d="M82 128 Q105 150 128 128" fill="none" stroke="#222" strokeWidth="6" strokeLinecap="round" />
-      {tx(105, 220, 30, "MÍT ♥", "#a8326e", "#ffeaf3")}{tx(105, 270, 24, "đang gọi...", "#6b3a2a", "#ffeaf3")}</g></> };
-};
+/** Chỗ Bo: bàn Bo ở trước, Bo ngồi sau bàn; Lan đứng bên trái. */
+const office = (f: number): SetOut => ({
+  back: <>{officeBase("of")}{rc(1440, 380, 240, 170, "#1a1a2a", 10)}{rc(1452, 392, 216, 130, "#7ad0ff", 4, 0)}{rc(560, 260, 160, 120, "#cfe3d0", 8)}{plant(480, 800, 1)}</>,
+  front: <>
+    {rc(1300, 640, 600, 30, "#c99a5a", 8)}{rc(1320, 670, 560, 130, "#b58a4a", 6)}{rc(1350, 700, 250, 80, "#a07a3a", 6, 5)}
+    {rc(1740, 612, 100, 28, "#ffe36a", 4, 4)}{rc(1320, 602, 90, 38, "#7aa24a", 8)}
+  </>,
+});
+const office2 = office;
 
 const shelves = (id: string, night: boolean) => <>
   <BG id={id} a={night ? "#2a2440" : "#fff0d0"} b={night ? "#1a1430" : "#ffd9a0"} />
@@ -198,5 +202,5 @@ const balcony = (f: number): SetOut => ({
 });
 
 export const FSETS: Record<string, (f: number) => SetOut> = {
-  hall, hall_am, hall_cake, kitchen, desk, office, office2, grocery, grocery_cake, grocery_cake2, grocery_night, dining, bedroom, bedroom_open, balcony,
+  hall, hall_am, hall_cake, kitchen, desk, office, office2, office_boss, grocery, grocery_cake, grocery_cake2, grocery_night, dining, bedroom, bedroom_open, balcony,
 };

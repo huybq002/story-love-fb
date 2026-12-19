@@ -1,1 +1,1 @@
-điều chỉnh kịch bản để phù hợp với nhân vật, hiện tại nhân vật chưa có trang phục, hãy thêm trang phục và các cảnh và build cho 16:9 còn short thì đã OK để cách làm rồi nên xây dựng cho 16:9
+cốt truyện cũng khá OK tuy nhiên phần sound effect đang có một số điểm nghe rất chói tai 3:16 hãy ra soát lại toàn bộ sound effect để âm thanh nghe hay hơn, hãy research xem có tool or repo github hỗ trợ việc tạo sound effect và nhạc nền khôgn
