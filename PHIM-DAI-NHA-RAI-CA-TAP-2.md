@@ -1,20 +1,27 @@
-# NHÀ RÁI CÁ – TẬP 2: "Chiến dịch Cá Cắn Câu" (bản trau chuốt v2, chờ duyệt, ~4:00)
+# NHÀ RÁI CÁ – TẬP 2: "Chiến dịch Cá Cắn Câu" (v3, khớp STORYBOARD-NHA-RAI-CA-MUA-1.md, chờ duyệt, ~4:10)
 
-Nối tập 1: Mít thấy biên nhận "tiệm Ánh Vàng, nhận hàng tháng 12", hứa chờ Bo tự khai. Chờ được đúng ba ngày. Theo `LUAT-VIET-THOAI-VIET-HOA.md`.
+**Nối tập 1 (đã đăng):** Mít thấy biên nhận Ánh Vàng, hứa chờ Bo tự khai, chờ được ba ngày. Bà Tư nhận thư tình ký "Ba" và biết là Chú Ba; Chú Ba chưa nói được "một câu". Theo `LUAT-VIET-THOAI-VIET-HOA.md`.
 
-## Khung kịch bản
-- **Câu hỏi kịch tính:** Bo giấu gì ở tiệm Ánh Vàng? Mít có nhịn được không?
-- **Mất cân bằng thông tin (người xem biết hơn Mít):** khán giả thấy rõ phong bì của Bo là tiền trả bánh cho Lan (cảnh 4), còn Mít hiểu nhầm. Hài đến từ việc cả đội nhìn qua kính, tưởng bở.
-- **Quy tắc ba:** đội "hóa tượng" 3 lần, mỗi lần một kiểu và một người bị lộ (1: Chú Ba lộ chân, 2: Tí cầm bánh bao lơ lửng, 3: Bà Tư đội chậu cây).
-- **Gag chạy xuyên tập (setup → payoff):** Tí luôn đói ("nín khát" → cuối tập Tí được chủ tiệm cho cả hộp bánh); báo đục lỗ của Chú Ba (cuối tập Chú Ba nhét bó hoa vào lỗ báo cho Bà Tư, mở đường cho cảnh cuối tập 1 → quan hệ phát triển); Bà Tư "bà thấy hết trơn" (cuối tập bà không thấy gì vì chậu cây che mắt).
-- **Nhịp cảm xúc:** hài (1–3) → căng/hiểu lầm (4) → đảo chiều (5) → ngọt thật (6) → móc câu (7).
-- **Chốt:** tiệm vàng chỉ hé: Bo đặt thứ gì đó cho kỷ niệm cưới. Cuối tập: thùng hàng thứ hai gửi cho Mít, bên trong là dụng cụ đo cỡ nhẫn (khán giả đoán được, Mít chưa).
-
-**Nhân vật:** Bo, Mít, Bà Tư, Cậu Tí, Chú Ba, chị Lan, ông chủ trà sữa (chỉ giọng), bác Vàng (thợ kim hoàn, mới, giọng Minh Đức).
-**Hook mở:** Mít đeo kính râm, ngậm ống nhòm bằng ống hút trong bếp, nhìn chằm chằm Bo ăn sáng.
+## Khung
+- **Mạch A (chính):** Mít theo dõi Bo → hiểu lầm Lan → tiệm vàng → Bo hé "quà tháng 12" → thùng thứ hai (cỡ nhẫn).
+- **Mạch B:** Bà Tư và Chú Ba cùng gia nhập đội theo dõi *vì muốn tránh mặt nhau nhưng thực ra muốn gần nhau*; mỗi lần ở gần thì Chú Ba hóa đá. Cuối tập Bà Tư trả lời thư: "Câu của ông là câu gì? Nói đi."
+- **Mạch C/D:** nhắc nhẹ: Bo trốn đi "họp" (thật ra đi tiệm vàng), Mít nhận cuộc gọi ông chủ trà sữa (logo) ở cảnh phố.
+- **Quy tắc ba:** đội "hóa tượng" 3 lần (Chú Ba lộ chân / Tí bánh bao lơ lửng / Bà Tư chậu cây, nơ lòi ra).
+- **Callback T1:** "thấy hết trơn", "em nếm giùm coi có độc hông", ngăn kéo thứ ba, cá kho, báo đục lỗ, "hổng ngờ nha".
+- **Hạt giống T3:** thùng đo cỡ nhẫn; Chú Ba hẹn Bà Tư đi chợ chiều; Bo bị gọi họp riêng thứ hai (sếp Hà nhắn).
+- **Nhân vật:** Bo, Mít, Bà Tư, Cậu Tí, Chú Ba, chị Lan, ông chủ trà sữa (giọng), bác Vàng (thợ kim hoàn, mới, giọng Minh Đức).
 
 ---
-## Cảnh 1 · Bếp sáng (~30s): "Đồng hồ tình yêu"
+## Cảnh 0 · Tạp hóa sáng (~35s): nối thẳng tập 1
+Mở ngay sau cảnh cuối T1: sáng, bó hoa cắm trong ly trên quầy, Bà Tư đọc lại thư lần thứ chục, má hồng. Chú Ba bước vào, thấy Bà Tư, **quay ngoắt định chạy**.
+0a. BÀ TƯ: Ông Ba, đứng lại. Hoa đẹp lắm. Mà ông muốn nói câu gì vậy?
+0b. CHÚ BA *(tờ báo che nửa mặt, giọng nhỏ xíu)*: …Câu gì đâu. Tôi mua rau.
+0c. BÀ TƯ: Ông mua rau mà cầm báo ngược?
+0d. CHÚ BA *(xoay báo lại, đỏ tai)*: Ngược… cho nó đỡ mỏi.
+0e. BÀ TƯ: Cái ông già này. *(cười, đưa ông bó rau)* Rau thì có. Câu thì để mai.
+- Mít bước vào, mặt "ba ngày hết kiên nhẫn"; Bà Tư giấu thư: "Thư quảng cáo bột giặt!". Mít hỏi: "Bà ơi, bà rảnh hông? Con cần bà giúp một chuyện." *(chuyển sang cảnh 1)*
+
+## Cảnh 1 · Bếp sáng (Bo trước giờ đi làm) (~30s): "Đồng hồ tình yêu"
 Bo ăn sáng, Mít ngồi đối diện, kính râm lệch, ống nhòm ống hút chĩa vào mặt Bo.
 1. MÍT: Chồng ơi, ba ngày rồi nha. Em hỏi nhẹ xíu thôi hen, tiệm Ánh Vàng là tiệm gì á?
 2. BO (sặc sữa): Tiệm… tiệm sửa đồng hồ! Đồng hồ anh chạy chậm lắm vợ.
@@ -28,8 +35,8 @@ Bo ăn sáng, Mít ngồi đối diện, kính râm lệch, ống nhòm ống h�
 Bảng trắng vẽ bản đồ khu phố bằng bánh quy. Mít đứng, ba người ngồi: Bà Tư khoanh tay, Tí nhìn bánh quy, Chú Ba đọc báo đục lỗ.
 7. MÍT: Chiến dịch Cá Cắn Câu. Quy tắc một: hổng ai được nói chuyện. Quy tắc hai: hổng ai được ăn.
 8. TÍ: Vậy em xin rút lui. *(Mít túm cổ áo Tí kéo lại)*
-9. BÀ TƯ: Theo dõi người ta là hổng đẹp. Mà thôi, bà đi cho đủ bộ.
-10. CHÚ BA (sau tờ báo): Tôi chỉ đi hóng thôi. Đừng ghi tên tôi.
+9. BÀ TƯ: Theo dõi người ta là hổng đẹp. Mà thôi, bà đi cho đủ bộ. *(liếc Chú Ba)* Với lại ở nhà cũng có người làm bà nhức đầu.
+10. CHÚ BA (sau tờ báo, nghe vậy thì giật mình): Tôi… chỉ đi hóng thôi. Đừng ghi tên tôi. *(thì thầm với Tí: "Bà đi thì tôi đi.")*
 11. MÍT: Chú Ba, chú đang cầm báo ngược nè.
 12. CHÚ BA: …Ngược mới kín.
 - Chốt cảnh: Tí: "Em xin làm biệt đội Mắt Cá Chép. Em đói nên em tỉnh táo hơn." (câu chốt hài, tình huống Tí đói được cài).
@@ -41,6 +48,7 @@ Bo đi bộ ung dung, huýt sáo. Nhạc "lén lút" (pizzicato). Đội đi sau
 13. BO (gãi đầu): Sao hôm nay phố nhiều cột điện dữ vậy ta?
 - Lần 2: nấp quầy bánh bao; Tí cầm bánh bao lơ lửng giữa không trung khi "hóa tượng". Bo quay lại, lạnh sống lưng.
 14. BO: Sao hôm nay… mình thấy bị nhìn ha? *(nhún vai, đi tiếp)*
+- Xen kẽ: Chú Ba và Bà Tư nấp chung một chậu cây, tay chạm nhau, cả hai giật mình rụt tay; Bà Tư: "Ông Ba, tay ông lạnh quá." Chú Ba nín thở, báo rơi.
 - Lần 3: Bà Tư nấp chậu cây, chậu che hết mặt nhưng chiếc nơ vẫn lòi ra; Bo quay lại, nhìn chậu cây, nhìn kỹ…
 15. BO: Chậu cây nay có nơ. Đẹp ghê.
 - Bo rẽ vào quán trà sữa. Mít thì thào, chỉ tay.
@@ -75,6 +83,7 @@ Chiều, Bo giả vờ "đi dạo" cùng cả đội, rẽ ngang qua phố có b
 - Bo bước ra, cười gượng; đội giả vờ ngắm hàng.
 31. MÍT *(mắt rưng rưng, nũng #3)*: Chồng ơi… chồng đi mua gì vậy? Hổng cho em biết hả?
 32. BO *(mềm nhũn, ôm vai vợ)*: Cho anh xin ít xíu thôi nghen vợ. Chuyện tốt, tốt như cá kho của vợ. Đừng giận nha vợ yêu.
+- Gag cặp: Chú Ba lẻn vào tiệm hỏi bác Vàng "bó hoa cài thư nên chọn màu nào"; bác Vàng nhìn Bo, nháy mắt: "Mùa này hai ông cùng đặt mua." Chú Ba hóa đá.
 - Chốt: Bà Tư thì thầm với Tí: "Thằng này có tật giật mình." Tí: "Dạ, em cũng có tật… đói."
 
 ## Cảnh 6 · Tối, nhà: bữa tối nến (~45s): ngọt
@@ -96,14 +105,20 @@ Trước cửa nhà có một thùng nhỏ. Tí gõ cửa, mắt còn ngái ng�
 40. MÍT *(mở hộp, bên trong là một chiếc vòng đo cỡ nhẫn bằng giấy và mảnh thư)*: "Kính gửi chị Mít, xin chị đo giùm cỡ ngón áp út để chúng tôi hoàn thiện đơn hàng. Cảm ơn. Ánh Vàng."
 - Mít chớp mắt, đứng hình, rồi từ từ nhìn xuống bàn tay mình. Chiếc vòng giấy bay nhẹ xuống đất. Mít lấy tay che miệng, cười không thành tiếng. Đoạn kết: Bo đang ngủ say, hé mắt thấy vợ cầm hộp, mắt mở to hoảng.
 41. BO (sau cửa, thì thào): …Chết anh rồi.
+- **Mạch B chốt (chèn trước đoạn thùng hàng, buổi chiều hôm trước):** Chú Ba đang dọn quầy, một mảnh giấy gấp nhỏ nằm trong bó rau Bà Tư đưa. Ông mở:
+  41b. BÀ TƯ (chữ trên giấy, giọng Bà Tư): Thư hay lắm. Câu của ông là câu gì? Nói đi, ông già.
+  Chú Ba cầm giấy, tai đỏ rực, tờ báo rơi, quay lại thấy Bà Tư đứng ở cửa tạp hóa chống nạnh, cười. Ông há miệng… "Tôi… tôi…" Bà Tư: "Từ từ. Bà chờ." (hạt giống T3)
 - ENDQ: "Bo sẽ chống chế sao đây?"
-- Chốt tập 2 (hài + ngọt + móc tập 3): Mít biết hết nhưng sẽ làm gì ở tập 3 (giả vờ không biết, trêu Bo, đo ngón tay bằng cách lén).
+- Chốt tập 2 (hài + ngọt + móc tập 3): Mít biết hết và sẽ giả vờ không biết (T3). Cuối cùng có thêm 5 giây hạt giống T3: tin nhắn sếp Hà trên điện thoại Bo: "Thứ hai họp riêng. Chuyện quan trọng." Bo nhìn, nuốt nước bọt.
 
 ---
 ## Tự kiểm theo luật thoại
 - Mít nũng ≥3: cảnh 1, 4, 5 (cộng cảnh 6) ✔. Bo đáp ngọt ≥2: cảnh 5 ("tốt như cá kho của vợ"), 6 ("cái gì anh giấu cũng vì vợ") ✔.
 - Thành ngữ/ẩn dụ/khẩu ngữ mỗi cảnh ≥1 ✔. Mỗi lượt ≤2 câu, ≤18 chữ (đã rà lại các lượt dài, tách thành 2 lượt).
 - Mỗi cảnh kết bằng câu chốt ✔.
+
+## Liên kết storyboard
+Tập này chạm cả bốn mạch (A chính, B Ba–Tư, C sếp Hà qua tin nhắn cuối, D Mít nhận cuộc gọi ông chủ trà sữa ở cảnh phố: thêm 1 lượt: ông chủ gọi, Mít "Dạ logo bánh bao con đang sửa, đợi con xíu!" rồi cúp để theo dõi tiếp). Hạt giống T3: cỡ nhẫn, hẹn chợ chiều, họp riêng thứ hai.
 
 ## Cần dựng thêm
 - Set mới: `street` (phố: cột điện, quầy bánh bao, chậu cây, thùng rác), `teashop` (quán trà sữa nhìn từ trong + từ ngoài cửa kính), `goldshop` (quầy kính, cân nhỏ, hộp nhung). Dùng lại: `kitchen`, `grocery`, `dining`, `hall`.
