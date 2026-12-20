@@ -179,7 +179,7 @@ def amb_soft(x):
 def phone(x): return (lp(x, 2) - lp(x, 20)) * 1.6
 
 
-VN_VOICE = dict(w="Trúc Ly", h="Hải Đăng", g="Mai Anh", mit="Trúc Ly", bo="Hải Đăng", tu="Thục Đoan", ti="Quốc Tuấn", lan="Ngọc Huyền", ha="Thái Sơn", ba="Minh Đức", chu="Minh Triết")  # g = giọng GPS / loa thông báo
+VN_VOICE = dict(w="Trúc Ly", h="Hải Đăng", g="Mai Anh", mit="Trúc Ly", bo="Hải Đăng", tu="Thục Đoan", ti="Quốc Tuấn", lan="Ngọc Huyền", ha="Thái Sơn", ba="Minh Đức", chu="Minh Triết", vang="Minh Triết")  # g = giọng GPS / loa thông báo
 VN_PY = os.environ.get("VN_PY", "")
 
 

@@ -15,6 +15,7 @@ export const CAST: Record<string, Sty> = {
   ti: { head: "#d6aa78", dark: "#bc905c", muzzle: "#f8e8d0", belly: "#f8e8d0", blush: "#e8a08a" },
   lan: { head: "#e2a47a", dark: "#c88a62", muzzle: "#fbeadb", belly: "#fbeadb", blush: "#ff9d88", lash: true, cheeks: true },
   ha: { head: "#9eaabc", dark: "#8492a8", muzzle: "#dfe6ee", belly: "#dfe6ee", blush: "#c8a0a0", hippo: true },
+  vang: { head: "#d8b46a", dark: "#bc9650", muzzle: "#f6e8c8", belly: "#f6e8c8", blush: "#e8a08a" },
   ba: { head: "#8e7e6e", dark: "#766656", muzzle: "#e6dccb", belly: "#e6dccb", blush: "#c8a090" },
 };
 

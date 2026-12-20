@@ -2,6 +2,7 @@ import { Composition } from "remotion";
 import { Video, Timeline } from "./Video";
 import { Film, FTimeline } from "./Film";
 import film1 from "../public/film1/timeline.json";
+import film2 from "../public/film2/timeline.json";
 import ep1 from "../public/ep1/timeline.json";
 import ep2 from "../public/ep2/timeline.json";
 import ep3 from "../public/ep3/timeline.json";
@@ -22,6 +23,7 @@ export const Root = () => (
     {Object.entries(EPS).map(([id, tl]) => (
       <Composition key={id} id={id} component={Video} defaultProps={{ tl }} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(tl.total * FPS)} />
     ))}
+    <Composition id="Film2" component={Film} defaultProps={{ tl: film2 as unknown as FTimeline }} width={1920} height={1080} fps={FPS} durationInFrames={Math.ceil((film2 as unknown as FTimeline).total * FPS)} />
     <Composition id="Film1" component={Film} defaultProps={{ tl: film1 as unknown as FTimeline }} width={1920} height={1080} fps={FPS} durationInFrames={Math.ceil((film1 as unknown as FTimeline).total * FPS)} />
   </>
 );

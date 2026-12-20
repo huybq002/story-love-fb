@@ -29,11 +29,21 @@ export const PROPS: Record<string, (f: number, p: PropSpec) => React.ReactNode> 
   blanket: () => <g>{rc(-250, -20, 500, 120, "#ff8ac8", 24, 7)}{[-150, -50, 50, 150].map((x) => heart(x, 40, 14, "#fff"))}</g>,
   mail: () => <g>{[0, 1, 2, 3].map((i) => <g key={i} transform={`translate(${i * 14} ${-i * 6})`}>{rc(-42, -26, 84, 54, "#fff", 4, 4)}</g>)}</g>,
   chair: () => <g>{rc(-40, -90, 80, 20, "#8a5a3a", 6)}{rc(-36, -70, 72, 14, "#8a5a3a", 4)}{rc(-34, -50, 12, 90, "#6a3a1a", 3, 3)}{rc(22, -50, 12, 90, "#6a3a1a", 3, 3)}</g>,
+  binoc: () => <g>{[-26, 26].map((x) => <g key={x}>{rc(x - 18, -30, 36, 90, "#f2c14e", 8)}{rc(x - 22, -42, 44, 18, "#c88a1a", 6)}</g>)}{rc(-10, 0, 20, 20, "#c88a1a", 4)}</g>,
+  shades: () => <g>{rc(-150, -52, 136, 82, "#1a1a22", 30)}{rc(14, -52, 136, 82, "#1a1a22", 30)}{rc(-16, -30, 32, 12, "#1a1a22", 4)}{poly("-130,-40 -90,-40 -118,-14", "#ffffff55", 0)}{poly("34,-40 74,-40 46,-14", "#ffffff55", 0)}</g>,
+  board: () => <g>{rc(-170, -120, 340, 220, "#fff", 12, 8)}{[[-100, -50], [-20, 10], [60, -40], [110, 40], [-60, 60]].map(([x, y], i) => ci(x, y, 16, "#e0b070", 5))}<path d="M-100 -50 L-20 10 L60 -40 L110 40" fill="none" stroke="#e53a3a" strokeWidth="7" strokeDasharray="12 10" />{rc(-30, 100, 60, 90, "#8a5a3a", 4, 4)}</g>,
+  cup: () => <g>{poly("-26,-50 26,-50 20,40 -20,40", "#f4e2c0", 6)}{rc(-28, -62, 56, 14, "#fff", 4)}<line x1="6" y1="-62" x2="14" y2="-110" stroke="#ff6a8a" strokeWidth="9" strokeLinecap="round" />{[-10, 4, 12, -2].map((x, i) => ci(x, 20 - (i % 2) * 14, 6, "#3a2a2a", 0))}</g>,
+  ringbox: () => <g>{rc(-34, -10, 68, 50, "#b3263a", 10)}{rc(-34, -30, 68, 26, "#d8445a", 8)}{ci(0, -40, 14, "none", 7)}{ci(0, -52, 8, "#ffe9a0", 4)}</g>,
+  hairclip: () => <g>{el(0, 0, 40, 20, "#ff8a5a", 6)}{poly("36,0 62,-18 62,18", "#ff8a5a", 6)}{ci(-18, -4, 4, "#fff", 0)}</g>,
+  ringsize: () => <g>{el(0, 0, 70, 26, "none", 8)}<ellipse cx="0" cy="0" rx="70" ry="26" fill="none" stroke="#f4e2a0" strokeWidth="14" />{tx(0, 70, 26, "CỠ NHẪN", "#7a5a10", "#fff")}</g>,
+  bun: () => <g>{ci(0, 0, 36, "#fff6ea", 6)}<path d="M-20 -16 Q0 -28 20 -16 M-26 0 Q0 -14 26 0" fill="none" stroke="#e8c8a0" strokeWidth="5" />{[0, 1].map((i) => <path key={i} d={`M${-8 + i * 16} -50 q-10 -16 4 -28`} fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" />)}</g>,
+  bush: () => <g>{[-60, -20, 20, 60].map((x, i) => <ellipse key={x} cx={x} cy={-30 - (i % 2) * 26} rx={46} ry={60} fill="#4cae5c" stroke={LINE} strokeWidth={6} />)}{poly("-70,30 70,30 56,110 -56,110", "#d8794a", 6)}</g>,
+  note: () => <g transform="rotate(-6)">{rc(-70, -50, 140, 100, "#fff6c0", 6, 5)}{[-20, 4, 28].map((y) => <line key={y} x1="-50" x2="50" y1={y} y2={y} stroke="#7a6a3a" strokeWidth="5" />)}</g>,
   sign: (f, p) => <g>{rc(-80, -34, 160, 68, "#c62828", 8, 6)}{tx(0, 10, 32, p.txt ?? "ĐÓNG CỬA", "#fff", "#6e1414")}</g>,
 };
 
 const BIG = 1.65;
-const BOOST = new Set(["bread","cookie","phone","torch","folder","paper","lunch","basket","letter","flowers","fork","chop","plates","tape","mail","news"]);
+const BOOST = new Set(["bread","cookie","phone","torch","folder","paper","lunch","basket","letter","flowers","fork","chop","plates","tape","mail","news","bun","cup","note","ringbox","hairclip"]);
 export const renderProp = (f: number, p: PropSpec, x: number, y: number, sc: number, prog: number) => {
   const fn = PROPS[p.k];
   if (!fn) return null;

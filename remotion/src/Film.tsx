@@ -20,7 +20,7 @@ const FONT = "Arial, 'Segoe UI', sans-serif";
 const ease = (p: number) => p * p * (3 - 2 * p);
 const W = 1920, H = 1080;
 
-const SUB_COL: Record<string, string> = { bo: "#7ad0ff", mit: "#ff8ac8", tu: "#ffb86a", ti: "#8aff9a", lan: "#d89aff", ha: "#b8c8ff", ba: "#7aeee0", chu: "#ffa8a8", "-": "#ffe36a" };
+const SUB_COL: Record<string, string> = { bo: "#7ad0ff", mit: "#ff8ac8", tu: "#ffb86a", ti: "#8aff9a", lan: "#d89aff", ha: "#b8c8ff", ba: "#7aeee0", chu: "#ffa8a8", vang: "#ffd27a", "-": "#ffe36a" };
 const SCALE: Record<string, number> = { ha: 1.18 };
 
 const CAMS: Record<string, { z0: number; z1: number; px0: number; px1: number; shake: number }> = {

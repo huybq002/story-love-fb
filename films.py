@@ -231,3 +231,115 @@ for _l in FILMS["film1"]:
         if key.startswith(k[:k.index(":") + 1]) and key[len(k.split(":")[0]) + 1:].startswith(k.split(":", 1)[1][:10]):
             sfx += v
     if sfx: _l["sfx"] = sfx
+
+
+# ======================= TAP 2: "Chien dich Ca Can Cau" (storyboard: STORYBOARD-NHA-RAI-CA-MUA-1.md)
+SH = lambda: PR("shades", on="mit", dx=0, dy=0, s=1.0)
+FILMS["film2"] = [
+    # ---- S0 tap hoa sang: noi thang canh cuoi tap 1
+    L("S0", "tu", "Ông Ba, đứng lại. Hoa đẹp lắm. Mà ông muốn nói câu gì vậy?", 0.3, set="grocery2", cam="push", cast=dict(tu=P(850), ba=P(1350), mit=[-250, 556, 0.58]), cos=dict(tu="main", ba="main", mit="home"),
+      emo=dict(tu=("happy", "up"), ba=("wide", "worry")), hook="CÂU GÌ MÀ NÓI HOÀI KHÔNG ĐƯỢC?", tr="fade", card="SÁNG HÔM SAU · TẠP HÓA", mood="nung",
+      props=[PR("letter", on="tu", dx=-110, dy=260, s=0.8), PR("news", on="ba", dx=0, dy=100, s=0.55)]),
+    L("S0", "ba", "Câu gì đâu. Tôi mua rau.", 0.3, emo=dict(ba=("down", "worry"), tu=("half", "none")), anim=dict(ba="shiver"), mood="hoang"),
+    L("S0", "tu", "Ông mua rau mà cầm báo ngược?", 0.3, emo=dict(tu=("half", "angry"), ba=("wide", "worry")), mood="nghi"),
+    L("S0", "ba", "Ngược cho nó đỡ mỏi.", 0.4, emo=dict(ba=("down", "worry")), anim=dict(ba=""), mood="don"),
+    L("S0", "tu", "Cái ông già này. Rau thì có. Câu thì để mai.", 0.5, emo=dict(tu=("happy", "up"), ba=("happy", "none")), pop=["♥", 850, 360], mood="vui"),
+    L("S0", "mit", "Bà Tư ơi, bà rảnh hông? Con cần bà giúp một chuyện.", 0.3, cast=dict(tu=P(850), ba=P(1350), mit=[-250, 556, 0.58]), go=dict(mit=P(300)), cos=dict(mit="home"),
+      emo=dict(mit=("half", "angry"), tu=("wide", "none"), ba=E_NEUT), cont=True, sfx=[("step", 0.1)], mood="gian", props=[PR("news", on="ba", dx=0, dy=100, s=0.55)]),
+    L("S0", "tu", "Thư quảng cáo bột giặt thôi! Giúp gì nữa, nói đi con.", 0.5, emo=dict(tu=("wide", "worry")), anim=dict(tu="hop"), mood="hoang", props=[]),
+    # ---- S1 bep sang
+    L("S1", "mit", "Chồng ơi, ba ngày rồi nha. Em hỏi nhẹ xíu thôi hen, tiệm Ánh Vàng là tiệm gì á?", 0.3, set="kitchen2", cam="push", cast=dict(bo=P(520), mit=P(960)), cos=dict(bo="work", mit="apron"),
+      emo=dict(mit=("half", "up"), bo=E_WORRY), tr="fade", card="CÙNG SÁNG · NHÀ BO VÀ MÍT", mood="nung", props=[SH(), PR("binoc", on="mit", dx=60, dy=-5, rot=90, s=0.7)]),
+    L("S1", "bo", "Tiệm sửa đồng hồ! Đồng hồ anh chạy chậm lắm vợ.", 0.3, emo=dict(bo=E_WIDE), anim=dict(bo="shiver"), mood="hoang"),
+    L("S1", "mit", "Đồng hồ đeo tay hay đồng hồ treo tường?", 0.3, emo=dict(mit=("half", "angry")), mood="nghi"),
+    L("S1", "bo", "Đồng hồ... tình yêu. Anh đi làm nha vợ yêu!", 0.3, emo=dict(bo=("wide", "worry")), go=dict(bo=[-300, 556, 0.58]), mv=0.9, anim=dict(bo="walk"), sfx=[("step", 0.2)], mood="hoang"),
+    L("S1", "mit", "Đồng hồ tình yêu hả. Cá chưa cắn câu thì mình thả thêm mồi.", 0.6, emo=dict(mit=("happy", "angry")), anim=dict(bo=""), lean=dict(mit=-6), mood="gian"),
+    # ---- S2 tap hoa: hop biet doi
+    L("S2", "mit", "Chiến dịch Cá Cắn Câu. Quy tắc một: hổng ai được nói chuyện. Quy tắc hai: hổng ai được ăn.", 0.3, set="grocery2", cam="push", cast=dict(mit=P(560), tu=P(1000), ti=P(1250), ba=P(1500)),
+      cos=dict(mit="home", tu="main", ti="main", ba="main"), emo=dict(mit=("half", "angry"), tu=E_NEUT, ti=("wide", "up"), ba=("down", "none")), tr="fade", card="TẠP HÓA · HỌP KÍN",
+      props=[PR("board", at=[420, 420], s=1.2), PR("news", on="ba", dx=0, dy=100, s=0.55), PR("bun", on="ti", dx=110, dy=250, s=1.0)], mood="gian"),
+    L("S2", "ti", "Vậy em xin rút lui.", 0.25, emo=dict(ti=("wide", "worry")), go=dict(ti=P(1450)), mv=0.5, mood="hoang"),
+    L("S2", "mit", "Tí, về chỗ.", 0.25, emo=dict(mit=E_ANG), go=dict(ti=P(1250)), mv=0.5, mood="gian"),
+    L("S2", "tu", "Theo dõi người ta hổng đẹp. Mà thôi, bà đi cho đủ bộ. Ở nhà cũng có người làm bà nhức đầu.", 0.3, emo=dict(tu=("half", "none"), ba=("wide", "worry")), mood="lanh"),
+    L("S2", "ba", "Tôi chỉ đi hóng thôi. Đừng ghi tên tôi.", 0.3, emo=dict(ba=("down", "worry")), anim=dict(ba="shiver"), mood="hoang"),
+    L("S2", "mit", "Chú Ba, chú cầm báo ngược nè.", 0.3, emo=dict(mit=("half", "none")), anim=dict(ba=""), mood="nghi"),
+    L("S2", "ba", "Ngược mới kín.", 0.3, emo=dict(ba=("open", "none")), mood="don"),
+    L("S2", "ti", "Em xin làm biệt đội Mắt Cá Chép. Em đói nên em tỉnh táo hơn.", 0.6, emo=dict(ti=("happy", "up")), anim=dict(ti="hop"), mood="vui"),
+    # ---- S3 pho: bam duoi
+    Z("S3", 2.2, "(Bo đi bộ huýt sáo. Cả biệt đội lén lút theo sau)", set="street", cam="panR", cast=dict(bo=P(300), mit=P(120, 0.5), tu=P(-40, 0.5), ba=P(-200, 0.5), ti=P(-360, 0.5)),
+      go=dict(bo=P(1100), mit=P(560, 0.5), tu=P(400, 0.5), ba=P(240, 0.5), ti=P(80, 0.5)), mv=2.1, anim=dict(bo="walk", mit="sneak", tu="sneak", ba="sneak", ti="sneak"),
+      cos=dict(bo="work", mit="home", tu="main", ti="main", ba="main"), emo=dict(bo=("happy", "none"), mit=("half", "angry"), tu=E_NEUT, ti=E_NEUT, ba=E_NEUT), tr="fade", card="PHỐ · 8:40",
+      sfx=[("step", 0.1)], props=[SH() if False else PR("news", on="ba", dx=0, dy=100, s=0.55)]),
+    L("S3", "bo", "Sao hôm nay phố nhiều cột điện dữ vậy ta?", 0.4, cam="drift", anim=dict(bo="", mit="", tu="", ba="", ti=""),
+      emo=dict(bo=("open", "worry"), mit=("wide", "worry"), tu=("wide", "worry"), ba=("wide", "worry"), ti=("wide", "worry")), cont=True, mood="nghi",
+      props=[PR("news", on="ba", dx=0, dy=100, s=0.55), PR("bun", on="ti", dx=110, dy=250, s=1.0)]),
+    Z("S3", 1.5, "(Cả đội hóa tượng. Bánh bao của Tí lơ lửng giữa không trung)", emo=dict(mit=("wide", "none"), tu=("wide", "none"), ba=("wide", "none"), ti=("wide", "none")), sfx=[("gasp", 0.0)]),
+    L("S3", "ba", "Bà Tư, tay bà lạnh quá.", 0.3, go=dict(ba=P(430, 0.5)), mv=0.4, cont=True,
+      emo=dict(ba=("down", "worry"), tu=("happy", "up")), mood="hoang", pop=["♥", 400, 340],
+      props=[PR("bush", on="tu", dx=-30, dy=250, s=1.4)]),
+    L("S3", "tu", "Ông Ba, tay ông run quá. Ông sợ gì vậy?", 0.4, emo=dict(tu=("happy", "up"), ba=("wide", "worry")), anim=dict(ba="shiver"), mood="nung", props=[PR("bush", on="tu", dx=-30, dy=250, s=1.4)]),
+    L("S3", "ti", "Chị ơi em khát.", 0.25, emo=dict(ti=("down", "none")), anim=dict(ba=""), mood="don"),
+    L("S3", "mit", "Nín.", 0.2, emo=dict(mit=E_ANG), mood="gian"),
+    L("S3", "ti", "Dạ... nín khát.", 0.5, emo=dict(ti=("down", "worry")), mood="don"),
+    L("S3", "chu", "Cô Mít ơi, cái logo bánh bao tới đâu rồi cô?", 0.3, phone=True, emo=dict(mit=("wide", "worry")), mood="gian", scr="call", scrn="Ông chủ trà sữa", scrw="chu", props=[]),
+    L("S3", "mit", "Dạ con đang sửa, đợi con xíu! Con hơi bận theo... đi chợ.", 0.4, emo=dict(mit=("open", "worry")), mood="hoang", scr="call", scrn="Ông chủ trà sữa", scrw="chu"),
+    # ---- S4 quan tra sua
+    L("S4", "lan", "Bo ơi, trả tiền cái bánh to hả? Cảm ơn nha, chị ứng giùm em hơi nhiều đó.", 0.3, set="teashop", cam="push", cast=dict(lan=P(700), bo=P(1150)), cos=dict(lan="main", bo="work"),
+      emo=dict(lan=("happy", "up"), bo=E_WORRY), tr="fade", card="QUÁN TRÀ SỮA · 9:00", mood="vui", props=[PR("cup", on="lan", dx=110, dy=260, s=1.0)]),
+    L("S4", "bo", "Dạ chị. Mà chị đừng nói vợ em nha, vợ em ghen dữ lắm.", 0.3, emo=dict(bo=("down", "worry")), mood="don",
+      props=[PR("cup", on="lan", dx=110, dy=260, s=1.0), PR("paper", on="bo", dx=-130, dy=260, txt="TIỀN BÁNH", s=0.9)]),
+    Z("S4b", 1.6, "(Ngoài cửa kính: cả đội nhìn vào, chỉ thấy Bo đưa phong bì và miệng Bo mấp máy)", set="teashop_out", cam="push", cast=dict(mit=P(420), tu=P(700), ba=P(1300), ti=P(1550), lan=[2250, 556, 0.58]),
+      cos=dict(mit="home", tu="main", ba="main", ti="main", lan="main"), emo=dict(mit=("wide", "angry"), tu=("wide", "worry"), ba=("wide", "none"), ti=("wide", "up")), sfx=[("gasp", 0.2)], props=[PR("cup", on="mit", dx=110, dy=250, s=1.0)]),
+    L("S4b", "mit", "Đưa phong bì. Đừng nói vợ. Nghe chưa, bà Tư?", 0.3, emo=dict(mit=("half", "angry")), anim=dict(mit="shiver"), mood="gian", props=[PR("cup", on="mit", dx=110, dy=250, s=1.0)]),
+    L("S4b", "tu", "Nghe rồi. Chết, bà cũng ghen giùm con luôn.", 0.3, emo=dict(tu=("angry", "angry")), mood="gian"),
+    L("S4b", "ti", "Anh Bo... hổng ngờ nha.", 0.3, emo=dict(ti=("down", "worry")), mood="don"),
+    L("S4b", "ba", "Nóng quá cá hôi đó. Ngồi xuống.", 0.5, emo=dict(ba=("open", "none")), mood="lanh"),
+    L("S4b", "lan", "Ủa Mít, mấy người đi dạo hả? Vô uống trà sữa đi, Bo mời!", 0.3, go=dict(lan=P(1130)), mv=0.8, cont=True,
+      emo=dict(lan=("happy", "up"), mit=("wide", "worry"), tu=("wide", "none"), ba=("wide", "worry"), ti=("wide", "none")), sfx=[("ding", 0.1)], mood="vui", props=[]),
+    L("S4c", "mit", "Dạ em đi dạo thôi mà chồng. Em nhớ chồng quá nên em đi theo á.", 0.3, set="teashop", cast=dict(bo=P(900), mit=P(1350), lan=P(500)), go=dict(mit=P(1300)), mv=0.7, cos=dict(bo="work", mit="home", lan="main"),
+      emo=dict(mit=("happy", "worry"), bo=("wide", "worry"), lan=("happy", "none")), lean=dict(mit=6), mood="nung", props=[]),
+    L("S4c", "bo", "Vợ đi một mình hả? ...Vợ đi với cả xóm.", 0.6, emo=dict(bo=("wide", "worry")), anim=dict(bo="shiver"), mood="hoang"),
+    # ---- S5 tiem Anh Vang
+    L("S5a", "ba", "Tiệm Vàng Ánh Vàng. Nhận đặt làm theo yêu cầu.", 0.3, set="goldshop_out", cam="push", cast=dict(mit=P(480), tu=P(760), ba=P(1000), ti=P(1750)), cos=dict(mit="home", tu="main", ba="main", ti="main"),
+      emo=dict(mit=("wide", "up"), tu=("half", "none"), ba=("open", "none"), ti=("wide", "none")), tr="fade", card="TIỆM ÁNH VÀNG · 10:30", mood="lanh"),
+    L("S5a", "mit", "Tiệm vàng. Chồng em mua vàng cho ai trời?", 0.3, emo=dict(mit=("half", "angry")), mood="nghi"),
+    L("S5a", "ti", "Mua vàng cho Lan thì Lan giàu hơn em rồi.", 0.4, emo=dict(ti=("down", "none")), mood="vui"),
+    L("S5b", "vang", "Chú Bo, cỡ nhẫn của cô nhà mình, chú đo chưa? Chưa đo là hổng làm được đâu nha.", 0.3, set="goldshop", cam="push", cast=dict(bo=P(560), vang=P(1300), ba=[-250, 556, 0.58]), cos=dict(bo="work", vang="main", ba="main"),
+      emo=dict(bo=("wide", "worry"), vang=E_NEUT), mood="lanh", props=[PR("ringbox", on="vang", dx=-110, dy=270, s=1.0)]),
+    L("S5b", "bo", "Dạ bác, cho con thêm thời gian. Vợ con tinh lắm.", 0.4, emo=dict(bo=("down", "worry")), anim=dict(bo="shiver"), mood="hoang", props=[]),
+    L("S5b", "ba", "Bác thợ, bó hoa cài thư thì nên chọn màu gì?", 0.3, go=dict(ba=P(250)), mv=0.8, cont=True, emo=dict(ba=("down", "worry"), vang=("half", "up")), mood="don"),
+    L("S5b", "vang", "Mùa này hai ông cùng đặt hàng. Chú chọn màu hồng đi.", 0.5, emo=dict(vang=("happy", "up"), bo=("wide", "worry"), ba=("wide", "worry")), mood="vui"),
+    L("S5c", "mit", "Chồng ơi, chồng đi mua gì vậy? Hổng cho em biết hả?", 0.3, set="goldshop_out", cam="push", cast=dict(mit=P(700), bo=P(1100), tu=P(450), ti=P(1750)),
+      cos=dict(mit="home", bo="work", tu="main", ti="main"), emo=dict(mit=("down", "up"), bo=("wide", "worry"), tu=("half", "none"), ti=("down", "none")), lean=dict(mit=6), mood="nung", props=[]),
+    L("S5c", "bo", "Cho anh xin ít xíu thôi nghen vợ. Chuyện tốt, tốt như cá kho của vợ. Đừng giận nha, vợ yêu.", 0.4, emo=dict(bo=("happy", "worry"), mit=("happy", "none")), lean=dict(bo=-5), mood="diu", pop=["♥", 900, 340]),
+    L("S5c", "tu", "Thằng này có tật giật mình.", 0.3, emo=dict(tu=("half", "angry")), mood="lanh"),
+    L("S5c", "ti", "Dạ, em cũng có tật... đói.", 0.6, emo=dict(ti=("down", "none")), mood="don"),
+    # ---- S6 toi, nha
+    L("S6", "bo", "Vợ ơi, quà tạm thôi nha. Mở đi vợ.", 0.3, set="dining", cam="push", cf=[980, 540], cz=1.2, cast=dict(mit=P(760, 0.62), bo=P(1200, 0.62)), cos=dict(mit="dress", bo="home"),
+      emo=dict(bo=("happy", "worry"), mit=("happy", "up")), tr="fade", card="TỐI · BỮA CƠM NẾN", mood="diu", props=[PR("hairclip", at=[960, 640], s=1.4)]),
+    L("S6", "mit", "Hứ. Kẹp tóc cá. Cũng dễ thương nè.", 0.35, emo=dict(mit=("happy", "none")), mood="nung", props=[PR("hairclip", on="mit", dx=-170, dy=-120, s=1.2)]),
+    L("S6", "bo", "Quà thiệt, tháng mười hai anh mới đưa.", 0.3, emo=dict(bo=("happy", "none")), mood="diu"),
+    L("S6", "mit", "Tháng mười hai. Em đếm ngày rồi á nha.", 0.4, emo=dict(mit=("happy", "up")), mood="nung"),
+    L("S6", "bo", "Anh hổng giỏi nói lời hay. Nhưng cái gì anh giấu cũng là vì vợ, nghen.", 0.5, emo=dict(bo=("happy", "none"), mit=("happy", "none")), lean=dict(bo=-6, mit=6), mood="diu", pop=["♥", 980, 340]),
+    L("S6", "mit", "Biết rồi. Nhưng chồng giấu dở ẹc, em thấy hết trơn.", 0.5, emo=dict(mit=("happy", "up"), bo=("wide", "worry")), mood="nung"),
+    Z("S6", 1.6, "(Bo bật cười. Mít đấm nhẹ vào vai chồng)", emo=dict(mit=("happy", "up"), bo=("happy", "up")), sfx=[("hit", 0.2), ("sparkle", 0.5)], pop=["♥", 1000, 300], props=[]),
+    L("S6c", "mit", "Hổng được gọi. Chờ chồng tự khai mới đáng yêu.", 0.8, set="bedroom", cam="push", cf=[760, 560], cz=1.3, cast=dict(bo=P(560, 0.5), mit=P(760, 0.56)), cos=dict(bo="pj", mit="pj"),
+      emo=dict(bo=("half", "none"), mit=("happy", "none")), anim=dict(bo="sleep"), tr="fade", card="ĐÊM", mood="nung", props=[PR("zzz", on="bo", dx=100, dy=-120), PR("phone", on="mit", dx=-120, dy=250, s=0.7)]),
+    # ---- S6b tap hoa chieu hom do: Ba - Tu
+    L("S6b", "ba", "Thư hay lắm. Câu của ông là câu gì? Nói đi, ông già.", 0.3, set="grocery2", cam="push", cast=dict(ba=P(900), tu=P(1550)), cos=dict(ba="main", tu="main"),
+      emo=dict(ba=("wide", "worry"), tu=("happy", "up")), tr="fade", card="TẠP HÓA · CHIỀU", mood="hoang", props=[PR("note", on="ba", dx=-120, dy=250, s=1.0)]),
+    L("S6b", "ba", "Tôi... tôi...", 0.35, emo=dict(ba=("down", "worry")), anim=dict(ba="shiver"), mood="hoang", props=[PR("note", on="ba", dx=-120, dy=250, s=1.0)]),
+    L("S6b", "tu", "Từ từ. Bà chờ.", 0.7, emo=dict(tu=("happy", "up")), anim=dict(ba=""), pop=["♥", 1550, 330], mood="nung", props=[]),
+    # ---- S7 sang som: hook tap 3
+    L("S7", "ti", "Chị Mít ơi, có hàng gửi nè. Ting ting nữa nè chị.", 0.3, set="hall", cam="push", cast=dict(ti=P(1400), mit=P(700), bo=P(330, 0.5)), cos=dict(ti="main", mit="apron", bo="pj"),
+      emo=dict(ti=("happy", "up"), mit=("open", "none"), bo=("half", "none")), tr="fade", card="SÁNG HÔM SAU · 6:30", sfx=[("knock", 0.0), ("ding", 0.8)], mood="vui", props=[PR("bun", on="ti", dx=110, dy=250, s=1.0), PR("ringsize", at=[900, 640], s=0.8)]),
+    L("S7", "mit", "Kính gửi chị Mít, xin chị đo giùm cỡ ngón áp út để hoàn thiện đơn hàng. Ánh Vàng.", 0.5, emo=dict(mit=("wide", "up")), mood="vui", props=[PR("note", on="mit", dx=-130, dy=250, s=1.0), PR("ringsize", at=[900, 640], s=0.8)]),
+    Z("S7", 2.2, "(Mít nhìn xuống bàn tay mình, che miệng cười không thành tiếng)", emo=dict(mit=("happy", "up"), ti=("happy", "none")), pop=["♥", 700, 300], sfx=[("sparkle", 0.3)], props=[PR("ringsize", at=[900, 640], s=0.8)]),
+    Z("S7", 1.8, "(Điện thoại Bo sáng lên: Sếp Hà: Thứ hai họp riêng. Chuyện quan trọng.)", emo=dict(bo=("wide", "worry"), mit=("happy", "up")), sfx=[("ding", 0.2)], props=[]),
+    L("S7", "bo", "Chết anh rồi.", 0.9, emo=dict(bo=("wide", "worry")), anim=dict(bo="shiver"), mood="hoang", endq="TẬP SAU: BO ĐO NGÓN TAY VỢ BẰNG CÁCH NÀO? Bạn đoán Mít sẽ giả vờ không biết hay trêu chồng?", props=[]),
+]
+# --- am thanh buoc chan cho cac dong co di chuyen (giong tap 1)
+for _l in FILMS["film2"]:
+    if _l.get("go") and not any(n == "step" for n, _ in _l.get("sfx", [])):
+        _l["sfx"] = list(_l.get("sfx", [])) + [("step", 0.1)]
+AMBF.update({("film2", s): v for s, v in dict(S0="hum", S1="hum", S2="hum", S3="traffic", S4="hum", S4b="traffic", S4c="hum", S5a="traffic", S5b="hum", S5c="traffic", S6="hum", S6c="night", S6b="hum", S7="hum").items()})

@@ -320,3 +320,7 @@ CFG["film1"] = dict(CFG["ep2"], final="Fmaj", scenes={
     "O": ("main", "dbcm"), "O2": ("main", "dbcm"), "K1": ("main", "bc"), "K2": ("main", "bcm"), "K3": ("main", "bcm"), "K4": ("main", "dbcm"), "K1h": ("tender", "bcmp"), "N3": ("tender", "pm"), "D0": ("tender", "bc"), "D2": ("tender", "bcm"), "G3": ("main", "bcm"), "H3": ("main", "dbcm"), "W": ("main", "bc"),
     "F1": ("main", "dbc"), "F2": ("main", "dbcm"), "G1": ("main", "bc"), "G2": ("main", "bcm"), "D1": ("tender", "bcmp"), "N1": ("tender", "p"), "N2": ("tender", "pm"),
     "H1": ("main", "dbcm"), "H2": ("main", "dbcm"), "B": ("tender", "bcmp"), "T": ("tender", "bcm")})
+
+CFG["film2"] = dict(CFG["ep2"], final="Fmaj", scenes={
+    "S0": ("tender", "bcmp"), "S1": ("main", "dbcm"), "S2": ("main", "dbc"), "S3": ("main", "dbcm"), "S4": ("main", "bcm"), "S4b": ("main", "bcm"), "S4c": ("main", "bcm"), "S5a": ("main", "dbcm"), "S5b": ("main", "bcm"), "S5c": ("main", "dbcm"), "S6c": ("tender", "pm"),
+    "S5": ("main", "dbcm"), "S6": ("tender", "bcmp"), "S6b": ("tender", "bcmp"), "S7": ("main", "dbcm")})

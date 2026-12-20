@@ -9,7 +9,7 @@ const L = { stroke: LINE, strokeWidth: 7, strokeLinejoin: "round" as const, stro
 export const SLEEVE: Record<string, string> = {
   "bo:work": "#f4f4f8", "bo:home": "#7ab0e0", "bo:pj": "#8ac0e8",
   "mit:apron": "#c8b4ee", "mit:dress": "#d8404a", "mit:pj": "#ffb8d0", "mit:home": "#ffd45e",
-  "tu:main": "#f4a8a0", "ti:main": "#58b868", "lan:main": "#ff9a4a", "ha:main": "#7a828e", "ba:main": "#2a3a6a",
+  "tu:main": "#f4a8a0", "ti:main": "#58b868", "lan:main": "#ff9a4a", "ha:main": "#7a828e", "ba:main": "#2a3a6a", "vang:main": "#8a1a2a",
 };
 
 export const Clothes: React.FC<{ k: string; id: string }> = ({ k, id }) => {
@@ -88,6 +88,13 @@ export const Clothes: React.FC<{ k: string; id: string }> = ({ k, id }) => {
       <rect x="-112" y="186" width="44" height="16" rx="4" fill="#ffd45e" /><rect x="68" y="186" width="44" height="16" rx="4" fill="#ffd45e" />
       <circle cx="46" cy="262" r="16" fill="#ffd45e" {...L} strokeWidth={5} /><path d="M46 252 L50 262 L46 272 L42 262Z" fill="#c88a1a" />
       <rect x="-150" y="340" width="300" height="22" fill="#1a1a22" /><rect x="-16" y="338" width="32" height="26" rx="4" fill="#ffd45e" {...L} strokeWidth={4} />
+    </>);
+    case "vang:main": return wrap(<>
+      <rect x="-150" y="150" width="300" height="290" fill="#f4ead6" />
+      <path d="M-64 168 L-30 420 L-150 420 L-150 168Z M64 168 L30 420 L150 420 L150 168Z" fill="#8a1a2a" {...L} strokeWidth={6} />
+      <path d="M-50 168 L0 214 L50 168" fill="none" {...L} strokeWidth={6} />
+      {[260, 320, 380].map((y) => <circle key={y} cx="-30" cy={y} r="8" fill="#ffd45e" {...L} strokeWidth={4} />)}
+      <rect x="40" y="250" width="60" height="30" rx="6" fill="#ffd45e" {...L} strokeWidth={4} />
     </>);
     default: return null;
   }

@@ -201,6 +201,85 @@ const balcony = (f: number): SetOut => ({
   </>,
 });
 
+
+const city = (id: string, a: string, b: string, night = false) => <>
+  <BG id={id} a={a} b={b} />
+  {Array.from({ length: 9 }).map((_, i) => { const h = 260 + (i * 97) % 220; const x = i * 230 - 30; return <g key={i}>{rc(x, 800 - h, 200, h, ["#e8b88a", "#d8a0a0", "#a8c8d8", "#e8d09a"][i % 4], 0, 0)}
+    {Array.from({ length: 4 }).map((_, j) => rc(x + 24 + (j % 2) * 84, 800 - h + 40 + Math.floor(j / 2) * 90, 60, 56, night ? "#ffe9a0" : "#bfe6ff", 4, 4))}</g>; })}
+</>;
+
+const street = (f: number): SetOut => ({
+  back: <>
+    {city("st", "#bfe6ff", "#fff1d0")}
+    {rc(0, 780, W, 20, "#c8b8a0", 0, 0)}{floor("#d8c8a8", "#c8b898", false)}
+    {rc(1400, 440, 340, 40, "#d84a3a", 8)}{tx(1570, 472, 30, "BÁNH BAO NÓNG", "#fff", "#8a1a1a")}
+    {rc(1420, 480, 300, 40, "#f4ead6", 6)}{rc(1440, 520, 260, 280, "#e8c898", 8)}{ci(1500, 600, 42, "#fff6ea", 6)}{ci(1600, 600, 42, "#fff6ea", 6)}{ci(1550, 680, 42, "#fff6ea", 6)}
+    {[0, 1].map((i) => <path key={i} d={`M${1500 + i * 100} 540 q-12 -20 4 -36`} fill="none" stroke="#fff" strokeWidth="8" strokeLinecap="round" opacity={0.8} />)}
+  </>,
+  front: <>
+    {rc(1130, 330, 36, 470, "#6a6a78", 6)}{rc(1090, 310, 116, 36, "#6a6a78", 8)}{ci(1148, 296, 26, "#ffe9a0", 5)}
+    {rc(180, 640, 150, 160, "#5a8a6a", 12)}{rc(170, 620, 170, 34, "#4a7a5a", 10)}
+  </>,
+});
+
+const teashop = (f: number): SetOut => ({
+  back: <>
+    <BG id="ts" a="#ffe0ec" b="#ffc8dc" />
+    {rc(120, 120, 560, 190, "#fff", 14)}{tx(400, 200, 44, "TRÀ SỮA", "#d8406a", "#fff")}{tx(400, 262, 28, "trân châu · hồng trà", "#a84060", "#fff")}
+    {rc(1180, 90, 560, 380, "#fff0f6", 14)}{[0, 1, 2].map((i) => <g key={i}>{rc(1220, 130 + i * 100, 480, 74, "#ffd0e0", 8, 5)}{tx(1460, 180 + i * 100, 30, ["Trà đào · 25k", "Trân châu · 30k", "Matcha · 35k"][i], "#8a2a4a", "#ffd0e0")}</g>)}
+    {floor("#f4d0dc", "#e8b8cc")}
+    {rc(700, 560, 520, 240, "#fff", 14)}{rc(700, 540, 520, 40, "#ff8ab0", 10)}
+    {[0, 1, 2].map((i) => <g key={i}>{poly(`${760 + i * 130},470 ${816 + i * 130},470 ${810 + i * 130},540 ${766 + i * 130},540`, "#f4e2c0", 5)}</g>)}
+  </>,
+});
+
+const teashop_out = (f: number): SetOut => ({
+  back: <>
+    {city("tso", "#bfe6ff", "#fff1d0")}
+    {floor("#d8c8a8", "#c8b898", false)}
+    {rc(220, 220, 1480, 580, "#ffd0e0", 20)}{rc(260, 290, 1400, 270, "#fff5fa", 10)}
+    {rc(700, 120, 520, 100, "#d8406a", 16)}{tx(960, 190, 56, "TRÀ SỮA", "#fff", "#8a1a40")}
+    {rc(1080, 340, 440, 200, "#ffe0ec", 10)}{el(1180, 330, 40, 16, "#fff")}{poly("1150,340 1210,340 1204,420 1156,420", "#f4e2c0", 5)}
+  </>,
+  front: <>
+    
+    {rc(220, 220, 1480, 18, "#e8a0b8", 6, 0)}
+    
+  </>,
+});
+
+const goldshop = (f: number): SetOut => ({
+  back: <>
+    <BG id="gs" a="#7a1a2a" b="#a8323a" />
+    {rc(140, 100, 560, 160, "#ffd45e", 14)}{tx(420, 190, 66, "ÁNH VÀNG", "#7a1a2a", "#ffd45e")}
+    {rc(1180, 150, 520, 300, "#5a0e1a", 14)}{[0, 1, 2, 3].map((i) => <g key={i}>{ci(1260 + i * 120, 240, 34, "none", 9)}{ci(1260 + i * 120, 224, 14, "#e8f6ff", 4)}</g>)}
+    {[0, 1, 2, 3].map((i) => rc(1220 + i * 120, 320, 90, 60, "#ffd45e", 6, 5))}
+    {floor("#5a1a22", "#4a1018", false)}
+  </>,
+  front: <>
+    {rc(120, 600, 1680, 200, "#e8c070", 14)}{rc(120, 590, 1680, 28, "#fff3c0", 8)}
+    {rc(140, 618, 1640, 150, "#ffffff", 8, 0)}{poly("140,618 1780,618 1780,768 140,768", "#bfe6ff", 0, 0.28)}
+    {[0, 1, 2, 3, 4, 5].map((i) => <g key={i}>{ci(300 + i * 250, 690, 22, "none", 8)}{ci(300 + i * 250, 676, 9, "#e8f6ff", 3)}</g>)}
+  </>,
+});
+
+const goldshop_out = (f: number): SetOut => ({
+  back: <>
+    {city("gso", "#bfe6ff", "#fff1d0")}
+    {floor("#d8c8a8", "#c8b898", false)}
+    {rc(260, 180, 1400, 620, "#8a1a2a", 18)}{rc(380, 80, 1160, 140, "#ffd45e", 16)}{tx(960, 180, 84, "TIỆM VÀNG ÁNH VÀNG", "#7a1a2a", "#ffd45e")}
+    {rc(340, 270, 760, 290, "#fff3d0", 10)}{[0, 1, 2, 3, 4].map((i) => <g key={i}>{ci(450 + i * 140, 440, 30, "none", 9)}{ci(450 + i * 140, 424, 12, "#e8f6ff", 4)}</g>)}
+    {door(1200, 330, 340, 470, "#a8323a")}{rc(1300, 300, 140, 36, "#ffd45e", 8)}{tx(1370, 328, 24, "ĐANG MỞ", "#7a1a2a", "#ffd45e")}
+  </>,
+  front: <>
+    
+    {rc(320, 256, 800, 16, "#e8c070", 6, 0)}
+  </>,
+});
+
+const kitchen2 = (f: number): SetOut => ({ back: kitchen(f).back });
+const grocery2 = (f: number): SetOut => ({ back: grocery(f).back });
+
 export const FSETS: Record<string, (f: number) => SetOut> = {
-  hall, hall_am, hall_cake, kitchen, desk, office, office2, office_boss, grocery, grocery_cake, grocery_cake2, grocery_night, dining, bedroom, bedroom_open, balcony,
+  hall, hall_am, hall_cake, kitchen, desk, office, office2, office_boss, grocery, grocery_cake, grocery_cake2, grocery_night, dining, bedroom, bedroom_open, balcony, street, kitchen2, grocery2, teashop, teashop_out, goldshop, goldshop_out,
 };
