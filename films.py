@@ -248,7 +248,7 @@ FILMS["film2"] = [
       emo=dict(mit=("half", "angry"), tu=("wide", "none"), ba=E_NEUT), cont=True, sfx=[("step", 0.1)], mood="gian", props=[PR("news", on="ba", dx=0, dy=100, s=0.55)]),
     L("S0", "tu", "Thư quảng cáo bột giặt thôi! Giúp gì nữa, nói đi con.", 0.5, emo=dict(tu=("wide", "worry")), anim=dict(tu="hop"), mood="hoang", props=[]),
     # ---- S1 bep sang
-    L("S1", "mit", "Chồng ơi, ba ngày rồi nha. Em hỏi nhẹ xíu thôi hen, tiệm Ánh Vàng là tiệm gì á?", 0.3, set="kitchen2", cam="push", cast=dict(bo=P(520), mit=P(960)), cos=dict(bo="work", mit="apron"),
+    L("S1", "mit", "Chồng ơi, ba ngày rồi nha. Em hỏi nhẹ xíu thôi hen, tiệm Ánh Vàng là tiệm gì á?", 0.3, set="kitchen2", cam="push", cf=[960, 540], cz=1.25, cast=dict(bo=P(520), mit=P(960)), cos=dict(bo="work", mit="apron"),
       emo=dict(mit=("half", "up"), bo=E_WORRY), tr="fade", card="CÙNG SÁNG · NHÀ BO VÀ MÍT", mood="nung", props=[SH(), PR("binoc", on="mit", dx=60, dy=-5, rot=90, s=0.7)]),
     L("S1", "bo", "Tiệm sửa đồng hồ! Đồng hồ anh chạy chậm lắm vợ.", 0.3, emo=dict(bo=E_WIDE), anim=dict(bo="shiver"), mood="hoang"),
     L("S1", "mit", "Đồng hồ đeo tay hay đồng hồ treo tường?", 0.3, emo=dict(mit=("half", "angry")), mood="nghi"),
