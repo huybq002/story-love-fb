@@ -1,0 +1,39 @@
+# STORYBOARD MÙA 1 – "NHÀ RÁI CÁ" (nguồn sự thật của cả series)
+
+**Quy tắc vàng:** mỗi tập phải (1) mở bằng hệ quả trực tiếp của tập trước, (2) trả ít nhất 2 chi tiết đã gieo (callback), (3) gieo ít nhất 1 hạt giống cho tập sau, (4) tiến ít nhất 1 trong 4 mạch dưới đây. Trước khi viết tập N, phải ghi ý tưởng tập N+1 vào file này. Không có tập đứng riêng. Sửa canon ở đây trước khi viết kịch bản.
+
+## 1. Canon đã phát hành (KHÔNG được mâu thuẫn)
+**Tập 1 "Gói hàng không tên" (đã đăng):**
+- Bo (chồng, nâu, áo sơ mi cà vạt đỏ) và Mít (vợ, tím, nơ vàng) sống ở nhà số 12 (hàng xóm số 13). Mít làm freelance thiết kế (logo bánh bao cho ông chủ trà sữa/quán bánh), Bo là nhân viên văn phòng, sếp Hà (hà mã).
+- Thùng bánh kem trái tim "CẢM ƠN BO ♥ LAN" do chị Lan (đồng nghiệp Bo) gửi nhầm địa chỉ (lẽ ra tới công ty cho sếp Hà). Cả xóm (Bà Tư, Cậu Tí, Chú Ba) họp kín ở tạp hóa, mở thùng, Tí ăn mất một miếng (trái tim bị khoét).
+- Sếp Hà: báo cáo cuối năm của Bo "quyết định ai lên trưởng nhóm"; Bo nộp lúc 4:59 và được khen. **Chưa công bố kết quả.**
+- Mít lục ngăn kéo thứ ba, thấy **sổ tiết kiệm + biên nhận đặt cọc "tiệm Ánh Vàng, nhận hàng tháng 12"**. Mít xếp lại như cũ, chưa cho Bo biết là đã thấy. Bo hứa "chuyện tốt, tốt như cá kho của vợ"; Mít hứa chờ nhưng "tháng 12 hết kiên nhẫn".
+- **Cảnh cuối:** Chú Ba lén đặt bó hoa + thư "Gửi Tư. Hôm nay trời đẹp, anh muốn nói với em một câu. Ba." lên quầy tạp hóa. Bà Tư đọc, biết ngay là Chú Ba ("Cái ông già này. Tình trong như đã, mặt ngoài còn e."). Chú Ba **chưa nói câu đó**. Câu hỏi treo: Bà Tư trả lời sao?
+- Thói quen nhân vật: Bà Tư "thấy hết trơn", Tí luôn đói, Chú Ba đọc báo đục lỗ, Mít nũng ("hen/á/nha"), Bo hay lỡ miệng.
+
+## 2. Bốn mạch xuyên mùa
+| Mạch | Hạt giống (T1) | Kết (T6) |
+|---|---|---|
+| **A. Quà kỷ niệm (chính)** Bo giấu chuyện Ánh Vàng; Mít biết nhưng giả vờ chờ | sổ tiết kiệm, biên nhận | Bo trao nhẫn đôi khắc tên; Mít đã đo ngón từ T3 và cùng khắc thêm chữ cho Bo |
+| **B. Chú Ba – Bà Tư** lá thư "một câu" | thư cuối T1 | Chú Ba nói được câu "Anh thương em" trước cả xóm |
+| **C. Sếp Hà – trưởng nhóm** | báo cáo 4:59 | Bo thành trưởng nhóm, đổi cách quản lý vì học từ chuyện nhà |
+| **D. Công việc Mít** logo/bánh bao | cuộc gọi ông chủ ở T1 | Logo "bánh bao trái tim" thắng, Mít có khách hàng thứ hai |
+Mạch phụ nhẹ: Tí đói → ăn dần thành "đầu bếp tập sự"; Lan ngọt ngào với Tí (lộ ở T5).
+
+## 3. Kế hoạch từng tập (cố định hook)
+- **T2 "Chiến dịch Cá Cắn Câu":** Mít hết kiên nhẫn, lập biệt đội theo dõi Bo. Bà Tư đi cùng để né Chú Ba (và ngược lại: cả hai thật ra muốn gần nhau). Hiểu lầm Lan/phong bì (trả tiền bánh). Tiệm Ánh Vàng là tiệm vàng. Bà Tư trả lời thư: "Thư hay lắm. Câu của ông là câu gì? Nói đi." **Hook T3:** Ánh Vàng gửi thùng hàng cho Mít: vòng giấy đo cỡ nhẫn + thư nhờ Mít tự đo.
+- **T3 "Đo ngón tay":** Mít biết hết nhưng giả vờ; Bo lén đo ngón vợ bằng nhiều cách hỏng (ngủ, bột nặn, nắm tay) → hài đôi. Mít cố tình phối hợp. Chú Ba mời Bà Tư đi chợ chiều, tập dượt câu nói 5 lần đều hỏng (nói "bó rau" thay "anh thương em"). **Hook T4:** sếp Hà gọi Bo họp riêng thứ hai.
+- **T4 "Trưởng nhóm Bo":** Bo được đề bạt trưởng nhóm, ngập việc, quên hẹn với Mít; Mít buồn giấu; Lan làm cố vấn. Mạch D: Mít nhận brief logo gấp. Bo phải đi công tác 3 ngày đúng tuần kỷ niệm. **Hook T5:** Bo lên xe, đưa Mít một túi giấy "đừng mở".
+- **T5 "Ba ngày không Bo":** xóm chăm Mít; gọi video; Tí–Lan lộ chuyện; Chú Ba–Bà Tư: Bà Tư ốm, Chú Ba nấu cháo, suýt nói câu. Mít mở túi: bên trong là **hộp rỗng + giấy "chờ anh về"**. **Hook T6:** Bo mất liên lạc ngày trước kỷ niệm, mưa bão.
+- **T6 "Kỷ niệm 12":** cả xóm dựng tiệc bất ngờ, Bo chạy về kịp; nhẫn; Mít khoe đã biết từ T1 (cho thấy bao lần giả vờ); Chú Ba nói câu; sếp Hà dự. **Hook mùa 2:** thùng hàng thứ ba "Gửi Bo và Mít. Người gửi: Ba Mẹ" (hai ông bà sắp thăm).
+
+## 4. Bảng gag/callback xuyên tập
+| Gag | Gieo | Trả |
+|---|---|---|
+| Tí đói, "em nếm giùm coi có độc hông" | T1 | T2 (nín khát, cho bánh), T5, T6 |
+| Chú Ba báo đục lỗ | T1 | T2 (cầm ngược), T5 (đọc thơ qua lỗ báo) |
+| Bà Tư "thấy hết trơn" | T1 | T2 (chậu cây che mắt), T6 (bà thấy hết thật) |
+| Ngăn kéo thứ ba | T1 | T3 (đổi chỗ giấu), T6 (lộ) |
+| "Cá kho của vợ" | T1 | T2, T5 (Bo nhớ cá kho khi đi xa) |
+| Câu "một câu" của Chú Ba | T1 | T3, T5, T6 |
+| Sếp Hà "5 giờ" / báo cáo 4:59 | T1 | T4, T6 |

@@ -1,1 +1,1 @@
-viết prompt tạo ảnh thumbnail cho video, đặc biệt thumbnail không chứa text nhưng phải gợi được sự tò mò
+tập 1 publish rồi vậy nên xây dựng tiếp tập 2 theo mạch truyện bạn đề xuất, tuy nhiên nên tạo 1 file story board để các tập sau không bị sai lệch, lưu ý trước khi viết tập 2 phải lên ý tưởng tiếp cho tập sau và cứ như thế không được để 1 tập cốt truyện riêng lẻ không liên quan
