@@ -124,3 +124,16 @@ Tập này chạm cả bốn mạch (A chính, B Ba–Tư, C sếp Hà qua tin n
 - Set mới: `street` (phố: cột điện, quầy bánh bao, chậu cây, thùng rác), `teashop` (quán trà sữa nhìn từ trong + từ ngoài cửa kính), `goldshop` (quầy kính, cân nhỏ, hộp nhung). Dùng lại: `kitchen`, `grocery`, `dining`, `hall`.
 - Prop mới: `binoc` (ống nhòm ống hút), `shades` (kính râm trên mặt), `board` (bảng họp có bản đồ bánh quy), `cup` (ly trà sữa bóp méo), `ringbox`, `hairclip`, `ringsize` (vòng giấy đo cỡ).
 - Hiệu ứng: anim `freeze` (hóa tượng) cho cả nhóm, nhạc pizzicato lén lút trong `music.py`, SFX chuông cửa tiệm, tiếng bóp ly nhựa. Phụ đề góc nhìn ngoài cửa kính có hiệu ứng "mờ tiếng" (lowpass) ở cảnh 4.
+
+---
+## BẢN DỰNG v3 (as-built): siết chặt logic giữa các cảnh
+Thứ tự cảnh: S1 bếp → S0 tạp hóa → S2 họp → S3 phố → S4 trà sữa (trong/ngoài/trong) → S5 tiệm vàng (ngoài/trong/ngoài) → S6 bữa tối + đêm → S6b tạp hóa chiều → S7 sáng hôm sau.
+Chuỗi nhân quả đã vá:
+1. **Vì sao hôm nay đi theo dõi:** Mít liếc ngược điện thoại Bo qua ống nhòm: "Lan: 9h quán trà sữa" và "Bác Vàng: 10h30 ghé tiệm" → có mốc giờ cụ thể, sau đó Mít nêu kế hoạch ở buổi họp (S2).
+2. **Vì sao Bo đưa phong bì cho Lan:** trả tiền cái bánh trái tim (nối tập 1); Bo dặn "đừng nói vợ em, vợ em ghen dữ lắm" vì chuyện bánh hôm trước.
+3. **Vì sao cả đội tới tiệm vàng:** Mít chủ động rủ Bo "đi dạo ngang Ánh Vàng", Bo viện cớ rồi chạy vào tiệm.
+4. **Vì sao có kẹp tóc cá:** bác Vàng đưa Bo làm quà tạm "cho vợ chú đỡ nghi" (S5b) → bữa tối tặng Mít (S6).
+5. **Chú Ba trong tiệm vàng:** hỏi nhẫn nhỏ nhất "giùm một người bạn" (nối mạch Ba–Tư), bác Vàng nói "mùa này hai ông cùng đặt hàng".
+6. **Mạch D (logo Mít):** ông chủ trà sữa gọi giục logo (S3) → Mít than bài vở xếp hàng ở bữa tối → Bo "để anh phụ vợ".
+7. **Hook tập 3:** hàng gửi cho **Bo** (không phải Mít): vòng đo cỡ nhẫn kèm nhắn "hôm qua chú chưa đo xong"; Mít là người mở ra → Mít biết hết. Cùng lúc điện thoại Bo nhận tin sếp Hà "thứ hai họp riêng".
+Tổng thời lượng v3: 4:07.

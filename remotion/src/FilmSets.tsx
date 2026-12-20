@@ -284,9 +284,10 @@ const goldshop_out = (f: number): SetOut => ({
   </>,
 });
 
+const hall2 = (f: number) => hallBase("hl4", f, <></>);
 const kitchen2 = (f: number): SetOut => ({ back: kitchen(f).back });
 const grocery2 = (f: number): SetOut => ({ back: grocery(f).back });
 
 export const FSETS: Record<string, (f: number) => SetOut> = {
-  hall, hall_am, hall_cake, kitchen, desk, office, office2, office_boss, grocery, grocery_cake, grocery_cake2, grocery_night, dining, bedroom, bedroom_open, balcony, street, kitchen2, grocery2, teashop, teashop_out, goldshop, goldshop_out,
+  hall, hall_am, hall_cake, kitchen, desk, office, office2, office_boss, grocery, grocery_cake, grocery_cake2, grocery_night, dining, bedroom, bedroom_open, balcony, street, hall2, kitchen2, grocery2, teashop, teashop_out, goldshop, goldshop_out,
 };
