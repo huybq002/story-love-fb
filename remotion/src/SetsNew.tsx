@@ -127,10 +127,33 @@ const noirF = (color: boolean): Fn => (f) => ({
   </>,
 });
 
+
+// ---------- tap 17: review mon an ----------
+const star = (x: number, y: number, r: number, on: boolean) => <path transform={`translate(${x} ${y}) scale(${r / 40})`} d="M0 -40 L12 -12 L42 -10 L18 8 L26 38 L0 20 L-26 38 L-18 8 L-42 -10 L-12 -12Z" fill={on ? "#ffd45e" : "#e8dcc8"} stroke={LINE} strokeWidth={6} strokeLinejoin="round" />;
+const reviewF = (stars: number, warm = false, empty = false): Fn => (f) => ({
+  back: <>
+    <G id={`rv${stars}${warm ? "w" : ""}`} a={warm ? "#ffd9b0" : "#ffeccf"} b={warm ? "#ffb88a" : "#ffd29a"} />
+    {[0, 1, 2].map((i) => <g key={i}><line x1={180 + i * 360} y1="0" x2={180 + i * 360} y2={110 + i % 2 * 30} stroke={LINE} strokeWidth="6" />{poly(`${120 + i * 360},${150 + i % 2 * 30} ${240 + i * 360},${150 + i % 2 * 30} ${210 + i * 360},${100 + i % 2 * 30} ${150 + i * 360},${100 + i % 2 * 30}`, "#ff8a5a", 7)}{ci(180 + i * 360, 164 + i % 2 * 30, 14, "#fff3a0", 0)}</g>)}
+    {rc(190, 330, 700, 190, "#2a1a14", 26)}
+    {[0, 1, 2, 3, 4].map((i) => <g key={i} transform={`translate(0 ${i < stars && warm === false && f < 0 ? 0 : 0})`}>{star(280 + i * 130, 425 + (i < stars ? Math.sin(f * 0.25 + i) * 5 : 0), 50, i < stars)}</g>)}
+    {tx(540, 570, 40, "BẢNG CHẤM SAO CỦA MÍT", "#fff", "#7a3a10")}
+    {rc(40, 620, 220, 280, "#d9a066", 12)}{[0, 1].map((i) => ci(150, 700 + i * 110, 36, i ? "#8ae07a" : "#ff8a8a", 6))}
+    {rc(830, 620, 210, 280, "#d9a066", 12)}{[0, 1].map((i) => rc(860, 650 + i * 120, 150, 80, "#f4d6a8", 8, 5))}
+  </>,
+  front: <>
+    {rc(0, 1230, 1080, 700, "#c98a52", 0, 0)}{rc(0, 1222, 1080, 22, "#f0bf88", 0, 6)}
+    {rc(0, 1244, 1080, 150, "#fff", 0, 0)}<rect x="0" y="1244" width="1080" height="150" fill="#ff8a8a" opacity="0.25" />
+    {empty ? <g>{el(540, 1236, 150, 34, "#fff", 8)}<path d="M470 1236 q70 -30 140 0" fill="none" stroke="#d8c8b0" strokeWidth="5" /></g> : <g>{el(540, 1236, 150, 34, "#fff", 8)}{el(540, 1226, 98, 20, "#3a2a24", 0)}{ci(520, 1222, 22, "#ffd45e", 4)}{[0, 1, 2].map((i) => <path key={i} d={`M${500 + i * 36} ${1180 - (f * 1.2 + i * 20) % 50} q-12 -20 0 -40`} fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" opacity="0.7" />)}</g>}
+    {warm && [0, 1, 2, 3].map((i) => heart(120 + i * 280, 1500 + (i % 2) * 50 - ((f * 1.2 + i * 40) % 60), 34, "#ff78a0", i * 10))}
+    {tx(540, 1640, 54, "NHÀ HÀNG BO MÍT", "#ffe36a", "#7a3a10")}
+  </>,
+});
+
 export const NEW_SETS: Record<string, Fn> = {
   vlogA: vlogF("BÍ KÍP ĐOÁN VỢ"), vlogB: vlogF("BÍ KÍP SỐ 1"), vlogC: vlogF("BÍ KÍP SỐ 2 + 3", false, true), vlogD: vlogF("LIVE", true),
   arena0: arenaF("BO 0 - 0 MÍT"), arena1: arenaF("BO 0 - 1 MÍT"), arenaTV: arenaF("BO 1 - 1 MÍT", true),
   speakerDay: speakerF("day"), speakerRing: speakerF("ring"),
   bedStory, lotusPond, castleSink,
   noirDark: noirF(false), noirColor: noirF(true),
+  review0: reviewF(0), review1: reviewF(1), review25: reviewF(2), review3: reviewF(3, true), review5: reviewF(5, true, true),
 };

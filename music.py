@@ -339,3 +339,4 @@ CFG["ep13"] = _clone("ep1", 132, {"A": ("main", "dbcm"), "B": ("main", "bcm"), "
 CFG["ep14"] = _clone("ep3", 104, {"A": ("main", "dbcm"), "B": ("main", "dbc"), "C": ("main", "bcm"), "D": ("tiptoe", "bp")}, "Amaj")
 CFG["ep15"] = _clone("ep6", 80, {"A": ("lullaby", "mpb"), "B": ("main", "bcm"), "C": ("lively", "bcm"), "D": ("lullaby", "mpb")}, "Gmaj")
 CFG["ep16"] = _clone("ep5", 84, {"A": ("sus", "bpd"), "B": ("main", "btm"), "C": ("sus", "bpd"), "D": ("soft", "bcmp")}, "Gmaj")
+CFG["ep17"] = _clone("ep8", 96, {"A": ("main", "dbcm"), "B": ("main", "dbm"), "C": ("main", "bcm"), "D": ("warm", "bcmp"), "E": ("main", "dbcm")}, "Gmaj")

@@ -303,3 +303,20 @@ EPISODES.update({
         L("D", "w", "Thôi, lần sau xin phép nghen chồng.", 0.4, None, eW="happy", bW="up", eH="happy", mood="diu", pop=["♥", 540, 640], sfx=[("sparkle", 0.3)], endq="Bạn có hay ăn lén cá của vợ chồng không?"),
     ],
 })
+
+# ===================== TAP 17 (thu nghiem) KICH-BAN-TAP-17-21.md
+AMB.update({("ep17", s): "hum" for s in "ABCDE"})
+EPISODES["ep17"] = [
+    L("A", "w", "Quý vị thân mến, hôm nay em review món trứng chiên của ông xã.", 0.3, SWEET_W, set="review0", cam="push", h=[290, 920, 0.8], w=[790, 920, 0.8], hook="MÍT CHẤM MẤY SAO CHO MÓN CỦA BO?", tr="flash", eW="happy", bW="up", eH="wide", bH="worry", mood="vui"),
+    L("A", "w", "Vỏ ngoài than. Bên trong chưa chín. Hậu vị... khói.", 0.3, None, eW="half", bW="angry", eH="wide", bH="worry", mood="nghi", sfx=[("buzz", 0.0)]),
+    L("B", "h", "Đó là phong cách Bắc Âu, vợ ơi.", 0.3, None, set="review1", cam="drift", h=[290, 920, 0.8], w=[790, 920, 0.8], tr="wipe", eH="open", bH="worry", eW="half", mood="hoang", ah="shiver"),
+    L("B", "w", "Một sao. Vì chồng đã cố gắng.", 0.3, None, eW="happy", bW="none", eH="wide", bH="worry", mood="nung", sfx=[("ding", 0.2)]),
+    L("B", "h", "Cho anh xin nửa sao đi mà, tội chồng.", 0.3, None, eH="cry", bH="worry", eW="happy", mood="buon", ah="hop"),
+    L("C", "w", "Nửa sao thì đổi bằng một cái ôm nha. Hai cái cũng được hôngggg.", 0.3, None, set="review25", cam="push", h=[290, 920, 0.8, 410, 920, 0.8], w=[790, 920, 0.8, 670, 920, 0.8], tr="wipe", eW="happy", bW="up", eH="wide", bH="worry", mood="nung", sfx=[("pop", 0.3)]),
+    L("C", "h", "Ôm nè. Ôm luôn cả ngày cũng được.", 0.4, None, eH="happy", bH="up", eW="happy", mood="diu", pop=["♥", 540, 640], sfx=[("sparkle", 0.2)]),
+    L("D", "w", "Chồng biết hông, hôm nào em dậy trễ, chồng cũng lặng lẽ đứng bếp.", 0.3, dict(rate="-10%", pitch="+6Hz", vol="-10%"), set="review3", cam="push", h=[400, 920, 0.85], w=[680, 920, 0.85], tr="fade", eW="happy", bW="up", eH="happy", mood="diu"),
+    L("D", "h", "Anh nấu dở, nhưng nghĩ tới vợ ăn, anh thấy bếp ấm lắm.", 0.3, dict(rate="-10%", pitch="-12Hz", vol="-10%"), eH="happy", bH="up", eW="happy", mood="diu"),
+    L("D", "w", "Vậy ba sao! Chồng nấu bằng tình thương mà.", 0.5, None, eW="happy", bW="up", eH="happy", mood="nung", sfx=[("ding", 0.2), ("sparkle", 0.8)]),
+    L("E", "h", "Ủa vợ, đĩa trứng đâu rồi?", 0.3, None, set="review5", cam="slam", h=[290, 920, 0.8], w=[790, 920, 0.8], tr="flash", eH="wide", bH="worry", eW="happy", mood="hoang", sfx=[("gasp", 0.0)]),
+    L("E", "w", "Trứng dở, nhưng em ăn hết vì thương chồng á.", 0.8, None, eW="happy", bW="up", eH="wide", bH="worry", ah="hop", aw="hop", mood="nung", pop=["♥", 540, 640], sfx=[("sparkle", 0.3)], endq="Món chồng/vợ nấu dở nhất bạn từng ăn là gì?"),
+]
