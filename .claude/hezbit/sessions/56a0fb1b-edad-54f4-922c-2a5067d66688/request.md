@@ -1,1 +1,1 @@
-lưu kịch bản dài lại, bây giờ tạo kịch bản và tạo 5 video ngắn giúp tôi
+kịch bản dài hơn xíu và thêm tình cảm, cảm xúc hơn
