@@ -123,10 +123,8 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
         {[-1, 1].map((s) => {
           const a = holdPhone ? s * -26 : s === 1 ? 18 + arm : -18 - arm * 0.6;
           return <g key={s} transform={`translate(${s * 104} 225) rotate(${a})`}>
-            {SLEEVE[ck] && <path d={`M0 0 Q${-s * 18} 50 0 70`} fill="none" stroke={LINE} strokeWidth={34} strokeLinecap="round" />}
-            <path d={`M0 0 Q${-s * 18} 50 0 96`} fill="none" stroke={LINE} strokeWidth={12} strokeLinecap="round" />
-            {SLEEVE[ck] && <path d={`M0 0 Q${-s * 18} 50 0 70`} fill="none" stroke={SLEEVE[ck]} strokeWidth={24} strokeLinecap="round" />}
-            <circle cx={0} cy={104} r={22} fill={c.head} {...L} strokeWidth={8} />
+                        <path d={`M0 0 Q${-s * 18} 50 0 96`} fill="none" stroke={LINE} strokeWidth={12} strokeLinecap="round" />
+                        <circle cx={0} cy={104} r={22} fill={c.head} {...L} strokeWidth={8} />
           </g>;
         })}
         <g transform={`rotate(${tilt} 0 165)`}>

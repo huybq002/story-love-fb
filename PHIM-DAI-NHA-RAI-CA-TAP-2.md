@@ -137,3 +137,10 @@ Chuỗi nhân quả đã vá:
 6. **Mạch D (logo Mít):** ông chủ trà sữa gọi giục logo (S3) → Mít than bài vở xếp hàng ở bữa tối → Bo "để anh phụ vợ".
 7. **Hook tập 3:** hàng gửi cho **Bo** (không phải Mít): vòng đo cỡ nhẫn kèm nhắn "hôm qua chú chưa đo xong"; Mít là người mở ra → Mít biết hết. Cùng lúc điện thoại Bo nhận tin sếp Hà "thứ hai họp riêng".
 Tổng thời lượng v3: 4:07.
+
+## Ghi chú bản dựng v4 (as-built)
+- Kịch bản: thêm thoại Chú Ba "Tí ơi, bà đi thì tôi đi"; S4c thêm cảnh Mít hỏi phong bì → Bo "Tiền bánh trái tim chứ gì" → Lan "Em ghen nhầm rồi, Mít ơi"; S5c Bo nhét kẹp cá vào túi trước khi ra; S7 Mít "Đo trước cho chồng đỡ khổ." rồi Bo ló đầu; tách câu dài.
+- Hình ảnh: sửa vị trí nhân vật tránh bị cắt mép (S3, S4b, S5a, S5c); bỏ thẻ giờ che biển tiệm vàng; quầy tiệm vàng hạ thấp + sáng hơn, hộp nhẫn đặt trên quầy; hoa trên quầy tạp hóa; cảnh "hóa tượng" tách riêng (S3f) có zoom; cốc trà sữa của Mít vỡ (crush); màn hình điện thoại hiện tin nhắn (S1, S7).
+- Tay nhân vật: theo mẫu tập 6 — tay nét mảnh cong + bàn tay tròn, bỏ ống tay áo dày.
+- Âm thanh: SFX mới ping/bell/crush/freeze, ambience tea/gold, nhạc "sneak" cho cảnh bám đuôi, nhạc ngắt khi hóa tượng; giọng bác Vàng đổi sang Thanh Bình.
+- Chưa làm: Tí vấp xô ở tiệm vàng.

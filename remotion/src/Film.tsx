@@ -196,7 +196,15 @@ const PhoneScreen: React.FC<{ kind: string; name: string; who: string; t0: numbe
         <rect x="700" y="100" width="520" height="880" rx="60" fill="#14141f" stroke="#555" strokeWidth="8" />
         <rect x="730" y="150" width="460" height="780" rx="26" fill={kind === "video" ? "#ffeaf3" : "#243a5a"} />
         <g clipPath="url(#scrclip)">
-          {kind === "video" ? <>
+          {kind === "msg" ? <>
+            <rect x="730" y="150" width="460" height="780" fill="#eef3fa" />
+            <rect x="730" y="150" width="460" height="90" fill="#243a5a" />
+            <text x="960" y="208" textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize="36" fill="#fff">Tin nhắn mới</text>
+            {(name || "").split("|").map((m, i) => { const a = interpolate(f, [8 + i * 22, 20 + i * 22], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }); const [who2, ...rest] = m.split(":"); return <g key={i} opacity={a} transform={`translate(0 ${(1 - a) * 30})`}>
+              <rect x="752" y={280 + i * 230} width="416" height="190" rx="26" fill={i % 2 ? "#ffe9b8" : "#fff"} stroke="#8aa" strokeWidth="3" />
+              <text x="776" y={322 + i * 230} fontFamily={FONT} fontWeight={900} fontSize="30" fill="#c0392b">{who2}</text>
+              <foreignObject x="772" y={334 + i * 230} width="376" height="130"><div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 31, lineHeight: 1.2, color: "#222" }}>{rest.join(":").trim()}</div></foreignObject></g>; })}
+          </> : kind === "video" ? <>
             <rect x="730" y="150" width="460" height="780" fill="#f9d6e8" />
             <Char who={who} cast={who} cos="home" x={960} y={500} sc={0.78} mouth={amp} pose={pose} blink={(f % 100 < 4) ? 0.1 : 1} earRot={Math.sin(f * 0.4) * 4} tilt={Math.sin(f * 0.15) * 3} />
             <rect x="1050" y="190" width="120" height="170" rx="14" fill="#7ad0ff" stroke="#fff" strokeWidth="4" />
@@ -207,9 +215,9 @@ const PhoneScreen: React.FC<{ kind: string; name: string; who: string; t0: numbe
             <rect x="915" y="395" width="90" height="62" rx="14" fill="#fff" /><path d="M1005 410 q36 4 0 34" fill="none" stroke="#fff" strokeWidth="9" /><path d="M940 380 q8 -22 0 -38 M970 380 q8 -22 0 -38" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" opacity="0.8" />
             {!ring && Array.from({ length: 21 }).map((_, i) => <rect key={i} x={800 + i * 15} y={620 - (4 + amp * 50 * Math.abs(Math.sin(f * 0.4 + i))) } width="8" height={8 + amp * 100 * Math.abs(Math.sin(f * 0.4 + i))} rx="4" fill="#7ad0ff" />)}
           </>}
-          <text x="960" y="215" textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize="38" fill={kind === "video" ? "#a8326e" : "#fff"}>{name}</text>
-          <text x="960" y={kind === "video" ? 890 : 590} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize="30" fill={kind === "video" ? "#a8326e" : "#bfe6ff"}>{ring ? "Đang gọi đến..." : `00:${String(mm + 8).padStart(2, "0")}`}</text>
-          {ring && <><circle cx="840" cy="830" r="44" fill="#e84a4a" /><circle cx="1080" cy="830" r={44 + Math.sin(f * 0.5) * 4} fill="#3ac85a" /></>}
+          {kind !== "msg" && <text x="960" y="215" textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize="38" fill={kind === "video" ? "#a8326e" : "#fff"}>{name}</text>}
+          {kind !== "msg" && <text x="960" y={kind === "video" ? 890 : 590} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize="30" fill={kind === "video" ? "#a8326e" : "#bfe6ff"}>{ring ? "Đang gọi đến..." : `00:${String(mm + 8).padStart(2, "0")}`}</text>}
+          {ring && kind !== "msg" && <><circle cx="840" cy="830" r="44" fill="#e84a4a" /><circle cx="1080" cy="830" r={44 + Math.sin(f * 0.5) * 4} fill="#3ac85a" /></>}
         </g>
       </g>
     </svg>

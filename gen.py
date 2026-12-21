@@ -118,7 +118,11 @@ def s_nav(): return cat(tone(880, 880, 0.18, 0.3, 3), tone(1175, 1175, 0.3, 0.3,
 def s_slap(): return ad(noise(0.09, 0.9, 6, 15), tone(300, 120, 0.12, 0.6, 7))
 def s_squeak(): return tone(1400, 2200, 0.15, 0.3, 4)
 def s_wind(): n = noise(1.6, 0.6, 0, 16); t = np.arange(len(n)) / SR; return lp(n, 18) * (0.6 + 0.4 * np.sin(2 * np.pi * 1.2 * t)) * 1.6
-SFX = dict(whoosh=s_whoosh, hit=s_hit, bonk=s_bonk, ding=s_ding, pop=s_pop, boing=s_boing, knock=s_knock, ring=s_ring, buzz=s_buzz, tick=s_tick, snore=s_snore,
+def s_ping(): return cat(tone(1568, 1568, 0.12, 0.3, 6), tone(2093, 2093, 0.25, 0.28, 5), gap=0.04)
+def s_bell(): return ad(tone(2637, 2600, 0.7, 0.25, 4), tone(3520, 3480, 0.5, 0.12, 5), tone(1760, 1740, 0.8, 0.12, 4))
+def s_crush(): return ad(noise(0.25, 0.9, 7, 21), tone(220, 90, 0.2, 0.5, 8), tone(2800, 1800, 0.12, 0.25, 10))
+def s_freeze(): return cat(tone(900, 300, 0.35, 0.4, 3), tone(150, 150, 0.5, 0.25, 2), gap=0.0)
+SFX = dict(ping=s_ping, bell=s_bell, crush=s_crush, freeze=s_freeze, whoosh=s_whoosh, hit=s_hit, bonk=s_bonk, ding=s_ding, pop=s_pop, boing=s_boing, knock=s_knock, ring=s_ring, buzz=s_buzz, tick=s_tick, snore=s_snore,
            sizzle=s_sizzle, water=s_water, honk=s_honk, cheer=s_cheer, gasp=s_gasp, power=s_power, sparkle=s_sparkle, type=s_type, step=s_step, splash=s_splash, wash=s_wash, gavel=s_gavel, dish=s_dish, thunder=s_thunder, creak=s_creak, heart=s_heart, nav=s_nav, slap=s_slap, squeak=s_squeak, wind=s_wind)
 
 
@@ -132,7 +136,7 @@ def fft_hp(x, fc):
     return (x - fft_lp(x, fc, 2)).astype(np.float32)
 
 
-SOFT = dict(whoosh=(1600, 0.28), hit=(1400, 0.45), bonk=(2800, 0.4), ding=(4500, 0.35), pop=(3200, 0.35), boing=(3200, 0.35), knock=(1700, 0.4), ring=(2600, 0.25), buzz=(1300, 0.22),
+SOFT = dict(ping=(4200, 0.28), bell=(4800, 0.28), crush=(2200, 0.35), freeze=(1200, 0.3), whoosh=(1600, 0.28), hit=(1400, 0.45), bonk=(2800, 0.4), ding=(4500, 0.35), pop=(3200, 0.35), boing=(3200, 0.35), knock=(1700, 0.4), ring=(2600, 0.25), buzz=(1300, 0.22),
             tick=(2800, 0.25), snore=(800, 0.3), sizzle=(3000, 0.14), water=(1100, 0.16), honk=(2000, 0.22), cheer=(1800, 0.22), gasp=(1400, 0.2), power=(1400, 0.35), sparkle=(4800, 0.3),
             type=(2800, 0.22), step=(600, 0.3), splash=(1800, 0.25), wash=(1200, 0.16), gavel=(1700, 0.4), dish=(4200, 0.25), thunder=(500, 0.4), creak=(1600, 0.2), heart=(280, 0.4),
             nav=(3800, 0.3), slap=(2300, 0.3), squeak=(3000, 0.22), wind=(800, 0.18))
@@ -165,6 +169,8 @@ def ambience(kind, dur):
     if kind == "wash": return (lp(r, 30) * (0.5 + 0.4 * np.sin(2 * np.pi * 2.2 * t)) * 0.9).astype(np.float32)
     if kind == "car": return (lp(r, 80) * 1.2 + np.sin(2 * np.pi * 70 * t) * 0.03).astype(np.float32)
     if kind == "heart": return (np.sin(2 * np.pi * 50 * t) * 0.1 * (np.sin(2 * np.pi * 1.3 * t) > 0.8)).astype(np.float32)
+    if kind == "tea": return (lp(r, 40) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.3 * t)) * 0.5 + np.sin(2 * np.pi * 220 * t) * 0.012 * (np.sin(2 * np.pi * 0.25 * t) > 0)).astype(np.float32)
+    if kind == "gold": return (np.sin(2 * np.pi * 120 * t) * 0.02 + np.sin(2 * np.pi * 4000 * t) * (np.sin(2 * np.pi * 1.1 * t) > 0.97) * 0.006 + lp(r, 80) * 0.15).astype(np.float32)
     if kind == "hum": return (np.sin(2 * np.pi * 100 * t) * 0.03).astype(np.float32)
     return np.zeros(n, np.float32)
 
@@ -179,7 +185,7 @@ def amb_soft(x):
 def phone(x): return (lp(x, 2) - lp(x, 20)) * 1.6
 
 
-VN_VOICE = dict(w="Trúc Ly", h="Hải Đăng", g="Mai Anh", mit="Trúc Ly", bo="Hải Đăng", tu="Thục Đoan", ti="Quốc Tuấn", lan="Ngọc Huyền", ha="Thái Sơn", ba="Minh Đức", chu="Minh Triết", vang="Minh Triết")  # g = giọng GPS / loa thông báo
+VN_VOICE = dict(w="Trúc Ly", h="Hải Đăng", g="Mai Anh", mit="Trúc Ly", bo="Hải Đăng", tu="Thục Đoan", ti="Quốc Tuấn", lan="Ngọc Huyền", ha="Thái Sơn", ba="Minh Đức", chu="Minh Triết", vang="Thanh Bình")  # g = giọng GPS / loa thông báo
 VN_PY = os.environ.get("VN_PY", "")
 
 

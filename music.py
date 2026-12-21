@@ -321,6 +321,8 @@ CFG["film1"] = dict(CFG["ep2"], final="Fmaj", scenes={
     "F1": ("main", "dbc"), "F2": ("main", "dbcm"), "G1": ("main", "bc"), "G2": ("main", "bcm"), "D1": ("tender", "bcmp"), "N1": ("tender", "p"), "N2": ("tender", "pm"),
     "H1": ("main", "dbcm"), "H2": ("main", "dbcm"), "B": ("tender", "bcmp"), "T": ("tender", "bcm")})
 
-CFG["film2"] = dict(CFG["ep2"], final="Fmaj", scenes={
-    "S0": ("tender", "bcmp"), "S1": ("main", "dbcm"), "S2": ("main", "dbc"), "S3": ("main", "dbcm"), "S4": ("main", "bcm"), "S4b": ("main", "bcm"), "S4c": ("main", "bcm"), "S5a": ("main", "dbcm"), "S5b": ("main", "bcm"), "S5c": ("main", "dbcm"), "S6c": ("tender", "pm"),
+_SNEAK = dict(chords=[[(0, "F3 A3", 2), (4, "F3 Ab3", 2)], [(0, "Bb2 D3", 2), (4, "C3 E3", 2)]], bass=[S("F2 . . F2 . . C3 ."), S("Bb1 . . Bb1 . . C2 .")],
+              mel=[S(". . A4 . . . C5 ."), S(". . . D5 . . . .")], drums="wood", ins=dict(c="pluck", b="pluck", m="marimba"))
+CFG["film2"] = dict(CFG["ep2"], final="Fmaj", pat=dict(CFG["ep2"]["pat"], sneak=_SNEAK), scenes={
+    "S0": ("tender", "bcmp"), "S1": ("main", "dbcm"), "S2": ("main", "dbc"), "S3": ("sneak", "dbcm"), "S3f": ("sneak", ""), "S3g": ("sneak", "bcm"), "S4": ("main", "bcm"), "S4b": ("sneak", "bcm"), "S1p": ("sneak", ""), "S4c": ("main", "bcm"), "S5a": ("main", "dbcm"), "S5b": ("main", "bcm"), "S5c": ("main", "dbcm"), "S6c": ("tender", "pm"),
     "S5": ("main", "dbcm"), "S6": ("tender", "bcmp"), "S6b": ("tender", "bcmp"), "S7": ("main", "dbcm")})
