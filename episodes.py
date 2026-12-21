@@ -227,3 +227,79 @@ EPISODES = {
         Z("E", 1.2, None, eW="happy", eH="happy", pop=["♥", 540, 640], endq="Nhà bạn ai đối phó với gián?"),
     ],
 }
+
+# ===================== TAP 12-16 (KICH-BAN-TAP-12-16.md)
+NEWAMB = {("ep13", "A"): "crowd", ("ep13", "B"): "crowd", ("ep13", "C"): "crowd", ("ep13", "D"): "crowd", ("ep14", "A"): "hum", ("ep14", "B"): "hum", ("ep14", "C"): "hum", ("ep14", "D"): "hum",
+          ("ep15", "A"): "night", ("ep15", "D"): "night", ("ep16", "A"): "night", ("ep16", "B"): "hum", ("ep16", "C"): "hum"}
+AMB.update(NEWAMB)
+WH = lambda who: dict(WH_W if who == "w" else WH_H)
+EPISODES.update({
+    # ---- tap 12: VLOG huong dan (Bo noi voi may quay)
+    "ep12": [
+        L("A", "h", "Chào cả nhà! Hôm nay anh dạy cách đoán vợ đang giận hay đang đói.", 0.3, None, set="vlogA", cam="push", h=[540, 900, 1.0], hook="BO SỐNG SÓT 10 NĂM NHỜ 3 BÍ KÍP NÀY", tr="flash", eH="happy", bH="up", mood="vui"),
+        L("B", "h", "Bí kíp một: vợ nói hông sao là có sao, mà sao to lắm.", 0.3, None, set="vlogB", cam="drift", h=[360, 900, 0.95], w=[880, 940, 0.55], tr="wipe", eH="open", bH="up", eW="half", bW="angry", mood="don"),
+        L("B", "w", "Chồng ơi, chồng nói gì đó hen?", 0.3, None, eW="happy", bW="up", eH="wide", bH="worry", mood="nung", w=[880, 940, 0.55]),
+        L("B", "h", "Dạ! Anh... khen vợ đẹp á!", 0.3, None, eH="wide", bH="worry", ah="shiver", mood="hoang", sfx=[("pop", 0.2)]),
+        L("C", "h", "Bí kíp hai: vợ im lặng thì rút lui. Cãi là tự đào mồ chôn mình.", 0.3, None, set="vlogC", cam="push", h=[330, 900, 0.95], w=[850, 940, 0.62], tr="wipe", eH="half", bH="worry", eW="happy", mood="nghi"),
+        L("C", "w", "Chồng ơi, ăn cá kho nè. Em kho hơi mặn xíu à.", 0.3, None, eW="happy", bW="up", mood="nung", sfx=[("ding", 0.0)]),
+        L("C", "h", "Bí kíp ba: vợ nấu thì ăn hết, khen nữa. Ngon dữ vậy vợ ơi!", 0.3, None, eH="happy", bH="up", eW="happy", mood="diu", sfx=[("sparkle", 1.8)]),
+        L("D", "w", "Em quay nãy giờ rồi nha chồng. Chú Ba đang xem nè.", 0.3, None, set="vlogD", cam="push", h=[290, 900, 0.9], w=[790, 930, 0.8], hold="w", tr="flash", eW="happy", bW="up", eH="wide", bH="worry", mood="gian", sfx=[("ping", 0.3)]),
+        Z("D", 1.0, None, eH="wide", bH="worry", eW="happy", pop=["LIVE!", 540, 700], sfx=[("gasp", 0.0)]),
+        L("D", "h", "Chết anh rồi...", 0.5, None, eH="cry", bH="worry", ah="shiver", mood="buon", endq="Bí kíp nào bạn đã dùng thử rồi?"),
+    ],
+    # ---- tap 13: BINH LUAN VIEN the thao, tranh remote
+    "ep13": [
+        L("A", "g", "Trực tiếp chung kết thế kỷ! Bo vào cuộc bằng cú với tay qua gối!", 0.25, HOST, set="arena0", cam="push", h=[290, 960, 0.85], w=[790, 960, 0.85], hook="CHUNG KẾT THẾ KỶ: AI ĐƯỢC CẦM REMOTE?", tr="flash", eH="angry", bH="angry", eW="angry", bW="angry", sfx=[("cheer", 0.0), ("whoosh", 1.2)]),
+        L("A", "g", "Mít phản công bằng cú bĩu môi!", 0.25, HOST, eW="half", bW="angry", eH="wide", bH="worry", sfx=[("hit", 0.4)]),
+        L("B", "w", "Chồng ơi, nhường em xem phim hen. Một tập thôi hà.", 0.3, None, set="arena0", cam="drift", h=[290, 960, 0.85], w=[790, 960, 0.85], tr="wipe", eW="happy", bW="up", eH="open", bH="worry", mood="nung"),
+        L("B", "h", "Dạ vợ, vợ cầm đi.", 0.3, None, eH="happy", bH="up", eW="happy", mood="diu", sfx=[("ding", 0.2)]),
+        L("C", "g", "Bo đầu hàng nhanh hơn dự kiến. Đúng là chồng ngoan!", 0.25, HOST, set="arena1", cam="push", h=[290, 960, 0.85], w=[790, 960, 0.85], tr="flash", eW="happy", eH="wide", sfx=[("cheer", 0.0), ("ding", 0.5)]),
+        L("C", "w", "Chồng giấu gì dưới gối vậy chồng?", 0.3, None, eW="half", bW="angry", eH="wide", bH="worry", mood="nghi"),
+        L("C", "h", "Anh... giấu cái gối thôi mà vợ.", 0.3, None, eH="wide", bH="worry", ah="shiver", mood="hoang", sfx=[("squeak", 0.3)]),
+        Z("C", 1.4, None, eW="angry", bW="angry", eH="wide", bH="worry", pop=["VAR!", 540, 640], sfx=[("whistle", 0.0), ("pop", 0.3)]),
+        L("D", "w", "Chồng thích xem bóng thì nói một tiếng. Em xin remote là để bật bóng cho chồng đó.", 0.3, None, set="arenaTV", cam="push", h=[290, 960, 0.85], w=[790, 960, 0.85], tr="flash", eW="happy", bW="up", eH="wide", bH="worry", mood="nung"),
+        L("D", "h", "Vợ ơi, vợ là nhất. Anh chịu thua cả đời.", 0.3, None, eH="happy", bH="up", eW="happy", mood="diu", sfx=[("sparkle", 0.6)]),
+        L("D", "g", "Tỉ số một một. Hòa. Hai bên cùng thắng!", 0.4, HOST, eH="happy", eW="happy", sfx=[("whistle", 0.0), ("cheer", 0.6)], endq="Nếu là bạn, bạn nhường hay giữ remote?"),
+    ],
+    # ---- tap 14: LOA THONG MINH phan xu
+    "ep14": [
+        L("A", "w", "Loa ơi, cá kho mặn hay vừa?", 0.3, None, set="speakerDay", cam="push", h=[250, 900, 0.8], w=[830, 900, 0.8], hook="LOA THÔNG MINH PHÁN: AI ĐÚNG?", tr="flash", eW="happy", bW="up", eH="open", bH="worry", mood="nung"),
+        L("A", "h", "Loa, đừng nghe bà xã, anh chưa nếm mà!", 0.3, None, eH="wide", bH="worry", eW="half", mood="hoang", ah="shiver"),
+        L("A", "g", "Đã nhận câu hỏi. Đang tính. Vợ luôn đúng. Xin hết.", 0.3, None, eH="wide", eW="happy", sfx=[("nav", 0.0)]),
+        L("B", "h", "Loa này bị mua chuộc rồi!", 0.3, None, set="speakerDay", cam="drift", h=[250, 900, 0.8], w=[830, 900, 0.8], tr="wipe", eH="angry", bH="angry", eW="happy", mood="gian"),
+        L("B", "g", "Cảm ơn bà chủ đã sạc đầy pin cho tôi.", 0.3, None, eW="happy", eH="wide", sfx=[("ding", 0.1)]),
+        L("B", "w", "Chồng hỏi loa nữa đi, em nghe hen.", 0.3, None, eW="happy", bW="up", eH="open", bH="worry", mood="nung"),
+        L("C", "h", "Loa, vợ anh đang nghĩ gì vậy?", 0.3, WH_H, set="speakerDay", cam="push", h=[250, 900, 0.8], w=[830, 900, 0.8], tr="wipe", eH="open", bH="worry", eW="half", mood="don"),
+        L("C", "g", "Đang nghĩ... tối nay ăn gì.", 0.3, None, eW="happy", eH="wide", sfx=[("nav", 0.0)]),
+        L("C", "h", "Vợ nghĩ gì anh cũng chiều hết nha.", 0.3, None, eH="happy", bH="up", eW="happy", mood="diu", sfx=[("sparkle", 0.8)]),
+        L("D", "g", "Báo cáo: bà chủ đặt hàng nhẫn lúc ba giờ sáng.", 0.3, None, set="speakerRing", cam="slam", h=[250, 900, 0.8], w=[830, 900, 0.8], tr="flash", eH="wide", bH="worry", eW="wide", bW="worry", sfx=[("ding", 0.0), ("gasp", 1.2)]),
+        L("D", "w", "Loa nói lung tung á chồng.", 0.25, None, eW="wide", bW="worry", eH="wide", mood="hoang", ah="shiver"),
+        L("D", "h", "Nhẫn nào vậy vợ?", 0.25, None, eH="wide", bH="up", eW="wide", mood="nghi"),
+        L("D", "w", "Nhẫn... dây chun buộc tóc, chồng ơi.", 0.5, None, eW="happy", bW="worry", eH="wide", mood="nung", endq="Bạn nghĩ loa nói thật hay nói đùa?"),
+    ],
+    # ---- tap 15: CO TICH ru ngu
+    "ep15": [
+        L("A", "w", "Nằm xuống nghe cổ tích nè chồng. Ngày xưa có chàng hoàng tử ếch...", 0.3, SOFT_H if False else dict(rate="-8%", pitch="+8Hz", vol="-10%"), set="bedStory", cam="push", h=[290, 1000, 0.8], w=[790, 1000, 0.8], cH="pj", cW="pj", hook="ĐÊM NAY BO SẼ HÓA THÀNH... ẾCH?", tr="flash", eW="happy", eH="half", bH="worry", ah="sleep", mood="nung"),
+        L("B", "w", "Công chúa hôn lên má chàng ếch. Ủa, hổng đổi gì hết.", 0.3, None, set="lotusPond", cam="push", h=[270, 960, 0.8], w=[800, 960, 0.8], cH="", cW="dress", tH="hue-rotate(95deg) saturate(1.6)", tr="wipe", eW="happy", bW="up", eH="wide", bH="worry", mood="vui"),
+        Z("B", 1.3, None, eW="happy", eH="wide", bH="worry", pop=["CHỤT!", 540, 700], sfx=[("pop", 0.1), ("boing", 0.4)]),
+        L("B", "h", "Ủa, hôn xong mà anh vẫn là ếch?", 0.3, None, eH="wide", bH="worry", eW="happy", ah="hop", mood="hoang"),
+        L("B", "w", "Vì chàng quên rửa chén. Hoàng tử mà hổng rửa chén thì ở lại hồ sen.", 0.3, None, eW="happy", bW="up", eH="cry", mood="nung"),
+        L("C", "h", "Công chúa ơi, cho hoàng tử thêm một cơ hội nghen!", 0.3, None, set="castleSink", cam="drift", h=[270, 960, 0.8], w=[800, 960, 0.8], cW="dress", tH="hue-rotate(95deg) saturate(1.6)", tr="wipe", eH="happy", bH="worry", eW="happy", mood="diu", sfx=[("water", 0.0)]),
+        L("C", "w", "Rửa sạch bong hen, hoàng tử rửa xong em thương hà.", 0.3, None, eW="happy", bW="up", eH="happy", mood="nung", sfx=[("sparkle", 0.8)]),
+        L("D", "w", "Hoàng tử ngủ ngon. Mai rửa chén nha.", 0.4, dict(rate="-12%", pitch="+8Hz", vol="-30%"), set="bedStory", cam="push", h=[290, 1000, 0.8], w=[790, 1000, 0.8], cH="pj", cW="pj", tr="fade", eW="happy", eH="half", ah="sleep", mood="diu"),
+        L("D", "h", "Dạ... công chúa...", 0.8, dict(rate="-30%", pitch="-24Hz", vol="-25%"), eH="half", bH="none", eW="happy", ah="sleep", mood="diu", sfx=[("snore", 0.3)], endq="Tối nay bạn cần ai ru ngủ?"),
+    ],
+    # ---- tap 16: NOIR trinh tham
+    "ep16": [
+        L("A", "w", "Đêm ấy, mùi cá kho còn vương trong bếp. Nhưng đĩa đã trống.", 0.3, WH_W, set="noirDark", cam="push", h=[290, 920, 0.8], w=[790, 920, 0.8], hook="MIẾNG CÁ CUỐI CÙNG ĐÃ BIẾN MẤT...", tr="flash", bw=True, eW="half", bW="angry", eH="half", sfx=[("thunder", 0.0)], mood="don"),
+        L("B", "w", "Chồng ơi, anh ở đâu lúc mười một giờ?", 0.3, WH_W, set="noirDark", cam="slam", h=[290, 920, 0.8], w=[790, 920, 0.8], bw=True, tr="wipe", eW="half", bW="angry", eH="wide", bH="worry", mood="nghi"),
+        L("B", "h", "Anh... đang ngủ, vợ yêu.", 0.3, WH_H, eH="wide", bH="worry", ah="shiver", mood="hoang"),
+        L("C", "w", "Ngủ mà khóe miệng còn hạt cơm?", 0.3, WH_W, set="noirDark", cam="push", h=[290, 920, 0.8], w=[790, 920, 0.8], bw=True, tr="wipe", eW="half", bW="angry", eH="wide", bH="worry", mood="nghi", sfx=[("hit", 0.6)]),
+        L("C", "h", "Anh ăn mơ á.", 0.25, WH_H, eH="cry", bH="worry", ah="shiver", mood="hoang"),
+        L("C", "w", "Khai đi, em nương tay.", 0.25, WH_W, eW="half", bW="angry", mood="gian"),
+        L("C", "h", "Tại cá kho vợ nấu ngon quá, anh hổng cưỡng nổi.", 0.4, WH_H, eH="cry", bH="worry", mood="buon"),
+        L("D", "w", "Em giấu cả hộp cá để dành cho chồng. Chồng ăn lén miếng nhỏ, bỏ lỡ miếng to rồi.", 0.3, SWEET_W, set="noirColor", cam="push", h=[290, 920, 0.8], w=[790, 920, 0.8], tr="flash", eW="happy", bW="up", eH="wide", bH="worry", mood="nung", sfx=[("sparkle", 0.2)]),
+        L("D", "h", "Vợ ơi, cho anh xin lỗi!", 0.3, None, eH="cry", bH="worry", ah="hop", mood="buon", sfx=[("boing", 0.0)]),
+        L("D", "w", "Thôi, lần sau xin phép nghen chồng.", 0.4, None, eW="happy", bW="up", eH="happy", mood="diu", pop=["♥", 540, 640], sfx=[("sparkle", 0.3)], endq="Bạn có hay ăn lén cá của vợ chồng không?"),
+    ],
+})

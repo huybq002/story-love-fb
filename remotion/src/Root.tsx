@@ -14,9 +14,14 @@ import ep8 from "../public/ep8/timeline.json";
 import ep9 from "../public/ep9/timeline.json";
 import ep10 from "../public/ep10/timeline.json";
 import ep11 from "../public/ep11/timeline.json";
+import ep12 from "../public/ep12/timeline.json";
+import ep13 from "../public/ep13/timeline.json";
+import ep14 from "../public/ep14/timeline.json";
+import ep15 from "../public/ep15/timeline.json";
+import ep16 from "../public/ep16/timeline.json";
 
 export const FPS = 30;
-const EPS = { Ep1: ep1, Ep2: ep2, Ep3: ep3, Ep4: ep4, Ep5: ep5, Ep6: ep6, Ep7: ep7, Ep8: ep8, Ep9: ep9, Ep10: ep10, Ep11: ep11 } as unknown as Record<string, Timeline>;
+const EPS = { Ep1: ep1, Ep2: ep2, Ep3: ep3, Ep4: ep4, Ep5: ep5, Ep6: ep6, Ep7: ep7, Ep8: ep8, Ep9: ep9, Ep10: ep10, Ep11: ep11, Ep12: ep12, Ep13: ep13, Ep14: ep14, Ep15: ep15, Ep16: ep16 } as unknown as Record<string, Timeline>;
 
 export const Root = () => (
   <>

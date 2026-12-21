@@ -73,3 +73,10 @@ Mỗi tập là một THỂ LOẠI khác nhau và bối cảnh mới, không tr�
 ## Cần bạn duyệt
 1. Duyệt cả 5, hoặc đổi tập nào?
 2. Tập 14 gieo hạt "nhẫn 3 giờ sáng" gắn phim dài, bạn đồng ý, hay giữ short độc lập?
+
+## Ghi chú bản dựng (as-built)
+- Đã dựng đủ 5 tập: `Ep12`–`Ep16` (kịch bản trong `episodes.py`, bối cảnh mới trong `remotion/src/SetsNew.tsx`, nhạc trong `music.py`).
+- Thời lượng: tập 12 ≈ 30,8 s; 13 ≈ 31,9 s; 14 ≈ 32,7 s; 15 ≈ 26,3 s; 16 ≈ 26,6 s (tập 15, 16 ngắn hơn dự kiến ~30 s).
+- Tập 13/14 dùng giọng "g" (Mai Anh) cho bình luận viên / loa. Tập 15 thêm hiệu ứng da xanh cho Bo (ếch) bằng bộ lọc màu. Tập 16: cảnh đen trắng, cảnh cuối bật màu.
+- Thêm SFX `whistle` (còi) trong `gen.py`.
+- Lệnh dựng: `python gen.py ep12 ...` (cần VN_PY), rồi `npx remotion render src/index.ts Ep12 out/tap12.mp4`.

@@ -3,7 +3,9 @@ import { AbsoluteFill, Audio, Sequence, interpolate, random, spring, staticFile,
 import type { Eyes, Brow } from "./Char";
 import { Char } from "./CharOtter";
 import { poseOf, smoothPose } from "./rig";
-import { SETS } from "./Sets";
+import { SETS as OLD_SETS } from "./Sets";
+import { NEW_SETS } from "./SetsNew";
+const SETS = { ...OLD_SETS, ...NEW_SETS };
 
 /** Moi canh tu khai bao "khung hinh" (set, may quay, vi tri nhan vat). Khong con 5 bo cuc co dinh. */
 export type Pos = number[]; // [x, y, scale] hoac [x0, y0, s0, x1, y1, s1] (di chuyen trong canh)
@@ -12,7 +14,7 @@ export type Line = {
   set?: string | string[]; cam?: string; h?: Pos; w?: Pos; flip?: string; hold?: string; order?: string;
   card?: string; cardc?: string; cy?: number; cs?: number; cc?: string; tr?: string; dim?: number; ccap?: boolean;
   eH?: string; eW?: string; bH?: string; bW?: string; ah?: string; aw?: string; lookH?: [number, number]; lookW?: [number, number];
-  pop?: [string, number, number]; bw?: boolean; hook?: string; endq?: string;
+  pop?: [string, number, number]; bw?: boolean; cH?: string; cW?: string; tH?: string; tW?: string; hook?: string; endq?: string;
 };
 export type Timeline = { id: string; fps: number; total: number; lines: Line[] };
 
@@ -204,9 +206,11 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
     if (an === "shiver") x += Math.sin(f * 2.3) * 6;
     if (an === "sleep") { rot += 6; y += 20 + Math.sin(f * 0.1) * 6; }
     const look = who === "h" ? first.lookH : first.lookW;
-    return <Char who={who} x={x} y={y + act.bob * (an ? 0 : 1) + panelDy} sc={sc * act.s} sx={act.sx} sy={act.sy} rot={rot} mouth={act.amp} pose={act.pose} tear={act.tear}
+    const tint = who === "h" ? first.tH : first.tW; const cosv = who === "h" ? first.cH : first.cW;
+    const ch = <Char who={who} cos={cosv} x={x} y={y + act.bob * (an ? 0 : 1) + panelDy} sc={sc * act.s} sx={act.sx} sy={act.sy} rot={rot} mouth={act.amp} pose={act.pose} tear={act.tear}
       blink={act.blink} earRot={act.earRot} arm={act.arm} tilt={act.tilt} tailRot={act.tailRot} flip={(first.flip ?? "").includes(who)}
       holdPhone={(first.hold ?? "").includes(who)} look={look} shadowY={null} />;
+    return tint ? <g style={{ filter: tint }}>{ch}</g> : ch;
   };
 
   const order = (first.order ?? "wh").split("") as ("h" | "w")[];
