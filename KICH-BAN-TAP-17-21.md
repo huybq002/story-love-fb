@@ -1,4 +1,4 @@
-# Kịch bản 5 video ngắn (tập 17–21), bản 3: dài hơn (~40–45 s), nhiều tình cảm và CUTE, NŨNG NỊU hơn — chờ duyệt, chưa dựng
+# Kịch bản 5 video ngắn (tập 17–21), bản 3b: ~35–40 s, nhiều tình cảm và CUTE, NŨNG NỊU hơn — chờ duyệt, chưa dựng
 
 Bản 3 nâng thêm: Mít nũng ở ít nhất 5 chỗ mỗi tập (kéo dài trợ từ "hôngggg", "mà", "hen", "nè", "xíu thôi", gọi "chồng ơi", "ông xã ơi", "chồng yêu"), có hành động dễ thương đi kèm (chu môi, lắc lư, áp má, đòi bế, giơ ngón út ngoéo tay) và Bo đáp bằng giọng chiều chuộng ("dạ vợ", "vợ yêu", "được được, cưng"). Vẫn giữ: 9:16, VieNeu, hook 1,5 s, "nhịp lắng" cảm xúc trước cú đảo, câu ≤18 chữ, mỗi cảnh 1 thành ngữ/khẩu ngữ.
 
@@ -93,7 +93,15 @@ Bản 3 nâng thêm: Mít nũng ở ít nhất 5 chỗ mỗi tập (kéo dài tr
 - Giọng Mít: dùng mood `nung` (có [cười]) ở mọi câu nũng, thêm tiếng "hôngggg/nèeee" bằng cách viết kéo dài chữ trong lời thoại TTS, kiểm tra nghe lại; thoại "nhịp lắng" dùng mood `diu`, giọng nhỏ, nhạc hạ còn đàn đơn.
 - Thêm biểu cảm khung hình: mắt "happy" + lông mày "up" cho câu nũng, `lean`/`hop` nhẹ khi Mít đòi, tim bay (`pop ♥`) ở cú đảo.
 - Bối cảnh mới trong `SetsNew.tsx`: nhà hàng review, siêu thị, phòng HR, phòng khách + album, phòng khám. SFX thêm: `stamp`, `cash`.
-- Mỗi tập 14–16 lượt thoại, dự kiến 40–45 giây.
+- Mỗi tập còn 10–11 lượt thoại (sau khi cắt, xem dưới), dự kiến 35–40 giây.
+
+## Cắt gọn còn 35–40 s (so với bản 3)
+Giữ nguyên hook, các câu nũng chính, "nhịp lắng" và cú đảo; bỏ các câu đệm:
+- Tập 17: bỏ thoại 2, 4 và 13 (bảng sao nhảy 5 sao diễn ra ngay ở thoại 12). Còn 10 lượt.
+- Tập 18: bỏ thoại 4, 7, 8. Còn 9 lượt, cộng cảnh quầy thanh toán.
+- Tập 19: bỏ thoại 2, 6 và gộp 3–4 thành một cặp hỏi–đáp. Còn 10 lượt.
+- Tập 20: bỏ thoại 2, 5, 7. Còn 9 lượt + cú đảo cuốn album trống.
+- Tập 21: bỏ thoại 3, 4, 6. Còn 9 lượt + cú đảo bắt mạch ngược.
 
 ## Cần bạn duyệt
 Duyệt cả 5, hay đổi/bỏ tập nào?
