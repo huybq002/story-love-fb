@@ -86,3 +86,8 @@ Yêu cầu: dài nhất 45 s, kịch bản phải thật hay. Mỗi tập có kh
 
 ## Cần bạn duyệt
 Duyệt bản 4 này để dựng cả 5 tập, hay đổi tập nào?
+
+## Ghi chú bản dựng (as-built)
+- Đã dựng đủ tập 17–21 (`Ep17`–`Ep21`): thời lượng 36,4 / 40,0 / 37,0 / 36,8 / 32,1 s (tất cả ≤ 45 s).
+- Bối cảnh mới trong `SetsNew.tsx`: nhà hàng review, siêu thị (+ quầy thanh toán), phòng HR (+ con dấu ĐẬU), phòng khách + album (+ album mới), phòng khám (+ màn nhịp tim).
+- Áo choàng siêu nhân (tập 18) vẽ bằng trường `capeH` trong `Video.tsx`; bác sĩ (tập 21) dùng áo công sở + biển "BS BO" + ống nghe vẽ trong set. SFX mới: `stamp`, `cash`.

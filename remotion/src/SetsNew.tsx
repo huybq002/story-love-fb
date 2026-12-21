@@ -149,11 +149,89 @@ const reviewF = (stars: number, warm = false, empty = false): Fn => (f) => ({
   </>,
 });
 
+// ---------- tap 18: sieu thi ----------
+const shelfRow = (y: number, seed: number) => <g>{rc(0, y + 150, 1080, 24, "#8a6a4a", 0, 6)}{Array.from({ length: 12 }).map((_, i) => rc(10 + i * 90, y + 40 + ((i + seed) % 3) * 12, 72, 110 - ((i + seed) % 3) * 12, ["#ff6a8a", "#6ad0ff", "#ffd45e", "#8ae07a", "#c9a0ff", "#ff9a5a"][(i + seed) % 6], 8, 5))}</g>;
+const storeF = (checkout: boolean): Fn => (f) => ({
+  back: <>
+    <G id={`st${checkout ? "c" : "s"}`} a="#e8f4ff" b="#cfe3f4" />
+    {!checkout && <>{shelfRow(380, 0)}{shelfRow(620, 2)}{shelfRow(860, 4)}</>}
+    {checkout && <>{shelfRow(480, 1)}{rc(30, 640, 360, 200, "#ffd45e", 14)}{tx(210, 740, 42, "THANH TOÁN", "#7a1a2a", "#fff")}</>}
+    {poly("40,150 1040,150 1010,290 70,290", "#e83a3a", 8)}{tx(540, 250, checkout ? 62 : 100, checkout ? "CẢM ƠN QUÝ KHÁCH" : "SALE 50%", "#fff", "#7a1010")}
+    {Array.from({ length: 6 }).map((_, i) => ci(60 + i * 190, 300 + Math.sin(f * 0.08 + i) * 4, 10, "#ffd45e", 4))}
+  </>,
+  front: checkout ? <>
+    {rc(0, 1210, 1080, 720, "#6a6a7a", 0, 0)}{rc(0, 1200, 1080, 26, "#9a9aaa", 0, 6)}
+    {rc(560, 1100, 340, 110, "#2a2a3a", 16)}{rc(580, 1120, 300, 40, "#5ae0a0", 6, 0)}{tx(730, 1150, 34, "TỔNG: 0 ĐỒNG", "#103a2a", "#5ae0a0")}
+    {rc(60, 1190, 460, 20, "#3a3a4a", 6, 5)}
+    {tx(540, 1500, 54, "QUẦY THANH TOÁN", "#fff", "#2a2a3a")}
+  </> : <>
+    {rc(0, 1260, 1080, 660, "#e0d0b0", 0, 0)}
+    {rc(150, 1150, 780, 220, "none", 18)}
+    <rect x="150" y="1150" width="780" height="220" rx="18" fill="#cfd8e4" stroke={LINE} strokeWidth="8" opacity="0.88" />
+    {[0, 1, 2, 3, 4, 5, 6].map((i) => <line key={i} x1={210 + i * 100} y1="1160" x2={210 + i * 100} y2="1360" stroke="#8a96a6" strokeWidth="5" />)}
+    {ci(260, 1420, 40, "#444", 8)}{ci(820, 1420, 40, "#444", 8)}
+    {tx(540, 1600, 54, "SIÊU THỊ KHUYẾN MÃI", "#e83a3a", "#fff")}
+  </>,
+});
+
+// ---------- tap 19: phong van HR ----------
+const hrF = (stamp: boolean): Fn => (f) => ({
+  back: <>
+    <G id={`hr${stamp ? "s" : "n"}`} a="#e4efe8" b="#cfe0d4" />
+    {rc(60, 200, 300, 420, "#bfe6ff", 12)}{[0, 1, 2, 3, 4].map((i) => <line key={i} x1="60" y1={250 + i * 80} x2="360" y2={250 + i * 80} stroke="#fff" strokeWidth="10" />)}
+    {rc(560, 180, 460, 300, "#fff", 12)}{tx(790, 290, 52, "TUYỂN CHỒNG", "#c0392b", "#fff")}{tx(790, 360, 44, "NĂM THỨ 10", "#222", "#fff")}{tx(790, 430, 34, "Lương: nụ cười vợ", "#d83a7a", "#fff")}
+    {rc(60, 680, 260, 240, "#a8845a", 12)}{[0, 1, 2].map((i) => rc(80, 700 + i * 70, 220, 56, "#c9a878", 6, 5))}
+    {rc(780, 640, 260, 280, "#bfa070", 12)}{[0, 1, 2, 3].map((i) => rc(800 + (i % 2) * 110, 660 + Math.floor(i / 2) * 120, 100, 100, ["#ff8a8a", "#8ac8ff", "#ffe36a", "#8ae07a"][i], 8, 5))}
+  </>,
+  front: <>
+    {rc(0, 1230, 1080, 700, "#9a6a3a", 0, 0)}{rc(0, 1222, 1080, 22, "#c99a6a", 0, 6)}
+    {rc(70, 1290, 260, 90, "#fff", 10)}{tx(200, 1350, 44, "HR - MÍT", "#c0392b", "#fff")}
+    {rc(400, 1150, 280, 80, "#fff", 6)}{[0, 1, 2].map((i) => <line key={i} x1="420" y1={1170 + i * 22} x2="660" y2={1170 + i * 22} stroke="#bbb" strokeWidth="5" />)}
+    {stamp && <g transform="translate(540 1190) rotate(-14)">{rc(-130, -48, 260, 96, "none", 10, 12)}<rect x="-130" y="-48" width="260" height="96" rx="10" fill="none" stroke="#d81818" strokeWidth="12" />{tx(0, 22, 68, "ĐẬU", "#d81818", "#fff")}</g>}
+    {rc(760, 1160, 200, 70, "#e83a3a", 12)}{rc(820, 1110, 80, 56, "#444", 10)}
+    {tx(540, 1560, 54, "PHÒNG NHÂN SỰ BO MÍT", "#ffe36a", "#6a3a10")}
+  </>,
+});
+
+// ---------- tap 20: album anh cuoi ----------
+const albumF = (kind: "old" | "warm" | "new"): Fn => (f) => ({
+  back: <>
+    <G id={`al${kind}`} a={kind === "old" ? "#ffe9cf" : "#ffd9b0"} b={kind === "old" ? "#f4c99a" : "#f0b080"} />
+    {Array.from({ length: 6 }).map((_, i) => <g key={i} transform={`rotate(${(i % 3 - 1) * 3} ${160 + (i % 3) * 300} ${300 + Math.floor(i / 3) * 250})`}>{rc(60 + (i % 3) * 330, 180 + Math.floor(i / 3) * 260, 220, 200, "#fff", 8)}{rc(78 + (i % 3) * 330, 198 + Math.floor(i / 3) * 260, 184, 150, ["#ffb8c8", "#bfe6ff", "#ffe36a", "#c9f0b0", "#e0c8ff", "#ffcf9a"][i], 4, 0)}{heart(170 + (i % 3) * 330, 273 + Math.floor(i / 3) * 260, 40, "#fff", 0)}</g>)}
+    {kind !== "old" && [0, 1, 2, 3, 4].map((i) => heart(100 + i * 220, 750 - ((f * 1.1 + i * 50) % 130), 28, "#ff78a0", i * 12))}
+  </>,
+  front: <>
+    {rc(0, 1220, 1080, 700, "#b8553a", 0, 0)}{rc(0, 1200, 1080, 60, "#d8704a", 30)}
+    {kind === "new" ? <g>{rc(250, 1100, 580, 300, "#e84a8a", 22)}{tx(540, 1230, 64, "ALBUM MỚI", "#fff", "#7a1a4a")}{tx(540, 1310, 44, "còn trống, chờ 10 năm", "#ffe36a", "#7a1a4a")}{[0, 1, 2].map((i) => star(330 + i * 210, 1170, 20, true))}</g> : <g>{rc(160, 1110, 760, 290, "#fff", 16)}<line x1="540" y1="1110" x2="540" y2="1400" stroke={LINE} strokeWidth="8" />{rc(200, 1150, 300, 200, "#bfe6ff", 8, 5)}{rc(580, 1150, 300, 200, "#ffc8d8", 8, 5)}{tx(350, 1262, 44, "ẢNH CƯỚI", "#7a3a10", "#fff")}{heart(730, 1250, 46, "#ff78a0", 0)}</g>}
+    {tx(540, 1620, 54, "ALBUM MƯỜI NĂM", "#ffe36a", "#6a2a10")}
+  </>,
+});
+
+// ---------- tap 21: phong kham ----------
+const clinicF = (heartMon: boolean): Fn => (f) => ({
+  back: <>
+    <G id={`cl${heartMon ? "h" : "n"}`} a="#e0f7f4" b="#c0e8e2" />
+    {rc(60, 180, 260, 400, "#fff", 12)}{["E", "F P", "T O Z", "L P E D"].map((s, i) => tx(190, 250 + i * 90, 70 - i * 12, s, "#222", "#fff"))}
+    {rc(430, 170, 600, 160, "#fff", 12)}{rc(450, 190, 120, 120, "#e83a3a", 10, 0)}<rect x="478" y="215" width="64" height="16" fill="#fff" /><rect x="502" y="191" width="16" height="64" fill="#fff" />{tx(790, 268, 52, "KHOA TÌNH CẢM", "#c0392b", "#fff")}
+    {rc(780, 520, 250, 380, "#cfd8e4", 12)}{[0, 1].map((i) => rc(800, 540 + i * 180, 210, 150, "#fff", 8, 5))}
+    {heartMon && <g>{rc(380, 420, 330, 170, "#0a1a2a", 14)}<polyline fill="none" stroke="#5aff8a" strokeWidth="6" points={Array.from({ length: 22 }).map((_, i) => `${400 + i * 14},${510 - (i % 7 === 3 ? 50 + Math.sin(f * 0.5) * 10 : i % 7 === 4 ? -30 : 0)}`).join(" ")} />{heart(660, 460, 26, "#ff78a0", 0)}</g>}
+  </>,
+  front: <>
+    {rc(0, 1230, 1080, 700, "#7ac0c8", 0, 0)}{rc(0, 1222, 1080, 22, "#a8e0e4", 0, 6)}
+    {rc(60, 1150, 300, 80, "#fff", 8)}{tx(210, 1206, 40, "BS BO", "#0a7a8a", "#fff")}
+    <path d="M760 1210 q-60 -120 20 -140 q70 -10 60 60 q-10 50 -50 60" fill="none" stroke="#333" strokeWidth="10" strokeLinecap="round" />{ci(830, 1200, 22, "#c0c8d4", 6)}
+    {rc(430, 1170, 160, 60, "#ffe36a", 8)}{tx(510, 1214, 34, "ĐƠN THUỐC", "#7a3a10", "#fff")}
+    {heartMon && [0, 1, 2, 3].map((i) => heart(120 + i * 280, 1500 + (i % 2) * 40 - ((f * 1.2 + i * 40) % 60), 34, "#ff78a0", i * 10))}
+    {tx(540, 1640, 54, "PHÒNG KHÁM BO MÍT", "#fff", "#0a5a6a")}
+  </>,
+});
+
 export const NEW_SETS: Record<string, Fn> = {
   vlogA: vlogF("BÍ KÍP ĐOÁN VỢ"), vlogB: vlogF("BÍ KÍP SỐ 1"), vlogC: vlogF("BÍ KÍP SỐ 2 + 3", false, true), vlogD: vlogF("LIVE", true),
   arena0: arenaF("BO 0 - 0 MÍT"), arena1: arenaF("BO 0 - 1 MÍT"), arenaTV: arenaF("BO 1 - 1 MÍT", true),
   speakerDay: speakerF("day"), speakerRing: speakerF("ring"),
   bedStory, lotusPond, castleSink,
   noirDark: noirF(false), noirColor: noirF(true),
+  storeA: storeF(false), storeB: storeF(true), hrA: hrF(false), hrB: hrF(true), albumA: albumF("old"), albumB: albumF("warm"), albumC: albumF("new"), clinicA: clinicF(false), clinicB: clinicF(true),
   review0: reviewF(0), review1: reviewF(1), review25: reviewF(2), review3: reviewF(3, true), review5: reviewF(5, true, true),
 };

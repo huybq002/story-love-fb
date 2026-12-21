@@ -14,7 +14,7 @@ export type Line = {
   set?: string | string[]; cam?: string; h?: Pos; w?: Pos; flip?: string; hold?: string; order?: string;
   card?: string; cardc?: string; cy?: number; cs?: number; cc?: string; tr?: string; dim?: number; ccap?: boolean;
   eH?: string; eW?: string; bH?: string; bW?: string; ah?: string; aw?: string; lookH?: [number, number]; lookW?: [number, number];
-  pop?: [string, number, number]; bw?: boolean; cH?: string; cW?: string; tH?: string; tW?: string; hook?: string; endq?: string;
+  pop?: [string, number, number]; bw?: boolean; cH?: string; cW?: string; tH?: string; tW?: string; capeH?: string; hook?: string; endq?: string;
 };
 export type Timeline = { id: string; fps: number; total: number; lines: Line[] };
 
@@ -210,7 +210,8 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
     const ch = <Char who={who} cos={cosv} x={x} y={y + act.bob * (an ? 0 : 1) + panelDy} sc={sc * act.s} sx={act.sx} sy={act.sy} rot={rot} mouth={act.amp} pose={act.pose} tear={act.tear}
       blink={act.blink} earRot={act.earRot} arm={act.arm} tilt={act.tilt} tailRot={act.tailRot} flip={(first.flip ?? "").includes(who)}
       holdPhone={(first.hold ?? "").includes(who)} look={look} shadowY={null} />;
-    return tint ? <g style={{ filter: tint }}>{ch}</g> : ch;
+    const cape = who === "h" && first.capeH ? <g transform={`translate(${x} ${y + act.bob}) scale(${sc * act.s})`}><path d={`M-120 180 Q${-230 + Math.sin(f * 0.3) * 20} 380 -170 480 L170 480 Q${230 + Math.sin(f * 0.3) * 20} 380 120 180 Z`} fill={first.capeH} stroke="#6b1010" strokeWidth="9" strokeLinejoin="round" /></g> : null;
+    return <>{cape}{tint ? <g style={{ filter: tint }}>{ch}</g> : ch}</>;
   };
 
   const order = (first.order ?? "wh").split("") as ("h" | "w")[];

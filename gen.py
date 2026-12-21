@@ -119,11 +119,13 @@ def s_slap(): return ad(noise(0.09, 0.9, 6, 15), tone(300, 120, 0.12, 0.6, 7))
 def s_squeak(): return tone(1400, 2200, 0.15, 0.3, 4)
 def s_wind(): n = noise(1.6, 0.6, 0, 16); t = np.arange(len(n)) / SR; return lp(n, 18) * (0.6 + 0.4 * np.sin(2 * np.pi * 1.2 * t)) * 1.6
 def s_whistle(): t = np.arange(int(SR * 0.5)) / SR; return (np.sin(2 * np.pi * 2900 * t + 6 * np.sin(2 * np.pi * 38 * t)) * 0.4 * (t < 0.42)).astype(np.float32)
+def s_stamp(): return ad(tone(140, 60, 0.18, 0.9, 9), noise(0.06, 0.6, 14, 5))
+def s_cash(): return cat(tone(2093, 2093, 0.08, 0.3, 4), tone(2637, 2637, 0.4, 0.3, 4), gap=0.05)
 def s_ping(): return cat(tone(1568, 1568, 0.12, 0.3, 6), tone(2093, 2093, 0.25, 0.28, 5), gap=0.04)
 def s_bell(): return ad(tone(2637, 2600, 0.7, 0.25, 4), tone(3520, 3480, 0.5, 0.12, 5), tone(1760, 1740, 0.8, 0.12, 4))
 def s_crush(): return ad(noise(0.25, 0.9, 7, 21), tone(220, 90, 0.2, 0.5, 8), tone(2800, 1800, 0.12, 0.25, 10))
 def s_freeze(): return cat(tone(900, 300, 0.35, 0.4, 3), tone(150, 150, 0.5, 0.25, 2), gap=0.0)
-SFX = dict(whistle=s_whistle, ping=s_ping, bell=s_bell, crush=s_crush, freeze=s_freeze, whoosh=s_whoosh, hit=s_hit, bonk=s_bonk, ding=s_ding, pop=s_pop, boing=s_boing, knock=s_knock, ring=s_ring, buzz=s_buzz, tick=s_tick, snore=s_snore,
+SFX = dict(stamp=s_stamp, cash=s_cash, whistle=s_whistle, ping=s_ping, bell=s_bell, crush=s_crush, freeze=s_freeze, whoosh=s_whoosh, hit=s_hit, bonk=s_bonk, ding=s_ding, pop=s_pop, boing=s_boing, knock=s_knock, ring=s_ring, buzz=s_buzz, tick=s_tick, snore=s_snore,
            sizzle=s_sizzle, water=s_water, honk=s_honk, cheer=s_cheer, gasp=s_gasp, power=s_power, sparkle=s_sparkle, type=s_type, step=s_step, splash=s_splash, wash=s_wash, gavel=s_gavel, dish=s_dish, thunder=s_thunder, creak=s_creak, heart=s_heart, nav=s_nav, slap=s_slap, squeak=s_squeak, wind=s_wind)
 
 
@@ -137,7 +139,7 @@ def fft_hp(x, fc):
     return (x - fft_lp(x, fc, 2)).astype(np.float32)
 
 
-SOFT = dict(whistle=(3400, 0.2), ping=(4200, 0.28), bell=(4800, 0.28), crush=(2200, 0.35), freeze=(1200, 0.3), whoosh=(1600, 0.28), hit=(1400, 0.45), bonk=(2800, 0.4), ding=(4500, 0.35), pop=(3200, 0.35), boing=(3200, 0.35), knock=(1700, 0.4), ring=(2600, 0.25), buzz=(1300, 0.22),
+SOFT = dict(stamp=(900, 0.4), cash=(4800, 0.25), whistle=(3400, 0.2), ping=(4200, 0.28), bell=(4800, 0.28), crush=(2200, 0.35), freeze=(1200, 0.3), whoosh=(1600, 0.28), hit=(1400, 0.45), bonk=(2800, 0.4), ding=(4500, 0.35), pop=(3200, 0.35), boing=(3200, 0.35), knock=(1700, 0.4), ring=(2600, 0.25), buzz=(1300, 0.22),
             tick=(2800, 0.25), snore=(800, 0.3), sizzle=(3000, 0.14), water=(1100, 0.16), honk=(2000, 0.22), cheer=(1800, 0.22), gasp=(1400, 0.2), power=(1400, 0.35), sparkle=(4800, 0.3),
             type=(2800, 0.22), step=(600, 0.3), splash=(1800, 0.25), wash=(1200, 0.16), gavel=(1700, 0.4), dish=(4200, 0.25), thunder=(500, 0.4), creak=(1600, 0.2), heart=(280, 0.4),
             nav=(3800, 0.3), slap=(2300, 0.3), squeak=(3000, 0.22), wind=(800, 0.18))

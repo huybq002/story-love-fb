@@ -340,3 +340,7 @@ CFG["ep14"] = _clone("ep3", 104, {"A": ("main", "dbcm"), "B": ("main", "dbc"), "
 CFG["ep15"] = _clone("ep6", 80, {"A": ("lullaby", "mpb"), "B": ("main", "bcm"), "C": ("lively", "bcm"), "D": ("lullaby", "mpb")}, "Gmaj")
 CFG["ep16"] = _clone("ep5", 84, {"A": ("sus", "bpd"), "B": ("main", "btm"), "C": ("sus", "bpd"), "D": ("soft", "bcmp")}, "Gmaj")
 CFG["ep17"] = _clone("ep8", 96, {"A": ("main", "dbcm"), "B": ("main", "dbm"), "C": ("main", "bcm"), "D": ("warm", "bcmp"), "E": ("main", "dbcm")}, "Gmaj")
+CFG["ep18"] = _clone("ep10", 116, {"A": ("lively", "dbcm"), "B": ("main", "dbcm"), "C": ("main", "bcm"), "D": ("lively", "dbcm")}, "Cmaj")
+CFG["ep19"] = _clone("ep8", 92, {"A": ("main", "dbm"), "B": ("main", "dbcm"), "C": ("warm", "bcmp"), "D": ("main", "dbcm")}, "Gmaj")
+CFG["ep20"] = _clone("ep8", 78, {"A": ("main", "bcm"), "B": ("warm", "bcmp"), "C": ("warm", "mpb"), "D": ("warm", "bcmp")}, "Gmaj")
+CFG["ep21"] = _clone("ep4", 88, {"A": ("main", "bcm"), "B": ("main", "dbcm"), "C": ("sweet", "bcmp"), "D": ("sweet", "bcmp")}, "Fmaj")
