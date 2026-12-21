@@ -1,1 +1,2 @@
-kịch bản dài hơn xíu và thêm tình cảm, cảm xúc hơn
+Undo the changes your commands made to files in your last turn.
+Keep any change that you did not make.
