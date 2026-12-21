@@ -307,7 +307,8 @@ EPISODES.update({
 # ===================== TAP 17 (thu nghiem) KICH-BAN-TAP-17-21.md
 AMB.update({("ep17", s): "hum" for s in "ABCDE"})
 EPISODES["ep17"] = [
-    L("A", "w", "Quý vị thân mến, hôm nay em review món trứng chiên của ông xã.", 0.3, SWEET_W, set="review0", cam="push", h=[290, 920, 0.8], w=[790, 920, 0.8], hook="MÍT CHẤM MẤY SAO CHO MÓN CỦA BO?", tr="flash", eW="happy", bW="up", eH="wide", bH="worry", mood="vui"),
+    L("A", "w", "Em tuyên bố: món này một sao.", 0.35, None, set="review0", cam="slam", h=[290, 920, 0.8], w=[790, 920, 0.8], hook="VÌ SAO MÍT CHẤM 1 SAO RỒI ĂN HẾT SẠCH ĐĨA?", tr="flash", eW="half", bW="angry", eH="wide", bH="worry", mood="gian", sfx=[("hit", 0.0), ("buzz", 0.5)]),
+    L("A", "w", "Quý vị thân mến, hôm nay em review món trứng chiên của ông xã.", 0.3, SWEET_W, cam="push", eW="happy", bW="up", eH="wide", bH="worry", mood="vui"),
     L("A", "w", "Vỏ ngoài than. Bên trong chưa chín. Hậu vị... khói.", 0.3, None, eW="half", bW="angry", eH="wide", bH="worry", mood="nghi", sfx=[("buzz", 0.0)]),
     L("B", "h", "Đó là phong cách Bắc Âu, vợ ơi.", 0.3, None, set="review1", cam="drift", h=[290, 920, 0.8], w=[790, 920, 0.8], tr="wipe", eH="open", bH="worry", eW="half", mood="hoang", ah="shiver"),
     L("B", "w", "Một sao. Vì chồng đã cố gắng.", 0.3, None, eW="happy", bW="none", eH="wide", bH="worry", mood="nung", sfx=[("ding", 0.2)]),
@@ -327,7 +328,8 @@ HP = lambda: dict(h=[290, 920, 0.8], w=[790, 920, 0.8])
 SOFTW = dict(rate="-10%", pitch="+6Hz", vol="-10%")
 SOFTH = dict(rate="-10%", pitch="-12Hz", vol="-10%")
 EPISODES["ep18"] = [
-    L("A", "g", "Thành phố ngập trong khuyến mãi! Chỉ một siêu nhân cứu được ví tiền!", 0.25, HOST, set="storeA", cam="push", capeH="#e83a3a", hook="SIÊU NHÂN ĐI CHỢ: BO CỨU ĐƯỢC BÓP VÍ?", tr="flash", eH="wide", bH="worry", eW="wide", **HP(), sfx=[("whoosh", 0.0), ("cheer", 0.4)]),
+    L("A", "g", "Cảnh báo! Ví tiền của Bo sắp hấp hối!", 0.25, HOST, set="storeA", cam="slam", capeH="#e83a3a", hook="BO SẮP PHÁ SẢN VÌ MỘT HỘP SON", tr="flash", eH="wide", bH="worry", eW="wide", **HP(), sfx=[("hit", 0.0), ("buzz", 0.1), ("whoosh", 1.4)]),
+    L("A", "g", "Thành phố ngập trong khuyến mãi! Chỉ một siêu nhân cứu được ví tiền!", 0.25, HOST, cam="push", eH="wide", bH="worry", eW="wide", sfx=[("cheer", 0.5)]),
     L("A", "h", "Đừng sợ, vợ yêu! Siêu Nhân Đi Chợ đến đây!", 0.3, None, eH="happy", bH="up", eW="happy", mood="vui", ah="hop", sfx=[("sparkle", 0.4)]),
     L("B", "w", "Chồng ơi, hộp son này giảm sâu nè. Mua cho em đi mà, hen hen.", 0.3, None, set="storeA", cam="drift", capeH="#e83a3a", **HP(), tr="wipe", eW="happy", bW="up", eH="open", bH="worry", mood="nung", aw="hop"),
     L("B", "h", "Giảm sâu... là kẻ thù số một của ví anh.", 0.3, None, eH="wide", bH="worry", eW="happy", mood="hoang", ah="shiver"),
@@ -342,8 +344,8 @@ EPISODES["ep18"] = [
     L("D", "g", "Cứu nhầm người. Nhưng siêu nhân được vợ thương.", 0.8, HOST, eH="happy", eW="happy", sfx=[("sparkle", 0.2)], endq="Bạn là người đi chợ hay người cầm ví?"),
 ]
 EPISODES["ep19"] = [
-    L("A", "w", "Mời anh Bo. Anh nêu điểm mạnh và điểm yếu của mình.", 0.3, None, set="hrA", cam="push", **HP(), cH="work", cW="dress", hook="BO CÓ ĐẬU VỊ TRÍ CHỒNG NĂM THỨ 10?", tr="flash", eW="half", bW="angry", eH="wide", bH="worry", mood="nghi", sfx=[("tick", 0.0)]),
-    L("A", "h", "Mạnh: rửa chén, khen vợ. Yếu: quên ngày kỷ niệm, ăn lén cá.", 0.3, None, eH="wide", bH="worry", eW="half", mood="hoang", ah="shiver"),
+    L("A", "w", "Điểm yếu lớn nhất của anh là gì? Trả lời thật.", 0.3, None, set="hrA", cam="slam", **HP(), cH="work", cW="dress", hook="CÂU HỎI CUỐI KHIẾN BO ĐỎ MẶT", tr="flash", eW="half", bW="angry", eH="wide", bH="worry", mood="nghi", sfx=[("hit", 0.0), ("tick", 0.5)]),
+    L("A", "h", "Quên ngày kỷ niệm, với ăn lén cá. Mạnh thì anh rửa chén, khen vợ.", 0.3, None, eH="wide", bH="worry", eW="half", mood="hoang", ah="shiver"),
     L("A", "w", "Vậy sao em nên tuyển anh nè?", 0.3, None, eW="happy", bW="up", eH="open", bH="worry", mood="nung"),
     L("A", "h", "Vì anh thử việc mười năm rồi, vợ đuổi hoài hổng được.", 0.3, None, eH="happy", bH="up", eW="wide", mood="vui", sfx=[("pop", 0.3)]),
     L("B", "w", "Lương anh mong muốn bao nhiêu? Nói nhỏ nhỏ thôi hen.", 0.3, None, set="hrA", cam="drift", **HP(), cH="work", cW="dress", tr="wipe", eW="happy", bW="up", eH="open", bH="worry", mood="nung", aw="hop"),
@@ -356,13 +358,14 @@ EPISODES["ep19"] = [
     L("D", "w", "Có. Thêm một cái hôn mỗi tháng.", 0.8, None, eW="happy", bW="up", eH="happy", mood="nung", pop=["♥", 540, 640], sfx=[("sparkle", 0.2)], endq="Bạn sẽ khai điểm yếu nào khi phỏng vấn?"),
 ]
 EPISODES["ep20"] = [
-    L("A", "w", "Chồng ơi, lật album đi mà. Mười năm trước chồng ngố lắm.", 0.3, None, set="albumA", cam="push", **HP(), hook="ẢNH CƯỚI BO NHÌN GIỐNG... MỘT CHÚ NGỐ?", tr="flash", eW="happy", bW="up", eH="open", bH="worry", mood="nung", aw="hop"),
+    L("A", "w", "Chồng ơi... tấm cuối cùng này, chồng chụp lúc nào vậy?", 0.4, SOFTW, set="albumA", cam="slam", **HP(), hook="TẤM ẢNH CUỐI CÙNG KHIẾN MÍT RƠI NƯỚC MẮT", tr="flash", eW="wide", bW="worry", eH="happy", mood="diu", sfx=[("hit", 0.0), ("sparkle", 0.6)]),
+    L("A", "w", "Mà thôi, lật từ đầu đi mà. Mười năm trước chồng ngố lắm.", 0.3, None, cam="push", eW="happy", bW="up", eH="open", bH="worry", mood="nung", aw="hop"),
     L("A", "h", "Hồi đó anh run quá, nhìn như bị bắt cóc.", 0.3, None, eH="wide", bH="worry", eW="happy", mood="hoang", ah="shiver"),
     L("A", "w", "Còn em hồi đó đẹp hông?", 0.3, None, eW="happy", bW="up", eH="open", mood="nung"),
     L("A", "h", "Đẹp. Mà hồi đó... đẹp hơn xíu.", 0.3, None, eH="half", bH="worry", eW="wide", mood="don"),
     L("A", "w", "Hứ. Chồng nói lại coi!", 0.3, None, eW="half", bW="angry", eH="wide", bH="worry", mood="gian", sfx=[("hit", 0.1)]),
     L("A", "h", "Hồi đó đẹp, giờ đẹp hơn. Vợ càng lớn càng đẹp nghen.", 0.3, None, eH="happy", bH="up", eW="half", mood="diu", sfx=[("sparkle", 1.5)]),
-    L("B", "w", "Ủa, tấm này em ngủ, chồng chụp lén hả?", 0.3, None, set="albumB", cam="drift", h=[330, 920, 0.82], w=[750, 920, 0.82], tr="wipe", eW="wide", bW="worry", eH="happy", mood="nghi"),
+    L("B", "w", "Ủa, tấm này em ngủ, chồng chụp lén thật hả?", 0.3, None, set="albumB", cam="drift", h=[330, 920, 0.82], w=[750, 920, 0.82], tr="wipe", eW="wide", bW="worry", eH="happy", mood="nghi"),
     L("B", "h", "Ừ. Anh muốn nhớ vợ ngủ hiền cỡ nào.", 0.4, SOFTH, eH="happy", bH="up", eW="happy", mood="diu"),
     L("C", "w", "Mười năm trôi nhanh ghê. Em hổng tiếc ngày nào hết.", 0.3, SOFTW, set="albumB", cam="push", h=[400, 920, 0.85], w=[680, 920, 0.85], tr="fade", eW="happy", bW="up", eH="happy", mood="diu"),
     L("C", "h", "Có ngày cơm khê, có ngày cãi nhau. Nhưng ngày nào cũng có vợ.", 0.5, SOFTH, eH="happy", bH="up", eW="happy", mood="diu", sfx=[("sparkle", 0.4)]),
@@ -371,7 +374,8 @@ EPISODES["ep20"] = [
     L("D", "h", "Từ tấm ảnh đầu tiên.", 0.9, SOFTH, eH="happy", bH="up", eW="happy", mood="diu", endq="Bạn nhớ nhất tấm ảnh nào của hai người?"),
 ]
 EPISODES["ep21"] = [
-    L("A", "h", "Chào bệnh nhân Mít. Em đau chỗ nào?", 0.3, None, set="clinicA", cam="push", **HP(), cH="work", cW="pj", hook="BỆNH LẠ: THIẾU VITAMIN CHỒNG!", tr="flash", eH="half", bH="angry", eW="happy", mood="don"),
+    L("A", "w", "Bác sĩ ơi, em sắp không qua khỏi!", 0.3, None, set="clinicA", cam="slam", **HP(), cH="work", cW="pj", hook="BỆNH LẠ: CHỈ CÓ ĐÚNG 1 CÁCH CHỮA", tr="flash", eW="wide", bW="worry", eH="wide", bH="worry", mood="hoang", aw="hop", sfx=[("hit", 0.0), ("gasp", 0.3)]),
+    L("A", "h", "Bình tĩnh, bệnh nhân Mít. Em đau chỗ nào?", 0.3, None, cam="push", eH="half", bH="angry", eW="wide", mood="don"),
     L("A", "w", "Bác sĩ ơi, em đau tim... mỗi lần hổng thấy chồng nè.", 0.3, None, eW="happy", bW="up", eH="wide", bH="worry", mood="nung", aw="hop"),
     L("A", "h", "Một trăm hai mươi nhịp. Chẩn đoán: thiếu vitamin chồng.", 0.3, None, eH="wide", bH="worry", eW="happy", mood="nghi", sfx=[("heart", 0.0)]),
     L("B", "w", "Thuốc chữa là gì hả bác sĩ?", 0.3, None, set="clinicA", cam="drift", **HP(), cH="work", cW="pj", tr="wipe", eW="happy", bW="up", eH="half", mood="nung"),

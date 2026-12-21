@@ -91,3 +91,6 @@ Duyệt bản 4 này để dựng cả 5 tập, hay đổi tập nào?
 - Đã dựng đủ tập 17–21 (`Ep17`–`Ep21`): thời lượng 36,4 / 40,0 / 37,0 / 36,8 / 32,1 s (tất cả ≤ 45 s).
 - Bối cảnh mới trong `SetsNew.tsx`: nhà hàng review, siêu thị (+ quầy thanh toán), phòng HR (+ con dấu ĐẬU), phòng khách + album (+ album mới), phòng khám (+ màn nhịp tim).
 - Áo choàng siêu nhân (tập 18) vẽ bằng trường `capeH` trong `Video.tsx`; bác sĩ (tập 21) dùng áo công sở + biển "BS BO" + ống nghe vẽ trong set. SFX mới: `stamp`, `cash`.
+
+## Cập nhật hook mở đầu (bản dựng lại)
+Đã đổi chữ hook và câu thoại đầu của tập 17–21 (giữ nguyên thân kịch bản): 17 "VÌ SAO MÍT CHẤM 1 SAO RỒI ĂN HẾT SẠCH ĐĨA?", 18 "BO SẮP PHÁ SẢN VÌ MỘT HỘP SON", 19 "CÂU HỎI CUỐI KHIẾN BO ĐỎ MẶT", 20 "TẤM ẢNH CUỐI CÙNG KHIẾN MÍT RƠI NƯỚC MẮT", 21 "BỆNH LẠ: CHỈ CÓ ĐÚNG 1 CÁCH CHỮA". Câu thoại đầu mới nằm trước câu cũ; cảnh đầu dùng camera `slam` và tiếng `hit`. Thời lượng mới: 38,7 / 42,9 / 36,9 / 39,6 / 34,9 s.
