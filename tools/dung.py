@@ -1,4 +1,5 @@
 """Lenh gop cho video ngan. Dung theo thu tu:
+  python3 tools/dung.py gan ep22       5 tap gan nhat da dung kieu gay cuoi, kieu ket, boi canh nao
   python3 tools/dung.py kiem ep22      kiem tra kich ban (khong can giong)
   python3 tools/dung.py xem ep22       + anh tong hop tung cau -> xem/ep22_*.jpg (khong can giong)
   python3 tools/dung.py giong ep22     tao giong + nhac + tieng dong
@@ -150,10 +151,14 @@ Nhạc: `len` rón rén hài, `nhe` hài không trống, `am` ấm áp, `lang` t
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2 or sys.argv[1] not in ("kiem", "xem", "giong", "xuat", "thuvien"): sys.exit(__doc__)
+    if len(sys.argv) < 2 or sys.argv[1] not in ("gan", "kiem", "xem", "giong", "xuat", "thuvien"): sys.exit(__doc__)
     lenh, ds = sys.argv[1], sys.argv[2:]
     if lenh == "thuvien": thuvien(); sys.exit()
     if not ds: sys.exit(__doc__)
     import kiem_tra
+    if lenh == "gan":
+        from episodes import EPISODES
+        for m in ds: kiem_tra.in_gan(m, EPISODES)
+        sys.exit()
     if kiem_tra.main(ds): sys.exit("\nCòn LỖI: sửa kịch bản trước, chưa làm bước này.")
     if lenh != "kiem": sys.exit(max([bool({"xem": xem, "giong": giong, "xuat": xuat}[lenh](m)) for m in ds]))

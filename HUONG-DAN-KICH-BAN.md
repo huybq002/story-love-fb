@@ -27,6 +27,10 @@ Nhịp gợi ý, không bắt buộc và nên xáo trộn: va chạm ngay → le
 ## Kiểu kết (cũng không trùng)
 Quay lại câu đầu · đồ vật nói thay lời · dừng hình · bắt chước ngược lại · đòi thua để thương · phát hiện muộn · người thứ ba xen vào · im lặng rồi một chữ. **Tránh:** ôm nhau và tim bay, giảng bài học.
 
+Ghi nguyên tên kiểu đã chọn vào `kieu_cuoi=` và `kieu_ket=` (có dấu hay không đều được) để máy bắt trùng.
+
+**Người thứ ba:** chưa có hình nhân vật thứ ba cho tập ngắn. Làm bằng điện thoại reo (`dienThoai:MẸ`), tiếng gõ cửa (`knock`) hoặc giọng ngoài khung hình (`noi("dan", ...)`).
+
 ## Dở → hay
 | Dở | Vì sao | Hay |
 |---|---|---|

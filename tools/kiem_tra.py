@@ -1,5 +1,5 @@
 """Kiem tra kich ban truoc khi dung: python3 tools/kiem_tra.py ep22 [ep23 ...]   (LOI = phai sua, NHAC = doc lai va can nhac)"""
-import json, os, re, subprocess, sys
+import json, os, re, subprocess, sys, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__)); GOC = os.path.dirname(HERE); sys.path.insert(0, GOC)
 TV = json.load(open(os.path.join(HERE, "thu_vien.json"), encoding="utf-8"))
 CHU_CAU, CHU_HOOK, GIAY_MAX = 8, 6, 45
@@ -12,10 +12,18 @@ MOTIF = ["cá kho", "mười năm", "rửa chén", "nước mắm", "trà sữa"
 CHAO = re.compile(r"^(xin chào|chào (cả nhà|mọi người|các bạn|quý)|quý vị|kính thưa|hôm nay (mình|em|anh) sẽ)", re.I)
 
 
+def kieu(s): return re.sub(r"\s+", " ", "".join(c for c in unicodedata.normalize("NFD", (s or "").lower().replace("đ", "d")) if unicodedata.category(c) != "Mn")).strip()   # so khong phan biet dau, hoa thuong
 def so_chu(t): return len(re.findall(r"\w+", t))
 def uoc(l): return float(l.get("dur", 1.0)) if not l.get("text") else 0.26 + 0.204 * so_chu(l["text"]) + 0.12 * l["text"].count("...") + 0.15
 def tong(ls): return sum(uoc(l) + l.get("pad", 0.4) for l in ls)
 def thu_tu(ma): return int(re.search(r"\d+", ma)[0])
+
+
+def tap_gan(ma, moi_tap): return sorted((m for m in moi_tap if thu_tu(m) < thu_tu(ma) and moi_tap[m][0].get("safe") and not m.endswith("s")), key=thu_tu)[-5:]
+def da_dung(m, moi_tap): return DA_LAM.get(m) or (moi_tap[m][0].get("kc"), moi_tap[m][0].get("kk"), {l["set"] for l in moi_tap[m] if isinstance(l.get("set"), str)})
+def in_gan(ma, moi_tap):
+    print(f"5 tập gần nhất trước {ma} đã dùng (tránh lặp):")
+    for m in tap_gan(ma, moi_tap): c, k, b = da_dung(m, moi_tap); print(f"  {m}: gây cười = {c} | kết = {k} | bối cảnh = {', '.join(sorted(b))}")
 
 
 def kiem(ma, ls, moi_tap, ten):
@@ -87,14 +95,14 @@ def kiem(ma, ls, moi_tap, ten):
     for m2, l2 in moi_tap.items():
         if thu_tu(m2) >= thu_tu(ma): continue
         for c in cac & {l["text"].strip(" .!?").lower() for l in l2 if l.get("text")}: W(None, f"câu trùng {m2}: {c}")
-    gan = sorted((m for m in moi_tap if thu_tu(m) < thu_tu(ma) and moi_tap[m][0].get("safe") and not m.endswith("s")), key=thu_tu)[-5:]
+    gan = tap_gan(ma, moi_tap)
     van = " ".join(l["text"].lower() for l in ls if l.get("text")); boi = {l["set"] for l in ls if isinstance(l.get("set"), str)}
     kc, kk = L0.get("kc"), L0.get("kk")
     if ma not in DA_LAM and not ma.endswith("s") and not (kc and kk): E(None, "thiếu kieu_cuoi hoặc kieu_ket trong tap(...)")
     for m2 in gan:
-        c2, k2, b2 = DA_LAM.get(m2) or (moi_tap[m2][0].get("kc"), moi_tap[m2][0].get("kk"), {l["set"] for l in moi_tap[m2] if isinstance(l.get("set"), str)})
-        if kc and kc == c2: E(None, f"kiểu gây cười trùng {m2}: {kc}")
-        if kk and kk == k2: E(None, f"kiểu kết trùng {m2}: {kk}")
+        c2, k2, b2 = da_dung(m2, moi_tap)
+        if kc and kieu(kc) == kieu(c2): E(None, f"kiểu gây cười trùng {m2}: {kc}")
+        if kk and kieu(kk) == kieu(k2): E(None, f"kiểu kết trùng {m2}: {kk}")
         if boi & b2: W(None, f"bối cảnh trùng {m2}: {', '.join(sorted(boi & b2))} (người xem đã chê lặp bối cảnh)")
         v2 = " ".join(l["text"].lower() for l in moi_tap[m2] if l.get("text"))
         for m in MOTIF:
@@ -106,7 +114,11 @@ def kiem(ma, ls, moi_tap, ten):
     return loi, nhac, t
 
 
-def ten_code(): return json.loads(subprocess.run(["node", os.path.join(HERE, "lay_ten.cjs")], capture_output=True, text=True, check=True).stdout)
+def ten_code():
+    if not os.path.isdir(os.path.join(GOC, "remotion", "node_modules", "esbuild")): sys.exit("Máy này chưa cài đặt. Chạy: bash tools/cai_dat.sh")
+    r = subprocess.run(["node", os.path.join(HERE, "lay_ten.cjs")], capture_output=True, text=True)
+    if r.returncode: sys.exit("HỎNG khi đọc bối cảnh, đạo cụ trong code:\n" + r.stderr[-1500:])
+    return json.loads(r.stdout)
 
 
 def main(ds):
@@ -116,7 +128,7 @@ def main(ds):
         print(f"LỖI  '{n}' chưa có mô tả trong tools/thu_vien.json"); hong += 1
     for ma in ds:
         if ma.endswith(".py"): p, ma = ma, "ep999"; EPISODES[ma] = nap_tap(p)
-        if ma not in EPISODES: print(f"LỖI  không có tập {ma}: cần file tap/{ma}.py"); hong += 1; continue
+        if ma not in EPISODES: print(f"LỖI  không có tập {ma}: cần file tap/{ma}.py"); hong += 1; re.fullmatch(r"ep\d+[a-z]*", ma) and in_gan(ma, EPISODES); continue
         loi, nhac, t = kiem(ma, EPISODES[ma], EPISODES, ten); ls = EPISODES[ma]; hong += len(loi)
         print(f"== {ma}: ước {t:.0f} giây, {sum(bool(l.get('text')) for l in ls)} câu, {sum(not l.get('text') for l in ls)} nhịp chỉ diễn")
         for x in loi: print("LỖI ", x)
