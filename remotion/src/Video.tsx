@@ -5,7 +5,8 @@ import { Char } from "./CharOtter";
 import { poseOf, smoothPose } from "./rig";
 import { SETS as OLD_SETS } from "./Sets";
 import { NEW_SETS } from "./SetsNew";
-const SETS = { ...OLD_SETS, ...NEW_SETS };
+import { SETS2, PROPS } from "./Short2";
+const SETS = { ...OLD_SETS, ...NEW_SETS, ...SETS2 };
 
 /** Moi canh tu khai bao "khung hinh" (set, may quay, vi tri nhan vat). Khong con 5 bo cuc co dinh. */
 export type Pos = number[]; // [x, y, scale] hoac [x0, y0, s0, x1, y1, s1] (di chuyen trong canh)
@@ -17,6 +18,8 @@ export type Line = {
   pop?: [string, number, number]; bw?: boolean; cH?: string; cW?: string; tH?: string; tW?: string; capeH?: string; hook?: string; endq?: string;
   /** foc: cat can canh [x, y, zoom] cho rieng cau nay. chew/puff: nhai / phong ma ("h"|"w"). bites: so mieng trung da mat. bite: dang dua nia len mieng. */
   foc?: [number, number, number]; chew?: string; puff?: string; bites?: number; bite?: "h" | "w";
+  /** safe (dong dau tap): phu de va hook nam trong vung khong bi giao dien app che. pr: dao cu "ten:thamso" ve truoc nhan vat. mkH/mkW: hole | sweat. bowW: mau no. */
+  safe?: boolean; pr?: string[]; mkH?: string; mkW?: string; bowW?: string; endq2?: string;
 };
 export type Timeline = { id: string; fps: number; total: number; lines: Line[] };
 
@@ -49,14 +52,14 @@ const useAct = (who: "h" | "w", ls: Line[], t0: number, delay = 0) => {
   const pop = spring({ frame: f - delay, fps, config: { damping: 8, stiffness: 170, mass: 0.7 } });
   const speaking = amp > 0.05 && !chewing;
   const talk = speaking ? Math.sin(f * 0.9) * 0.02 + amp * 0.05 : 0;
-  const blink = (f + (who === "h" ? 40 : 0)) % 100 < 4 ? 0.1 : 1;
+  const blink = (f + (who === "h" ? 40 : 60)) % 100 < 4 ? 0.1 : 1;
   const pose = smoothPose((tt) => {
     const l = activeAt(ls, tt);
     return poseOf(((who === "h" ? l.eH : l.eW) ?? "open") as Eyes, ((who === "h" ? l.bH : l.bW) ?? "none") as Brow, (who === "h" ? l.lookH : l.lookW) ?? (who === "h" ? ls[0].lookH : ls[0].lookW) ?? [0, 0]);
   }, t, 30);
   const cur = activeAt(ls, t);
   return {
-    f, t, amp, pose, tear: (who === "h" ? cur.eH : cur.eW) === "cry", s: 0.8 + 0.2 * pop, sx: 1 - talk, sy: 1 + talk,
+    f, t, amp, pose, tear: (who === "h" ? cur.eH : cur.eW) === "cry", s: t0 === 0 && tl.lines[0].safe ? 1 : 0.8 + 0.2 * pop, sx: 1 - talk, sy: 1 + talk,
     rot: speaking ? Math.sin(f * 0.4) * 1.8 : Math.sin(f * 0.08) * 0.8, blink,
     bob: Math.sin(f * 0.25) * (speaking ? 8 : 3), earRot: Math.sin(f * 0.4 - 1.2) * (speaking ? 9 : 3),
     arm: speaking ? Math.sin(f * 0.5) * 14 : 0,
@@ -92,13 +95,14 @@ const Cam: React.FC<{ dur: number; cam?: string; at?: number; foc?: [number, num
 };
 
 const SUB_COL: Record<string, string> = { h: "#7ad0ff", w: "#ff8ac8", g: "#ffe36a", "-": "#ffe36a" };
-const SUB_Y = 1810;   // vach phu de co dinh o day duoi khung hinh, khong che vat the
+const SUB_Y = 1810, SUB_SAFE = 1520;   // vach phu de co dinh o day duoi khung hinh, khong che vat the
 const SUB_MAX = 26;   // toi da ky tu tren MOT dong, dai hon thi tach thanh cum lan luot
 
 /** Phu de 1 dong, chay tung chu theo nhip noi, mau theo nguoi noi (Bo = xanh, Mit = hong, dan/chu giai = vang). */
 const Sub: React.FC<{ l: Line }> = ({ l }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const subY = useContext(Ctx).lines[0].safe ? SUB_SAFE : SUB_Y;
   const t = f / fps;
   const words = (l.cap ?? l.text).split(" ").filter(Boolean);
   const chunks: string[][] = [];
@@ -119,7 +123,7 @@ const Sub: React.FC<{ l: Line }> = ({ l }) => {
   const base = chunks.slice(0, ci).reduce((a, c) => a + c.length, 0);
   idx = base;
   const color = l.cc ?? SUB_COL[l.who] ?? "#fff";
-  return <div style={{ position: "absolute", left: 0, right: 0, top: SUB_Y - 40, height: 80, textAlign: "center", whiteSpace: "nowrap", fontFamily: FONT, fontWeight: 900, fontSize: 56, lineHeight: "80px", color, WebkitTextStroke: "10px #1a0a14", paintOrder: "stroke fill" }}>
+  return <div style={{ position: "absolute", left: 0, right: 0, top: subY - 40, height: 80, textAlign: "center", whiteSpace: "nowrap", fontFamily: FONT, fontWeight: 900, fontSize: subY === SUB_Y ? 56 : 66, lineHeight: "80px", color, WebkitTextStroke: "10px #1a0a14", paintOrder: "stroke fill" }}>
     {chunks[ci].map((w, k) => <span key={k} style={{ opacity: t >= at[idx + k] ? 1 : 0 }}>{w}{k < chunks[ci].length - 1 ? " " : ""}</span>)}
   </div>;
 };
@@ -165,18 +169,20 @@ const Grain: React.FC = () => {
 const HookText: React.FC<{ text: string; dur: number }> = ({ text, dur }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const s = spring({ frame: f, fps, config: { damping: 9, stiffness: 220 } });
+  const safe = useContext(Ctx).lines[0].safe;
+  const s = safe ? 1 + 0.1 * Math.sin(Math.min(1, f / 9) * Math.PI) : spring({ frame: f, fps, config: { damping: 9, stiffness: 220 } });   // safe: du co ngay tu khung 0
   const out = interpolate(f, [dur - 8, dur], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  return <div style={{ position: "absolute", left: 40, right: 40, top: 150, textAlign: "center", opacity: out, transform: `scale(${0.5 + 0.5 * s}) rotate(${-2 + Math.sin(f * 0.5) * 0.8}deg)` }}>
-    <span style={{ display: "inline-block", padding: "14px 40px", background: "#ffe36a", border: "10px solid #6b3a2a", borderRadius: 22, fontFamily: FONT, fontWeight: 900, fontSize: 78, lineHeight: 1.1, color: "#3a1a10" }}>{text}</span>
+  return <div style={{ position: "absolute", left: 40, right: 40, top: safe ? 275 : 150, textAlign: "center", opacity: out, transform: `scale(${0.5 + 0.5 * s}) rotate(${-2 + Math.sin(f * 0.5) * 0.8}deg)` }}>
+    <span style={{ display: "inline-block", padding: "14px 40px", background: "#ffe36a", border: "10px solid #6b3a2a", borderRadius: 22, fontFamily: FONT, fontWeight: 900, fontSize: safe ? 88 : 78, lineHeight: 1.1, textWrap: safe ? "balance" : undefined, color: "#3a1a10" }}>{text}</span>
   </div>;
 };
-const EndQ: React.FC<{ text: string }> = ({ text }) => {
+const EndQ: React.FC<{ text: string; sub?: string }> = ({ text, sub }) => {
+  const safe = useContext(Ctx).lines[0].safe;
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = spring({ frame: f, fps, config: { damping: 12, stiffness: 160 } });
-  return <div style={{ position: "absolute", left: 50, right: 50, top: 200, textAlign: "center", transform: `translateY(${(1 - s) * -200}px)` }}>
-    <span style={{ display: "inline-block", padding: "18px 38px", background: "#fff", border: "10px solid #6b3a2a", borderRadius: 24, fontFamily: FONT, fontWeight: 900, fontSize: 60, lineHeight: 1.15, color: "#3a1a10" }}>{text}<br /><span style={{ fontSize: 44, color: "#d83a7a" }}>Bình luận cho mình biết nhé ♥</span></span>
+  return <div style={{ position: "absolute", left: 50, right: 50, top: safe ? 285 : 200, textAlign: "center", transform: `translateY(${(1 - s) * -200}px)` }}>
+    <span style={{ display: "inline-block", padding: "18px 38px", background: "#fff", border: "10px solid #6b3a2a", borderRadius: 24, fontFamily: FONT, fontWeight: 900, fontSize: 60, lineHeight: 1.15, textWrap: safe ? "balance" : undefined, color: "#3a1a10" }}>{text}<br /><span style={{ fontSize: 44, color: "#d83a7a" }}>{sub ?? "Bình luận cho mình biết nhé ♥"}</span></span>
   </div>;
 };
 
@@ -247,12 +253,18 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
     let x = x0 + (x1 - x0) * p, y = y0 + (y1 - y0) * p;
     const sc = s0 + (s1 - s0) * p;
     let rot = act.rot;
-    const an = st.moving ? "walk" : ((who === "h" ? cur.ah : cur.aw) ?? (who === "h" ? first.ah : first.aw));
+    const own = who === "h" ? cur.ah : cur.aw;
+    const an = st.moving && !own ? "walk" : (own ?? (tl.lines[0].safe ? undefined : who === "h" ? first.ah : first.aw));
     // hanh dong mot lan, tinh tu dau cau: nhay giat minh, cui xuong, nga ve phia ban dien
     const dirIn = (pos[0] < 540 ? 1 : -1);
     if (an === "jump") y -= Math.max(0, Math.sin(Math.min(1, lf / 11) * Math.PI)) * 120;
     if (an === "sink") y += ease(Math.min(1, lf / 14)) * 70;
     if (an === "lean") { const k = ease(Math.min(1, lf / 12)); x += dirIn * 60 * k; rot += dirIn * 9 * k; }
+    if (an === "away") { const k = ease(Math.min(1, lf / 10)); x -= dirIn * 50 * k; rot -= dirIn * 10 * k; }
+    if (an === "spring") y -= Math.max(0, Math.sin(Math.min(1, lf / 14) * Math.PI)) * 260;
+    if (an === "no") x += Math.sin(f * 0.6) * 16;
+    if (an === "fly") { rot += -78 * ease(Math.min(1, lf / 10)); y -= Math.sin(Math.min(1, lf / 14) * Math.PI) * 160; }
+    const spin = an === "spin" ? Math.cos(Math.min(1, lf / 30) * Math.PI * 2) : 1;
     if (an === "nod") y += Math.abs(Math.sin(f * 0.28)) * 22;
     if (an === "sneak") { rot += Math.sin(f * 0.18) * 4; y += Math.abs(Math.sin(f * 0.18)) * -14; }
     if (an === "walk") { rot += Math.sin(f * 0.35) * 5; y += Math.abs(Math.sin(f * 0.35)) * -26; }
@@ -261,9 +273,9 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
     if (an === "sleep") { rot += 6; y += 20 + Math.sin(f * 0.1) * 6; }
     const puff = (cur.puff ?? "").includes(who) ? 1 : 0;
     const tint = who === "h" ? first.tH : first.tW; const cosv = who === "h" ? first.cH : first.cW;
-    const ch = <Char who={who} cos={cosv} x={x} y={y + act.bob * (an ? 0 : 1) + panelDy} sc={sc * act.s} sx={act.sx} sy={act.sy} rot={rot} mouth={act.amp} pose={act.pose} tear={act.tear}
+    const ch = <Char who={who} cos={cosv} x={x} y={y + act.bob * (an ? 0 : 1) + panelDy} sc={sc * act.s} sx={act.sx * (Math.abs(spin) < 0.12 ? 0.12 : spin)} sy={act.sy} rot={rot} mouth={act.amp} pose={act.pose} tear={act.tear}
       blink={act.blink} earRot={act.earRot} arm={act.arm} tilt={act.tilt} tailRot={act.tailRot} flip={(first.flip ?? "").includes(who)}
-      holdPhone={(first.hold ?? "").includes(who)} puff={puff} shadowY={null} />;
+      holdPhone={(first.hold ?? "").includes(who)} puff={puff} bowc={who === "w" ? cur.bowW : undefined} mark={who === "h" ? cur.mkH : cur.mkW} shadowY={null} />;
     const cape = who === "h" && first.capeH ? <g transform={`translate(${x} ${y + act.bob}) scale(${sc * act.s})`}><path d={`M-120 180 Q${-230 + Math.sin(f * 0.3) * 20} 380 -170 480 L170 480 Q${230 + Math.sin(f * 0.3) * 20} 380 120 180 Z`} fill={first.capeH} stroke="#6b1010" strokeWidth="9" strokeLinejoin="round" /></g> : null;
     return <>{cape}{tint ? <g style={{ filter: tint }}>{ch}</g> : ch}</>;
   };
@@ -287,6 +299,7 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
       {S?.back}
       {order.map((w) => <g key={w}>{char(w)}</g>)}
       {S?.front}
+      {(cur.pr ?? []).map((p, i) => { const [n, arg = ""] = p.split(":"); return PROPS[n] ? <g key={i}>{PROPS[n](f, lf, arg)}</g> : null; })}
       {cur.bites !== undefined && <EggPlate f={f} bites={cur.bites} />}
       {cur.bite && (() => { const q = posAt(cur.bite!)!.p; return <Fork k={lf / 13} x={q[0]} y={q[1] + 92 * q[2]} />; })()}
     </Cam>
@@ -323,7 +336,7 @@ export const Video: React.FC<{ tl: Timeline }> = ({ tl }) => {
           return <Sequence key={i} from={a} durationInFrames={Math.max(6, b - a)}><Sub l={l} /></Sequence>;
         })}
         {tl.lines[0].hook && <Sequence from={0} durationInFrames={Math.round(2.3 * fps)}><HookText text={tl.lines[0].hook} dur={Math.round(2.3 * fps)} /></Sequence>}
-        {tl.lines[tl.lines.length - 1].endq && <Sequence from={Math.max(0, Math.round((tl.total - 2.6) * fps))}><EndQ text={tl.lines[tl.lines.length - 1].endq!} /></Sequence>}
+        {tl.lines[tl.lines.length - 1].endq && <Sequence from={Math.max(0, Math.round((tl.total - 2.6) * fps))}><EndQ text={tl.lines[tl.lines.length - 1].endq!} sub={tl.lines[tl.lines.length - 1].endq2} /></Sequence>}
         {tl.lines.filter((l) => l.pop).map((l, i) => <Sequence key={`p${i}`} from={Math.round(l.start * fps)} durationInFrames={20}><PopText text={l.pop![0]} x={l.pop![1]} y={l.pop![2]} /></Sequence>)}
         <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
         <AbsoluteFill style={{ background: "#000", opacity: fade }} />

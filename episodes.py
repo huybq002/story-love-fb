@@ -391,38 +391,170 @@ EPISODES["ep21"] = [
 # ===================== TAP 17 BAN THU: "Meo an do" - cau ngan, nhieu nhip khong loi, khan gia thay truoc Bo
 # Moi cau tu khai hanh dong (ah/aw), can canh (foc) va so mieng trung da mat (bites).
 AMB.update({("ep17b", s): "hum" for s in "ABCD"})
-_BO, _MIT = [270, 900, 0.82], [780, 900, 0.82]
-_CW, _CH = [780, 960, 1.75], [270, 960, 1.75]      # can canh Mit / Bo
-_CP = [670, 1120, 1.52]                            # can canh dia trung + Mit
+_BO, _MIT = [285, 890, 0.96], [795, 890, 0.96]
+_CW, _CH = [795, 970, 1.5], [285, 970, 1.5]      # can canh Mit / Bo
+_CP = [700, 1060, 1.35]                            # can canh dia trung + Mit
 EPISODES["ep17b"] = [
-    Z("A", 0.85, set="bepSang0", cam="still", foc=_CP, h=_BO, w=_MIT, order="hw", bites=0, bite="w", eW="open", lookW=[-10, 16], hook="1 SAO MÀ HẾT SẠCH?", sfx=[("crush", 0.42)]),
+    Z("A", 0.85, safe=True, set="bepSang0", cam="still", foc=_CP, h=_BO, w=_MIT, order="hw", bites=0, bite="w", eW="open", lookW=[-10, 16], hook="1 SAO MÀ HẾT SẠCH?", sfx=[("crush", 0.42)]),
     L("B", "w", "Một sao!", 0.15, set="bepSang1", cam="slam", h=_BO, w=_MIT, order="hw", tr="flash", bites=1, aw="jump", ah="shiver", eW="half", bW="angry", eH="wide", bH="worry", lookH=[14, 0], sfx=[("stamp", 0.1)]),
     L("B", "h", "Hả? Anh dậy từ năm giờ sáng đó!", 0.15, cam="hand", bites=1, ah="lean", eH="wide", bH="worry", eW="half", mood=None),
     L("B", "w", "Ngoài thì cháy. Trong thì sống.", 0.1, foc=_CW, cam="push", bites=1, eW="half", bW="angry", aw="nod"),
     L("B", "h", "Chia đôi ra là chín vừa mà vợ!", 0.1, foc=_CH, cam="push", bites=1, eH="happy", bH="up", ah="jump"),
     Z("B", 0.9, foc=_CW, cam="still", bites=1, eW="half", bW="none", lookW=[-18, 4], sfx=[("tick", 0.1), ("tick", 0.5)]),
     L("B", "h", "Để anh đi lấy muối.", 0.0, cam="still", bites=1, eH="open", bH="worry", eW="half", ah="nod"),
-    Z("B", 0.75, cam="still", bites=1, h=[-320, 900, 0.82], eW="open", bW="up", lookW=[-22, 0], sfx=[("step", 0.05), ("step", 0.35)]),
+    Z("B", 0.75, cam="still", bites=1, h=[-340, 890, 0.96], eW="open", bW="up", lookW=[-22, 0], sfx=[("step", 0.05), ("step", 0.35)]),
     Z("B", 0.9, foc=_CP, cam="still", bites=1, bite="w", eW="wide", bW="up", lookW=[-22, 0], sfx=[("crush", 0.45)]),
     Z("B", 0.8, foc=_CP, cam="still", bites=2, chew="w", puff="w", eW="happy", bW="up", sfx=[("squeak", 0.1)]),
     L("B", "h", "Ủa, trứng nhỏ lại hả?", 0.1, cam="push", bites=2, h=_BO, eH="wide", bH="up", lookH=[16, 24], eW="open", lookW=[20, -18], sfx=[("step", 0.0)]),
     L("B", "w", "Trứng nguội nó co lại đó.", 0.1, foc=_CW, bites=2, eW="open", bW="up", lookW=[20, -18]),
     Z("B", 0.9, foc=_CH, cam="push", bites=2, eH="half", bH="none", lookH=[20, 0], sfx=[("tick", 0.1), ("tick", 0.5)]),
     L("B", "h", "Còn tiêu nữa. Đợi anh.", 0.0, cam="still", bites=2, eH="half", eW="happy", ah="nod"),
-    Z("B", 0.7, cam="still", bites=2, h=[-320, 900, 0.82], eW="open", bW="up", lookW=[-22, 0], sfx=[("step", 0.05), ("step", 0.35)]),
+    Z("B", 0.7, cam="still", bites=2, h=[-340, 890, 0.96], eW="open", bW="up", lookW=[-22, 0], sfx=[("step", 0.05), ("step", 0.35)]),
     Z("B", 0.9, foc=_CP, cam="still", bites=2, bite="w", eW="happy", bW="up", sfx=[("crush", 0.42)]),
     Z("B", 0.8, foc=_CP, cam="still", bites=3, chew="w", puff="w", aw="hop", eW="happy", bW="up", sfx=[("squeak", 0.1)]),
-    L("C", "h", "Dở vậy... mai anh hổng nấu nữa.", 0.1, SOFT_H, set="bepSang1", cam="still", foc=[270, 960, 1.45], h=_BO, w=_MIT, order="hw", tr="wipe", bites=3, ah="sink", eH="half", bH="worry", lookH=[0, 26], eW="wide", mood="buon"),
+    L("C", "h", "Dở vậy... mai anh hổng nấu nữa.", 0.1, SOFT_H, set="bepSang1", cam="still", foc=[285, 970, 1.35], h=_BO, w=_MIT, order="hw", tr="wipe", bites=3, ah="sink", eH="half", bH="worry", lookH=[0, 26], eW="wide", mood="buon"),
     Z("C", 0.9, foc=_CW, cam="slam", bites=3, puff="w", eW="wide", bW="worry", lookW=[-14, 0], sfx=[("freeze", 0.0)]),
     L("C", "w", "Ơ... đừng mà chồng!", 0.1, cam="hand", bites=3, aw="lean", ah="sink", eW="wide", bW="worry", eH="half", bH="worry", lookH=[0, 26]),
-    L("C", "w", "Em chê để mai anh nấu lại mà.", 0.3, SOFTW, foc=[780, 960, 1.45], cam="push", bites=3, eW="half", bW="worry", lookW=[-8, 26], ah="sink", eH="half", bH="worry"),
-    L("C", "h", "Vậy... ngon hay dở?", 0.35, foc=[270, 960, 1.45], cam="push", bites=3, eH="wide", bH="up", lookH=[18, 0], eW="half", bW="worry"),
+    L("C", "w", "Em chê để mai anh nấu lại mà.", 0.3, SOFTW, foc=[795, 970, 1.35], cam="push", bites=3, eW="half", bW="worry", lookW=[-8, 26], ah="sink", eH="half", bH="worry"),
+    L("C", "h", "Vậy... ngon hay dở?", 0.35, foc=[285, 970, 1.35], cam="push", bites=3, eH="wide", bH="up", lookH=[18, 0], eW="half", bW="worry"),
     L("C", "w", "Dở.", 0.45, foc=_CW, cam="still", bites=3, eW="half", bW="none", lookW=[-18, 0], sfx=[("bonk", 0.55)]),
-    L("C", "w", "Mà em ghiền.", 0.5, SOFTW, cam="push", bites=3, w=[640, 900, 0.82], aw="lean", eW="happy", bW="up", eH="happy", bH="up", ah="jump", mood="nung", sfx=[("sparkle", 0.4)]),
+    L("C", "w", "Mà em ghiền.", 0.5, SOFTW, cam="push", bites=3, w=[690, 890, 0.96], aw="lean", eW="happy", bW="up", eH="happy", bH="up", ah="jump", mood="nung", sfx=[("sparkle", 0.4)]),
     L("D", "h", "Ủa? Đĩa trứng đâu rồi?", 0.1, set="bepSang1", cam="slam", h=_BO, w=_MIT, order="hw", tr="flash", bites=4, puff="w", ah="jump", eH="wide", bH="up", lookH=[16, 24], eW="open", lookW=[20, -20], sfx=[("gasp", 0.0)]),
     Z("D", 0.9, foc=_CW, cam="push", bites=4, chew="w", puff="w", eW="open", bW="up", lookW=[22, -20], sfx=[("crush", 0.2)]),
     L("D", "w", "Mèo ăn đó.", 0.1, foc=_CW, cam="still", bites=4, eW="open", bW="up", lookW=[22, -20]),
     L("D", "h", "Nhà mình đâu có mèo.", 0.1, foc=_CH, cam="push", bites=4, eH="half", bH="none", lookH=[20, 0]),
     Z("D", 0.9, cam="still", bites=4, eH="half", lookH=[20, 0], eW="wide", bW="worry", lookW=[-14, 0], sfx=[("tick", 0.1), ("tick", 0.5)]),
-    L("D", "w", "Meo... meo...", 1.9, foc=[550, 1040, 1.42], cam="drift", bites=4, h=[400, 900, 0.82], w=[700, 900, 0.82], aw="lean", eW="happy", bW="up", eH="happy", bH="worry", sfx=[("pop", 0.1)], endq="Nhà bạn ai hay ăn vụng nhất?"),
+    L("D", "w", "Meo... meo...", 1.9, cam="drift", bites=4, h=[330, 890, 0.96], w=[740, 890, 0.96], aw="lean", eW="happy", bW="up", eH="happy", bH="worry", sfx=[("pop", 0.1)], endq="Nhà bạn ai hay ăn vụng nhất?"),
+]
+
+# ===================== TAP 18-21 BAN 5 (KICH-BAN-TAP-18-21-v5.md)
+_H, _W = [290, 870, 1.0], [790, 870, 1.0]
+_FH, _FW = [290, 960, 1.45], [790, 960, 1.45]        # can canh Bo / Mit
+_HW = dict(h=_H, w=_W, order="hw")
+_OUTL, _OUTR = [-340, 870, 1.0], [1420, 870, 1.0]
+AMB.update({("ep18b", "A"): "crowd", ("ep18b", "B"): "crowd", ("ep18b", "C"): "hum"})
+AMB.update({("ep19b", s): "night" for s in "AB"}); AMB.update({("ep19s", s): "night" for s in "AB"})
+AMB.update({("ep20b", s): "rain" for s in "ABCDEFGHIJKLM"}); AMB.update({("ep21b", s): "hum" for s in "ABCDEFGHI"})
+
+_c18 = dict(cH="home", cW="dress")
+EPISODES["ep18b"] = [
+    L("A", "w", "Mua chai nước mắm thôi nha chồng.", 0.1, safe=True, set="sieuThi", cam="still", pr=["cart:0"], **_HW, **_c18, eW="happy", bW="up", eH="open", lookH=[14, 0], hook="ĐI MUA 1 CHAI NƯỚC MẮM", mood=None),
+    L("A", "h", "Một chai thôi đó.", 0.1, foc=_FH, cam="push", pr=["cart:0"], eH="half", bH="up", lookH=[16, 0], eW="happy"),
+    Z("A", 1.1, cam="still", pr=["cart:1!"], ah="away", eH="open", lookH=[-24, -20], eW="wide", bW="up", lookW=[-20, 10], sfx=[("bonk", 0.3)]),
+    L("A", "h", "Nước mắm hai chục, rẻ ghê.", 0.0, foc=[330, 800, 1.3], cam="still", pr=["cart:1"], ah="away", eH="open", bH="up", lookH=[-24, -20], eW="open", lookW=[0, -20]),
+    Z("A", 1.3, cam="still", pr=["cart:2!"], ah="away", aw="hop", eH="open", lookH=[-24, -20], eW="happy", bW="up", sfx=[("bonk", 0.28), ("pop", 0.42), ("bonk", 0.56), ("slap", 0.7)]),
+    Z("A", 1.0, foc=[740, 1010, 1.3], cam="still", pr=["cart:3!"], ah="away", aw="hop", eH="open", lookH=[-24, -20], eW="happy", bW="up", sfx=[("bonk", 0.28), ("pop", 0.42), ("slap", 0.56), ("squeak", 0.7)]),
+    L("A", "h", "Ủa, sao xe nặng vậy?", 0.1, cam="hand", pr=["cart:3"], ah="lean", eH="wide", bH="worry", lookH=[14, 26], eW="open", lookW=[0, -24], sfx=[("creak", 0.0)]),
+    L("A", "w", "Tại bánh xe cũ đó chồng.", 0.1, foc=_FW, cam="still", pr=["cart:3"], eW="open", bW="up", lookW=[16, -26]),
+    Z("A", 0.9, foc=_FH, cam="push", pr=["cart:3"], eH="half", bH="none", lookH=[20, 0], sfx=[("tick", 0.1), ("tick", 0.5)]),
+    Z("B", 1.2, set="quayTinh", cam="pull", h=[222, 900, 0.9], w=[858, 900, 0.9], order="hw", **_c18, tr="wipe", pr=["pile"], eH="wide", bH="worry", lookH=[14, -30], eW="happy", bW="up", sfx=[("beep", 0.2), ("beep", 0.5), ("beep", 0.8)]),
+    L("B", "h", "Vợ... mua gì dữ vậy?", 0.1, cam="hand", pr=["pile"], ah="shiver", mkH="sweat", eH="wide", bH="worry", lookH=[14, -30], eW="open"),
+    L("B", "w", "Dép cho chồng. Dép kia mòn rồi.", 0.15, foc=[800, 980, 1.4], cam="push", pr=["pile"], eW="open", bW="up", lookW=[-16, 0]),
+    L("B", "w", "Áo cho chồng. Áo kia rách nách.", 0.1, foc=[800, 980, 1.4], cam="still", pr=["pile"], aw="nod", eW="half", bW="none", lookW=[-20, 6]),
+    Z("B", 1.1, foc=[250, 1040, 1.45], cam="push", pr=["pile"], mkH="hole", eH="wide", bH="up", lookH=[-26, 30], sfx=[("squeak", 0.25)]),
+    L("B", "h", "Còn đồ của em đâu?", 0.2, SOFT_H, cam="still", pr=["pile"], mkH="hole", eH="open", bH="worry", lookH=[20, 0], eW="wide", bW="up"),
+    L("B", "w", "Em quên mất tiêu.", 0.35, SOFTW, foc=[800, 980, 1.4], cam="push", pr=["pile"], aw="no", eW="happy", bW="worry", mood=None),
+    Z("B", 1.5, cam="still", pr=["pile:bow"], mkH="hole", ah="lean", eH="happy", bH="up", eW="wide", bW="up", lookW=[-14, 26], sfx=[("beep", 0.45), ("sparkle", 0.6)]),
+    Z("C", 1.3, set="bepChieu", cam="still", **_HW, cH="home", cW="dress", bowW="#ff5a6a", tr="fade", pr=["pot"], aw="spin", eW="happy", bW="up", eH="happy", bH="up", sfx=[("sparkle", 0.2)]),
+    L("C", "h", "Vợ ơi, nước mắm đâu?", 0.15, cam="still", bowW="#ff5a6a", pr=["pot:open"], eH="open", bH="up", lookH=[16, 0], eW="happy", sfx=[("dish", 0.0)]),
+    Z("C", 1.2, cam="slam", bowW="#ff5a6a", pr=["pot:x"], eH="wide", bH="up", lookH=[18, 0], eW="wide", bW="worry", lookW=[-18, 0], sfx=[("freeze", 0.0), ("tick", 0.6), ("tick", 0.9)]),
+    L("C", "w", "Mua chai nước mắm thôi nha chồng.", 1.7, cam="push", bowW="#ff5a6a", pr=["pot:x"], aw="lean", ah="no", eW="happy", bW="up", eH="half", bH="worry", endq="Bạn đi siêu thị hay quên món gì?", endq2="Gửi cho người hay mua dư nè ♥", sfx=[("pop", 0.1)]),
+]
+
+_c19 = dict(cH="pj", cW="pj")
+_M = "machine:"
+_A19 = [
+    L("A", "w", "Máy này, nói dối là nó kêu.", 0.1, safe=True, set="phongToi", cam="push", **_HW, **_c19, pr=[_M + "off"], eW="half", bW="angry", lookW=[-16, 0], eH="wide", bH="up", lookH=[14, 24], hook="NÓI DỐI LÀ NÓ KÊU", mood=None),
+    L("A", "h", "Anh có gì mà sợ.", 0.0, foc=_FH, cam="push", pr=[_M + "off"], eH="half", bH="up", lookH=[14, 0]),
+    Z("A", 0.8, cam="shake", pr=[_M + "on"], ah="jump", eH="wide", bH="worry", lookH=[12, 24], eW="half", bW="angry", lookW=[-16, 0], sfx=[("te", 0.0)]),
+]
+_BEO = [
+    L("A", "w", "Em có mập lên hông?", 0.1, foc=_FW, cam="push", pr=[_M + "off"], eW="open", bW="up", lookW=[-18, 0], mood=None),
+    Z("A", 1.4, foc=_FH, cam="push", pr=[_M + "off"], ah="shiver", mkH="sweat", eH="wide", bH="worry", lookH=[0, 0], sfx=[("tick", 0.1), ("tick", 0.45), ("tick", 0.8), ("tick", 1.15)]),
+    L("A", "h", "Hông. Em vừa xinh.", 0.0, cam="still", pr=[_M + "off"], mkH="sweat", eH="wide", bH="worry", lookH=[14, 0], eW="open", bW="up", mood=None),
+    Z("A", 1.1, cam="still", pr=[_M + "off"], mkH="sweat", eH="wide", bH="up", lookH=[16, 28], eW="wide", bW="up", lookW=[-16, 28], sfx=[("tick", 0.2), ("tick", 0.6)]),
+    Z("A", 0.9, cam="still", pr=[_M + "ok"], aw="hop", eW="happy", bW="up", eH="happy", bH="worry", sfx=[("ding", 0.0)]),
+]
+_GIAN = [
+    L("A", "h", "Tới lượt em. Em giận anh hông?", 0.1, foc=_FH, cam="push", pr=[_M + "off"], eH="open", bH="up", lookH=[18, 0], eW="wide"),
+    L("A", "w", "Hông. Em bình thường.", 0.0, foc=_FW, cam="still", pr=[_M + "off"], eW="half", bW="none", lookW=[20, -10]),
+    Z("A", 1.2, cam="shake", pr=[_M + "on"], aw="jump", eW="wide", bW="worry", lookW=[-14, 26], eH="half", bH="up", lookH=[18, 0], sfx=[("te", 0.0), ("te", 0.42)]),
+]
+_KET19 = [
+    L("B", "w", "Hứ. Em hết thương chồng rồi.", 0.0, cam="still", pr=[_M + "off"], aw="away", eW="half", bW="angry", lookW=[20, 0], eH="open", bH="worry", lookH=[14, 0]),
+    Z("B", 1.5, cam="shake", pr=[_M + "smoke"], aw="jump", eW="wide", bW="worry", lookW=[-14, 26], eH="wide", bH="up", lookH=[14, 24], sfx=[("te", 0.0), ("te", 0.45), ("te", 0.9)]),
+    Z("B", 2.7, cam="push", pr=[_M + "smoke"], aw="lean", ah="lean", eW="happy", bW="worry", eH="happy", bH="up", sfx=[("te", 0.0), ("te", 0.45), ("sparkle", 0.9), ("te", 1.2)], endq='Gửi cho người hay nói "Em bình thường"', endq2="Bạn dám hỏi người ấy câu gì?"),
+]
+EPISODES["ep19b"] = _A19 + [
+    L("A", "w", "Tối qua ai ăn hết chè?", 0.1, foc=_FW, cam="push", pr=[_M + "off"], eW="half", bW="angry", lookW=[-18, 0]),
+    L("A", "h", "Chắc... con mèo.", 0.0, foc=_FH, cam="still", pr=[_M + "off"], mkH="sweat", eH="open", bH="up", lookH=[-20, -20]),
+    Z("A", 0.8, cam="shake", pr=[_M + "on"], ah="jump", eH="wide", bH="worry", mkH="sweat", eW="half", bW="angry", lookW=[-16, 0], sfx=[("te", 0.0)]),
+] + _BEO + _GIAN + [
+    L("A", "h", "Giận chuyện gì, nói anh nghe.", 0.2, SOFT_H, cam="push", pr=[_M + "off"], ah="lean", eH="open", bH="worry", lookH=[18, 0], eW="half", bW="worry", lookW=[0, 28]),
+    L("A", "w", "Hôm qua chồng ngủ trước em.", 0.2, SOFTW, foc=_FW, cam="push", pr=[_M + "off"], eW="half", bW="worry", lookW=[0, 28]),
+    L("A", "w", "Em chưa kịp kể chuyện mà.", 0.4, SOFTW, foc=_FW, cam="still", pr=[_M + "off"], eW="open", bW="worry", lookW=[-14, 22]),
+    Z("B", 1.0, set="phongAm", cam="still", h=_H, w=_W, order="hw", **_c19, tr="fade", pr=[_M + "off"], eH="happy", bH="up", eW="wide", bW="worry", lookW=[-14, 0], sfx=[("tick", 0.0)]),
+    L("B", "h", "Giờ kể đi. Anh thức.", 0.3, SOFT_H, cam="push", pr=[_M + "off"], h=[370, 870, 1.0], ah="lean", eH="open", bH="up", lookH=[18, 0], eW="open", bW="up", lookW=[-14, 0]),
+    Z("B", 1.0, foc=_FW, cam="push", pr=[_M + "off"], eW="happy", bW="up", sfx=[("heart", 0.1)]),
+] + _KET19
+# ban ngan ~20 giay cua tap 19
+EPISODES["ep19s"] = _A19 + _BEO + _GIAN + [dict(_KET19[0], set="phongAm", h=_H, w=_W, order="hw", **_c19)] + _KET19[1:]
+
+_c20 = dict(cH="home", cW="home")
+_AN = dict(cam="drift", tr="flash")
+EPISODES["ep20b"] = [
+    L("A", "w", "Ủa, sao hổng có tấm nào có chồng?", 0.1, SOFTW, safe=True, set="phongMua", cam="push", **_HW, **_c20, pr=["album"], eW="wide", bW="worry", lookW=[-10, 28], eH="open", bH="up", lookH=[14, 26], hook="SAO ẢNH KHÔNG CÓ CHỒNG?"),
+    Z("B", 0.95, set="anhBien", **_AN, sfx=[("slap", 0.0)]),
+    Z("C", 0.95, set="anhKem", **_AN, sfx=[("slap", 0.0)]),
+    Z("D", 1.2, set="anhNgu", **_AN, sfx=[("slap", 0.0), ("snore", 0.2)]),
+    L("E", "w", "Tấm này xóa liền cho em!", 0.1, set="phongMua", cam="shake", **_HW, **_c20, pr=["album"], aw="jump", eW="wide", bW="angry", lookW=[-16, 0], eH="happy", bH="up"),
+    L("E", "h", "Tấm đó anh thích nhất.", 0.3, foc=_FH, cam="push", pr=["album"], eH="happy", bH="up", mood=None),
+    Z("E", 1.2, cam="still", pr=["album:flip"], eW="half", bW="none", lookW=[-10, 28], eH="open", lookH=[14, 26], sfx=[("slap", 0.1)]),
+    L("E", "w", "Chồng đâu?", 0.15, foc=_FW, cam="push", pr=["album"], eW="open", bW="worry", lookW=[-18, 0]),
+    L("E", "h", "Có mà. Tấm này nè.", 0.1, cam="still", pr=["album"], ah="lean", eH="open", bH="up", lookH=[12, 28], eW="wide", bW="up", lookW=[-10, 28]),
+    Z("F", 1.3, set="anhNgonTay", **_AN, sfx=[("pop", 0.1)]),
+    L("G", "w", "Ngón tay hả?", 0.1, set="phongMua", cam="still", **_HW, **_c20, pr=["album"], eW="half", bW="none", lookW=[-18, 0], eH="open", bH="up"),
+    L("G", "h", "Ngón tay anh đó. Đẹp trai hông?", 0.2, foc=_FH, cam="push", pr=["album"], eH="happy", bH="up", ah="nod"),
+    Z("G", 0.8, cam="still", pr=["album"], aw="hop", eW="happy", bW="up", eH="happy", bH="up", sfx=[("squeak", 0.1)]),
+    Z("G", 1.3, foc=_FW, cam="push", pr=["album"], eW="half", bW="worry", lookW=[-6, 28]),
+    L("G", "w", "Sao chồng hổng nói em chụp cho?", 0.35, SOFTW, foc=_FW, cam="still", pr=["album"], eW="open", bW="worry", lookW=[-18, 0]),
+    L("G", "h", "Anh lo nhìn em, quên mất.", 0.7, SOFT_H, foc=_FH, cam="push", pr=["album"], eH="open", bH="up", lookH=[18, 0]),
+    Z("H", 0.9, set="phongMua", cam="still", **_HW, **_c20, pr=["album"], aw="jump", eW="wide", bW="angry", eH="wide", bH="up", lookH=[18, 0], sfx=[("boing", 0.0)]),
+    L("I", "w", "Ngồi yên đó. Mười giây!", 0.0, set="phongMua", cam="still", h=[330, 870, 1.0], w=[800, 870, 1.0], order="hw", **_c20, tr="wipe", pr=["camera:10"], eW="happy", bW="up", eH="wide", bH="worry", lookH=[10, 20], sfx=[("beep", 0.1), ("beep", 0.6), ("beep", 1.1)]),
+    Z("I", 0.75, cam="hand", w=[1000, 870, 1.0], pr=["camera:3"], aw="walk", eW="happy", bW="up", eH="happy", bH="up", sfx=[("beep", 0.0), ("beep", 0.35)]),
+    Z("I", 0.6, cam="shake", w=[720, 850, 1.0], pr=["camera:1"], aw="fly", ah="jump", eW="wide", bW="worry", eH="wide", bH="worry", sfx=[("whoosh", 0.0), ("gasp", 0.1)]),
+    Z("J", 1.7, set="anhNhoe", cam="drift", tr="flash", sfx=[("shutter", 0.0), ("bonk", 0.25)]),
+    L("K", "h", "Xấu quá. Chụp lại nha?", 0.2, set="phongMua", cam="still", h=[330, 870, 1.0], w=[750, 870, 1.0], order="hw", **_c20, eH="half", bH="worry", lookH=[14, 20], eW="open", lookW=[-10, 24]),
+    L("K", "w", "Hông. Tấm này có chồng mà.", 0.5, SOFTW, cam="push", aw="lean", eW="happy", bW="up", eH="wide", bH="up", lookH=[18, 0]),
+    Z("L", 3.0, set="anhDan", cam="still", tr="fade", sfx=[("stamp", 0.1), ("sparkle", 0.4)], endq="Nhà bạn ai toàn đứng sau máy ảnh?", endq2="Gửi cho người chụp hình cho bạn ♥"),
+]
+
+_c21 = dict(cH="pj", cW="home")
+_BL = "blanket:1090"
+EPISODES["ep21b"] = [
+    L("A", "h", "Khụ khụ... vợ ơi, anh yếu lắm rồi.", 0.1, safe=True, set="phongNgu", cam="push", **_HW, **_c21, pr=[_BL, "table"], ah="shiver", eH="half", bH="worry", lookH=[12, -6], eW="half", bW="none", lookW=[-16, 0], hook="37 ĐỘ MÀ ĐÒI TRĂN TRỐI"),
+    Z("B", 0.8, set="nk37", cam="push", sfx=[("beep", 0.1)]),
+    L("C", "w", "Ba mươi bảy độ.", 0.1, set="phongNgu", cam="still", foc=_FW, **_HW, **_c21, pr=[_BL, "table"], eW="half", bW="none", lookW=[-18, 0], mood=None),
+    L("C", "h", "Cao lắm hả em?", 0.1, foc=_FH, cam="push", pr=[_BL, "table"], eH="wide", bH="worry", lookH=[16, 0]),
+    L("C", "w", "Bình thường.", 0.2, foc=_FW, cam="still", pr=[_BL, "table"], eW="half", bW="none", lookW=[-18, 0]),
+    Z("C", 0.9, cam="still", pr=["blanket:1010,1090", "table"], eH="half", bH="none", lookH=[-18, 0], eW="half", sfx=[("tick", 0.1), ("tick", 0.5)]),
+    L("C", "h", "Anh để lại cho em... đống chén.", 0.1, SOFT_H, foc=_FH, cam="push", pr=["blanket:1010", "table"], eH="half", bH="worry", lookH=[0, -24]),
+    L("C", "w", "Vậy trà sữa em uống hết nha.", 0.0, cam="still", pr=["blanket:1010", "table"], aw="away", eW="happy", bW="up", eH="half", bH="worry"),
+    L("C", "h", "Trà sữa hả?", 0.0, cam="slam", pr=["blanket:1180,1010", "table"], ah="spring", eH="wide", bH="up", lookH=[18, 0], eW="half", sfx=[("boing", 0.0)]),
+    Z("C", 0.9, cam="still", pr=["blanket:1180", "table"], eH="wide", bH="worry", lookH=[14, 0], eW="half", bW="angry", lookW=[-20, 0], sfx=[("tick", 0.1), ("tick", 0.5)]),
+    L("C", "h", "Khụ... khụ...", 0.15, cam="still", pr=["blanket:1040,1180", "table"], ah="sink", eH="half", bH="worry", lookH=[0, 0], eW="half", bW="angry", lookW=[-20, 0]),
+    Z("C", 1.0, cam="hand", pr=["blanket:1080", "table"], aw="jump", eW="cry", bW="worry", eH="wide", bH="up", lookH=[18, 0], sfx=[("sneeze", 0.0)]),
+    L("D", "w", "Chồng ơi... ba mươi chín độ.", 0.0, SOFTW, set="nk39", cam="shake", tr="flash", sfx=[("beep", 0.0), ("beep", 0.18), ("beep", 0.36)]),
+    L("E", "h", "Nằm xuống! Đừng nhúc nhích!", 0.0, set="phongNgu", cam="hand", **_HW, **_c21, pr=["blanket:1240", "table"], ah="spring", eH="wide", bH="angry", lookH=[18, 0], eW="half", bW="worry", tr="flash", sfx=[("boing", 0.0)]),
+    Z("F", 0.8, set="phongNgu", cam="still", w=_H, h=_W, order="wh", **_c21, tr="wipe", pr=["blanket:1030", "table"], eW="half", bW="worry", eH="wide", bH="worry", lookH=[-18, 0], ah="hop", sfx=[("whoosh", 0.0)]),
+    Z("F", 0.55, cam="still", h=_OUTR, pr=["blanket:1030", "table"], eW="open", bW="worry", lookW=[20, 0], sfx=[("step", 0.0)]),
+    L("F", "h", "Chén anh rửa. Nhà anh lau.", 0.1, cam="still", h=_W, pr=["blanket:1030", "khan", "chao", "table"], eH="wide", bH="angry", lookH=[-16, 0], eW="wide", bW="up", lookW=[18, 0], sfx=[("step", 0.0)]),
+    L("F", "h", "Em khỏe là anh khỏe liền.", 0.4, SOFT_H, foc=_FW, cam="push", pr=["blanket:1030", "khan", "chao", "table"], eH="open", bH="up", lookH=[-18, 0]),
+    Z("F", 0.9, foc=_FH, cam="push", pr=["blanket:1030", "khan", "chao", "table"], eW="open", bW="worry", lookW=[18, -4], sfx=[("heart", 0.0)]),
+    Z("F", 1.0, cam="still", h=_OUTR, pr=["blanket:1030", "khan", "table"], eW="open", bW="up", lookW=[22, 0], sfx=[("step", 0.0), ("dish", 0.5), ("water", 0.5)]),
+    Z("G", 1.8, set="phongNgu", cam="push", foc=[520, 1000, 1.3], w=_H, cW="home", tr="wipe", pr=["blanket:1090", "khan", "tra:out"], aw="nod", eW="happy", bW="up", sfx=[("splash", 0.1), ("squeak", 0.7)]),
+    Z("H", 1.3, set="phongNgu", cam="still", w=_H, h=[850, 870, 1.0], order="wh", **_c21, pr=["blanket:1090", "khan", "tra"], eW="wide", bW="worry", lookW=[20, 0], eH="half", bH="none", lookH=[-22, 26], sfx=[("freeze", 0.0), ("tick", 0.6)]),
+    L("H", "h", "Vợ... trà mấy độ vậy?", 0.1, foc=[790, 960, 1.35], cam="push", pr=["blanket:1090", "khan", "tra"], eH="half", bH="up", lookH=[-22, 0], eW="wide", bW="worry", lookW=[20, 0]),
+    Z("H", 0.6, foc=_FH, cam="still", pr=["blanket:930,1090", "khan"], eW="wide", bW="worry", lookW=[20, 0], sfx=[("squeak", 0.0)]),
+    L("H", "w", "Khụ... khụ...", 1.9, cam="push", pr=["blanket:930", "khan", "tra"], aw="shiver", eW="wide", bW="worry", lookW=[18, 0], eH="happy", bH="worry", ah="no", endq="Nhà bạn ai hay giả bệnh nhất?", endq2="Gửi liền cho người đó nè ♥"),
 ]

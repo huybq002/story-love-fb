@@ -1,4 +1,4 @@
-# Kịch bản tập 18–21, bản 5 (chờ duyệt, chưa dựng)
+# Kịch bản tập 18–21, bản 5 (đã duyệt, đã dựng)
 
 Viết lại theo cách của tập 17 bản thử: mỗi câu tối đa 8 chữ, hook tối đa 6 chữ, nhiều nhịp chỉ diễn, tình cảm nằm trong hành động. Bốn tập dùng bốn kiểu gây cười và bốn kiểu kết khác nhau, không tập nào kết bằng ôm và tim bay.
 
@@ -117,3 +117,9 @@ Hook: **37 ĐỘ MÀ ĐÒI TRĂN TRỐI** · Phòng ngủ, Bo quấn chăn kín 
 - Mít: Khụ... khụ...
 
 Câu hỏi cuối: Nhà bạn ai hay giả bệnh nhất?
+
+## Ghi chú bản dựng
+- Mã trong `episodes.py`: `ep18b`, `ep19b`, `ep20b`, `ep21b`; `ep19s` là bản ngắn khoảng 20 giây của tập 19; `ep17b` là tập 17 bản mới. Bối cảnh và đạo cụ ở `remotion/src/Short2.tsx`.
+- Tập 18: chiếc nơ mới màu đỏ (nơ cũ của Mít đã màu vàng).
+- `safe=True` ở dòng đầu tập bật bố cục mới: chữ hook và phụ đề nằm ngoài vùng app che, khung đầu tiên đủ chữ và mở mắt, hành động không kéo dài sang câu sau.
+- Âm lượng video ngắn được đưa về khoảng -15 LUFS trong `gen.py` (trước đây khoảng -22).

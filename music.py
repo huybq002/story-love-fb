@@ -346,3 +346,11 @@ CFG["ep20"] = _clone("ep8", 78, {"A": ("main", "bcm"), "B": ("warm", "bcmp"), "C
 CFG["ep21"] = _clone("ep4", 88, {"A": ("main", "bcm"), "B": ("main", "dbcm"), "C": ("sweet", "bcmp"), "D": ("sweet", "bcmp")}, "Fmaj")
 CFG["ep17b"] = _clone("ep8", 104, {"A": ("sneak", ""), "B": ("sneak", "dbcm"), "C": ("warm", "bcp"), "D": ("sneak", "bcm")}, "Gmaj")
 CFG["ep17b"]["pat"]["sneak"] = _SNEAK
+
+# --- tap 18-21 ban 5
+def _sn(c): c["pat"]["sneak"] = _SNEAK; return c
+CFG["ep18b"] = _sn(_clone("ep8", 108, {"A": ("sneak", "dbcm"), "B": ("warm", "bcp"), "C": ("sneak", "bcm")}, "Gmaj"))
+CFG["ep19b"] = _sn(_clone("ep8", 100, {"A": ("sneak", "dbc"), "B": ("warm", "bcmp")}, "Gmaj"))
+CFG["ep19s"] = _sn(_clone("ep8", 100, {"A": ("sneak", "dbc"), "B": ("warm", "bcmp")}, "Gmaj"))
+CFG["ep20b"] = _sn(_clone("ep8", 80, {k: ("warm", "bcmp") for k in "ABCDEFGJKL"} | {"H": ("sneak", ""), "I": ("sneak", "dbcm")}, "Gmaj"))
+CFG["ep21b"] = _sn(_clone("ep4", 96, {k: ("sneak", "bcm") for k in "ABCGH"} | {"D": ("sneak", ""), "E": ("sneak", "dbcm"), "F": ("sweet", "bcmp")}, "Fmaj"))

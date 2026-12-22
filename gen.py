@@ -106,6 +106,12 @@ def s_gasp(): n = noise(0.3, 0.6, 0, 9); return lp(n, 10) * np.linspace(0, 1, le
 def s_power(): return tone(300, 40, 0.8, 0.6, 3)
 def s_sparkle(): return cat(tone(1568, 1568, 0.2, 0.2, 5), tone(2093, 2093, 0.2, 0.2, 5), tone(2637, 2637, 0.4, 0.2, 4), gap=0.08)
 def s_type(): return np.concatenate([np.concatenate([noise(0.03, 0.4, 10, i), np.zeros(int(SR * (0.05 + 0.04 * (i % 3))), np.float32)]) for i in range(10)])
+def s_te(): n = int(SR * 0.42); t = np.arange(n) / SR; x = np.sign(np.sin(2 * np.pi * 196 * t)) + 0.7 * np.sign(np.sin(2 * np.pi * 247 * t)); return (x * 0.2 * (1 + 0.3 * np.sin(2 * np.pi * 26 * t))).astype(np.float32)
+def s_sneeze():
+    a = noise(0.28, 0.3, 0, 21) * np.linspace(0, 1, int(SR * 0.28)) ** 2; b = noise(0.35, 0.9, 5, 22)
+    return np.concatenate([a, np.zeros(int(SR * 0.06), np.float32), b]).astype(np.float32)
+def s_shutter(): return cat(noise(0.04, 0.8, 12, 23), noise(0.06, 0.7, 10, 24), gap=0.05)
+def s_beep(): return tone(1900, 1900, 0.09, 0.4, 1.5)
 def s_step(): return cat(tone(90, 60, 0.1, 0.3, 8), tone(80, 55, 0.1, 0.3, 8), tone(90, 60, 0.1, 0.3, 8), gap=0.3)
 def s_splash(): return lp(noise(0.7, 0.9, 3, 11), 4) * 1.5
 def s_wash(): n = noise(2.0, 0.6, 0, 12); t = np.arange(len(n)) / SR; return lp(n, 40) * (0.7 + 0.3 * np.sin(2 * np.pi * 3 * t)) * 1.4
@@ -125,7 +131,7 @@ def s_ping(): return cat(tone(1568, 1568, 0.12, 0.3, 6), tone(2093, 2093, 0.25, 
 def s_bell(): return ad(tone(2637, 2600, 0.7, 0.25, 4), tone(3520, 3480, 0.5, 0.12, 5), tone(1760, 1740, 0.8, 0.12, 4))
 def s_crush(): return ad(noise(0.25, 0.9, 7, 21), tone(220, 90, 0.2, 0.5, 8), tone(2800, 1800, 0.12, 0.25, 10))
 def s_freeze(): return cat(tone(900, 300, 0.35, 0.4, 3), tone(150, 150, 0.5, 0.25, 2), gap=0.0)
-SFX = dict(stamp=s_stamp, cash=s_cash, whistle=s_whistle, ping=s_ping, bell=s_bell, crush=s_crush, freeze=s_freeze, whoosh=s_whoosh, hit=s_hit, bonk=s_bonk, ding=s_ding, pop=s_pop, boing=s_boing, knock=s_knock, ring=s_ring, buzz=s_buzz, tick=s_tick, snore=s_snore,
+SFX = dict(te=s_te, sneeze=s_sneeze, shutter=s_shutter, beep=s_beep, stamp=s_stamp, cash=s_cash, whistle=s_whistle, ping=s_ping, bell=s_bell, crush=s_crush, freeze=s_freeze, whoosh=s_whoosh, hit=s_hit, bonk=s_bonk, ding=s_ding, pop=s_pop, boing=s_boing, knock=s_knock, ring=s_ring, buzz=s_buzz, tick=s_tick, snore=s_snore,
            sizzle=s_sizzle, water=s_water, honk=s_honk, cheer=s_cheer, gasp=s_gasp, power=s_power, sparkle=s_sparkle, type=s_type, step=s_step, splash=s_splash, wash=s_wash, gavel=s_gavel, dish=s_dish, thunder=s_thunder, creak=s_creak, heart=s_heart, nav=s_nav, slap=s_slap, squeak=s_squeak, wind=s_wind)
 
 
@@ -139,7 +145,7 @@ def fft_hp(x, fc):
     return (x - fft_lp(x, fc, 2)).astype(np.float32)
 
 
-SOFT = dict(stamp=(900, 0.4), cash=(4800, 0.25), whistle=(3400, 0.2), ping=(4200, 0.28), bell=(4800, 0.28), crush=(2200, 0.35), freeze=(1200, 0.3), whoosh=(1600, 0.28), hit=(1400, 0.45), bonk=(2800, 0.4), ding=(4500, 0.35), pop=(3200, 0.35), boing=(3200, 0.35), knock=(1700, 0.4), ring=(2600, 0.25), buzz=(1300, 0.22),
+SOFT = dict(te=(1700, 0.3), sneeze=(3000, 0.4), shutter=(3800, 0.35), beep=(3500, 0.25), stamp=(900, 0.4), cash=(4800, 0.25), whistle=(3400, 0.2), ping=(4200, 0.28), bell=(4800, 0.28), crush=(2200, 0.35), freeze=(1200, 0.3), whoosh=(1600, 0.28), hit=(1400, 0.45), bonk=(2800, 0.4), ding=(4500, 0.35), pop=(3200, 0.35), boing=(3200, 0.35), knock=(1700, 0.4), ring=(2600, 0.25), buzz=(1300, 0.22),
             tick=(2800, 0.25), snore=(800, 0.3), sizzle=(3000, 0.14), water=(1100, 0.16), honk=(2000, 0.22), cheer=(1800, 0.22), gasp=(1400, 0.2), power=(1400, 0.35), sparkle=(4800, 0.3),
             type=(2800, 0.22), step=(600, 0.3), splash=(1800, 0.25), wash=(1200, 0.16), gavel=(1700, 0.4), dish=(4200, 0.25), thunder=(500, 0.4), creak=(1600, 0.2), heart=(280, 0.4),
             nav=(3800, 0.3), slap=(2300, 0.3), squeak=(3000, 0.22), wind=(800, 0.18))
@@ -213,6 +219,26 @@ def vn_prepare(lines, out):
         subprocess.run([VN_PY, os.path.join(HERE, "vn_tts.py"), jf], check=True)
 
 
+LUFS = -15.0   # muc am luong video ngan (truoc day khoang -22, nho hon cac video khac)
+
+
+def _lufs(path):
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-af", "loudnorm=print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+    return float(json.loads(r[r.rindex("{"):r.rindex("}") + 1])["input_i"])
+
+
+def loud(path):
+    """Nang am luong toi LUFS bang gain + chan dinh (-1.5 dB) de khong vo tieng; lap 2 lan vi chan dinh lam giam nhe."""
+    src, tmp, g = path + ".src.wav", path + ".tmp.wav", 0.0
+    os.replace(path, src); cur = _lufs(src)
+    for _ in range(3):
+        g += LUFS - cur
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", f"volume={g:.2f}dB,alimiter=limit=0.8:attack=4:release=80:level=disabled", "-ar", str(SR), tmp], check=True)
+        cur = _lufs(tmp)
+        if abs(cur - LUFS) < 0.4: break
+    os.replace(tmp, path); os.remove(src)
+
+
 def build(eid, out_id=None, engine="edge"):
     out = os.path.join(HERE, "remotion", "public", out_id or eid); os.makedirs(out, exist_ok=True)
     for fn in os.listdir(out):
@@ -266,6 +292,7 @@ def build(eid, out_id=None, engine="edge"):
     mix = (mix / max(1.0, float(np.abs(mix).max())) * 0.9 * 32767).astype(np.int16)
     with wave.open(os.path.join(out, "mix.wav"), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(mix.tobytes())
+    if eid not in FILMS: loud(os.path.join(out, "mix.wav"))
     data = []
     for l in lines:
         d = {k: v for k, v in l.items() if k not in SKIP and k != "env" and not isinstance(v, np.ndarray)}

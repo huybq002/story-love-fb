@@ -23,10 +23,10 @@ type P = {
   who: string; cast?: string; cos?: string; x: number; y: number; sc: number; mouth?: number; eyes?: Eyes; brow?: Brow;
   look?: [number, number]; tear?: boolean; rot?: number; sx?: number; sy?: number; blink?: number;
   earRot?: number; arm?: number; holdPhone?: boolean; shadowY?: number | null;
-  pose?: Pose; tilt?: number; tailRot?: number; flip?: boolean; bags?: number; puff?: number;
+  pose?: Pose; tilt?: number; tailRot?: number; flip?: boolean; bags?: number; puff?: number; bowc?: string; mark?: string;
 };
 
-export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = "open", brow = "none", look = [0, 0], tear, rot = 0, sx = 1, sy = 1, blink = 1, earRot = 0, arm = 0, holdPhone, shadowY = null, pose, tilt = 0, tailRot = 0, flip = false, bags = 0, puff = 0 }) => {
+export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = "open", brow = "none", look = [0, 0], tear, rot = 0, sx = 1, sy = 1, blink = 1, earRot = 0, arm = 0, holdPhone, shadowY = null, pose, tilt = 0, tailRot = 0, flip = false, bags = 0, puff = 0, bowc, mark }) => {
   const key = cast ?? who;
   const c = CAST[key] ?? CAST.h;
   const ck = cos ? `${key === "h" ? "bo" : key === "w" ? "mit" : key}:${cos}` : "";
@@ -119,6 +119,7 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
         <path d="M-122 310 Q-140 205 -92 172 Q0 148 92 172 Q140 205 122 310 Q132 418 0 420 Q-132 418 -122 310 Z" fill={c.head} {...L} />
         <ellipse cx={0} cy={322} rx={70} ry={84} fill={c.belly} />
         {ck && <Clothes k={ck} id={id} />}
+        {mark === "hole" && <g><ellipse cx={-98} cy={232} rx={24} ry={19} fill={c.head} stroke={LINE} strokeWidth={6} strokeDasharray="10 7" /></g>}
         {/* tay: net manh + ban tay */}
         {[-1, 1].map((s) => {
           const a = holdPhone ? s * -26 : s === 1 ? 18 + arm : -18 - arm * 0.6;
@@ -146,15 +147,16 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
         {c.tuft && !ck.startsWith("ba:") && <path d="M-30 -186 q8 22 0 40 M0 -190 q8 26 0 46 M30 -186 q8 22 0 40" fill="none" stroke={c.dark} strokeWidth={9} strokeLinecap="round" />}
         {c.bow && (
           <g transform={`rotate(${earRot * 0.6} 0 -190)`}>
-            <path d="M0 -186 L-78 -240 Q-100 -190 -78 -142 Z" fill="#ffd45e" {...L} strokeWidth={7} />
-            <path d="M0 -186 L78 -240 Q100 -190 78 -142 Z" fill="#ffd45e" {...L} strokeWidth={7} />
-            <circle cx={0} cy={-186} r={20} fill="#f2a93a" {...L} strokeWidth={6} />
+            <path d="M0 -186 L-78 -240 Q-100 -190 -78 -142 Z" fill={bowc ?? "#ffd45e"} {...L} strokeWidth={7} />
+            <path d="M0 -186 L78 -240 Q100 -190 78 -142 Z" fill={bowc ?? "#ffd45e"} {...L} strokeWidth={7} />
+            <circle cx={0} cy={-186} r={20} fill={bowc ? "#fff" : "#f2a93a"} {...L} strokeWidth={6} />
           </g>
         )}
         {bags > 0.02 && [-1, 1].map((s) => <path key={s} opacity={0.75 * bags} d={`M${s * 74 - 46} 52 Q${s * 74} 92 ${s * 74 + 46} 52 Q${s * 74} 76 ${s * 74 - 46} 52Z`} fill="#6a5a9a" />)}
         {!cos ? null : <HeadBack k={key} layer="over" />}
         {[-1, 1].map(eye)}
         {[-1, 1].map(browPath)}
+        {mark === "sweat" && [[-190, -60, 1], [186, -30, 0.8], [150, -130, 0.7]].map(([sx2, sy2, k], i) => <path key={i} transform={`translate(${sx2} ${sy2}) scale(${k})`} d="M0 -34 Q26 6 0 20 Q-26 6 0 -34Z" fill="#9ad8ff" stroke="#4a90c0" strokeWidth={5} />)}
         <ellipse cx={0} cy={52} rx={20} ry={13} fill="#4a2a22" />
         <Mouth />
         {!cos ? null : <HeadFront k={key} />}
