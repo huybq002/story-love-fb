@@ -16,6 +16,8 @@ Repo tạo video ngắn dọc 9:16 (Facebook, YouTube) và phim dài 16:9 về �
    Commit: `tap/epNN.py`, kịch bản, code, `remotion/public/epNN/*.json`, `eps.gen.ts`. File wav và mp4 không commit.
 8. Gửi `remotion/out/epNN.mp4`. Nói rõ đã kiểm gì. **Bạn không nghe được âm thanh**, nên đừng nói tiếng đã ổn; nhờ người dùng nghe các câu lạ (tiếng ho, tiếng kêu).
 
+9. Viết tài liệu đăng: skill `dang-youtube`. (Skill `lam-tap-ngan` bao trùm bước 0–8.)
+
 ## Nhân vật (không đổi)
 - **Bo**: chồng, nâu, đứng bên trái, phụ đề xanh. Lầy, hay cãi yếu, thương vợ bằng việc làm.
 - **Mít**: vợ, tím, nơ vàng, đứng bên phải, phụ đề hồng. Nũng nịu, dỗi nhanh, láu.
