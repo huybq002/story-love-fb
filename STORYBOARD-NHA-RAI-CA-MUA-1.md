@@ -1,6 +1,6 @@
 # STORYBOARD MÙA 1 – "NHÀ RÁI CÁ" (nguồn sự thật của cả series)
 
-**Quy tắc vàng:** mỗi tập phải (1) mở bằng hệ quả trực tiếp của tập trước, (2) trả ít nhất 2 chi tiết đã gieo (callback), (3) gieo ít nhất 1 hạt giống cho tập sau, (4) tiến ít nhất 1 trong 4 mạch dưới đây. Trước khi viết tập N, phải ghi ý tưởng tập N+1 vào file này. Không có tập đứng riêng. Sửa canon ở đây trước khi viết kịch bản.
+**Quy tắc vàng:** mỗi tập phải (1) mở bằng hệ quả trực tiếp của tập trước, (2) trả ít nhất 2 chi tiết đã gieo (callback), (3) gieo ít nhất 1 hạt giống cho tập sau, (4) tiến ít nhất 1 trong 4 mạch dưới đây. Trước khi viết tập N, phải ghi ý tưởng tập N+1 vào file này. Không có tập đứng riêng. Sửa canon ở đây trước khi viết kịch bản. Chi tiết đã gieo và hạn phải trả nằm ở `phim/so_mach.json`; quy trình làm một tập: skill `lam-phim-dai`.
 
 ## 1. Canon đã phát hành (KHÔNG được mâu thuẫn)
 **Tập 1 "Gói hàng không tên" (đã đăng):**
@@ -10,6 +10,15 @@
 - Mít lục ngăn kéo thứ ba, thấy **sổ tiết kiệm + biên nhận đặt cọc "tiệm Ánh Vàng, nhận hàng tháng 12"**. Mít xếp lại như cũ, chưa cho Bo biết là đã thấy. Bo hứa "chuyện tốt, tốt như cá kho của vợ"; Mít hứa chờ nhưng "tháng 12 hết kiên nhẫn".
 - **Cảnh cuối:** Chú Ba lén đặt bó hoa + thư "Gửi Tư. Hôm nay trời đẹp, anh muốn nói với em một câu. Ba." lên quầy tạp hóa. Bà Tư đọc, biết ngay là Chú Ba ("Cái ông già này. Tình trong như đã, mặt ngoài còn e."). Chú Ba **chưa nói câu đó**. Câu hỏi treo: Bà Tư trả lời sao?
 - Thói quen nhân vật: Bà Tư "thấy hết trơn", Tí luôn đói, Chú Ba đọc báo đục lỗ, Mít nũng ("hen/á/nha"), Bo hay lỡ miệng.
+
+**Tập 2 "Chiến dịch Cá Cắn Câu" (đã dựng bản v4, ghi theo phim thật):**
+- Ba ngày sau tập 1. Bo nói dối Ánh Vàng là "tiệm sửa đồng hồ... tình yêu". Mít đọc được lịch hẹn của Bo, lập đội theo dõi cùng Bà Tư, Tí, Chú Ba.
+- Quán trà sữa: phong bì Bo đưa chị Lan là tiền trả cái bánh trái tim. Mít biết mình ghen nhầm.
+- Mít, Bà Tư, Tí **biết Ánh Vàng là tiệm vàng**. Chú Ba vào tiệm hỏi giá "cái nhẫn nhỏ nhất", nói là hỏi giùm bạn. Bác Vàng (thợ kim hoàn) nhắc Bo chưa đo cỡ nhẫn.
+- Bo đưa Mít kẹp tóc cá làm "quà tạm", thú nhận "quà thiệt, tháng mười hai mới đưa". Mít còn nợ bản logo bánh bao.
+- Bà Tư đáp thư: "Câu của ông là câu gì? Nói đi, ông già." Chú Ba chỉ lắp bắp được "Tôi... tôi...". Bà Tư: "Từ từ. Bà chờ."
+- **Cảnh cuối:** Tí giao gói hàng gửi **Bo**, Mít mở: vòng đo cỡ nhẫn và giấy nhắn của Ánh Vàng. **Mít biết quà là nhẫn**, tính tự đo trước cho chồng đỡ khổ. Cùng lúc Bo nhận tin: "Sếp Hà: Thứ hai họp riêng. Chuyện quan trọng."
+- **Chưa rõ, tập 3 phải trả lời:** Bo có biết Mít đã mở gói hàng không? Gói hàng giờ ở đâu?
 
 ## 2. Bốn mạch xuyên mùa
 | Mạch | Hạt giống (T1) | Kết (T6) |

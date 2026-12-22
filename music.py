@@ -361,3 +361,9 @@ def tu_dong(eid, lines):
     if eid in CFG: return
     sc = {l["scene"]: NHAC[l["nhac"]] for l in lines if l.get("nhac")}
     CFG[eid] = _sn(_clone("ep8", lines[0].get("bpm", 100), sc, "Gmaj"))
+
+# --- phim dai tap 3 tro di: khoa "nhac" o dong dau moi canh
+NHAC_PHIM = {"vui": ("main", "dbcm"), "nhe": ("main", "bcm"), "len": ("sneak", "dbcm"), "am": ("tender", "bcmp"), "lang": ("tender", "pm"), "im": ("sneak", "")}
+def tu_dong_phim(eid, lines):
+    if eid in CFG: return
+    CFG[eid] = dict(CFG["film2"], scenes={l["scene"]: NHAC_PHIM[l["nhac"]] for l in lines if l.get("nhac")})

@@ -1,6 +1,6 @@
 ---
 name: lam-tap-ngan
-description: Làm một tập video ngắn dọc mới (hoặc sửa tập đã có) về cặp rái cá Bo và Mít, từ ý tưởng, kịch bản, dựng hình, giọng đọc tới file mp4. Dùng khi người dùng nói "làm tập 23", "tạo tập mới", "cho tôi ý tưởng", "viết kịch bản tập ngắn", "sửa tập 22", "dựng lại". Không dùng cho phim dài 16:9 hoặc cho việc viết tiêu đề, mô tả đăng YouTube (dùng dang-youtube).
+description: Làm một tập video ngắn dọc mới (hoặc sửa tập đã có) về cặp rái cá Bo và Mít, từ ý tưởng, kịch bản, dựng hình, giọng đọc tới file mp4. Dùng khi người dùng nói "làm tập 23", "tạo tập mới", "cho tôi ý tưởng", "viết kịch bản tập ngắn", "sửa tập 22", "dựng lại". Không dùng cho phim dài 16:9 nhiều tập (dùng lam-phim-dai) hoặc cho việc viết tiêu đề, mô tả đăng YouTube (dùng dang-youtube).
 ---
 
 # Làm tập ngắn

@@ -114,6 +114,7 @@ def kiem(ma, ls, moi_tap, ten):
     return loi, nhac, t
 
 
+def la_phim(ma): return os.path.basename(ma).startswith("film") or os.path.basename(os.path.dirname(os.path.abspath(ma))) == "phim"
 def ten_code():
     if not os.path.isdir(os.path.join(GOC, "remotion", "node_modules", "esbuild")): sys.exit("Máy này chưa cài đặt. Chạy: bash tools/cai_dat.sh")
     r = subprocess.run(["node", os.path.join(HERE, "lay_ten.cjs")], capture_output=True, text=True)
@@ -126,7 +127,9 @@ def main(ds):
     ten = ten_code(); hong = 0
     for n in [x for x in ten["dao_cu"] if x not in TV["dao_cu"]] + [x for x in ten["moi"] if x not in TV["boi_canh"]]:
         print(f"LỖI  '{n}' chưa có mô tả trong tools/thu_vien.json"); hong += 1
-    for ma in ds:
+    ph = [m for m in ds if la_phim(m)]
+    if ph: import kiem_phim; hong += kiem_phim.main(ph, ten)
+    for ma in [m for m in ds if m not in ph]:
         if ma.endswith(".py"): p, ma = ma, "ep999"; EPISODES[ma] = nap_tap(p)
         if ma not in EPISODES: print(f"LỖI  không có tập {ma}: cần file tap/{ma}.py"); hong += 1; re.fullmatch(r"ep\d+[a-z]*", ma) and in_gan(ma, EPISODES); continue
         loi, nhac, t = kiem(ma, EPISODES[ma], EPISODES, ten); ls = EPISODES[ma]; hong += len(loi)

@@ -1,0 +1,17 @@
+{
+ "huong_dan": "Sổ hạt giống của cả mùa. Mỗi dòng là một chi tiết đã gieo. han = tập PHẢI trả (có thể nhắc sớm hơn). gieo và nhac: {tập: câu trích NGUYÊN VĂN từ lời thoại hoặc chú thích của tập đó}. Máy so từng câu trích với phim thật.",
+ "hat_giong": [
+  {"ten": "Biên nhận tiệm Ánh Vàng, Bo giấu quà", "mach": "A", "han": 6, "gieo": {"1": "biên nhận đặt cọc, tiệm Ánh Vàng"}, "nhac": {"2": "tiệm Ánh Vàng là tiệm gì á?"}},
+  {"ten": "Mít hứa chờ nhưng sắp hết kiên nhẫn", "mach": "A", "han": 2, "gieo": {"1": "tháng mười hai là em hết kiên nhẫn"}, "nhac": {"2": "ba ngày rồi nha"}},
+  {"ten": "Ngăn kéo thứ ba", "mach": "A", "han": 6, "gieo": {"1": "Ngăn kéo thứ ba! Em đừng có mở nha!"}, "nhac": {}},
+  {"ten": "Thư tình của Chú Ba, một câu chưa nói", "mach": "B", "han": 6, "gieo": {"1": "anh muốn nói với em một câu"}, "nhac": {"2": "Câu của ông là câu gì?"}},
+  {"ten": "Báo cáo 4:59, ai lên trưởng nhóm", "mach": "C", "han": 4, "gieo": {"1": "báo cáo của cậu nộp lúc bốn giờ năm mươi chín"}, "nhac": {}},
+  {"ten": "Logo bánh bao trái tim", "mach": "D", "han": 6, "gieo": {"1": "cái trái tim cụt góc này em nghĩ ra logo rồi"}, "nhac": {"2": "cái logo bánh bao tới đâu rồi cô?"}},
+  {"ten": "Tốt như cá kho của vợ", "mach": "gag", "han": 5, "gieo": {"1": "tốt như cá kho của vợ"}, "nhac": {"2": "tốt như cá kho của vợ"}},
+  {"ten": "Vòng đo cỡ nhẫn", "mach": "A", "han": 3, "gieo": {"2": "chú chưa đo cỡ nhẫn xong"}, "nhac": {}},
+  {"ten": "Mít biết hết mà giả vờ", "mach": "A", "han": 3, "gieo": {"2": "Đo trước cho chồng đỡ khổ"}, "nhac": {}},
+  {"ten": "Bà Tư chờ Chú Ba nói", "mach": "B", "han": 3, "gieo": {"2": "Từ từ. Bà chờ."}, "nhac": {}},
+  {"ten": "Chú Ba cũng hỏi giá nhẫn", "mach": "B", "han": 6, "gieo": {"2": "cái nhẫn nhỏ nhất bao nhiêu"}, "nhac": {}},
+  {"ten": "Sếp Hà hẹn họp riêng thứ hai", "mach": "C", "han": 4, "gieo": {"2": "Thứ hai họp riêng. Chuyện quan trọng."}, "nhac": {}}
+ ]
+}

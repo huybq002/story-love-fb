@@ -8,7 +8,7 @@ from episodes import EPISODES, AMB
 from films import FILMS, AMBF
 EPISODES = {**EPISODES, **FILMS}
 AMB = {**AMB, **AMBF}
-from music import build_music, tu_dong
+from music import build_music, tu_dong, tu_dong_phim
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SR, FPS = 24000, 24
@@ -224,6 +224,8 @@ def dang_ky_root():
     """Ghi danh sach tap cho Root.tsx (khong can sua Root.tsx bang tay)."""
     ds = sorted((d for d in os.listdir(os.path.join(HERE, "remotion", "public")) if re.fullmatch(r"ep\d+[a-z]*", d) and os.path.exists(os.path.join(HERE, "remotion", "public", d, "timeline.json"))), key=lambda d: (int(re.search(r"\d+", d)[0]), d))
     s = "// TU SINH boi gen.py, dung sua tay\n" + "".join(f'import {d} from "../public/{d}/timeline.json";\n' for d in ds) + "export const EPS = { " + ", ".join(f"{d.capitalize()}: {d}" for d in ds) + " } as unknown as Record<string, import(\"./Video\").Timeline>;\n"
+    ph = sorted((d for d in os.listdir(os.path.join(HERE, "remotion", "public")) if re.fullmatch(r"film\d+", d) and os.path.exists(os.path.join(HERE, "remotion", "public", d, "timeline.json"))), key=lambda d: int(d[4:]))
+    s += "".join(f'import {d} from "../public/{d}/timeline.json";\n' for d in ph) + "export const PHIM = { " + ", ".join(f"{d.capitalize()}: {d}" for d in ph) + " } as unknown as Record<string, import(\"./Film\").FTimeline>;\n"
     p = os.path.join(HERE, "remotion", "src", "eps.gen.ts")
     if not os.path.exists(p) or open(p).read() != s: open(p, "w").write(s)
 
@@ -296,13 +298,13 @@ def build(eid, out_id=None, engine="edge"):
     env = np.convolve(voice, np.ones(int(SR * 0.25)) / int(SR * 0.25), "same")
     env = np.clip(env / 0.04, 0, 1)
     mix += fx * (1 - 0.75 * env)
-    tu_dong(eid, lines)
+    (tu_dong_phim if eid in FILMS else tu_dong)(eid, lines)
     mus = build_music(eid, total, [(sc, a, b) for sc, (a, b) in scenes.items()], lines[-1]["end"], env)
     n = min(len(mix), len(mus)); mix[:n] += mus[:n] * 0.9
     mix = (mix / max(1.0, float(np.abs(mix).max())) * 0.9 * 32767).astype(np.int16)
     with wave.open(os.path.join(out, "mix.wav"), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(mix.tobytes())
-    if eid not in FILMS: loud(os.path.join(out, "mix.wav"))
+    if eid not in ("film1", "film2"): loud(os.path.join(out, "mix.wav"))
     data = []
     for l in lines:
         d = {k: v for k, v in l.items() if k not in SKIP and k != "env" and not isinstance(v, np.ndarray)}

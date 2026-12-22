@@ -1,9 +1,11 @@
-"""Lenh gop cho video ngan. Dung theo thu tu:
+"""Lenh gop cho video ngan (ep22) va phim dai (film3). Dung theo thu tu:
   python3 tools/dung.py gan ep22       5 tap gan nhat da dung kieu gay cuoi, kieu ket, boi canh nao
   python3 tools/dung.py kiem ep22      kiem tra kich ban (khong can giong)
   python3 tools/dung.py xem ep22       + anh tong hop tung cau -> xem/ep22_*.jpg (khong can giong)
   python3 tools/dung.py giong ep22     tao giong + nhac + tieng dong
   python3 tools/dung.py xuat ep22      xuat video + kiem tra file -> remotion/out/ep22.mp4 (vai phut, chay nen)
+  python3 tools/dung.py mach film3     phim dai: chi tiet da gieo, cai nao phai tra o tap nay
+  python3 tools/dung.py ten            phim dai: ten boi canh, dao cu, trang phuc co that
   python3 tools/dung.py thuvien        ve lai anh minh hoa thu vien -> thu-vien/*.jpg va THU-VIEN.md"""
 import glob, json, math, os, re, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); GOC = os.path.dirname(HERE); RM = os.path.join(GOC, "remotion"); sys.path[:0] = [GOC, HERE]
@@ -50,19 +52,20 @@ def chup(viec): f = os.path.join(TAM, "viec.json"); json.dump(viec, open(f, "w")
 
 
 def xem(ma):
-    from episodes import EPISODES, nap_tap
-    ls = nap_tap(ma) if ma.endswith(".py") else EPISODES[ma]; ma = os.path.basename(ma).replace(".py", "")
-    goi_code(); tl = nhap(ma, ls); f = os.path.join(TAM, ma + ".json"); json.dump(tl, open(f, "w")); D = os.path.join(TAM, "o_" + ma); shutil.rmtree(D, True); os.makedirs(D)
+    from episodes import EPISODES, nap_tap; from films import nap_phim; from kiem_tra import la_phim
+    phim = la_phim(ma); ls = (nap_phim if phim else nap_tap)(ma) if ma.endswith(".py") else EPISODES[ma]; ma = ("phim" if phim and ma.endswith(".py") else "") + os.path.basename(ma).replace(".py", "")
+    goi_code(); tl = nhap(ma, ls); tl["id"] = "film1" if phim else tl["id"]; f = os.path.join(TAM, ma + ".json"); json.dump(tl, open(f, "w")); D = os.path.join(TAM, "o_" + ma); shutil.rmtree(D, True); os.makedirs(D)
     viec, o = [dict(tl=f, frame=0, out=f"{D}/000.png")], [(f"{D}/000.png", "KHUNG ĐẦU TIÊN (ảnh bìa)")]
     for i, l in enumerate(tl["lines"]):
         a, b = l["t0"] * FPS, l["t1"] * FPS; cuoi = i == len(tl["lines"]) - 1
         # hai khung: luc hanh dong (som) va luc on dinh (cuoi cau)
         for k, fr in (("a", min(a + 8, (a + b) / 2)), ("b", b - (22 if cuoi else 4))):
+            if phim and k == "a" and l["text"] and not l.get("go"): continue   # phim dai: cau thoai chi can mot khung
             p = f"{D}/{i + 1:03d}{k}.png"; viec.append(dict(tl=f, frame=int(fr), out=p))
-            o.append((p, f"{i + 1}{k} {l['scene']} {'im: ' if not l['text'] else ''}{l['text'] or ' '.join(x for x in (l.get('ah') and 'Bo ' + l['ah'], l.get('aw') and 'Mít ' + l['aw'], ' '.join(l.get('pr', []))) if x)}"))
+            o.append((p, f"{i + 1}{k} {l['scene']} {'im: ' if not l['text'] else ''}{l['text'] or ' '.join(x for x in (l.get('ah') and 'Bo ' + l['ah'], l.get('aw') and 'Mít ' + l['aw'], ' '.join(l.get('pr', [])), l.get('cap')) if x)}"))
     chup(viec); ra = []
     for f in glob.glob(os.path.join(GOC, "xem", ma + "_*.jpg")): os.remove(f)
-    for k in range(0, len(o), 24): ra.append(ghep(o[k:k + 24], 8, os.path.join(GOC, "xem", f"{ma}_{k // 24 + 1}.jpg"), w=230, chu=26))
+    for k in range(0, len(o), 24): ra.append(ghep(o[k:k + 24], 4 if phim else 8, os.path.join(GOC, "xem", f"{ma}_{k // 24 + 1}.jpg"), w=460 if phim else 230, chu=52 if phim else 26))
     print("Ảnh xem trước (mở TẤT CẢ ra soi, số trong nhãn = số dòng):"); print("\n".join("  " + x for x in ra))
     print("""Soi từng ô, ghi số ô hỏng rồi mới sửa:
  1. Khung đầu: chữ hook đủ to, mặt rõ, đoán được chuyện gì đang xảy ra?
@@ -83,7 +86,7 @@ def xuat(ma):
     dai = float(chay(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", ra])); do = chay(["ffmpeg", "-hide_banner", "-i", ra, "-af", "ebur128=peak=true", "-vf", "blackdetect=d=0.3:pix_th=0.05", "-f", "null", "-"])
     lufs = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", do)[-1]); loi = []
     if abs(dai - tl["total"]) > 0.5: loi.append(f"dài {dai:.1f}s, kịch bản {tl['total']:.1f}s")
-    if dai > 45.5: loi.append(f"dài {dai:.1f}s, quá 45s")
+    if dai > 45.5 and not ma.startswith("film"): loi.append(f"dài {dai:.1f}s, quá 45s")
     if not -17 <= lufs <= -13: loi.append(f"âm lượng {lufs} LUFS, cần khoảng -15")
     if "black_start" in do: loi.append("có đoạn hình đen")
     print(f"{ra}\n{dai:.1f} giây, {lufs} LUFS, {os.path.getsize(ra) / 1e6:.0f} MB"); print("\n".join("LỖI " + x for x in loi) or "ĐẠT. Chưa ai NGHE tiếng: phải nói rõ điều này với người dùng."); return bool(loi)
@@ -150,11 +153,13 @@ Nhạc: `len` rón rén hài, `nhe` hài không trống, `am` ấm áp, `lang` t
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2 or sys.argv[1] not in ("gan", "kiem", "xem", "giong", "xuat", "thuvien"): sys.exit(__doc__)
+    if len(sys.argv) < 2 or sys.argv[1] not in ("gan", "kiem", "xem", "giong", "xuat", "thuvien", "mach", "ten"): sys.exit(__doc__)
     lenh, ds = sys.argv[1], sys.argv[2:]
     if lenh == "thuvien": thuvien(); sys.exit()
-    if not ds: sys.exit(__doc__)
     import kiem_tra
+    if lenh == "ten": t = kiem_tra.ten_code(); print("\n".join(f"{n}: {', '.join(t[k])}" for n, k in (("Bối cảnh (set)", "phim_canh"), ("Đạo cụ (props)", "phim_do"), ("Trang phục (cos)", "phim_ao")))); sys.exit()
+    if not ds: sys.exit(__doc__)
+    if lenh == "mach": import kiem_phim; [kiem_phim.in_mach(int(re.search(r"\d+", m)[0])) for m in ds]; sys.exit()
     if lenh == "gan":
         from episodes import EPISODES
         for m in ds: kiem_tra.in_gan(m, EPISODES)

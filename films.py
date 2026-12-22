@@ -362,3 +362,13 @@ for _l in FILMS["film2"]:
     if _l.get("go") and not any(n == "step" for n, _ in _l.get("sfx", [])):
         _l["sfx"] = list(_l.get("sfx", [])) + [("step", 0.1)]
 AMBF.update({("film2", s): v for s, v in dict(S0="hum", S1="hum", S2="hum", S3="traffic", S3f="traffic", S3g="traffic", S4="tea", S4b="traffic", S4c="tea", S5a="traffic", S5b="gold", S5c="traffic", S6="hum", S6c="night", S6b="hum", S7="hum").items()})
+
+# ===================== TAP 3 TRO DI: moi tap mot file phim/filmN.py (bien PHIM). File bat dau bang "_" la mau.
+import glob as _glob, os as _os, importlib.util as _iu, sys as _sys
+_sys.modules.setdefault("films", _sys.modules[__name__])
+def nap_phim(duong_dan):
+    sp = _iu.spec_from_file_location("phim_" + _os.path.basename(duong_dan)[:-3], duong_dan); m = _iu.module_from_spec(sp); sp.loader.exec_module(m)
+    return m.PHIM
+for _p in sorted(_glob.glob(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "phim", "film*.py"))):
+    _ma = _os.path.basename(_p)[:-3]; FILMS[_ma] = nap_phim(_p)
+    AMBF.update({(_ma, l["scene"]): l["am"] for l in FILMS[_ma] if l.get("am")})

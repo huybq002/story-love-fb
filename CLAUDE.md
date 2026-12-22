@@ -4,6 +4,8 @@ Repo tạo video ngắn dọc 9:16 (Facebook, YouTube) và phim dài 16:9 về �
 
 **Luôn trả lời người dùng bằng tiếng Việt, ngắn, lời thường.**
 
+**Hai skill làm video:** `lam-tap-ngan` (video ngắn dọc, mỗi tập một chuyện) và `lam-phim-dai` (phim dài 16:9, nhiều tập nối nhau). `dang-youtube` viết bài đăng.
+
 ## Làm một tập ngắn mới: đi đúng thứ tự, không bỏ bước
 0. **Máy mới** (chưa có `remotion/node_modules`, phiên cloud nào cũng vậy): `bash tools/cai_dat.sh`, khoảng một phút.
 1. **Đọc trước khi viết:** `HUONG-DAN-KICH-BAN.md`, `LUAT-VIET-THOAI-VIET-HOA.md` (chỉ mục 1–5; mục 6–7 dành cho phim dài), `tap/_mau.py` (mẫu có chú giải), `THU-VIEN.md` và mở các ảnh trong `thu-vien/`.
@@ -37,7 +39,7 @@ Thêm vào `remotion/src/BoiCanh.tsx`, ghép từ các khối trong `Kit.tsx` (c
 - Sửa 2 lần không xong thì dừng, nói rõ cho người dùng cái gì hỏng.
 
 ## Phim dài
-Đọc `STORYBOARD-NHA-RAI-CA-MUA-1.md` trước. Tập N mở bằng hậu quả tập N-1; viết ý tưởng tập N+1 vào storyboard trước khi viết tập N. Tập 1 đã đăng: không sửa. Mã ở `films.py`, `Film.tsx`.
+Skill `lam-phim-dai`. Series "Nhà Rái Cá", các tập nối nhau thành một câu chuyện. Đọc `STORYBOARD-NHA-RAI-CA-MUA-1.md` và chạy `python3 tools/dung.py mach filmN` trước. Tập N mở bằng hậu quả tập N-1; viết ý tưởng tập N+1 vào storyboard trước khi viết tập N. Tập mới viết ở `phim/filmN.py` (mẫu `phim/_mau.py`), chi tiết gieo và trả ghi ở `phim/so_mach.json`. Tập 1 đã đăng: không sửa. Tập 1, 2 ở `films.py`, bộ máy hình ở `Film.tsx`.
 
 ## File cũ
 `KICH-BAN-TAP-7-11*`, `12-16`, `17-21` và `PHIM-DAI-RA-SOAT*` là lịch sử, theo cách viết cũ (câu dài). Đừng học theo. Mẫu tốt: `tap/_mau.py`, `KICH-BAN-TAP-18-21-v5.md`; lời tập 17 bản mới nằm ở `ep17b` trong `episodes.py`.
