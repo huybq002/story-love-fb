@@ -29,3 +29,4 @@ Ghi những chỗ hướng dẫn khó hiểu, thiếu, hoặc công cụ báo l�
 14. `may="slam"` phóng 1,32 lần làm cắt đầu hai nhân vật ở vị trí chuẩn. Máy kiểm tra không bắt.
 15. `CLAUDE.md` bảo thêm đạo cụ thì chạy `thuvien`, nhưng bối cảnh và tham số mặc định cho đạo cụ mới nằm cứng trong `tools/dung.py` (`hop`, `vd`). Không sửa thì đạo cụ mới chỉ được chụp một kiểu trên nền `bepChieu`.
 16. `CLAUDE.md` không nói file nào cần commit sau khi dựng. Theo các tập cũ: `timeline.json`, `vn_jobs.json`, `eps.gen.ts`; file `.wav` và `.mp4` bị bỏ qua.
+17. **Đoạn cuối bị vội** (người dùng phản hồi sau bản đầu): máy kiểm tra vẫn báo ĐẠT, và ảnh xem trước từng câu không cho thấy nhịp nhanh hay chậm. Hướng dẫn chưa có số tối thiểu cho các nhịp mở quà, chuông reo, khoảng nghỉ trước câu chốt. Đã giãn đoạn cuối, video từ 32,4 lên 38 giây.
