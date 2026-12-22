@@ -17,3 +17,8 @@ Ghi những chỗ hướng dẫn khó hiểu, thiếu, hoặc công cụ báo l�
 6. `LUAT-VIET-THOAI-VIET-HOA.md` không có trong danh sách "đọc trước khi viết" của `CLAUDE.md`, chỉ được nhắc trong `HUONG-DAN-KICH-BAN.md`. Mục 6, 7 bên đó (18 chữ) khác con số tập ngắn (8 chữ), dễ nhầm.
 7. `CLAUDE.md` khen `KICH-BAN-TAP-18-21-v5.md` là mẫu tốt, nhưng tập 17 bản mới (được phân tích trong hướng dẫn) không có kịch bản chữ, chỉ có mã trong `episodes.py`.
 8. Tệp trong `.claude/hezbit/` tự đổi khi làm việc và đang được git theo dõi. Không rõ có nên commit; hook dừng phiên đòi commit hết nên đã commit riêng.
+
+## Bước 3: viết kịch bản chữ (tập 22, ý 3 Noel)
+9. Không có mẫu cho file `KICH-BAN-TAP-NN.md`; tôi theo cách trình bày của `KICH-BAN-TAP-18-21-v5.md`.
+10. `dung.py kiem` chỉ đọc file `.py`, không đọc kịch bản chữ. Trước khi duyệt không kiểm được bằng máy; tôi đếm chữ và ước giây bằng đoạn mã tạm, dùng hàm `uoc` của `kiem_tra.py`.
+11. Đạo cụ `hop` chỉ nằm giữa bàn, không giấu sau lưng được. Ý này cần vẽ thêm đạo cụ, và `CLAUDE.md` chỉ hướng dẫn thêm trong `BoiCanh.tsx`, chưa nói đạo cụ theo nhân vật hay đắp lên người thì làm ở đâu.
