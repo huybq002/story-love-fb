@@ -6,7 +6,7 @@ import { poseOf, smoothPose } from "./rig";
 import { SETS as OLD_SETS } from "./Sets";
 import { NEW_SETS } from "./SetsNew";
 import { SETS2, PROPS as PROPS2 } from "./Short2";
-import { SETS3, PROPS3 } from "./BoiCanh";
+import { SETS3, PROPS3, SAU } from "./BoiCanh";
 const PROPS = { ...PROPS2, ...PROPS3 };
 const SETS = { ...OLD_SETS, ...NEW_SETS, ...SETS2, ...SETS3 };
 
@@ -294,14 +294,16 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
     </svg>;
   }
   const S = outs[0];
+  const prs = (sau: boolean) => (cur.pr ?? []).map((p, i) => { const [n, arg = ""] = p.split(":"); return PROPS[n] && SAU.includes(n) === sau ? <g key={i}>{PROPS[n](f, lf, arg)}</g> : null; });
   const camOwn = cur !== first && (cur.cam !== undefined || cur.foc !== undefined);
   const lineDur = (cur.t1 - cur.t0) * tl.fps;
   return <>
     <Cam dur={camOwn ? lineDur : dur} at={camOwn ? (cur.t0 - t0) * tl.fps : 0} cam={cur.cam ?? first.cam} foc={cur.foc}>
       {S?.back}
+      {prs(true)}
       {order.map((w) => <g key={w}>{char(w)}</g>)}
       {S?.front}
-      {(cur.pr ?? []).map((p, i) => { const [n, arg = ""] = p.split(":"); return PROPS[n] ? <g key={i}>{PROPS[n](f, lf, arg)}</g> : null; })}
+      {prs(false)}
       {cur.bites !== undefined && <EggPlate f={f} bites={cur.bites} />}
       {cur.bite && (() => { const q = posAt(cur.bite!)!.p; return <Fork k={lf / 13} x={q[0]} y={q[1] + 92 * q[2]} />; })()}
     </Cam>

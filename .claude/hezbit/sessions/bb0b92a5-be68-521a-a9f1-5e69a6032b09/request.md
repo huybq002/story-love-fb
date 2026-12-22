@@ -1,0 +1,1 @@
+Làm tập 22 theo đúng quy trình trong CLAUDE.md. Bắt đầu bằng việc đưa tôi 3 ý tưởng để chọn, rồi dừng lại chờ tôi chọn. Sau này khi viết kịch bản cũng dừng chờ tôi duyệt trước khi dựng. Trong lúc làm, ghi vào file GHI-CHU-SONNET.md mọi chỗ hướng dẫn khó hiểu, thiếu hoặc công cụ báo lỗi. Commit và push lên nhánh claude/sonnet-thu-tap-22, không tạo pull request.
