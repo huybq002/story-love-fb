@@ -1,1 +1,1 @@
-phần tích giúp tôi với các xây dựng kịch bản hiện tại của tool cần điều chỉnh gì không
+thử tạo trước 1 video tôi xem sét

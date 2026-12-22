@@ -387,3 +387,42 @@ EPISODES["ep21"] = [
     L("D", "h", "Thuốc tự điều chế, dùng ngay.", 0.4, None, eH="happy", bH="up", eW="happy", mood="diu", sfx=[("sparkle", 0.3)]),
     L("D", "w", "Liều này uống xong khỏi bệnh luôn.", 0.9, SOFTW, eW="happy", bW="up", eH="happy", mood="diu", pop=["♥", 540, 640], endq="Bạn đang thiếu vitamin gì từ người ấy?"),
 ]
+
+# ===================== TAP 17 BAN THU: "Meo an do" - cau ngan, nhieu nhip khong loi, khan gia thay truoc Bo
+# Moi cau tu khai hanh dong (ah/aw), can canh (foc) va so mieng trung da mat (bites).
+AMB.update({("ep17b", s): "hum" for s in "ABCD"})
+_BO, _MIT = [270, 900, 0.82], [780, 900, 0.82]
+_CW, _CH = [780, 960, 1.75], [270, 960, 1.75]      # can canh Mit / Bo
+_CP = [670, 1120, 1.52]                            # can canh dia trung + Mit
+EPISODES["ep17b"] = [
+    Z("A", 0.85, set="bepSang0", cam="still", foc=_CP, h=_BO, w=_MIT, order="hw", bites=0, bite="w", eW="open", lookW=[-10, 16], hook="1 SAO MÀ HẾT SẠCH?", sfx=[("crush", 0.42)]),
+    L("B", "w", "Một sao!", 0.15, set="bepSang1", cam="slam", h=_BO, w=_MIT, order="hw", tr="flash", bites=1, aw="jump", ah="shiver", eW="half", bW="angry", eH="wide", bH="worry", lookH=[14, 0], sfx=[("stamp", 0.1)]),
+    L("B", "h", "Hả? Anh dậy từ năm giờ sáng đó!", 0.15, cam="hand", bites=1, ah="lean", eH="wide", bH="worry", eW="half", mood=None),
+    L("B", "w", "Ngoài thì cháy. Trong thì sống.", 0.1, foc=_CW, cam="push", bites=1, eW="half", bW="angry", aw="nod"),
+    L("B", "h", "Chia đôi ra là chín vừa mà vợ!", 0.1, foc=_CH, cam="push", bites=1, eH="happy", bH="up", ah="jump"),
+    Z("B", 0.9, foc=_CW, cam="still", bites=1, eW="half", bW="none", lookW=[-18, 4], sfx=[("tick", 0.1), ("tick", 0.5)]),
+    L("B", "h", "Để anh đi lấy muối.", 0.0, cam="still", bites=1, eH="open", bH="worry", eW="half", ah="nod"),
+    Z("B", 0.75, cam="still", bites=1, h=[-320, 900, 0.82], eW="open", bW="up", lookW=[-22, 0], sfx=[("step", 0.05), ("step", 0.35)]),
+    Z("B", 0.9, foc=_CP, cam="still", bites=1, bite="w", eW="wide", bW="up", lookW=[-22, 0], sfx=[("crush", 0.45)]),
+    Z("B", 0.8, foc=_CP, cam="still", bites=2, chew="w", puff="w", eW="happy", bW="up", sfx=[("squeak", 0.1)]),
+    L("B", "h", "Ủa, trứng nhỏ lại hả?", 0.1, cam="push", bites=2, h=_BO, eH="wide", bH="up", lookH=[16, 24], eW="open", lookW=[20, -18], sfx=[("step", 0.0)]),
+    L("B", "w", "Trứng nguội nó co lại đó.", 0.1, foc=_CW, bites=2, eW="open", bW="up", lookW=[20, -18]),
+    Z("B", 0.9, foc=_CH, cam="push", bites=2, eH="half", bH="none", lookH=[20, 0], sfx=[("tick", 0.1), ("tick", 0.5)]),
+    L("B", "h", "Còn tiêu nữa. Đợi anh.", 0.0, cam="still", bites=2, eH="half", eW="happy", ah="nod"),
+    Z("B", 0.7, cam="still", bites=2, h=[-320, 900, 0.82], eW="open", bW="up", lookW=[-22, 0], sfx=[("step", 0.05), ("step", 0.35)]),
+    Z("B", 0.9, foc=_CP, cam="still", bites=2, bite="w", eW="happy", bW="up", sfx=[("crush", 0.42)]),
+    Z("B", 0.8, foc=_CP, cam="still", bites=3, chew="w", puff="w", aw="hop", eW="happy", bW="up", sfx=[("squeak", 0.1)]),
+    L("C", "h", "Dở vậy... mai anh hổng nấu nữa.", 0.1, SOFT_H, set="bepSang1", cam="still", foc=[270, 960, 1.45], h=_BO, w=_MIT, order="hw", tr="wipe", bites=3, ah="sink", eH="half", bH="worry", lookH=[0, 26], eW="wide", mood="buon"),
+    Z("C", 0.9, foc=_CW, cam="slam", bites=3, puff="w", eW="wide", bW="worry", lookW=[-14, 0], sfx=[("freeze", 0.0)]),
+    L("C", "w", "Ơ... đừng mà chồng!", 0.1, cam="hand", bites=3, aw="lean", ah="sink", eW="wide", bW="worry", eH="half", bH="worry", lookH=[0, 26]),
+    L("C", "w", "Em chê để mai anh nấu lại mà.", 0.3, SOFTW, foc=[780, 960, 1.45], cam="push", bites=3, eW="half", bW="worry", lookW=[-8, 26], ah="sink", eH="half", bH="worry"),
+    L("C", "h", "Vậy... ngon hay dở?", 0.35, foc=[270, 960, 1.45], cam="push", bites=3, eH="wide", bH="up", lookH=[18, 0], eW="half", bW="worry"),
+    L("C", "w", "Dở.", 0.45, foc=_CW, cam="still", bites=3, eW="half", bW="none", lookW=[-18, 0], sfx=[("bonk", 0.55)]),
+    L("C", "w", "Mà em ghiền.", 0.5, SOFTW, cam="push", bites=3, w=[640, 900, 0.82], aw="lean", eW="happy", bW="up", eH="happy", bH="up", ah="jump", mood="nung", sfx=[("sparkle", 0.4)]),
+    L("D", "h", "Ủa? Đĩa trứng đâu rồi?", 0.1, set="bepSang1", cam="slam", h=_BO, w=_MIT, order="hw", tr="flash", bites=4, puff="w", ah="jump", eH="wide", bH="up", lookH=[16, 24], eW="open", lookW=[20, -20], sfx=[("gasp", 0.0)]),
+    Z("D", 0.9, foc=_CW, cam="push", bites=4, chew="w", puff="w", eW="open", bW="up", lookW=[22, -20], sfx=[("crush", 0.2)]),
+    L("D", "w", "Mèo ăn đó.", 0.1, foc=_CW, cam="still", bites=4, eW="open", bW="up", lookW=[22, -20]),
+    L("D", "h", "Nhà mình đâu có mèo.", 0.1, foc=_CH, cam="push", bites=4, eH="half", bH="none", lookH=[20, 0]),
+    Z("D", 0.9, cam="still", bites=4, eH="half", lookH=[20, 0], eW="wide", bW="worry", lookW=[-14, 0], sfx=[("tick", 0.1), ("tick", 0.5)]),
+    L("D", "w", "Meo... meo...", 1.9, foc=[550, 1040, 1.42], cam="drift", bites=4, h=[400, 900, 0.82], w=[700, 900, 0.82], aw="lean", eW="happy", bW="up", eH="happy", bH="worry", sfx=[("pop", 0.1)], endq="Nhà bạn ai hay ăn vụng nhất?"),
+]

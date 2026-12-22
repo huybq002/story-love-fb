@@ -15,6 +15,8 @@ export type Line = {
   card?: string; cardc?: string; cy?: number; cs?: number; cc?: string; tr?: string; dim?: number; ccap?: boolean;
   eH?: string; eW?: string; bH?: string; bW?: string; ah?: string; aw?: string; lookH?: [number, number]; lookW?: [number, number];
   pop?: [string, number, number]; bw?: boolean; cH?: string; cW?: string; tH?: string; tW?: string; capeH?: string; hook?: string; endq?: string;
+  /** foc: cat can canh [x, y, zoom] cho rieng cau nay. chew/puff: nhai / phong ma ("h"|"w"). bites: so mieng trung da mat. bite: dang dua nia len mieng. */
+  foc?: [number, number, number]; chew?: string; puff?: string; bites?: number; bite?: "h" | "w";
 };
 export type Timeline = { id: string; fps: number; total: number; lines: Line[] };
 
@@ -41,14 +43,16 @@ const useAct = (who: "h" | "w", ls: Line[], t0: number, delay = 0) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = t0 + f / fps;
-  const amp = ampAt(ls, tl.fps, who, t);
+  const cl = activeAt(ls, t);
+  const chewing = (cl.chew ?? "").includes(who) && !(cl.who === who);
+  const amp = chewing ? 0.12 + 0.16 * Math.abs(Math.sin(f * 0.55)) : ampAt(ls, tl.fps, who, t);
   const pop = spring({ frame: f - delay, fps, config: { damping: 8, stiffness: 170, mass: 0.7 } });
-  const speaking = amp > 0.05;
+  const speaking = amp > 0.05 && !chewing;
   const talk = speaking ? Math.sin(f * 0.9) * 0.02 + amp * 0.05 : 0;
   const blink = (f + (who === "h" ? 40 : 0)) % 100 < 4 ? 0.1 : 1;
   const pose = smoothPose((tt) => {
     const l = activeAt(ls, tt);
-    return poseOf(((who === "h" ? l.eH : l.eW) ?? "open") as Eyes, ((who === "h" ? l.bH : l.bW) ?? "none") as Brow);
+    return poseOf(((who === "h" ? l.eH : l.eW) ?? "open") as Eyes, ((who === "h" ? l.bH : l.bW) ?? "none") as Brow, (who === "h" ? l.lookH : l.lookW) ?? (who === "h" ? ls[0].lookH : ls[0].lookW) ?? [0, 0]);
   }, t, 30);
   const cur = activeAt(ls, t);
   return {
@@ -73,15 +77,17 @@ const CAMS: Record<string, { z0: number; z1: number; px0: number; px1: number; s
   hand: { z0: 1.06, z1: 1.08, px0: 0, px1: 0, shake: 5 },
 };
 
-const Cam: React.FC<{ dur: number; cam?: string; children: React.ReactNode }> = ({ dur, cam = "drift", children }) => {
-  const f = useCurrentFrame();
+const Cam: React.FC<{ dur: number; cam?: string; at?: number; foc?: [number, number, number]; children: React.ReactNode }> = ({ dur, cam = "drift", at = 0, foc, children }) => {
+  const f = useCurrentFrame() - at;
   const c = CAMS[cam] ?? CAMS.drift;
   const p = ease(Math.min(1, f / Math.max(1, dur)));
-  const z = c.z0 + (c.z1 - c.z0) * p;
+  const z = (c.z0 + (c.z1 - c.z0) * p) * (foc ? foc[2] : 1);
+  const cl = (v: number, half: number, max: number) => Math.min(max - half / z, Math.max(half / z, v));   // khong lo vien den
+  const fx = foc ? cl(foc[0], 540, 1080) : 540, fy = foc ? cl(foc[1], 960, 1920) : 960;
   const px = c.px0 + (c.px1 - c.px0) * p + (c.shake ? (random(`x${f}`) - 0.5) * c.shake : 0);
   const py = c.shake ? (random(`y${f}`) - 0.5) * c.shake : 0;
   return <svg viewBox="0 0 1080 1920" width="1080" height="1920" style={{ position: "absolute" }}>
-    <g transform={`translate(${540 + px} ${960 + py}) scale(${z}) translate(-540 -960)`}>{children}</g>
+    <g transform={`translate(${540 + px} ${960 + py}) scale(${z}) translate(${-fx} ${-fy})`}>{children}</g>
   </svg>;
 };
 
@@ -174,6 +180,35 @@ const EndQ: React.FC<{ text: string }> = ({ text }) => {
   </div>;
 };
 
+/** Dia trung chay: so mieng mat dan theo tung cau (0 = nguyen, 4 = sach dia). */
+const EggPlate: React.FC<{ f: number; bites: number }> = ({ f, bites }) => {
+  const holes = [[690, 1262, 66], [600, 1290, 74], [410, 1296, 80], [430, 1236, 90]].slice(0, bites);
+  return <g>
+    <ellipse cx={540} cy={1284} rx={270} ry={84} fill="#fff" stroke={LINE} strokeWidth={9} />
+    <ellipse cx={540} cy={1276} rx={206} ry={56} fill="#eef3f8" />
+    {bites < 4 ? <>
+      <mask id="egm"><rect width="1080" height="1920" fill="#fff" />{holes.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#000" />)}</mask>
+      <g mask="url(#egm)">
+        <path d="M350 1272 Q344 1226 430 1222 Q500 1196 580 1216 Q690 1206 724 1254 Q748 1300 640 1312 Q540 1336 450 1316 Q356 1314 350 1272Z" fill="#4a3226" stroke={LINE} strokeWidth={8} />
+        <path d="M384 1268 Q384 1240 450 1238 Q510 1216 580 1232 Q670 1226 692 1258 Q700 1288 620 1294 Q530 1312 460 1298 Q386 1298 384 1268Z" fill="#fffaf0" />
+        <ellipse cx={530} cy={1254} rx={66} ry={36} fill="#ffb52e" stroke="#e08a1a" strokeWidth={6} />
+        <ellipse cx={510} cy={1242} rx={20} ry={9} fill="#fff" opacity={0.8} />
+      </g>
+      {bites === 0 && [0, 1, 2].map((i) => <path key={i} d={`M${470 + i * 66} ${1190 - ((f * 1.2 + i * 20) % 50)} q-14 -22 0 -44 q14 -22 0 -44`} fill="none" stroke="#8a7a70" strokeWidth={8} strokeLinecap="round" opacity={0.45} />)}
+    </> : [[470, 1270], [560, 1292], [610, 1262]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={6} fill="#4a3226" />)}
+  </g>;
+};
+/** Nia xien mieng trung bay tu dia len mieng roi rut ve. */
+const Fork: React.FC<{ k: number; x: number; y: number }> = ({ k, x, y }) => {
+  if (k > 2) return null;
+  const p = ease(k < 1 ? Math.max(0, k) : 2 - k), fx = 600 + (x - 600) * p, fy = 1250 + (y - 1250) * p;
+  return <g transform={`translate(${fx} ${fy}) rotate(${-18 + 10 * p})`}>
+    <path d="M0 0 L0 200 M-22 -26 L-22 10 Q0 34 22 10 L22 -26 M0 -26 L0 10" fill="none" stroke={LINE} strokeWidth={22} strokeLinecap="round" />
+    <path d="M0 0 L0 200 M-22 -26 L-22 10 Q0 34 22 10 L22 -26 M0 -26 L0 10" fill="none" stroke="#dfe6ee" strokeWidth={10} strokeLinecap="round" />
+    {k < 1 && <g><ellipse cy={-26} rx={46} ry={26} fill="#fffaf0" stroke="#4a3226" strokeWidth={9} /><circle cx={6} cy={-30} r={13} fill="#ffb52e" /></g>}
+  </g>;
+};
+
 type Act = ReturnType<typeof useAct>;
 
 const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
@@ -188,10 +223,23 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
   const setNames = (split ? first.set : [first.set]) as (string | undefined)[];
   const outs = setNames.map((n) => (n && SETS[n === undefined ? "" : n] ? SETS[n](f) : null));
   const acts = { h: b, w: a };
+  const cur = activeAt(ls, a.t);
+  const lf = (a.t - cur.t0) * tl.fps;                         // so khung tinh tu dau cau hien tai
+  const posAt = (who: "h" | "w"): { p: Pos; moving: boolean } | null => {
+    const mv = ls.filter((l) => l[who] && l.t0 <= a.t + 1e-6);
+    const last = mv[mv.length - 1] ?? first;
+    if (!last[who]) return null;
+    if (last === first) return { p: last[who]!, moving: false };
+    const to = last[who]!, pv = mv[mv.length - 2]?.[who] ?? to;
+    const from = pv.length >= 6 ? pv.slice(3, 6) : pv;
+    const raw = Math.min(1, (a.t - last.t0) / 0.5), k = ease(raw);
+    return { p: [0, 1, 2].map((i) => from[i] + (to[i] - from[i]) * k), moving: raw < 1 };
+  };
 
   const char = (who: "h" | "w", panelDy = 0) => {
-    const pos = first[who];
-    if (!pos) return null;
+    const st = posAt(who);
+    if (!st) return null;
+    const pos = st.p;
     const act = acts[who];
     const p = ease(Math.min(1, f / Math.max(1, dur)));
     const [x0, y0, s0] = pos;
@@ -199,17 +247,23 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
     let x = x0 + (x1 - x0) * p, y = y0 + (y1 - y0) * p;
     const sc = s0 + (s1 - s0) * p;
     let rot = act.rot;
-    const an = who === "h" ? first.ah : first.aw;
+    const an = st.moving ? "walk" : ((who === "h" ? cur.ah : cur.aw) ?? (who === "h" ? first.ah : first.aw));
+    // hanh dong mot lan, tinh tu dau cau: nhay giat minh, cui xuong, nga ve phia ban dien
+    const dirIn = (pos[0] < 540 ? 1 : -1);
+    if (an === "jump") y -= Math.max(0, Math.sin(Math.min(1, lf / 11) * Math.PI)) * 120;
+    if (an === "sink") y += ease(Math.min(1, lf / 14)) * 70;
+    if (an === "lean") { const k = ease(Math.min(1, lf / 12)); x += dirIn * 60 * k; rot += dirIn * 9 * k; }
+    if (an === "nod") y += Math.abs(Math.sin(f * 0.28)) * 22;
     if (an === "sneak") { rot += Math.sin(f * 0.18) * 4; y += Math.abs(Math.sin(f * 0.18)) * -14; }
     if (an === "walk") { rot += Math.sin(f * 0.35) * 5; y += Math.abs(Math.sin(f * 0.35)) * -26; }
     if (an === "hop") y -= Math.abs(Math.sin(f * 0.3)) * 70;
     if (an === "shiver") x += Math.sin(f * 2.3) * 6;
     if (an === "sleep") { rot += 6; y += 20 + Math.sin(f * 0.1) * 6; }
-    const look = who === "h" ? first.lookH : first.lookW;
+    const puff = (cur.puff ?? "").includes(who) ? 1 : 0;
     const tint = who === "h" ? first.tH : first.tW; const cosv = who === "h" ? first.cH : first.cW;
     const ch = <Char who={who} cos={cosv} x={x} y={y + act.bob * (an ? 0 : 1) + panelDy} sc={sc * act.s} sx={act.sx} sy={act.sy} rot={rot} mouth={act.amp} pose={act.pose} tear={act.tear}
       blink={act.blink} earRot={act.earRot} arm={act.arm} tilt={act.tilt} tailRot={act.tailRot} flip={(first.flip ?? "").includes(who)}
-      holdPhone={(first.hold ?? "").includes(who)} look={look} shadowY={null} />;
+      holdPhone={(first.hold ?? "").includes(who)} puff={puff} shadowY={null} />;
     const cape = who === "h" && first.capeH ? <g transform={`translate(${x} ${y + act.bob}) scale(${sc * act.s})`}><path d={`M-120 180 Q${-230 + Math.sin(f * 0.3) * 20} 380 -170 480 L170 480 Q${230 + Math.sin(f * 0.3) * 20} 380 120 180 Z`} fill={first.capeH} stroke="#6b1010" strokeWidth="9" strokeLinejoin="round" /></g> : null;
     return <>{cape}{tint ? <g style={{ filter: tint }}>{ch}</g> : ch}</>;
   };
@@ -226,11 +280,15 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
     </svg>;
   }
   const S = outs[0];
+  const camOwn = cur !== first && (cur.cam !== undefined || cur.foc !== undefined);
+  const lineDur = (cur.t1 - cur.t0) * tl.fps;
   return <>
-    <Cam dur={dur} cam={first.cam}>
+    <Cam dur={camOwn ? lineDur : dur} at={camOwn ? (cur.t0 - t0) * tl.fps : 0} cam={cur.cam ?? first.cam} foc={cur.foc}>
       {S?.back}
       {order.map((w) => <g key={w}>{char(w)}</g>)}
       {S?.front}
+      {cur.bites !== undefined && <EggPlate f={f} bites={cur.bites} />}
+      {cur.bite && (() => { const q = posAt(cur.bite!)!.p; return <Fork k={lf / 13} x={q[0]} y={q[1] + 92 * q[2]} />; })()}
     </Cam>
     {first.dim ? <Vignette a={first.dim} /> : null}
   </>;

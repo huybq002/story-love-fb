@@ -23,10 +23,10 @@ type P = {
   who: string; cast?: string; cos?: string; x: number; y: number; sc: number; mouth?: number; eyes?: Eyes; brow?: Brow;
   look?: [number, number]; tear?: boolean; rot?: number; sx?: number; sy?: number; blink?: number;
   earRot?: number; arm?: number; holdPhone?: boolean; shadowY?: number | null;
-  pose?: Pose; tilt?: number; tailRot?: number; flip?: boolean; bags?: number;
+  pose?: Pose; tilt?: number; tailRot?: number; flip?: boolean; bags?: number; puff?: number;
 };
 
-export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = "open", brow = "none", look = [0, 0], tear, rot = 0, sx = 1, sy = 1, blink = 1, earRot = 0, arm = 0, holdPhone, shadowY = null, pose, tilt = 0, tailRot = 0, flip = false, bags = 0 }) => {
+export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = "open", brow = "none", look = [0, 0], tear, rot = 0, sx = 1, sy = 1, blink = 1, earRot = 0, arm = 0, holdPhone, shadowY = null, pose, tilt = 0, tailRot = 0, flip = false, bags = 0, puff = 0 }) => {
   const key = cast ?? who;
   const c = CAST[key] ?? CAST.h;
   const ck = cos ? `${key === "h" ? "bo" : key === "w" ? "mit" : key}:${cos}` : "";
@@ -70,7 +70,7 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
     const ex = s * 74;
     const cfg = [
       { w: ps.angry, p: [ex + s * 60, -92, ex, -78, ex - s * 52, -46], sw: 15 },
-      { w: ps.worry, p: [ex - s * 50, -88, ex, -96, ex + s * 50, -122], sw: 11 },
+      { w: ps.worry, p: [ex - s * 50, -124, ex, -104, ex + s * 50, -86], sw: 11 },
       { w: ps.up, p: [ex - 44, -98, ex, -122, ex + 44, -98], sw: 11 },
     ];
     const tot = cfg.reduce((a, c2) => a + c2.w, 0);
@@ -141,6 +141,7 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
         {/* mang mat sang o duoi, bien nhu giot */}
         <path d="M-165 70 Q-150 20 -90 35 Q-40 40 0 45 Q40 40 90 35 Q150 20 165 70 Q150 140 0 150 Q-150 140 -165 70Z" fill={c.muzzle} />
         <path d="M-120 -6 q-12 40 8 56 q22 -16 16 -56 Z M120 -6 q12 40 -8 56 q-22 -16 -16 -56 Z" fill={c.head} />
+        {puff > 0.02 && [-1, 1].map((s) => <ellipse key={`pf${s}`} cx={s * 128} cy={92} rx={62 * puff} ry={50 * puff} fill={c.muzzle} {...L} strokeWidth={7} />)}
         {c.cheeks && [-1, 1].map((s) => <ellipse key={s} cx={s * 150} cy={78} rx={30} ry={20} fill={c.blush} opacity={0.75} />)}
         {c.tuft && !ck.startsWith("ba:") && <path d="M-30 -186 q8 22 0 40 M0 -190 q8 26 0 46 M30 -186 q8 22 0 40" fill="none" stroke={c.dark} strokeWidth={9} strokeLinecap="round" />}
         {c.bow && (

@@ -149,6 +149,26 @@ const reviewF = (stars: number, warm = false, empty = false): Fn => (f) => ({
   </>,
 });
 
+// ---------- tap 17 ban thu: bep luc sang som, bep con khoi, bang diem viet phan ----------
+const bepSang = (stars: number): Fn => (f) => ({
+  back: <>
+    <G id="bsang" a="#ffe9c8" b="#ffcf9e" />
+    {Array.from({ length: 6 }).map((_, i) => <line key={i} x1="0" x2="1080" y1={760 + i * 80} y2={760 + i * 80} stroke="#fff" strokeWidth="5" opacity="0.35" />)}
+    {rc(60, 250, 360, 340, "#ffb27a", 18)}{ci(240, 520, 78, "#ffe36a", 0)}{rc(60, 520, 360, 70, "#8ac07a", 0, 0)}
+    <path d="M240 250 V590 M60 420 H420" stroke={LINE} strokeWidth="10" />{rc(40, 590, 400, 28, "#d9a066", 8)}
+    <path d="M50 240 q60 150 -10 330 M430 240 q-60 150 10 330" fill="none" stroke="#ff8a9a" strokeWidth="38" strokeLinecap="round" />
+    {rc(560, 260, 440, 250, "#3a5a4a", 14)}{tx(780, 335, 44, "MÍT CHẤM ĐIỂM", "#fff", "#22382e")}
+    {[0, 1, 2, 3, 4].map((i) => <g key={i}>{star(620 + i * 80, 425, 32, i < stars)}</g>)}
+    {rc(700, 720, 380, 60, "#8a8a9a", 10)}{rc(720, 780, 360, 480, "#f4f4f8", 12)}
+    <path d="M800 700 h170 l-14 40 h-142z M970 708 h100" fill="#333" stroke="#333" strokeWidth="14" strokeLinejoin="round" />
+    {[0, 1, 2, 3].map((i) => { const k = ((f * 1.4 + i * 45) % 180); return <circle key={i} cx={880 + Math.sin((f + i * 30) * 0.06) * 24} cy={680 - k} r={22 + k * 0.2} fill="#7a7070" opacity={0.35 * (1 - k / 180)} />; })}
+  </>,
+  front: <>
+    {rc(0, 1220, 1080, 720, "#d9905a", 0, 0)}{rc(0, 1212, 1080, 24, "#f4c18c", 0, 6)}
+    {Array.from({ length: 7 }).map((_, i) => <path key={i} d={`M${i * 160} 1420 l80 60 l80 -60`} fill="none" stroke="#fff" strokeWidth="8" opacity="0.35" />)}
+  </>,
+});
+
 // ---------- tap 18: sieu thi ----------
 const shelfRow = (y: number, seed: number) => <g>{rc(0, y + 150, 1080, 24, "#8a6a4a", 0, 6)}{Array.from({ length: 12 }).map((_, i) => rc(10 + i * 90, y + 40 + ((i + seed) % 3) * 12, 72, 110 - ((i + seed) % 3) * 12, ["#ff6a8a", "#6ad0ff", "#ffd45e", "#8ae07a", "#c9a0ff", "#ff9a5a"][(i + seed) % 6], 8, 5))}</g>;
 const storeF = (checkout: boolean): Fn => (f) => ({
@@ -233,5 +253,6 @@ export const NEW_SETS: Record<string, Fn> = {
   bedStory, lotusPond, castleSink,
   noirDark: noirF(false), noirColor: noirF(true),
   storeA: storeF(false), storeB: storeF(true), hrA: hrF(false), hrB: hrF(true), albumA: albumF("old"), albumB: albumF("warm"), albumC: albumF("new"), clinicA: clinicF(false), clinicB: clinicF(true),
+  bepSang0: bepSang(0), bepSang1: bepSang(1),
   review0: reviewF(0), review1: reviewF(1), review25: reviewF(2), review3: reviewF(3, true), review5: reviewF(5, true, true),
 };
