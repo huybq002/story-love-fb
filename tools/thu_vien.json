@@ -34,6 +34,27 @@
   "quaChan": ["mo!?", "hộp to đẩy qua trước Bo, mở ra cái chăn"],
   "chan": ["keo!?", "chăn đắp hai người: keo! = phủ cho Mít rồi kéo sang Bo"]
  },
+ "anh_mau": {
+  "cart": ["sieuThi", ["0", "1", "2", "3"]],
+  "pile": ["quayTinh", ["", "bow"]],
+  "pot": ["bepChieu", ["", "open"]],
+  "machine": ["phongToi", ["off", "on", "ok", "smoke"]],
+  "album": ["phongMua", ["", "flip"]],
+  "camera": ["phongMua", ["3"]],
+  "blanket": ["phongNgu", ["1090", "1010", "930"]],
+  "table": ["phongNgu", [""]],
+  "tra": ["phongNgu", ["", "out"]],
+  "chao": ["phongNgu", [""]],
+  "khan": ["phongNgu", [""]],
+  "ly": ["quanCaPhe", ["", "2"]],
+  "hop": ["bepChieu", ["", "mo"]],
+  "dienThoai": ["phongAm", ["reo", "MẸ"]],
+  "quaBo": ["phongNoel", ["lo", "day"]],
+  "quaTo": ["phongNoel", ["no", "roi"]],
+  "quaNho": ["phongNoel", ["ban", "tang"]],
+  "quaChan": ["phongNoel", ["mo"]],
+  "chan": ["phongNoel", ["keo"]]
+ },
  "hanh_dong": {
   "jump": "giật mình nhảy một cái", "spring": "bật dậy như lò xo", "hop": "nhún nhún vui", "nod": "gật gù, lắc lư",
   "lean": "ngả về phía người kia", "away": "quay đi, ngả ra ngoài", "sink": "xìu xuống", "no": "lắc người từ chối",

@@ -92,8 +92,6 @@ def xuat(ma):
 def thuvien():
     from kit import BIEU_CAM, Canh, tap, NGOAI_TRAI
     TV = json.load(open(os.path.join(HERE, "thu_vien.json"), encoding="utf-8")); goi_code(); D = os.path.join(TAM, "tv"); shutil.rmtree(D, True); os.makedirs(D); viec = []
-    hop = dict(cart="sieuThi", pile="quayTinh", pot="bepChieu", machine="phongToi", album="phongMua", camera="phongMua", blanket="phongNgu", table="phongNgu", tra="phongNgu", chao="phongNgu", khan="phongNgu", ly="quanCaPhe", hop="bepChieu", dienThoai="phongAm")
-    vd = dict(cart=["0", "1", "2", "3"], pile=["", "bow"], pot=["", "open"], machine=["off", "on", "ok", "smoke"], album=["", "flip"], camera=["3"], blanket=["1090", "1010", "930"], tra=["", "out"], ly=["", "2"], hop=["", "mo"], dienThoai=["reo", "MẸ"])
     def mot(ten, boi, khung, **kw):
         ko = boi.startswith(("anh", "nk")); c = Canh("A", boi, bo=None if ko else [290, 870, 1.0], mit=None if ko else [790, 870, 1.0]).im(1.0, **kw); ls = tap(c, hook="", cau_hoi=""); ls[0].pop("hook"); ls[0].pop("endq", None); ls[0].pop("tr", None)
         f = f"{D}/{ten}.json".replace(":", "_"); json.dump(nhap("tv", ls), open(f, "w")); o = []
@@ -102,7 +100,8 @@ def thuvien():
     N = {"boi-canh": [], "dao-cu": [], "bieu-cam": [], "hanh-dong": []}
     for n in TV["boi_canh"]: N["boi-canh"] += [(p, n) for p in mot("b_" + n, n, [20], do=["blanket:1090"] if n == "phongNgu" else None)]
     for n in TV["dao_cu"]:
-        for a in vd.get(n, [""]): x = n + (":" + a if a else ""); N["dao-cu"] += [(p, x) for p in mot("d_" + x, hop.get(n, "bepChieu"), [12], do=[x])]
+        v = TV["anh_mau"].get(n, ["bepChieu", [""]])
+        for a in v[1]: x = n + (":" + a if a else ""); N["dao-cu"] += [(p, x) for p in mot("d_" + x, v[0], [12], do=[x])]
     for n in BIEU_CAM: N["bieu-cam"] += [(p, n) for p in mot("c_" + n, "bepChieu", [20], bo=n, mit=n + "@nhau")]
     for n in TV["hanh_dong"]: N["hanh-dong"] += [(p, f"{n} khung {k}") for p, k in zip(mot("h_" + n, "bepChieu", [2, 7, 16], lam_bo=n, lam_mit=n), (2, 7, 16))]
     chup(viec)

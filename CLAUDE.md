@@ -13,6 +13,7 @@ Repo tạo video ngắn dọc 9:16 (Facebook, YouTube) và phim dài 16:9 về �
 5. `python3 tools/dung.py kiem epNN` → hết LỖI, xử lý hoặc giải thích từng NHẮC.
 6. `python3 tools/dung.py xem epNN` → **mở tất cả ảnh `xem/epNN_*.jpg`**, soi theo 7 câu hỏi nó in ra, liệt kê ô hỏng, sửa, xem lại. Làm ít nhất 2 vòng; vòng cuối phải không còn ô hỏng.
 7. `python3 tools/dung.py giong epNN`, rồi `python3 tools/dung.py xuat epNN` (vài phút: chạy nền).
+   Commit: `tap/epNN.py`, kịch bản, code, `remotion/public/epNN/*.json`, `eps.gen.ts`. File wav và mp4 không commit.
 8. Gửi `remotion/out/epNN.mp4`. Nói rõ đã kiểm gì. **Bạn không nghe được âm thanh**, nên đừng nói tiếng đã ổn; nhờ người dùng nghe các câu lạ (tiếng ho, tiếng kêu).
 
 ## Nhân vật (không đổi)
@@ -27,7 +28,7 @@ Repo tạo video ngắn dọc 9:16 (Facebook, YouTube) và phim dài 16:9 về �
 - Tiếng động nhỏ hơn lời nói. Không chói tai.
 
 ## Bối cảnh hoặc đạo cụ mới
-Thêm vào `remotion/src/BoiCanh.tsx`, ghép từ các khối trong `Kit.tsx` (cửa sổ, kệ, đèn, sofa, bảng, cây, mặt bàn). Vị trí chuẩn ghi ở đầu `Kit.tsx`. Ghi mô tả vào `tools/thu_vien.json`, chạy `python3 tools/dung.py thuvien` rồi mở ảnh ra xem. Mỗi tập nên có ít nhất một bối cảnh mới. Nét viền `LINE`, dày 7–9; không dùng emoji, không dùng chữ nhỏ hơn cỡ 34.
+Thêm vào `remotion/src/BoiCanh.tsx`, ghép từ các khối trong `Kit.tsx` (cửa sổ, kệ, đèn, sofa, bảng, cây, mặt bàn). Vị trí chuẩn ghi ở đầu `Kit.tsx`. Đạo cụ nằm **sau lưng** nhân vật: thêm tên vào danh sách `SAU` trong `BoiCanh.tsx`. Ghi mô tả vào `tools/thu_vien.json` (`boi_canh` hoặc `dao_cu`; `anh_mau` = nền và các tham số để chụp ảnh minh họa), chạy `python3 tools/dung.py thuvien` rồi mở ảnh ra xem. Mỗi tập nên có ít nhất một bối cảnh mới. Nét viền `LINE`, dày 7–9; không dùng emoji, không dùng chữ nhỏ hơn cỡ 34.
 
 ## Khi hỏng
 - Hình không như ý: sửa trong `tap/epNN.py` trước. Chỉ đụng `Video.tsx`, `CharOtter.tsx` khi chắc là lỗi của bộ máy, và sau đó chạy `xem` lại cho `ep19b` và `ep21b`.
