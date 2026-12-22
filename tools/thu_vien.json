@@ -33,7 +33,7 @@
   "lean": "ngả về phía người kia", "away": "quay đi, ngả ra ngoài", "sink": "xìu xuống", "no": "lắc người từ chối",
   "shiver": "run", "spin": "xoay một vòng", "fly": "ngã bay ngang", "walk": "bước tại chỗ", "sneak": "rón rén", "sleep": "ngủ gật"
  },
- "may_quay": {"still": "đứng yên", "drift": "tiến rất nhẹ", "push": "tiến dần, cho câu thoại", "slam": "tiến mạnh, cho cú sốc", "pull": "lùi ra, lộ bối cảnh", "panL": "lia trái", "panR": "lia phải", "shake": "rung mạnh, tối đa 1 giây", "hand": "rung tay nhẹ, cho lúc cuống"},
+ "may_quay": {"still": "đứng yên", "drift": "tiến rất nhẹ", "push": "tiến dần, cho câu thoại", "slam": "tiến mạnh, cho cú sốc; chỉ dùng khi nhân vật nhỏ hoặc đứng gần giữa, vì dễ cắt đầu", "pull": "lùi ra, lộ bối cảnh", "panL": "lia trái", "panR": "lia phải", "shake": "rung mạnh, tối đa 1 giây", "hand": "rung tay nhẹ, cho lúc cuống"},
  "tieng": {
   "tick": "tích tắc im lặng", "freeze": "đứng hình", "pop": "tách nhẹ", "ding": "đúng, vui", "sparkle": "lấp lánh", "bonk": "rơi cộp", "hit": "va mạnh", "slap": "lật giấy, vỗ", "boing": "bật lò xo", "squeak": "chít, dễ thương", "step": "bước chân", "gasp": "hít hơi", "whoosh": "vút", "beep": "tít điện tử", "te": "máy kêu TÈ", "sneeze": "hắt xì", "shutter": "chụp ảnh", "crush": "nhai rộp", "stamp": "đóng dấu", "knock": "gõ cửa", "ring": "chuông", "ping": "tin nhắn", "dish": "chén đĩa", "water": "nước chảy", "splash": "bõm", "heart": "tim đập", "creak": "cọt kẹt", "snore": "ngáy", "buzz": "sai", "cash": "máy tính tiền", "bell": "chuông nhỏ", "whistle": "huýt sáo", "sizzle": "xèo xèo", "wind": "gió", "thunder": "sấm", "type": "gõ phím", "cheer": "reo hò", "power": "tắt điện", "honk": "còi xe", "gavel": "búa tòa", "nav": "báo dẫn đường", "wash": "máy giặt"
  },

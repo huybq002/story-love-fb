@@ -96,7 +96,8 @@ class Canh:
     def dung_hinh(self, giay=1.1, bo="ngo_ngac@nhau", mit="hoang@nhau", **kw):
         """Ca hai cung nhan ra: dung hinh."""
         kw.setdefault("tieng", [("freeze", 0.0), ("tick", 0.6), ("tick", 0.9)])
-        return self.im(giay, may="slam", bo=bo, mit=mit, **kw)
+        kw.setdefault("may", "still")   # "slam" phong 1,3 lan, cat dau nhan vat o vi tri chuan
+        return self.im(giay, bo=bo, mit=mit, **kw)
 
     def di_ra(self, ai, phia="trai", giay=0.75, **kw):
         kw.setdefault("tieng", [("step", 0.05)])

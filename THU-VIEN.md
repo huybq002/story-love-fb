@@ -73,7 +73,7 @@ Các bối cảnh cũ trong `Sets.tsx`, `SetsNew.tsx` chưa căn cho bố cục 
 | `still` | đứng yên |
 | `drift` | tiến rất nhẹ |
 | `push` | tiến dần, cho câu thoại |
-| `slam` | tiến mạnh, cho cú sốc |
+| `slam` | tiến mạnh, cho cú sốc; chỉ dùng khi nhân vật nhỏ hoặc đứng gần giữa, vì dễ cắt đầu |
 | `pull` | lùi ra, lộ bối cảnh |
 | `panL` | lia trái |
 | `panR` | lia phải |
