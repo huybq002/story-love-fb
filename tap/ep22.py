@@ -23,14 +23,14 @@ A.soi("bo", 0.9, mat="nghi_ngo@nhau", lam_bo="lean")
 
 # CANH B: mo qua, lo ra hai nguoi mua cho nhau cai gi
 B = Canh("B", "phongNoel", do=["quaNho:ban", "quaTo:lo"], bo=BO, mit=MIT, ao_bo="home", ao_mit="home", chuyen="fade", nhac="am", am="night")
-B.im(1.4, do=["quaNho:tang!", "quaTo:lo"], bo="thuong@nhau", mit="ngo_ngac@do", tieng=[("slap", 0.45), ("sparkle", 0.6)])
-B.noi("bo", "Đêm nào chân vợ cũng lạnh.", nghi=0.3, giong="diu", bo="xin@nhau", mit="xin@do", lam_bo="lean")
-B.im(1.4, do=["quaNho:tang", "quaChan:mo!"], may="still", mit="cuoi@nhau", bo="ngo_ngac@do", lam_mit="hop", tieng=[("whoosh", 0.0), ("slap", 0.5), ("sparkle", 0.7)])
-B.noi("mit", "Chồng toàn nằm hở lưng đó.", nghi=0.3, giong="diu", may="still", mit="xin@nhau", bo="ngo_ngac@nhau", lam_mit="lean")
-B.im(1.9, do=["chan:keo!"], may="push", bo="thuong@nhau", mit="cuoi@nhau", lam_bo="lean", lam_mit="lean", tieng=[("whoosh", 0.0), ("whoosh", 0.65), ("heart", 1.0)])
-B.im(1.0, do=["chan:keo", "dienThoai:reo"], may="shake", bo="hoang@do", mit="hoang@do", lam_mit="jump", lam_bo="jump", tieng=["ring"])
-B.noi("mit", "Dạ mẹ, tụi con hổng mua gì.", do=["chan:keo", "dienThoai:MẸ"], mit="cuoi_ngai@thang", bo="hoang@nhau")
-B.im(2.7, may="push", bo="cuoi_ngai@thang", mit="cuoi_ngai@nhau", lam_bo="nod", tieng=[("pop", 0.3)])
+B.im(2.0, do=["quaNho:tang!", "quaTo:lo"], bo="thuong@nhau", mit="ngo_ngac@do", tieng=[("slap", 0.45), ("sparkle", 0.6)])
+B.noi("bo", "Đêm nào chân vợ cũng lạnh.", nghi=0.8, giong="diu", bo="xin@nhau", mit="xin@do", lam_bo="lean")
+B.im(2.2, do=["quaNho:tang", "quaChan:mo!"], may="still", mit="cuoi@nhau", bo="ngo_ngac@do", lam_mit="hop", tieng=[("whoosh", 0.0), ("slap", 0.5), ("sparkle", 0.7)])
+B.noi("mit", "Chồng toàn nằm hở lưng đó.", nghi=0.8, giong="diu", may="still", mit="xin@nhau", bo="ngo_ngac@nhau", lam_mit="lean")
+B.im(2.8, do=["chan:keo!"], may="push", bo="thuong@nhau", mit="cuoi@nhau", lam_bo="lean", lam_mit="lean", tieng=[("whoosh", 0.0), ("whoosh", 1.35), ("heart", 2.0)])
+B.im(1.8, do=["chan:keo", "dienThoai:reo"], may="hand", bo="hoang@do", mit="hoang@do", lam_mit="jump", lam_bo="jump", tieng=["ring", ("ring", 0.9)])
+B.noi("mit", "Dạ mẹ, tụi con hổng mua gì.", nghi=0.7, do=["chan:keo", "dienThoai:MẸ"], mit="cuoi_ngai@thang", bo="hoang@nhau")
+B.im(3.6, may="push", bo="cuoi_ngai@thang", mit="cuoi_ngai@nhau", lam_bo="nod", tieng=[("pop", 0.3)])
 
 TAP = tap(A, B, hook="NĂM NAY KHỎI QUÀ NHA", cau_hoi="Nhà bạn ai hay lén mua quà?", ru_gui="Gửi cho người hay bảo khỏi quà nha ♥",
           kieu_cuoi="noi mot dang lam mot neo", kieu_ket="nguoi thu ba xen vao", nhip=104)

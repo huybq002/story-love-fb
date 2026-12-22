@@ -21,12 +21,12 @@ Số trong ngoặc ở dòng hành động là số giây diễn không lời.
 - Bo: Cái gì bự sau lưng vợ?
 - Mít: Đuôi em đó.
 - *(0.9 – Cận cảnh Bo nheo mắt, y hệt Mít hồi nãy. Tích tắc.)*
-- *(1.2 – Bo không nói gì, đẩy hộp nhỏ qua. Mít mở: đôi vớ len dày.)*
+- *(2.0 – Bo không nói gì, đẩy hộp nhỏ qua. Mít mở: đôi vớ len dày.)*
 - Bo: Đêm nào chân vợ cũng lạnh.
-- *(1.2 – Mít ôm đôi vớ, đẩy hộp bự qua. Bo mở: cái chăn thật rộng bung ra.)*
+- *(2.2 – Mít ôm đôi vớ, đẩy hộp bự qua. Bo mở: cái chăn thật rộng bung ra.)*
 - Mít: Chồng toàn nằm hở lưng đó.
-- *(1.4 – Bo lặng đi. Bo đắp chăn cho Mít, Mít kéo ngược lại đắp cho Bo.)*
-- *(1.0 – Điện thoại reo, hiện chữ "MẸ". Cả hai đứng hình, nhìn chăn, nhìn vớ.)*
+- *(2.8 – Bo lặng đi. Bo đắp chăn cho Mít, Mít kéo ngược lại đắp cho Bo.)*
+- *(1.8 – Điện thoại reo, hiện chữ "MẸ". Cả hai đứng hình, nhìn chăn, nhìn vớ.)*
 - Mít: Dạ mẹ, tụi con hổng mua gì.
 - *(Bo quấn chăn, gật đầu lia lịa. Giữ hình.)*
 
@@ -55,7 +55,7 @@ Câu hỏi cuối: Nhà bạn ai hay lén mua quà?
 - Chăn đắp được cho từng người.
 
 ## Ghi chú bản dựng
-- Mã: `tap/ep22.py`. Video 32,4 giây, -14,9 LUFS.
+- Mã: `tap/ep22.py`. Đoạn cuối (từ lúc mở quà) đã giãn thêm vì bị vội; lời và giọng giữ nguyên. Video 32,4 giây, -14,9 LUFS.
 - Hai nhân vật thu còn 0,9 để lộ hộp quà sau lưng.
 - Hộp quà to nhỏ lại khi đẩy lên trước cho Bo mở, để không che mặt.
 - Thêm vào bộ máy: đạo cụ có tên trong `SAU` (`BoiCanh.tsx`) được vẽ sau lưng nhân vật.

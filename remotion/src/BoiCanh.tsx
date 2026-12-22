@@ -106,7 +106,7 @@ const quaChan = (_f: number, lf: number, a: string) => {
 };
 /** Chan dap: keo = phu cho Mit truoc, roi Mit keo nguoc phu ca Bo. */
 const chan = (_f: number, lf: number, a: string) => {
-  const t = a === "keo!" ? lf : 99, k1 = sm(t / 11), k2 = sm((t - 28) / 12);
+  const t = a === "keo!" ? lf : 99, k1 = sm(t / 17), k2 = sm((t - 40) / 18);
   return tamChan(lerp(lerp(100, 560, k1), 40, k2), lerp(lerp(560, 1050, k1), 1040, k2), lerp(1180, 1085, k1), 420);
 };
 
