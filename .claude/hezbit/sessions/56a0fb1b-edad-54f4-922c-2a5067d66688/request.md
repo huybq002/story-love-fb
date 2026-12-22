@@ -1,2 +1,1 @@
-Undo the changes your commands made to files in your last turn.
-Keep any change that you did not make.
+phần tích giúp tôi với các xây dựng kịch bản hiện tại của tool cần điều chỉnh gì không
