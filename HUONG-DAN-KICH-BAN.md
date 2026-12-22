@@ -51,6 +51,14 @@ Người nói đang **cảm thấy** gì (biểu cảm), **làm** gì (hành đ�
 - Trò cười bằng tiếng động: đặt `nghi=0` ở câu trước để tiếng cắt ngang.
 - Đừng cho cận cảnh quá 3 câu liền; xen cảnh thấy cả hai.
 
+## Nhịp đoạn cuối: đừng vội (người dùng góp ý ở tập 22)
+Đoạn cười đi nhanh, đoạn tình cảm phải chậm lại. Máy kiểm tra và ảnh xem trước không cho thấy nhịp, nên phải tự soát số:
+- Mở quà, lộ món đồ, đắp chăn: nhịp im 2,0–2,8 giây.
+- Sau câu thật lòng: `nghi` 0,7–0,8.
+- Có người hoặc tiếng chen vào (chuông, gõ cửa): khoảng 1,8 giây để hai người kịp phản ứng rồi mới nói.
+- Hình giữ cuối cùng: 3–3,6 giây.
+Thiếu thời gian thì bỏ bớt câu ở nửa đầu, đừng ép đoạn cuối.
+
 ## Phân tích nhanh tập 17 "Mèo ăn đó"
 Bo rời đi ba lần (muối, tiêu, tương). Mỗi lần Mít ăn một miếng, trứng nhỏ dần. Khán giả thấy, Bo không thấy. Lần thứ tư trò cười **đổi kiểu**: Bo buồn thật, nói mai không nấu nữa, Mít hoảng và lộ ra "Em chê để mai anh nấu lại mà". Sau khoảng lặng ấm, tập phim **không** dừng ở đó mà bẻ về trò cũ: "Mèo ăn đó". Bài học: ba lần lặp, lần cuối phải lật; cảm xúc đặt trước cú cười cuối, không đặt sau.
 
