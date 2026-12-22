@@ -11,7 +11,8 @@
   "nk37": "cận cảnh nhiệt kế 37.0", "nk39": "cận cảnh nhiệt kế 39.0 đỏ rực",
   "quanCaPhe": "quán cà phê, bảng menu, mặt bàn gỗ (CHƯA dùng tập nào)",
   "banCong": "ban công đêm nhìn ra thành phố, trăng, lan can (CHƯA dùng tập nào)",
-  "cauAo": "cầu gỗ bên ao sen ban ngày (CHƯA dùng tập nào)"
+  "cauAo": "cầu gỗ bên ao sen ban ngày (CHƯA dùng tập nào)",
+  "phongNoel": "phòng khách đêm Noel: cây thông, đèn dây, cửa sổ tuyết; hợp với quaBo, quaTo"
  },
  "dao_cu": {
   "cart": ["[0-3]!?", "xe đẩy với 0-3 mức hàng; dấu ! = nhóm hàng cuối đang rơi vào"],
@@ -26,7 +27,12 @@
   "chao": ["", "tô cháo nóng bên phải"], "khan": ["", "khăn đắp trán cho người ở TRAI"],
   "ly": ["(2|nguoi)?", "ly nước nóng giữa bàn; 2 = hai ly; nguoi = không bốc khói"],
   "hop": ["(mo!?)?", "hộp quà giữa bàn; mo! = nắp đang bật ra; mo = đã mở"],
-  "dienThoai": ["(reo|.{0,8})?", "điện thoại lớn giữa bàn; reo = rung và hiện RENG; chữ khác = hiện chữ đó (tối đa 8 ký tự)"]
+  "dienThoai": ["(reo|.{0,8})?", "điện thoại lớn giữa bàn; reo = rung và hiện RENG; chữ khác = hiện chữ đó (tối đa 8 ký tự)"],
+  "quaBo": ["(lo|day!?|nhieu)", "hộp quà nhỏ SAU LƯNG Bo (người ở TRAI): lo = ló một góc; day! = đẩy vào rồi lòi ra nhiều hơn"],
+  "quaTo": ["(no|roi!?|lo)", "hộp quà to SAU LƯNG Mít (người ở PHAI): no = ló một góc; roi! = bung ra to hơn người; lo = đang lộ"],
+  "quaNho": ["(ban!?|tang!?)", "hộp nhỏ trên bàn: ban! = Bo đặt ra; tang! = đẩy qua Mít, mở ra đôi vớ"],
+  "quaChan": ["mo!?", "hộp to đẩy qua trước Bo, mở ra cái chăn"],
+  "chan": ["keo!?", "chăn đắp hai người: keo! = phủ cho Mít rồi kéo sang Bo"]
  },
  "hanh_dong": {
   "jump": "giật mình nhảy một cái", "spring": "bật dậy như lò xo", "hop": "nhún nhún vui", "nod": "gật gù, lắc lư",

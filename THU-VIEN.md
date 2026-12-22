@@ -25,6 +25,7 @@ Mở ảnh trong `thu-vien/` trước khi chọn: `boi-canh.jpg`, `dao-cu.jpg`, 
 | `quanCaPhe` | quán cà phê, bảng menu, mặt bàn gỗ (CHƯA dùng tập nào) |
 | `banCong` | ban công đêm nhìn ra thành phố, trăng, lan can (CHƯA dùng tập nào) |
 | `cauAo` | cầu gỗ bên ao sen ban ngày (CHƯA dùng tập nào) |
+| `phongNoel` | phòng khách đêm Noel: cây thông, đèn dây, cửa sổ tuyết; hợp với quaBo, quaTo |
 
 Các bối cảnh cũ trong `Sets.tsx`, `SetsNew.tsx` chưa căn cho bố cục mới, tránh dùng.
 
@@ -45,6 +46,11 @@ Các bối cảnh cũ trong `Sets.tsx`, `SetsNew.tsx` chưa căn cho bố cục 
 | `ly` | ly nước nóng giữa bàn; 2 = hai ly; nguoi = không bốc khói |
 | `hop` | hộp quà giữa bàn; mo! = nắp đang bật ra; mo = đã mở |
 | `dienThoai` | điện thoại lớn giữa bàn; reo = rung và hiện RENG; chữ khác = hiện chữ đó (tối đa 8 ký tự) |
+| `quaBo` | hộp quà nhỏ SAU LƯNG Bo (người ở TRAI): lo = ló một góc; day! = đẩy vào rồi lòi ra nhiều hơn |
+| `quaTo` | hộp quà to SAU LƯNG Mít (người ở PHAI): no = ló một góc; roi! = bung ra to hơn người; lo = đang lộ |
+| `quaNho` | hộp nhỏ trên bàn: ban! = Bo đặt ra; tang! = đẩy qua Mít, mở ra đôi vớ |
+| `quaChan` | hộp to đẩy qua trước Bo, mở ra cái chăn |
+| `chan` | chăn đắp hai người: keo! = phủ cho Mít rồi kéo sang Bo |
 
 ## Biểu cảm (`bo="gian@nhau"`)
 `thuong`, `ngay_tho`, `xin`, `cuoi`, `cuoi_ngai`, `hoang`, `ngo_ngac`, `quat`, `tinh_bo`, `nghi_ngo`, `gian`, `buon`, `khoc`. Hướng nhìn sau `@`: `nhau` (sang người kia), `do` (xuống đạo cụ giữa), `trai`, `phai`, `len`, `xuong`, `thang`.

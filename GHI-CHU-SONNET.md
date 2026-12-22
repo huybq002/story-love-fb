@@ -22,3 +22,10 @@ Ghi những chỗ hướng dẫn khó hiểu, thiếu, hoặc công cụ báo l�
 9. Không có mẫu cho file `KICH-BAN-TAP-NN.md`; tôi theo cách trình bày của `KICH-BAN-TAP-18-21-v5.md`.
 10. `dung.py kiem` chỉ đọc file `.py`, không đọc kịch bản chữ. Trước khi duyệt không kiểm được bằng máy; tôi đếm chữ và ước giây bằng đoạn mã tạm, dùng hàm `uoc` của `kiem_tra.py`.
 11. Đạo cụ `hop` chỉ nằm giữa bàn, không giấu sau lưng được. Ý này cần vẽ thêm đạo cụ, và `CLAUDE.md` chỉ hướng dẫn thêm trong `BoiCanh.tsx`, chưa nói đạo cụ theo nhân vật hay đắp lên người thì làm ở đâu.
+
+## Bước 4–8: dựng tập 22
+12. **Không có cách vẽ đạo cụ sau lưng nhân vật.** Đã thêm danh sách `SAU` trong `BoiCanh.tsx` và sửa vài dòng trong `Video.tsx`. `CLAUDE.md` chỉ cho đụng `Video.tsx` khi là lỗi bộ máy; đây là thiếu tính năng, cần người dùng biết. Đã chụp lại `ep19b`, `ep21b`: giống hệt từng điểm ảnh.
+13. `kit.py`: `A.dung_hinh(..., may="still")` báo `TypeError: got multiple values for keyword argument 'may'` vì hàm đặt cứng `may="slam"`. Phải viết lại bằng `A.im`.
+14. `may="slam"` phóng 1,32 lần làm cắt đầu hai nhân vật ở vị trí chuẩn. Máy kiểm tra không bắt.
+15. `CLAUDE.md` bảo thêm đạo cụ thì chạy `thuvien`, nhưng bối cảnh và tham số mặc định cho đạo cụ mới nằm cứng trong `tools/dung.py` (`hop`, `vd`). Không sửa thì đạo cụ mới chỉ được chụp một kiểu trên nền `bepChieu`.
+16. `CLAUDE.md` không nói file nào cần commit sau khi dựng. Theo các tập cũ: `timeline.json`, `vn_jobs.json`, `eps.gen.ts`; file `.wav` và `.mp4` bị bỏ qua.

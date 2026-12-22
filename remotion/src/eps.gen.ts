@@ -26,4 +26,5 @@ import ep20 from "../public/ep20/timeline.json";
 import ep20b from "../public/ep20b/timeline.json";
 import ep21 from "../public/ep21/timeline.json";
 import ep21b from "../public/ep21b/timeline.json";
-export const EPS = { Ep1: ep1, Ep2: ep2, Ep3: ep3, Ep4: ep4, Ep5: ep5, Ep6: ep6, Ep7: ep7, Ep8: ep8, Ep9: ep9, Ep10: ep10, Ep11: ep11, Ep12: ep12, Ep13: ep13, Ep14: ep14, Ep15: ep15, Ep16: ep16, Ep17: ep17, Ep17b: ep17b, Ep18: ep18, Ep18b: ep18b, Ep19: ep19, Ep19b: ep19b, Ep19s: ep19s, Ep20: ep20, Ep20b: ep20b, Ep21: ep21, Ep21b: ep21b } as unknown as Record<string, import("./Video").Timeline>;
+import ep22 from "../public/ep22/timeline.json";
+export const EPS = { Ep1: ep1, Ep2: ep2, Ep3: ep3, Ep4: ep4, Ep5: ep5, Ep6: ep6, Ep7: ep7, Ep8: ep8, Ep9: ep9, Ep10: ep10, Ep11: ep11, Ep12: ep12, Ep13: ep13, Ep14: ep14, Ep15: ep15, Ep16: ep16, Ep17: ep17, Ep17b: ep17b, Ep18: ep18, Ep18b: ep18b, Ep19: ep19, Ep19b: ep19b, Ep19s: ep19s, Ep20: ep20, Ep20b: ep20b, Ep21: ep21, Ep21b: ep21b, Ep22: ep22 } as unknown as Record<string, import("./Video").Timeline>;

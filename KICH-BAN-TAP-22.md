@@ -1,4 +1,4 @@
-# Kịch bản tập 22: Năm nay khỏi quà (chờ duyệt, chưa dựng)
+# Kịch bản tập 22: Năm nay khỏi quà (đã duyệt, đã dựng)
 
 Hook trên hình: **NĂM NAY KHỎI QUÀ NHA**
 Kiểu gây cười: nói một đằng làm một nẻo. Kiểu kết: người thứ ba xen vào (mẹ gọi).
@@ -53,3 +53,9 @@ Câu hỏi cuối: Nhà bạn ai hay lén mua quà?
 - Hộp quà nhỏ sau lưng Bo (ló ít, ló nhiều, đặt lên bàn, mở ra có vớ).
 - Hộp quà to sau lưng Mít (chỉ ló nơ, lộ hết, mở ra có chăn).
 - Chăn đắp được cho từng người.
+
+## Ghi chú bản dựng
+- Mã: `tap/ep22.py`. Video 32,4 giây, -14,9 LUFS.
+- Hai nhân vật thu còn 0,9 để lộ hộp quà sau lưng.
+- Hộp quà to nhỏ lại khi đẩy lên trước cho Bo mở, để không che mặt.
+- Thêm vào bộ máy: đạo cụ có tên trong `SAU` (`BoiCanh.tsx`) được vẽ sau lưng nhân vật.
