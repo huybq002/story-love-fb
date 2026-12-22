@@ -2,17 +2,18 @@
 Giong edge-tts + SFX tong hop. Moi dong co the co: text (noi), dur (dong cam), sfx=[(ten, giay)], phone=True (giong qua dien thoai)."""
 import asyncio, hashlib, json, os, subprocess, sys, time, wave
 import numpy as np
-import edge_tts
+try: import edge_tts
+except ImportError: edge_tts = None   # chi can khi TTS=edge
 from episodes import EPISODES, AMB
 from films import FILMS, AMBF
 EPISODES = {**EPISODES, **FILMS}
 AMB = {**AMB, **AMBF}
-from music import build_music
+from music import build_music, tu_dong
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SR, FPS = 24000, 24
 VOICE = dict(w="vi-VN-HoaiMyNeural", h="vi-VN-NamMinhNeural", g="vi-VN-HoaiMyNeural")
-SKIP = ("mood", "x", "rate", "pitch", "vol", "pad", "dur", "sfx", "phone")
+SKIP = ("mood", "x", "rate", "pitch", "vol", "pad", "dur", "sfx", "phone", "nhac", "am", "kc", "kk", "bpm")
 
 
 # ---------------------------------------------------------------- cam xuc: doi toc do/cao do/to nho + duong ngu dieu + rung giong
@@ -195,7 +196,7 @@ def phone(x): return (lp(x, 2) - lp(x, 20)) * 1.6
 
 
 VN_VOICE = dict(w="Trúc Ly", h="Hải Đăng", g="Mai Anh", mit="Trúc Ly", bo="Hải Đăng", tu="Thục Đoan", ti="Quốc Tuấn", lan="Ngọc Huyền", ha="Thái Sơn", ba="Minh Đức", chu="Minh Triết", vang="Thanh Bình")  # g = giọng GPS / loa thông báo
-VN_PY = os.environ.get("VN_PY", "")
+VN_PY = os.environ.get("VN_PY", "") or next((p for p in [os.path.join(HERE, ".venv-giong", "bin", "python")] if os.path.exists(p)), "")   # tools/cai_dat.sh tao .venv-giong
 
 
 # VieNeu chi ho tro 3 the cam xuc trong van ban: [cười] [thở dài] [hắng giọng]
@@ -217,6 +218,14 @@ def vn_prepare(lines, out):
     if jobs:
         jf = os.path.join(out, "vn_jobs.json"); json.dump(jobs, open(jf, "w", encoding="utf-8"), ensure_ascii=False)
         subprocess.run([VN_PY, os.path.join(HERE, "vn_tts.py"), jf], check=True)
+
+
+def dang_ky_root():
+    """Ghi danh sach tap cho Root.tsx (khong can sua Root.tsx bang tay)."""
+    ds = sorted((d for d in os.listdir(os.path.join(HERE, "remotion", "public")) if re.fullmatch(r"ep\d+[a-z]*", d) and os.path.exists(os.path.join(HERE, "remotion", "public", d, "timeline.json"))), key=lambda d: (int(re.search(r"\d+", d)[0]), d))
+    s = "// TU SINH boi gen.py, dung sua tay\n" + "".join(f'import {d} from "../public/{d}/timeline.json";\n' for d in ds) + "export const EPS = { " + ", ".join(f"{d.capitalize()}: {d}" for d in ds) + " } as unknown as Record<string, import(\"./Video\").Timeline>;\n"
+    p = os.path.join(HERE, "remotion", "src", "eps.gen.ts")
+    if not os.path.exists(p) or open(p).read() != s: open(p, "w").write(s)
 
 
 LUFS = -15.0   # muc am luong video ngan (truoc day khoang -22, nho hon cac video khac)
@@ -287,6 +296,7 @@ def build(eid, out_id=None, engine="edge"):
     env = np.convolve(voice, np.ones(int(SR * 0.25)) / int(SR * 0.25), "same")
     env = np.clip(env / 0.04, 0, 1)
     mix += fx * (1 - 0.75 * env)
+    tu_dong(eid, lines)
     mus = build_music(eid, total, [(sc, a, b) for sc, (a, b) in scenes.items()], lines[-1]["end"], env)
     n = min(len(mix), len(mus)); mix[:n] += mus[:n] * 0.9
     mix = (mix / max(1.0, float(np.abs(mix).max())) * 0.9 * 32767).astype(np.int16)
@@ -299,10 +309,11 @@ def build(eid, out_id=None, engine="edge"):
         d.update({k: round(float(l[k]), 3) for k in ("t0", "start", "end", "t1")}); d["env"] = [round(float(e), 2) for e in l["env"]]
         data.append(d)
     json.dump({"id": out_id or eid, "fps": FPS, "total": round(total, 3), "lines": data}, open(os.path.join(out, "timeline.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    dang_ky_root()
     print(eid, "ok", round(total, 1), "s")
 
 
 if __name__ == "__main__":
     eng = os.environ.get("TTS", "vieneu")  # mac dinh: VieNeu (can VN_PY); TTS=edge de dung edge-tts cu
-    if eng == "vieneu" and not VN_PY: raise SystemExit("Dat VN_PY=<python trong venv co vieneu>")
+    if eng == "vieneu" and not VN_PY: raise SystemExit("Chua co giong VieNeu: chay bash tools/cai_dat.sh")
     for e in sys.argv[1:] or [k for k in EPISODES if k not in FILMS]: build(e, None, eng)

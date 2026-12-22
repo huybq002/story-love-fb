@@ -558,3 +558,13 @@ EPISODES["ep21b"] = [
     Z("H", 0.6, foc=_FH, cam="still", pr=["blanket:930,1090", "khan"], eW="wide", bW="worry", lookW=[20, 0], sfx=[("squeak", 0.0)]),
     L("H", "w", "Khụ... khụ...", 1.9, cam="push", pr=["blanket:930", "khan", "tra"], aw="shiver", eW="wide", bW="worry", lookW=[18, 0], eH="happy", bH="worry", ah="no", endq="Nhà bạn ai hay giả bệnh nhất?", endq2="Gửi liền cho người đó nè ♥"),
 ]
+
+# ===================== TAP 22 TRO DI: moi tap mot file tap/epNN.py (bien TAP, viet bang kit.py). File bat dau bang "_" la mau, khong dung thanh tap.
+import glob as _glob, os as _os, importlib.util as _iu
+def nap_tap(duong_dan):
+    sp = _iu.spec_from_file_location("tap_" + _os.path.basename(duong_dan)[:-3], duong_dan); m = _iu.module_from_spec(sp); sp.loader.exec_module(m)
+    return m.TAP
+def dang_ky(ma, lines):
+    EPISODES[ma] = lines
+    AMB.update({(ma, l["scene"]): l["am"] for l in lines if l.get("am")})
+for _p in sorted(_glob.glob(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "tap", "ep*.py"))): dang_ky(_os.path.basename(_p)[:-3], nap_tap(_p))

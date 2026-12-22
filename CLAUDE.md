@@ -1,0 +1,41 @@
+# Phim hoạt hình rái cá Bo và Mít
+
+Repo tạo video ngắn dọc 9:16 (Facebook, YouTube) và phim dài 16:9 về đôi vợ chồng rái cá. Kịch bản Python → giọng VieNeu + nhạc, tiếng động tự tổng hợp → hình Remotion.
+
+**Luôn trả lời người dùng bằng tiếng Việt, ngắn, lời thường.**
+
+## Làm một tập ngắn mới: đi đúng thứ tự, không bỏ bước
+1. **Đọc trước khi viết:** `HUONG-DAN-KICH-BAN.md`, `tap/_mau.py` (mẫu có chú giải), `THU-VIEN.md` và mở các ảnh trong `thu-vien/`.
+2. **Đưa 3 ý tưởng** khác nhau về kiểu gây cười, kiểu kết và bối cảnh. Mỗi ý 3 dòng: hook, cú lật, câu cuối. Người dùng chọn. (Bỏ bước này nếu người dùng đã đưa sẵn kịch bản.)
+3. **Viết kịch bản chữ** (thoại + hành động trong ngoặc) vào `KICH-BAN-TAP-NN.md`, tự chấm theo bảng cuối `HUONG-DAN-KICH-BAN.md`, rồi gửi duyệt. **Chưa duyệt thì chưa dựng.**
+4. **Viết `tap/epNN.py`** bằng `kit.py`. Không sửa `episodes.py`, `music.py`, `Root.tsx`: tập mới tự được nhận.
+5. `python3 tools/dung.py kiem epNN` → hết LỖI, xử lý hoặc giải thích từng NHẮC.
+6. `python3 tools/dung.py xem epNN` → **mở tất cả ảnh `xem/epNN_*.jpg`**, soi theo 7 câu hỏi nó in ra, liệt kê ô hỏng, sửa, xem lại. Làm ít nhất 2 vòng; vòng cuối phải không còn ô hỏng.
+7. `python3 tools/dung.py giong epNN`, rồi `python3 tools/dung.py xuat epNN` (vài phút: chạy nền).
+8. Gửi `remotion/out/epNN.mp4`. Nói rõ đã kiểm gì. **Bạn không nghe được âm thanh**, nên đừng nói tiếng đã ổn; nhờ người dùng nghe các câu lạ (tiếng ho, tiếng kêu).
+
+Máy mới hoặc báo thiếu giọng: `bash tools/cai_dat.sh`.
+
+## Nhân vật (không đổi)
+- **Bo**: chồng, nâu, đứng bên trái, phụ đề xanh. Lầy, hay cãi yếu, thương vợ bằng việc làm.
+- **Mít**: vợ, tím, nơ vàng, đứng bên phải, phụ đề hồng. Nũng nịu, dỗi nhanh, láu.
+- Giọng: Mít = Trúc Ly, Bo = Hải Đăng. Không chỉnh cao độ hay tốc độ giọng. Người dùng đã chốt.
+
+## Điều người dùng đã chốt
+- Tối đa 45 giây. Hook mạnh ngay khung đầu, nhưng không rập một công thức.
+- Bối cảnh sinh ra từ kịch bản, không lặp lại tập trước. Thứ tự cảnh, kiểu gây cười và kiểu kết cũng không lặp.
+- Lời cute, nũng nịu, giọng Nam bộ nhẹ (hông, nè, nha). Đồ vật phải đủ to, không che mặt, không thừa.
+- Tiếng động nhỏ hơn lời nói. Không chói tai.
+
+## Bối cảnh hoặc đạo cụ mới
+Thêm vào `remotion/src/BoiCanh.tsx`, ghép từ các khối trong `Kit.tsx` (cửa sổ, kệ, đèn, sofa, bảng, cây, mặt bàn). Vị trí chuẩn ghi ở đầu `Kit.tsx`. Ghi mô tả vào `tools/thu_vien.json`, chạy `python3 tools/dung.py thuvien` rồi mở ảnh ra xem. Mỗi tập nên có ít nhất một bối cảnh mới. Nét viền `LINE`, dày 7–9; không dùng emoji, không dùng chữ nhỏ hơn cỡ 34.
+
+## Khi hỏng
+- Hình không như ý: sửa trong `tap/epNN.py` trước. Chỉ đụng `Video.tsx`, `CharOtter.tsx` khi chắc là lỗi của bộ máy, và sau đó chạy `xem` lại cho `ep19b` và `ep21b`.
+- Sửa 2 lần không xong thì dừng, nói rõ cho người dùng cái gì hỏng.
+
+## Phim dài
+Đọc `STORYBOARD-NHA-RAI-CA-MUA-1.md` trước. Tập N mở bằng hậu quả tập N-1; viết ý tưởng tập N+1 vào storyboard trước khi viết tập N. Tập 1 đã đăng: không sửa. Mã ở `films.py`, `Film.tsx`.
+
+## File cũ
+`KICH-BAN-TAP-7-11*`, `12-16`, `17-21` và `PHIM-DAI-RA-SOAT*` là lịch sử, theo cách viết cũ (câu dài). Đừng học theo. Mẫu tốt: `tap/_mau.py`, `KICH-BAN-TAP-18-21-v5.md`.

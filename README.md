@@ -1,8 +1,17 @@
 # story-love-fb
 
-Video hoạt hình ngắn 9:16 (cặp rái cá Bo và Mít) cho Facebook Reels. Giọng edge-tts, dựng bằng Remotion.
+Video hoạt hình cặp rái cá Bo và Mít: tập ngắn 9:16 và phim dài 16:9.
 
-- `KICH-BAN.md`: phân tích kịch bản, bối cảnh, hiệu ứng, âm thanh từng tập
-- `episodes.py`: kịch bản và sự kiện từng tập
-- `gen.py`: tạo giọng, SFX, timeline (`python gen.py ep1`)
-- `remotion/`: dựng hình (`npm install`, rồi `npx remotion render src/index.ts Ep1 out/tap1.mp4`)
+```bash
+bash tools/cai_dat.sh
+```
+
+```bash
+python3 tools/dung.py
+```
+
+- `CLAUDE.md`: quy trình làm một tập, dành cho Claude (mọi model)
+- `HUONG-DAN-KICH-BAN.md`: cách viết, ví dụ dở và hay, bảng tự chấm
+- `THU-VIEN.md`, `thu-vien/`: bối cảnh, đạo cụ, biểu cảm, hành động có hình
+- `tap/`: mỗi tập mới một file; `tap/_mau.py` là mẫu có chú giải
+- `kit.py`: bộ viết kịch bản; `tools/`: kiểm tra, xem trước, xuất video

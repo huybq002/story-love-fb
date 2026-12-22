@@ -354,3 +354,10 @@ CFG["ep19b"] = _sn(_clone("ep8", 100, {"A": ("sneak", "dbc"), "B": ("warm", "bcm
 CFG["ep19s"] = _sn(_clone("ep8", 100, {"A": ("sneak", "dbc"), "B": ("warm", "bcmp")}, "Gmaj"))
 CFG["ep20b"] = _sn(_clone("ep8", 80, {k: ("warm", "bcmp") for k in "ABCDEFGJKL"} | {"H": ("sneak", ""), "I": ("sneak", "dbcm")}, "Gmaj"))
 CFG["ep21b"] = _sn(_clone("ep4", 96, {k: ("sneak", "bcm") for k in "ABCGH"} | {"D": ("sneak", ""), "E": ("sneak", "dbcm"), "F": ("sweet", "bcmp")}, "Fmaj"))
+
+# --- tap viet bang kit.py: nhac tu sinh theo khoa "nhac" o dau moi canh
+NHAC = {"len": ("sneak", "dbcm"), "nhe": ("sneak", "bcm"), "am": ("warm", "bcmp"), "lang": ("warm", "cp"), "im": ("sneak", "")}
+def tu_dong(eid, lines):
+    if eid in CFG: return
+    sc = {l["scene"]: NHAC[l["nhac"]] for l in lines if l.get("nhac")}
+    CFG[eid] = _sn(_clone("ep8", lines[0].get("bpm", 100), sc, "Gmaj"))

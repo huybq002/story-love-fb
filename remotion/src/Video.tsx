@@ -5,8 +5,10 @@ import { Char } from "./CharOtter";
 import { poseOf, smoothPose } from "./rig";
 import { SETS as OLD_SETS } from "./Sets";
 import { NEW_SETS } from "./SetsNew";
-import { SETS2, PROPS } from "./Short2";
-const SETS = { ...OLD_SETS, ...NEW_SETS, ...SETS2 };
+import { SETS2, PROPS as PROPS2 } from "./Short2";
+import { SETS3, PROPS3 } from "./BoiCanh";
+const PROPS = { ...PROPS2, ...PROPS3 };
+const SETS = { ...OLD_SETS, ...NEW_SETS, ...SETS2, ...SETS3 };
 
 /** Moi canh tu khai bao "khung hinh" (set, may quay, vi tri nhan vat). Khong con 5 bo cuc co dinh. */
 export type Pos = number[]; // [x, y, scale] hoac [x0, y0, s0, x1, y1, s1] (di chuyen trong canh)
