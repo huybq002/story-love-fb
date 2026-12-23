@@ -26,18 +26,18 @@
 {
 "said": "Chồng lật giùm em đi.",
 "voice": "Trúc Ly",
-"ban": 3,
-"chu": 6.66,
-"nghe": "xong lật dùm em đi",
-"dai": 1.07
+"ban": 17,
+"chu": 9.23,
+"nghe": "chồng lật dùm em đi",
+"dai": 1.03
 },
 {
 "said": "Anh đâu có dại.",
 "voice": "Hải Đăng",
-"ban": 7,
+"ban": 19,
 "chu": 7.76,
 "nghe": "anh đâu có dạy",
-"dai": 0.78
+"dai": 0.79
 },
 {
 "said": "Mũi cũng tính nha.",

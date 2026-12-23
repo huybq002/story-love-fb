@@ -26,12 +26,28 @@ Mở ảnh trong `thu-vien/` trước khi chọn: `boi-canh.jpg`, `dao-cu.jpg`, 
 | `banCong` | ban công đêm nhìn ra thành phố, trăng, lan can (CHƯA dùng tập nào) |
 | `cauAo` | cầu gỗ bên ao sen ban ngày (CHƯA dùng tập nào) |
 | `phongNoel` | phòng khách đêm Noel: cây thông, đèn dây, cửa sổ tuyết; hợp với quaBo, quaTo |
+| `choLam` | chỗ làm, cửa sổ mưa, đồng hồ, mặt bàn; hợp với goiVo, tin (chỉ một người ở TRAI) |
+| `phongMit` | phòng ngủ trời mưa: cửa bên TRÁI, giường bên PHẢI (Mít nằm ở y=930), chăn vẽ sẵn |
+| `duongMua` | đường phố trời mưa, chớp; hợp với capDau, depBay (người đứng giữa) |
+| `phongDon` | phòng đón Tết: câu đối, lồng đèn, cửa sổ nắng, mặt bàn |
+| `nhaMai` | góc nhà sáng, kệ, mặt bàn; chừa bên phải cho đạo cụ mai |
 
 Các bối cảnh cũ trong `Sets.tsx`, `SetsNew.tsx` chưa căn cho bố cục mới, tránh dùng.
 
 ## Đạo cụ (`do=["ten:thamso"]`)
 | Tên | Tham số và ý nghĩa |
 |---|---|
+| `goiVo` | điện thoại to bên PHẢI đang gọi VỢ YÊU; số = cuộc gọi nhỡ |
+| `tin` | khung chat to bên PHẢI với các tin Bo gửi (tập 23); ! = tin cuối bật lên |
+| `khoKho` | chữ Z bay lên từ người bên PHẢI đang ngủ |
+| `dtIm` | điện thoại im lặng trên chăn, sáng liên tục |
+| `cuaMo` | cửa bên TRÁI mở ra trời mưa (vẽ sau lưng) |
+| `capDau` | cặp đội đầu che mưa, người ở giữa |
+| `depBay` | một chiếc dép văng khỏi chân người ở giữa |
+| `depMot` | người ở TRAI chỉ còn một chiếc dép |
+| `uot` | giọt nước nhỏ quanh người ở TRAI |
+| `dtMit` | điện thoại Mít cầm đọc tin; ! = rung |
+| `roDo` | rổ đồ dơ giữa khung có chiếc vớ xanh lòi tờ 500 |
 | `cart` | xe đẩy với 0-3 mức hàng; dấu ! = nhóm hàng cuối đang rơi vào |
 | `pile` | đống hàng cao ở quầy; pile:bow = thả thêm chiếc nơ đỏ |
 | `pot` | nồi trên bàn; open = đang mở nắp; x = nắp đóng |
@@ -51,6 +67,39 @@ Các bối cảnh cũ trong `Sets.tsx`, `SetsNew.tsx` chưa căn cho bố cục 
 | `quaNho` | hộp nhỏ trên bàn: ban! = Bo đặt ra; tang! = đẩy qua Mít, mở ra đôi vớ |
 | `quaChan` | hộp to đẩy qua trước Bo, mở ra cái chăn |
 | `chan` | chăn đắp hai người: keo! = phủ cho Mít rồi kéo sang Bo |
+| `dongHo` | đồng hồ đếm ngược giữa khung; t = đẩy lên cao |
+| `soNo` | cuộn giấy nợ; cuon = còn cuộn, ! = đang lăn dài |
+| `bichRac` | bịch rác bên TRÁI; di = xách chạy |
+| `phaoHoa` | pháo hoa (vẽ sau lưng) |
+| `chanBo` | chăn mỏng phủ người bên TRÁI |
+| `haiDt` | hai điện thoại úp trên bàn |
+| `mayTayMit` | máy Bo trong tay Mít |
+| `viTien` | ví tiền đẩy ra bàn |
+| `khoaMay` | khung màn hình khóa phủ lên ảnh toàn khung |
+| `chenBan` | chồng chén giữa hai người |
+| `diaXoai` | dĩa xoài; can = đã mất một miếng |
+| `tatNuoc` | nước tạt sang người bên TRÁI |
+| `khanTrum` | khăn trùm đầu người bên TRÁI |
+| `khanDoi` | một khăn phủ hai đầu sát nhau |
+| `matXau` | hai tay kéo má làm mặt xấu (người bên TRÁI) |
+| `lyTra` | ly trà sữa to ở các chỗ giấu |
+| `hutLoRa` | ống hút thò ra cổ áo người bên PHẢI |
+| `goiOm` | gối ôm; nhac = nhấc lên đập bụi |
+| `thungDo` | thùng đồ bỏ |
+| `choiQuet` | cây chổi |
+| `tuLanh` | tủ lạnh bên TRÁI, lấy ra ly có giấy (vẽ sau lưng) |
+| `toGiay` | cận tờ giấy dán trên ly |
+| `giayTran` | tờ giấy dán trán người bên TRÁI |
+| `bungTron` | bụng tròn vo (người bên PHẢI) |
+| `haiLy` | hai ly trà sữa; hut = chìa ống hút sang TRÁI |
+| `mai` | chậu mai bên phải, 0 tươi đến 3 khô queo (vẽ sau lưng); ! = lá rớt |
+| `lichTrong` | tờ lịch tháng Chạp trống trơn |
+| `aoVang` | áo vàng |
+| `banhKem` | bánh kem MỪNG NGÀY MAI; che = đưa lên che mặt |
+| `dtGame` | điện thoại chơi game của người bên TRÁI |
+| `lyLung` | ly trà sữa giấu sau lưng người bên PHẢI (vẽ sau lưng) |
+| `hatXi` | chữ HẮT XÌ cạnh người bên TRÁI |
+| `omCo` | tay Mít ôm cổ Bo khi được cõng |
 
 ## Biểu cảm (`bo="gian@nhau"`)
 `thuong`, `ngay_tho`, `xin`, `cuoi`, `cuoi_ngai`, `hoang`, `ngo_ngac`, `quat`, `tinh_bo`, `nghi_ngo`, `gian`, `buon`, `khoc`. Hướng nhìn sau `@`: `nhau` (sang người kia), `do` (xuống đạo cụ giữa), `trai`, `phai`, `len`, `xuong`, `thang`.
