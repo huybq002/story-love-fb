@@ -7,8 +7,9 @@ import { Clothes, HeadBack, HeadFront, SLEEVE } from "./Costumes";
 // Phong cach: vien nau day deu, dau vom rong, mat to tron sat nhau, mom nho, than hat dau, tay la net manh + ban tay.
 // Nhan vat goc: ca sau nau (chong) va ca sau tim oai huong (vo), khac mau/phu kien voi nguon.
 const LINE = "#6b3a2a";
-// Ve thu net tron ca video: npx remotion render ... --props='{"tron":true}'
-const TRON = !!(getInputProps() as { tron?: boolean }).tron;
+// Net tron (dau tron, ma hong, tay map, ban chan; mat giu kieu cu): nguoi dung chot, mac dinh bat.
+// Muon xuat lai theo net cu: npx remotion render ... --props='{"tron":false}'
+const TRON = (getInputProps() as { tron?: boolean }).tron !== false;
 type Sty = { head: string; dark: string; muzzle: string; belly: string; blush: string; lash?: boolean; cheeks?: boolean; tuft?: boolean; bow?: boolean; hippo?: boolean };
 const H: Sty = { head: "#c9946a", dark: "#b07d55", muzzle: "#f6e4cf", belly: "#f6e4cf", blush: "#e8a08a", tuft: true };
 const W: Sty = { head: "#c8b4ee", dark: "#b09ad9", muzzle: "#fbefff", belly: "#fbefff", blush: "#ff9db8", lash: true, cheeks: true, bow: true };
@@ -82,32 +83,8 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
     const sw2 = cfg.reduce((a, c2) => a + c2.sw * c2.w, 0) / tot;
     return <path key={s} opacity={Math.min(1, tot)} d={`M${q[0]} ${q[1]} Q${q[2]} ${q[3]} ${q[4]} ${q[5]}`} fill="none" {...L} strokeWidth={sw2} />;
   };
-  // mắt hạt, to lấp lánh khi vui
-  const eyeTron = (s: number) => {
-    const ex = s * 96, big = Math.max(ps.wide, ps.up * ps.happy);
-    const rx = 34 + 14 * big, ry = 42 + 16 * big;
-    // mi chi sup mot phan khi met/doi (mat hat nho, sup nhieu thanh soi chi); chop mat van nham han
-    const mi = Math.max(1 - blink, Math.min(1, ps.lid * 0.6 + hc * 2.2));
-    const lx = ps.lookX * 0.6, ly = ps.lookY * 0.6;
-    return (
-      <g key={s}>
-        <g opacity={open} transform={`translate(${ex + lx} ${8 + ly})`}>
-          <clipPath id={`et${id}${s}`}><ellipse rx={rx} ry={ry} /></clipPath>
-          <ellipse rx={rx} ry={ry} fill="#2f1a14" />
-          <circle cx={-rx * 0.3} cy={-ry * 0.34} r={rx * 0.36} fill="#fff" />
-          <circle cx={rx * 0.34} cy={ry * 0.36} r={rx * 0.18} fill="#fff" />
-          <rect x={-rx - 4} y={-ry - 4} width={2 * rx + 8} height={(2 * ry + 8) * mi} fill={c.head} clipPath={`url(#et${id}${s})`} />
-          {mi > 0.02 && <path d={`M${-rx} ${-ry + 2 * ry * mi} Q0 ${-ry + 2 * ry * mi + 6} ${rx} ${-ry + 2 * ry * mi}`} fill="none" {...L} strokeWidth={9} />}
-        </g>
-        <path opacity={arcs * (ps.happy / Math.max(0.001, hc))} d={`M${ex - 32} 18 Q${ex} -26 ${ex + 32} 18`} fill="none" {...L} strokeWidth={12} />
-        <path opacity={arcs * (ps.cry / Math.max(0.001, hc))} d={`M${ex - 32} -4 Q${ex} 32 ${ex + 32} -4`} fill="none" {...L} strokeWidth={12} />
-        {tear && ps.cry > 0.4 && <path opacity={ps.cry} d={`M${ex - 14} 30 Q${ex} 170 ${ex + 14} 30 Z`} fill="#8fd0ff" />}
-        {c.lash && <path d={`M${s * 128} -14 q${s * 18} -6 ${s * 24} -24`} fill="none" {...L} strokeWidth={7} opacity={1 - arcs} />}
-      </g>
-    );
-  };
   const Mouth = () => {
-    const my = tron ? 66 : 78;
+    const my = 78;
     if (mouth <= 0.08) {
       const h = ps.happy, cr = ps.cry, n = Math.max(0, 1 - h - cr);
       const endY = my - 8 * h + 12 * cr, ctlY = my + 16 + 28 * h - 34 * cr;
@@ -199,10 +176,10 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
         )}
         {bags > 0.02 && [-1, 1].map((s) => <path key={s} opacity={0.75 * bags} d={`M${s * 74 - 46} 52 Q${s * 74} 92 ${s * 74 + 46} 52 Q${s * 74} 76 ${s * 74 - 46} 52Z`} fill="#6a5a9a" />)}
         {!cos ? null : <HeadBack k={key} layer="over" />}
-        {[-1, 1].map(tron ? eyeTron : eye)}
+        {[-1, 1].map(eye)}
         {[-1, 1].map(browPath)}
         {mark === "sweat" && [[-190, -60, 1], [186, -30, 0.8], [150, -130, 0.7]].map(([sx2, sy2, k], i) => <path key={i} transform={`translate(${sx2} ${sy2}) scale(${k})`} d="M0 -34 Q26 6 0 20 Q-26 6 0 -34Z" fill="#9ad8ff" stroke="#4a90c0" strokeWidth={5} />)}
-        <ellipse cx={0} cy={tron ? 42 : 52} rx={tron ? 16 : 20} ry={tron ? 10 : 13} fill="#4a2a22" />
+        <ellipse cx={0} cy={52} rx={20} ry={13} fill="#4a2a22" />
         <Mouth />
         {!cos ? null : <HeadFront k={key} />}
         </g>
