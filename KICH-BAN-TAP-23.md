@@ -8,13 +8,11 @@ Số trong ngoặc là số giây diễn không lời.
 
 - *(Khung đầu: Bo ở chỗ làm, mặt xanh lè. Điện thoại to: "VỢ YÊU, 17 cuộc gọi".)*
 - Bo: Vợ ơi, nghe máy đi.
-- Tổng đài: Thuê bao không liên lạc được.
 - *(Màn hình tin nhắn hiện to.)* Bo: Em giận anh hả?
 - *(1.0 – Không thấy "đã xem".)*
 - Bo: Anh xin lỗi vụ hôm qua.
 - Bo: Vụ hôm kia luôn.
 - *(1.8 – Cắt về nhà: Mít ngủ khò, điện thoại gạt im lặng, sáng liên tục.)*
-- Bo: Em trả lời đi, anh sợ.
 - Bo: Anh ăn bánh flan của em.
 - *(1.2 – Vẫn im. Bo cắn móng tay.)*
 - Bo: Anh còn giấu năm trăm ngàn.
