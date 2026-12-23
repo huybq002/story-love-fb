@@ -1,17 +1,17 @@
-# Kịch bản tập 24–27 (chờ duyệt, chưa dựng)
+# Kịch bản tập 29–32 (chờ duyệt, chưa dựng)
 
 Số trong ngoặc ở dòng hành động là số giây diễn không lời.
 
 | Tập | Tên | Kiểu gây cười | Kiểu kết | Bối cảnh mới |
 |---|---|---|---|---|
-| 24 | Ăn gì cũng được | chê hết rồi ăn ké | quay lại câu đầu | bàn ăn buổi tối |
-| 25 | Năm phút nữa em xong | chờ mòn mỏi | đòi thua để thương | cửa nhà có bàn trang điểm |
-| 26 | Ai tắt đèn | đùn đẩy nhau | im lặng rồi một chữ | phòng ngủ ban đêm |
-| 27 | Cho em mượn điện thoại | giấu giấu hóa ra thương | đồ vật nói thay lời | phòng khách tối xem tivi |
+| 29 | Ăn gì cũng được | chê hết rồi ăn ké | quay lại câu đầu | bàn ăn buổi tối |
+| 30 | Năm phút nữa em xong | chờ mòn mỏi | đòi thua để thương | cửa nhà có bàn trang điểm |
+| 31 | Ai tắt đèn | đùn đẩy nhau | im lặng rồi một chữ | phòng ngủ ban đêm |
+| 32 | Cho em mượn điện thoại | giấu giấu hóa ra thương | đồ vật nói thay lời | phòng khách tối xem tivi |
 
 ---
 
-## Tập 24: Ăn gì cũng được
+## Tập 29: Ăn gì cũng được
 Hook: **ĂN GÌ CŨNG ĐƯỢC HẢ?**
 
 - *(Khung đầu: Bo đeo tạp dề cầm vá, Mít nằm gục trên bàn.)*
@@ -43,7 +43,7 @@ Hook: **ĂN GÌ CŨNG ĐƯỢC HẢ?**
 
 Câu hỏi cuối: Gửi người hay nói "gì cũng được".
 
-## Tập 25: Năm phút nữa em xong
+## Tập 30: Năm phút nữa em xong
 Hook: **5 PHÚT NỮA LÀ XONG**
 
 - *(Khung đầu: Bo mặc đồ đi tiệc đứng ở cửa. Mít tóc còn quấn lô. Đồng hồ 6 giờ.)*
@@ -69,7 +69,7 @@ Hook: **5 PHÚT NỮA LÀ XONG**
 
 Câu hỏi cuối: Nhà bạn ai "5 phút nữa"?
 
-## Tập 26: Ai tắt đèn
+## Tập 31: Ai tắt đèn
 Hook: **AI ĐI TẮT ĐÈN?**
 
 - *(Khung đầu: hai đứa đắp chăn tới mũi, đèn sáng trưng.)*
@@ -95,7 +95,7 @@ Hook: **AI ĐI TẮT ĐÈN?**
 
 Câu hỏi cuối: Nhà bạn ai phải đi tắt đèn?
 
-## Tập 27: Cho em mượn điện thoại
+## Tập 32: Cho em mượn điện thoại
 Hook: **ĐƯA ĐIỆN THOẠI ĐÂY COI**
 
 - *(Khung đầu: sofa tối, Bo ôm điện thoại, mồ hôi nhỏ giọt. Mít chìa tay.)*
@@ -121,7 +121,7 @@ Câu hỏi cuối: Điện thoại chồng bạn tìm gì?
 ## Tự chấm
 | Tập | Điểm /16 | Điểm yếu nhất và cách đã sửa |
 |---|---|---|
-| 24 | 15 | Đoạn chê món dễ đều nhịp. Câu rất ngắn, đổi cảnh nhanh, rồi mới chậm ở tô mì. |
-| 25 | 14 | Chờ đợi dễ chán. Mỗi mốc đồng hồ Bo đổi một tư thế. |
-| 26 | 15 | Nhiều đạo cụ ném, khều. Giữ công tắc to ở một chỗ cho dễ hiểu. |
-| 27 | 14 | Phải đọc được chữ. Hai dòng tìm kiếm cỡ lớn, giữ gần 3 giây. |
+| 29 | 15 | Đoạn chê món dễ đều nhịp. Câu rất ngắn, đổi cảnh nhanh, rồi mới chậm ở tô mì. |
+| 30 | 14 | Chờ đợi dễ chán. Mỗi mốc đồng hồ Bo đổi một tư thế. |
+| 31 | 15 | Nhiều đạo cụ ném, khều. Giữ công tắc to ở một chỗ cho dễ hiểu. |
+| 32 | 14 | Phải đọc được chữ. Hai dòng tìm kiếm cỡ lớn, giữ gần 3 giây. |

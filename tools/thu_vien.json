@@ -3,66 +3,747 @@
   "sieuThi": "siêu thị, chai mắm và bảng giá bên trái, sàn trống cho xe đẩy (cart)",
   "quayTinh": "quầy tính tiền siêu thị, hợp với pile",
   "bepChieu": "bếp buổi tối, mặt bàn trống, hợp với pot",
-  "bepSang0": "bếp sáng sớm, chảo khói, bảng chấm 0 sao", "bepSang1": "như bepSang0, bảng 1 sao",
-  "phongToi": "phòng tối, đèn rọi kiểu hỏi cung, hợp với machine", "phongAm": "phòng ấm đèn vàng ban đêm",
+  "bepSang0": "bếp sáng sớm, chảo khói, bảng chấm 0 sao",
+  "bepSang1": "như bepSang0, bảng 1 sao",
+  "phongToi": "phòng tối, đèn rọi kiểu hỏi cung, hợp với machine",
+  "phongAm": "phòng ấm đèn vàng ban đêm",
   "phongMua": "sofa, cửa sổ mưa, thảm; hợp với album, camera",
   "phongNgu": "phòng ngủ ban ngày, giường bên TRÁI (người ở TRAI cần đạo cụ blanket)",
-  "anhBien": "ảnh toàn khung: Mít đi biển (không có nhân vật khác)", "anhKem": "ảnh: Mít ăn kem", "anhNgu": "ảnh: Mít ngủ há miệng", "anhNgonTay": "ảnh: ngón tay Bo che ống kính", "anhNhoe": "ảnh nhòe: Mít ngã, Bo hoảng", "anhDan": "ảnh nhòe đã dán vào album",
-  "nk37": "cận cảnh nhiệt kế 37.0", "nk39": "cận cảnh nhiệt kế 39.0 đỏ rực",
+  "anhBien": "ảnh toàn khung: Mít đi biển (không có nhân vật khác)",
+  "anhKem": "ảnh: Mít ăn kem",
+  "anhNgu": "ảnh: Mít ngủ há miệng",
+  "anhNgonTay": "ảnh: ngón tay Bo che ống kính",
+  "anhNhoe": "ảnh nhòe: Mít ngã, Bo hoảng",
+  "anhDan": "ảnh nhòe đã dán vào album",
+  "nk37": "cận cảnh nhiệt kế 37.0",
+  "nk39": "cận cảnh nhiệt kế 39.0 đỏ rực",
   "quanCaPhe": "quán cà phê, bảng menu, mặt bàn gỗ (CHƯA dùng tập nào)",
   "banCong": "ban công đêm nhìn ra thành phố, trăng, lan can (CHƯA dùng tập nào)",
   "cauAo": "cầu gỗ bên ao sen ban ngày (CHƯA dùng tập nào)",
-  "phongNoel": "phòng khách đêm Noel: cây thông, đèn dây, cửa sổ tuyết; hợp với quaBo, quaTo"
+  "phongNoel": "phòng khách đêm Noel: cây thông, đèn dây, cửa sổ tuyết; hợp với quaBo, quaTo",
+  "choLam": "chỗ làm, cửa sổ mưa, đồng hồ, mặt bàn; hợp với goiVo, tin (chỉ một người ở TRAI)",
+  "phongMit": "phòng ngủ trời mưa: cửa bên TRÁI, giường bên PHẢI (Mít nằm ở y=930), chăn vẽ sẵn",
+  "duongMua": "đường phố trời mưa, chớp; hợp với capDau, depBay (người đứng giữa)",
+  "phongDon": "phòng đón Tết: câu đối, lồng đèn, cửa sổ nắng, mặt bàn",
+  "nhaMai": "góc nhà sáng, kệ, mặt bàn; chừa bên phải cho đạo cụ mai"
  },
  "dao_cu": {
-  "cart": ["[0-3]!?", "xe đẩy với 0-3 mức hàng; dấu ! = nhóm hàng cuối đang rơi vào"],
-  "pile": ["(bow)?", "đống hàng cao ở quầy; pile:bow = thả thêm chiếc nơ đỏ"],
-  "pot": ["(open|x)?", "nồi trên bàn; open = đang mở nắp; x = nắp đóng"],
-  "machine": ["(off|on|ok|smoke)", "máy nói thật: off im, on kêu TÈ, ok đèn xanh, smoke kêu liên tục bốc khói"],
-  "album": ["(flip)?", "album mở trên thảm; flip = đang lật trang"],
-  "camera": ["\\d+", "máy ảnh trên chân, đếm ngược từ số đã cho"],
-  "blanket": ["\\d{3,4}(,\\d{3,4})?", "chăn trên giường trái, mép trên ở y; 'y,yCu' = kéo từ yCu tới y (1090 ngang ngực, 1010 tới cổ, 930 che nửa mặt)"],
-  "table": ["", "bàn nhỏ có ly trà nóng bên phải giường"],
-  "tra": ["(out)?", "bàn có ly trà cắm nhiệt kế; out = đang rút nhiệt kế ra"],
-  "chao": ["", "tô cháo nóng bên phải"], "khan": ["", "khăn đắp trán cho người ở TRAI"],
-  "ly": ["(2|nguoi)?", "ly nước nóng giữa bàn; 2 = hai ly; nguoi = không bốc khói"],
-  "hop": ["(mo!?)?", "hộp quà giữa bàn; mo! = nắp đang bật ra; mo = đã mở"],
-  "dienThoai": ["(reo|.{0,8})?", "điện thoại lớn giữa bàn; reo = rung và hiện RENG; chữ khác = hiện chữ đó (tối đa 8 ký tự)"],
-  "quaBo": ["(lo|day!?|nhieu)", "hộp quà nhỏ SAU LƯNG Bo (người ở TRAI): lo = ló một góc; day! = đẩy vào rồi lòi ra nhiều hơn"],
-  "quaTo": ["(no|roi!?|lo)", "hộp quà to SAU LƯNG Mít (người ở PHAI): no = ló một góc; roi! = bung ra to hơn người; lo = đang lộ"],
-  "quaNho": ["(ban!?|tang!?)", "hộp nhỏ trên bàn: ban! = Bo đặt ra; tang! = đẩy qua Mít, mở ra đôi vớ"],
-  "quaChan": ["mo!?", "hộp to đẩy qua trước Bo, mở ra cái chăn"],
-  "chan": ["keo!?", "chăn đắp hai người: keo! = phủ cho Mít rồi kéo sang Bo"]
+  "goiVo": [
+   "\\d*",
+   "điện thoại to bên PHẢI đang gọi VỢ YÊU; số = cuộc gọi nhỡ"
+  ],
+  "tin": [
+   "[1-6]!?",
+   "khung chat to bên PHẢI với các tin Bo gửi (tập 23); ! = tin cuối bật lên"
+  ],
+  "khoKho": [
+   "",
+   "chữ Z bay lên từ người bên PHẢI đang ngủ"
+  ],
+  "dtIm": [
+   "",
+   "điện thoại im lặng trên chăn, sáng liên tục"
+  ],
+  "cuaMo": [
+   "",
+   "cửa bên TRÁI mở ra trời mưa (vẽ sau lưng)"
+  ],
+  "capDau": [
+   "",
+   "cặp đội đầu che mưa, người ở giữa"
+  ],
+  "depBay": [
+   "!?",
+   "một chiếc dép văng khỏi chân người ở giữa"
+  ],
+  "depMot": [
+   "",
+   "người ở TRAI chỉ còn một chiếc dép"
+  ],
+  "uot": [
+   "",
+   "giọt nước nhỏ quanh người ở TRAI"
+  ],
+  "dtMit": [
+   "!?",
+   "điện thoại Mít cầm đọc tin; ! = rung"
+  ],
+  "roDo": [
+   "",
+   "rổ đồ dơ giữa khung có chiếc vớ xanh lòi tờ 500"
+  ],
+  "cart": [
+   "[0-3]!?",
+   "xe đẩy với 0-3 mức hàng; dấu ! = nhóm hàng cuối đang rơi vào"
+  ],
+  "pile": [
+   "(bow)?",
+   "đống hàng cao ở quầy; pile:bow = thả thêm chiếc nơ đỏ"
+  ],
+  "pot": [
+   "(open|x)?",
+   "nồi trên bàn; open = đang mở nắp; x = nắp đóng"
+  ],
+  "machine": [
+   "(off|on|ok|smoke)",
+   "máy nói thật: off im, on kêu TÈ, ok đèn xanh, smoke kêu liên tục bốc khói"
+  ],
+  "album": [
+   "(flip)?",
+   "album mở trên thảm; flip = đang lật trang"
+  ],
+  "camera": [
+   "\\d+",
+   "máy ảnh trên chân, đếm ngược từ số đã cho"
+  ],
+  "blanket": [
+   "\\d{3,4}(,\\d{3,4})?",
+   "chăn trên giường trái, mép trên ở y; 'y,yCu' = kéo từ yCu tới y (1090 ngang ngực, 1010 tới cổ, 930 che nửa mặt)"
+  ],
+  "table": [
+   "",
+   "bàn nhỏ có ly trà nóng bên phải giường"
+  ],
+  "tra": [
+   "(out)?",
+   "bàn có ly trà cắm nhiệt kế; out = đang rút nhiệt kế ra"
+  ],
+  "chao": [
+   "",
+   "tô cháo nóng bên phải"
+  ],
+  "khan": [
+   "",
+   "khăn đắp trán cho người ở TRAI"
+  ],
+  "ly": [
+   "(2|nguoi)?",
+   "ly nước nóng giữa bàn; 2 = hai ly; nguoi = không bốc khói"
+  ],
+  "hop": [
+   "(mo!?)?",
+   "hộp quà giữa bàn; mo! = nắp đang bật ra; mo = đã mở"
+  ],
+  "dienThoai": [
+   "(reo|.{0,8})?",
+   "điện thoại lớn giữa bàn; reo = rung và hiện RENG; chữ khác = hiện chữ đó (tối đa 8 ký tự)"
+  ],
+  "quaBo": [
+   "(lo|day!?|nhieu)",
+   "hộp quà nhỏ SAU LƯNG Bo (người ở TRAI): lo = ló một góc; day! = đẩy vào rồi lòi ra nhiều hơn"
+  ],
+  "quaTo": [
+   "(no|roi!?|lo)",
+   "hộp quà to SAU LƯNG Mít (người ở PHAI): no = ló một góc; roi! = bung ra to hơn người; lo = đang lộ"
+  ],
+  "quaNho": [
+   "(ban!?|tang!?)",
+   "hộp nhỏ trên bàn: ban! = Bo đặt ra; tang! = đẩy qua Mít, mở ra đôi vớ"
+  ],
+  "quaChan": [
+   "mo!?",
+   "hộp to đẩy qua trước Bo, mở ra cái chăn"
+  ],
+  "chan": [
+   "keo!?",
+   "chăn đắp hai người: keo! = phủ cho Mít rồi kéo sang Bo"
+  ],
+  "dongHo": [
+   "\\d*t?",
+   "đồng hồ đếm ngược giữa khung; t = đẩy lên cao"
+  ],
+  "soNo": [
+   "(!|cuon)?",
+   "cuộn giấy nợ; cuon = còn cuộn, ! = đang lăn dài"
+  ],
+  "bichRac": [
+   "(di)?",
+   "bịch rác bên TRÁI; di = xách chạy"
+  ],
+  "phaoHoa": [
+   "",
+   "pháo hoa (vẽ sau lưng)"
+  ],
+  "chanBo": [
+   "!?",
+   "chăn mỏng phủ người bên TRÁI"
+  ],
+  "haiDt": [
+   "(ting|reo|mitgiu)?",
+   "hai điện thoại úp trên bàn"
+  ],
+  "mayTayMit": [
+   "",
+   "máy Bo trong tay Mít"
+  ],
+  "viTien": [
+   "!?",
+   "ví tiền đẩy ra bàn"
+  ],
+  "khoaMay": [
+   "",
+   "khung màn hình khóa phủ lên ảnh toàn khung"
+  ],
+  "chenBan": [
+   "(rua)?",
+   "chồng chén giữa hai người"
+  ],
+  "diaXoai": [
+   "(!|can)?",
+   "dĩa xoài; can = đã mất một miếng"
+  ],
+  "tatNuoc": [
+   "",
+   "nước tạt sang người bên TRÁI"
+  ],
+  "khanTrum": [
+   "!?",
+   "khăn trùm đầu người bên TRÁI"
+  ],
+  "khanDoi": [
+   "",
+   "một khăn phủ hai đầu sát nhau"
+  ],
+  "matXau": [
+   "",
+   "hai tay kéo má làm mặt xấu (người bên TRÁI)"
+  ],
+  "lyTra": [
+   "(tay|lung|goi|thung|ao|rut)",
+   "ly trà sữa to ở các chỗ giấu"
+  ],
+  "hutLoRa": [
+   "",
+   "ống hút thò ra cổ áo người bên PHẢI"
+  ],
+  "goiOm": [
+   "(nhac)?",
+   "gối ôm; nhac = nhấc lên đập bụi"
+  ],
+  "thungDo": [
+   "(di|rong)?",
+   "thùng đồ bỏ"
+  ],
+  "choiQuet": [
+   "(quet)?",
+   "cây chổi"
+  ],
+  "tuLanh": [
+   "(mo!?)?",
+   "tủ lạnh bên TRÁI, lấy ra ly có giấy (vẽ sau lưng)"
+  ],
+  "toGiay": [
+   "",
+   "cận tờ giấy dán trên ly"
+  ],
+  "giayTran": [
+   "",
+   "tờ giấy dán trán người bên TRÁI"
+  ],
+  "bungTron": [
+   "!?",
+   "bụng tròn vo (người bên PHẢI)"
+  ],
+  "haiLy": [
+   "(hut)?",
+   "hai ly trà sữa; hut = chìa ống hút sang TRÁI"
+  ],
+  "mai": [
+   "[0-3]!?",
+   "chậu mai bên phải, 0 tươi đến 3 khô queo (vẽ sau lưng); ! = lá rớt"
+  ],
+  "lichTrong": [
+   "",
+   "tờ lịch tháng Chạp trống trơn"
+  ],
+  "aoVang": [
+   "",
+   "áo vàng"
+  ],
+  "banhKem": [
+   "(!|che)?",
+   "bánh kem MỪNG NGÀY MAI; che = đưa lên che mặt"
+  ],
+  "dtGame": [
+   "",
+   "điện thoại chơi game của người bên TRÁI"
+  ]
  },
  "anh_mau": {
-  "cart": ["sieuThi", ["0", "1", "2", "3"]],
-  "pile": ["quayTinh", ["", "bow"]],
-  "pot": ["bepChieu", ["", "open"]],
-  "machine": ["phongToi", ["off", "on", "ok", "smoke"]],
-  "album": ["phongMua", ["", "flip"]],
-  "camera": ["phongMua", ["3"]],
-  "blanket": ["phongNgu", ["1090", "1010", "930"]],
-  "table": ["phongNgu", [""]],
-  "tra": ["phongNgu", ["", "out"]],
-  "chao": ["phongNgu", [""]],
-  "khan": ["phongNgu", [""]],
-  "ly": ["quanCaPhe", ["", "2"]],
-  "hop": ["bepChieu", ["", "mo"]],
-  "dienThoai": ["phongAm", ["reo", "MẸ"]],
-  "quaBo": ["phongNoel", ["lo", "day"]],
-  "quaTo": ["phongNoel", ["no", "roi"]],
-  "quaNho": ["phongNoel", ["ban", "tang"]],
-  "quaChan": ["phongNoel", ["mo"]],
-  "chan": ["phongNoel", ["keo"]]
+  "cart": [
+   "sieuThi",
+   [
+    "0",
+    "1",
+    "2",
+    "3"
+   ]
+  ],
+  "pile": [
+   "quayTinh",
+   [
+    "",
+    "bow"
+   ]
+  ],
+  "pot": [
+   "bepChieu",
+   [
+    "",
+    "open"
+   ]
+  ],
+  "machine": [
+   "phongToi",
+   [
+    "off",
+    "on",
+    "ok",
+    "smoke"
+   ]
+  ],
+  "album": [
+   "phongMua",
+   [
+    "",
+    "flip"
+   ]
+  ],
+  "camera": [
+   "phongMua",
+   [
+    "3"
+   ]
+  ],
+  "blanket": [
+   "phongNgu",
+   [
+    "1090",
+    "1010",
+    "930"
+   ]
+  ],
+  "table": [
+   "phongNgu",
+   [
+    ""
+   ]
+  ],
+  "tra": [
+   "phongNgu",
+   [
+    "",
+    "out"
+   ]
+  ],
+  "chao": [
+   "phongNgu",
+   [
+    ""
+   ]
+  ],
+  "khan": [
+   "phongNgu",
+   [
+    ""
+   ]
+  ],
+  "ly": [
+   "quanCaPhe",
+   [
+    "",
+    "2"
+   ]
+  ],
+  "hop": [
+   "bepChieu",
+   [
+    "",
+    "mo"
+   ]
+  ],
+  "dienThoai": [
+   "phongAm",
+   [
+    "reo",
+    "MẸ"
+   ]
+  ],
+  "quaBo": [
+   "phongNoel",
+   [
+    "lo",
+    "day"
+   ]
+  ],
+  "quaTo": [
+   "phongNoel",
+   [
+    "no",
+    "roi"
+   ]
+  ],
+  "quaNho": [
+   "phongNoel",
+   [
+    "ban",
+    "tang"
+   ]
+  ],
+  "quaChan": [
+   "phongNoel",
+   [
+    "mo"
+   ]
+  ],
+  "chan": [
+   "phongNoel",
+   [
+    "keo"
+   ]
+  ],
+  "goiVo": [
+   "choLam",
+   [
+    "17"
+   ]
+  ],
+  "tin": [
+   "choLam",
+   [
+    "1",
+    "3",
+    "6"
+   ]
+  ],
+  "khoKho": [
+   "phongMit",
+   [
+    ""
+   ]
+  ],
+  "dtIm": [
+   "phongMit",
+   [
+    ""
+   ]
+  ],
+  "cuaMo": [
+   "phongMit",
+   [
+    ""
+   ]
+  ],
+  "capDau": [
+   "duongMua",
+   [
+    ""
+   ]
+  ],
+  "depBay": [
+   "duongMua",
+   [
+    ""
+   ]
+  ],
+  "depMot": [
+   "phongMit",
+   [
+    ""
+   ]
+  ],
+  "uot": [
+   "phongMit",
+   [
+    ""
+   ]
+  ],
+  "dtMit": [
+   "phongMit",
+   [
+    ""
+   ]
+  ],
+  "roDo": [
+   "phongMit",
+   [
+    ""
+   ]
+  ],
+  "dongHo": [
+   "banCong",
+   [
+    "59"
+   ]
+  ],
+  "soNo": [
+   "banCong",
+   [
+    "cuon",
+    ""
+   ]
+  ],
+  "bichRac": [
+   "banCong",
+   [
+    ""
+   ]
+  ],
+  "phaoHoa": [
+   "banCong",
+   [
+    ""
+   ]
+  ],
+  "chanBo": [
+   "banCong",
+   [
+    ""
+   ]
+  ],
+  "haiDt": [
+   "quanCaPhe",
+   [
+    "",
+    "ting",
+    "reo"
+   ]
+  ],
+  "mayTayMit": [
+   "quanCaPhe",
+   [
+    ""
+   ]
+  ],
+  "viTien": [
+   "quanCaPhe",
+   [
+    ""
+   ]
+  ],
+  "khoaMay": [
+   "anhNgu",
+   [
+    ""
+   ]
+  ],
+  "chenBan": [
+   "cauAo",
+   [
+    "",
+    "rua"
+   ]
+  ],
+  "diaXoai": [
+   "cauAo",
+   [
+    "",
+    "can"
+   ]
+  ],
+  "tatNuoc": [
+   "cauAo",
+   [
+    ""
+   ]
+  ],
+  "khanTrum": [
+   "cauAo",
+   [
+    ""
+   ]
+  ],
+  "khanDoi": [
+   "cauAo",
+   [
+    ""
+   ]
+  ],
+  "matXau": [
+   "cauAo",
+   [
+    ""
+   ]
+  ],
+  "lyTra": [
+   "phongDon",
+   [
+    "tay",
+    "lung",
+    "ao"
+   ]
+  ],
+  "hutLoRa": [
+   "phongDon",
+   [
+    ""
+   ]
+  ],
+  "goiOm": [
+   "phongDon",
+   [
+    ""
+   ]
+  ],
+  "thungDo": [
+   "phongDon",
+   [
+    "",
+    "rong"
+   ]
+  ],
+  "choiQuet": [
+   "phongDon",
+   [
+    ""
+   ]
+  ],
+  "tuLanh": [
+   "phongDon",
+   [
+    ""
+   ]
+  ],
+  "toGiay": [
+   "phongDon",
+   [
+    ""
+   ]
+  ],
+  "giayTran": [
+   "phongDon",
+   [
+    ""
+   ]
+  ],
+  "bungTron": [
+   "phongDon",
+   [
+    ""
+   ]
+  ],
+  "haiLy": [
+   "phongDon",
+   [
+    "",
+    "hut"
+   ]
+  ],
+  "mai": [
+   "nhaMai",
+   [
+    "0",
+    "1",
+    "3"
+   ]
+  ],
+  "lichTrong": [
+   "nhaMai",
+   [
+    ""
+   ]
+  ],
+  "aoVang": [
+   "nhaMai",
+   [
+    ""
+   ]
+  ],
+  "banhKem": [
+   "nhaMai",
+   [
+    ""
+   ]
+  ],
+  "dtGame": [
+   "nhaMai",
+   [
+    ""
+   ]
+  ]
  },
  "hanh_dong": {
-  "jump": "giật mình nhảy một cái", "spring": "bật dậy như lò xo", "hop": "nhún nhún vui", "nod": "gật gù, lắc lư",
-  "lean": "ngả về phía người kia", "away": "quay đi, ngả ra ngoài", "sink": "xìu xuống", "no": "lắc người từ chối",
-  "shiver": "run", "spin": "xoay một vòng", "fly": "ngã bay ngang", "walk": "bước tại chỗ", "sneak": "rón rén", "sleep": "ngủ gật"
+  "jump": "giật mình nhảy một cái",
+  "spring": "bật dậy như lò xo",
+  "hop": "nhún nhún vui",
+  "nod": "gật gù, lắc lư",
+  "lean": "ngả về phía người kia",
+  "away": "quay đi, ngả ra ngoài",
+  "sink": "xìu xuống",
+  "no": "lắc người từ chối",
+  "shiver": "run",
+  "spin": "xoay một vòng",
+  "fly": "ngã bay ngang",
+  "walk": "bước tại chỗ",
+  "sneak": "rón rén",
+  "sleep": "ngủ gật"
  },
- "may_quay": {"still": "đứng yên", "drift": "tiến rất nhẹ", "push": "tiến dần, cho câu thoại", "slam": "tiến mạnh, cho cú sốc; chỉ dùng khi nhân vật nhỏ hoặc đứng gần giữa, vì dễ cắt đầu", "pull": "lùi ra, lộ bối cảnh", "panL": "lia trái", "panR": "lia phải", "shake": "rung mạnh, tối đa 1 giây", "hand": "rung tay nhẹ, cho lúc cuống"},
+ "may_quay": {
+  "still": "đứng yên",
+  "drift": "tiến rất nhẹ",
+  "push": "tiến dần, cho câu thoại",
+  "slam": "tiến mạnh, cho cú sốc; chỉ dùng khi nhân vật nhỏ hoặc đứng gần giữa, vì dễ cắt đầu",
+  "pull": "lùi ra, lộ bối cảnh",
+  "panL": "lia trái",
+  "panR": "lia phải",
+  "shake": "rung mạnh, tối đa 1 giây",
+  "hand": "rung tay nhẹ, cho lúc cuống"
+ },
  "tieng": {
-  "tick": "tích tắc im lặng", "freeze": "đứng hình", "pop": "tách nhẹ", "ding": "đúng, vui", "sparkle": "lấp lánh", "bonk": "rơi cộp", "hit": "va mạnh", "slap": "lật giấy, vỗ", "boing": "bật lò xo", "squeak": "chít, dễ thương", "step": "bước chân", "gasp": "hít hơi", "whoosh": "vút", "beep": "tít điện tử", "te": "máy kêu TÈ", "sneeze": "hắt xì", "shutter": "chụp ảnh", "crush": "nhai rộp", "stamp": "đóng dấu", "knock": "gõ cửa", "ring": "chuông", "ping": "tin nhắn", "dish": "chén đĩa", "water": "nước chảy", "splash": "bõm", "heart": "tim đập", "creak": "cọt kẹt", "snore": "ngáy", "buzz": "sai", "cash": "máy tính tiền", "bell": "chuông nhỏ", "whistle": "huýt sáo", "sizzle": "xèo xèo", "wind": "gió", "thunder": "sấm", "type": "gõ phím", "cheer": "reo hò", "power": "tắt điện", "honk": "còi xe", "gavel": "búa tòa", "nav": "báo dẫn đường", "wash": "máy giặt"
+  "tick": "tích tắc im lặng",
+  "freeze": "đứng hình",
+  "pop": "tách nhẹ",
+  "ding": "đúng, vui",
+  "sparkle": "lấp lánh",
+  "bonk": "rơi cộp",
+  "hit": "va mạnh",
+  "slap": "lật giấy, vỗ",
+  "boing": "bật lò xo",
+  "squeak": "chít, dễ thương",
+  "step": "bước chân",
+  "gasp": "hít hơi",
+  "whoosh": "vút",
+  "beep": "tít điện tử",
+  "te": "máy kêu TÈ",
+  "sneeze": "hắt xì",
+  "shutter": "chụp ảnh",
+  "crush": "nhai rộp",
+  "stamp": "đóng dấu",
+  "knock": "gõ cửa",
+  "ring": "chuông",
+  "ping": "tin nhắn",
+  "dish": "chén đĩa",
+  "water": "nước chảy",
+  "splash": "bõm",
+  "heart": "tim đập",
+  "creak": "cọt kẹt",
+  "snore": "ngáy",
+  "buzz": "sai",
+  "cash": "máy tính tiền",
+  "bell": "chuông nhỏ",
+  "whistle": "huýt sáo",
+  "sizzle": "xèo xèo",
+  "wind": "gió",
+  "thunder": "sấm",
+  "type": "gõ phím",
+  "cheer": "reo hò",
+  "power": "tắt điện",
+  "honk": "còi xe",
+  "gavel": "búa tòa",
+  "nav": "báo dẫn đường",
+  "wash": "máy giặt"
  },
- "trang_phuc": {"h": ["home", "pj", "work"], "w": ["home", "pj", "dress", "apron"]}
+ "trang_phuc": {
+  "h": [
+   "home",
+   "pj",
+   "work"
+  ],
+  "w": [
+   "home",
+   "pj",
+   "dress",
+   "apron"
+  ]
+ }
 }

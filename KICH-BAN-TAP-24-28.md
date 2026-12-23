@@ -1,22 +1,22 @@
-# Kịch bản tập 23–27 (chờ duyệt, chưa dựng)
+# Kịch bản tập 24–28 (đã duyệt)
 
-> **Không dùng.** Người dùng loại bản này: không sáng tạo, thiếu đời thường.
+> Bản này từng bị loại, sau đó người dùng chọn dựng cả 5 tập. Số tập đổi từ 23–27 thành 24–28 vì tập 23 là "Gọi vợ".
 
 Số trong ngoặc ở dòng hành động là số giây diễn không lời. Nét vẽ mới (tròn), mắt kiểu cũ.
 
 | Tập | Tên | Kiểu gây cười | Kiểu kết | Bối cảnh |
 |---|---|---|---|---|
-| 23 | Một phút trả nợ vợ | đếm ngược | im lặng rồi một chữ | ban công đêm giao thừa (chưa dùng) |
-| 24 | Ai cầm điện thoại trước | luật chơi tự đặt rồi tự thua | quay lại câu đầu | quán cà phê (chưa dùng) |
-| 25 | Nói trước là rửa chén | thi xem ai chịu thua trước | đòi thua để thương | cầu ao (chưa dùng) |
-| 26 | Nhớ mai nha chồng | hiểu lầm hai nghĩa | phát hiện muộn | góc nhà có cây mai (vẽ mới) |
-| 27 | Ăn kiêng tới Tết | giấu đồ hụt | đồ vật nói thay lời | phòng khách đang dọn Tết (vẽ mới) |
+| 24 | Một phút trả nợ vợ | đếm ngược | im lặng rồi một chữ | ban công đêm giao thừa (chưa dùng) |
+| 25 | Ai cầm điện thoại trước | luật chơi tự đặt rồi tự thua | quay lại câu đầu | quán cà phê (chưa dùng) |
+| 26 | Nói trước là rửa chén | thi xem ai chịu thua trước | đòi thua để thương | cầu ao (chưa dùng) |
+| 27 | Nhớ mai nha chồng | hiểu lầm hai nghĩa | phát hiện muộn | góc nhà có cây mai (vẽ mới) |
+| 28 | Ăn kiêng tới Tết | giấu đồ hụt | đồ vật nói thay lời | phòng khách đang dọn Tết (vẽ mới) |
 
-Tập 23 nên đăng quanh tối 31/12.
+Tập 24 nên đăng quanh tối 31/12.
 
 ---
 
-## Tập 23: Một phút trả nợ vợ
+## Tập 24: Một phút trả nợ vợ
 Hook: **MỘT PHÚT TRẢ NỢ VỢ**
 
 - *(Khung đầu: ban công đêm, đồng hồ to đếm 00:59. Mít cầm cuộn giấy.)*
@@ -45,7 +45,7 @@ Hook: **MỘT PHÚT TRẢ NỢ VỢ**
 
 Câu hỏi cuối: Năm nay bạn còn nợ ai lời hứa?
 
-## Tập 24: Ai cầm điện thoại trước
+## Tập 25: Ai cầm điện thoại trước
 Hook: **AI CẦM ĐIỆN THOẠI TRƯỚC?**
 
 - *(Khung đầu: quán cà phê, hai ly nước, hai điện thoại úp giữa bàn.)*
@@ -76,7 +76,7 @@ Hook: **AI CẦM ĐIỆN THOẠI TRƯỚC?**
 
 Câu hỏi cuối: Đi chơi, nhà bạn ai trả tiền?
 
-## Tập 25: Nói trước là rửa chén
+## Tập 26: Nói trước là rửa chén
 Hook: **NÓI TRƯỚC LÀ RỬA CHÉN**
 
 - *(Khung đầu: cầu ao, hai đứa ngồi quay lưng vô nhau. Sau lưng là chồng chén.)*
@@ -106,7 +106,7 @@ Hook: **NÓI TRƯỚC LÀ RỬA CHÉN**
 
 Câu hỏi cuối: Nhà bạn ai hay thua vì thương?
 
-## Tập 26: Nhớ mai nha chồng
+## Tập 27: Nhớ mai nha chồng
 Hook: **VỢ DẶN: NHỚ MAI NHA**
 
 Người xem thấy chậu mai từ đầu, Bo thì không. Cây héo thêm một chút sau mỗi đoạn.
@@ -133,7 +133,7 @@ Người xem thấy chậu mai từ đầu, Bo thì không. Cây héo thêm mộ
 
 Câu hỏi cuối: Bạn từng nghe lộn lời vợ dặn chưa?
 
-## Tập 27: Ăn kiêng tới Tết
+## Tập 28: Ăn kiêng tới Tết
 Hook: **VỢ ĂN KIÊNG TỚI TẾT**
 
 - *(Khung đầu: nhà đang dọn Tết. Mít hút ly trà sữa to, thấy Bo vô thì giấu vội ra sau.)*
@@ -163,15 +163,15 @@ Câu hỏi cuối: Gửi người hay nói "từ mai ăn kiêng"
 ## Tự chấm
 | Tập | Điểm /16 | Điểm yếu nhất và cách đã sửa |
 |---|---|---|
-| 23 | 14 | Năm món dễ thành liệt kê. Đã cho mỗi món nặng hơn món trước, và đổi vai ở câu "nặng hơn năm ngoái". |
-| 24 | 15 | Quán cà phê ít hành động. Đã thêm trò bấm bằng mũi. |
-| 25 | 13 | Dài và nhiều đạo cụ nhất. Nếu quá 45 giây thì bỏ cảnh dĩa xoài. |
-| 26 | 14 | Chữ "mai" chỉ hiểu khi thấy cây. Cây phải to, có nụ vàng ngay khung đầu. |
-| 27 | 14 | Giấu ba chỗ dễ đều nhịp. Chỗ cuối đổi hẳn: ly nằm trong áo. |
+| 24 | 14 | Năm món dễ thành liệt kê. Đã cho mỗi món nặng hơn món trước, và đổi vai ở câu "nặng hơn năm ngoái". |
+| 25 | 15 | Quán cà phê ít hành động. Đã thêm trò bấm bằng mũi. |
+| 26 | 13 | Dài và nhiều đạo cụ nhất. Nếu quá 45 giây thì bỏ cảnh dĩa xoài. |
+| 27 | 14 | Chữ "mai" chỉ hiểu khi thấy cây. Cây phải to, có nụ vàng ngay khung đầu. |
+| 28 | 14 | Giấu ba chỗ dễ đều nhịp. Chỗ cuối đổi hẳn: ly nằm trong áo. |
 
 ## Phải vẽ thêm khi dựng
-- 23: đồng hồ đếm, cuộn giấy, bịch rác, pháo hoa, động tác cõng.
-- 24: ví tiền; dùng lại màn hình ảnh Mít ngủ.
-- 25: chồng chén, dĩa xoài, khăn.
-- 26: bối cảnh có cây mai (4 mức héo), lịch, áo vàng, bánh kem.
-- 27: bối cảnh dọn Tết, chổi, gối, thùng, tủ lạnh, ly trà sữa, tờ giấy.
+- 24: đồng hồ đếm, cuộn giấy, bịch rác, pháo hoa, động tác cõng.
+- 25: ví tiền; dùng lại màn hình ảnh Mít ngủ.
+- 26: chồng chén, dĩa xoài, khăn.
+- 27: bối cảnh có cây mai (4 mức héo), lịch, áo vàng, bánh kem.
+- 28: bối cảnh dọn Tết, chổi, gối, thùng, tủ lạnh, ly trà sữa, tờ giấy.

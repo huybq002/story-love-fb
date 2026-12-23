@@ -1,6 +1,7 @@
 import React from "react";
 import type { SetOut } from "./Sets";
 import { Nen, CuaSo, KhungAnh, Bang, Ke, DenTha, Cay, MatBan, Ly, net, rc, ci, el, tx, LINE } from "./Kit";
+import { SETS4, SAU4, PROPS4 } from "./BoiCanhTet";
 
 /** NOI THEM BOI CANH VA DAO CU MOI (cho tap 22 tro di). Moi boi canh: back = sau nhan vat, front = truoc nhan vat.
  *  Them xong: ghi mo ta vao tools/thu_vien.json, neu khong lenh kiem se bao loi. */
@@ -49,7 +50,45 @@ const phongNoel: Fn = (f) => ({
   front: <MatBan mau="#a85a4a" vien="#e8a882" />,
 });
 
-export const SETS3: Record<string, Fn> = { quanCaPhe, banCong, cauAo, phongNoel };
+// ================= TAP 23: goi vo mai khong nghe
+const mua = (f: number, n: number, mau: string, o = 0.7) => <g opacity={o}>{Array.from({ length: n }).map((_, i) => { const x = (i * 137) % 1140 - 20, y = ((f * 34 + i * 271) % 2100) - 120; return <line key={i} x1={x} x2={x - 14} y1={y} y2={y + 70} stroke={mau} strokeWidth={6} strokeLinecap="round" />; })}</g>;
+const choLam: Fn = (f) => ({
+  back: <>
+    <Nen id="clm" a="#dcecf8" b="#aac4dc" />
+    <CuaSo f={f} x={70} y={520} w={300} h={300} troi="mua" />
+    <g>{ci(700, 380, 76, "#fff", 10)}{net("M700 380 V330 M700 380 l34 22", LINE, 9)}</g>
+    {rc(410, 690, 120, 150, "#fff", 8, 6)}{net("M430 730 H510 M430 764 H510 M430 798 H480", "#8aa0b8", 8)}
+  </>,
+  front: <><MatBan mau="#8a6a52" vien="#c09a78" /></>,
+});
+/** Phong ngu co cua o ben TRAI, giuong ben PHAI (Mit nam), chan ve de len nguoi. */
+const phongMit: Fn = (f) => ({
+  back: <>
+    <Nen id="pmt" a="#e8d8f4" b="#c4a8d8" />
+    <CuaSo f={f} x={640} y={330} w={300} h={280} troi="mua" rem="#8a6ac8" />
+    {rc(40, 560, 440, 770, "#b98a5e", 18, 10)}{rc(80, 610, 360, 300, "#c89a6e", 12, 7)}{rc(80, 950, 360, 330, "#c89a6e", 12, 7)}{ci(420, 930, 20, "#ffd45e", 6)}
+    {rc(560, 800, 500, 520, "#9a6a4a", 60, 10)}{el(800, 960, 210, 100, "#fff", 8)}
+    {rc(0, 1330, 1080, 590, "#b89ab8", 0, 0)}{net("M0 1330 H1080", LINE, 8)}
+  </>,
+  front: <>
+    <path d="M540 1150 Q640 1100 790 1140 Q940 1100 1100 1140 L1100 1440 L540 1440 Z" fill="#ff9ac0" stroke={LINE} strokeWidth={9} strokeLinejoin="round" />
+    {net("M548 1196 Q640 1148 790 1188 Q940 1148 1096 1186", "#fff", 30)}
+    {[[640, 1300], [790, 1370], [950, 1290]].map(([x, y], i) => <g key={i}>{ci(x, y, 24, "#fff", 0)}</g>)}
+    {rc(520, 1420, 580, 56, "#9a6a4a", 16, 9)}
+  </>,
+});
+const duongMua: Fn = (f) => ({
+  back: <>
+    <Nen id="dmu" a="#5a6c8a" b="#8ea2bc" />
+    {[[-60, 620, 280], [250, 500, 230], [510, 700, 260], [800, 560, 320]].map(([x, y, w], i) => <g key={i}>{rc(x, y, w, 1230 - y, "#4a5874", 10, 7)}{[0, 1, 2].map((k) => <g key={k}>{rc(x + 36 + (k % 2) * 110, y + 60 + k * 130, 56, 66, "#ffd98a", 6, 5)}</g>)}</g>)}
+    {rc(0, 1230, 1080, 690, "#6a7488", 0, 0)}{net("M0 1230 H1080", LINE, 9)}
+    {[[180, 1330], [760, 1380], [520, 1450]].map(([x, y], i) => <g key={i}>{el(x, y, 120 + 14 * Math.sin(f * 0.3 + i), 26, "#a8c4dc", 6)}</g>)}
+  </>,
+  front: <>{mua(f, 46, "#dcecff")}{Math.floor(f / 6) === 4 && rc(0, 0, 1080, 1920, "rgba(255,255,255,0.45)", 0, 0)}</>,
+});
+
+export const SETS3: Record<string, Fn> = { quanCaPhe, banCong, cauAo, phongNoel, choLam, phongMit, duongMua, ...SETS4 };
+
 
 /** Dao cu moi: (f = khung hinh trong canh, lf = khung tinh tu dau cau, a = tham so sau dau ":"). */
 const ly = (f: number, _lf: number, a: string) => a === "2" ? <g><Ly f={f} x={430} y={1250} /><Ly f={f} x={650} y={1250} /></g> : <Ly f={f} x={540} y={1250} nong={a !== "nguoi"} />;
@@ -110,6 +149,55 @@ const chan = (_f: number, lf: number, a: string) => {
   return tamChan(lerp(lerp(100, 560, k1), 40, k2), lerp(lerp(560, 1050, k1), 1040, k2), lerp(1180, 1085, k1), 420);
 };
 
+// ----- tap 23
+const khungDt = (con: React.ReactNode) => <g>{rc(548, 540, 500, 780, "#2a2a38", 60, 10)}{rc(572, 590, 452, 690, "#eef6ff", 26, 5)}{rc(730, 556, 136, 20, "#55556a", 10, 0)}{con}</g>;
+/** Man hinh dang goi: "goiVo:17" = 17 cuoc. */
+const goiVo = (f: number, _lf: number, a: string) => khungDt(<g>
+  {ci(798, 760, 100 + 10 * Math.sin(f * 0.3), "#ffd9e4", 6)}{ci(798, 760, 72, "#c8b4ee", 8)}{net("M772 752 q10 12 20 0 M804 752 q10 12 20 0 M780 790 q18 18 36 0", LINE, 8)}
+  {tx(798, 950, 66, "VỢ YÊU", "#c83a6a", "#fff")}{tx(798, 1050, 110, a || "17", "#e8303a", "#fff")}{tx(798, 1120, 46, "cuộc gọi nhỡ", "#3a3a4a", "#fff")}{ci(798, 1200, 46, "#e8505a", 7)}{net("M776 1204 q22 -22 44 0", "#fff", 14)}
+</g>);
+const TIN: string[][] = [["Em giận anh hả?"], ["Anh xin lỗi", "vụ hôm qua."], ["Vụ hôm kia luôn."], ["Anh ăn bánh", "flan của em."], ["Anh còn giấu", "500 ngàn."], ["Trong vớ xanh.", "TRẢ LỜI ĐI!"]];
+/** Khung chat: "tin:3" = 3 tin da gui; "tin:3!" = tin cuoi dang bat len. Hien toi da 3 tin moi nhat. */
+const tin = (_f: number, lf: number, a: string) => {
+  const n = parseInt(a, 10) || 1, moi = a.endsWith("!"), ds = TIN.slice(Math.max(0, n - 3), n);
+  let y = 712;
+  return khungDt(<g>
+    {rc(572, 590, 452, 92, "#c8b4ee", 26, 6)}{tx(798, 656, 48, "Vợ yêu", "#fff", "#4a2a5a")}
+    {ds.map((t, i) => {
+      const h = 40 + t.length * 52, y0 = y; y += h + 26;
+      const k = moi && i === ds.length - 1 ? Math.min(1, 0.3 + lf / 8) : 1;
+      return <g key={n - ds.length + i} transform={`translate(1000 ${y0 + h / 2}) scale(${k}) translate(-1000 ${-(y0 + h / 2)})`}>{rc(600, y0, 404, h, "#4aa8f0", 30, 6)}{t.map((dong, j) => <g key={j}>{tx(802, y0 + 62 + j * 52, 42, dong, "#fff", "#1a4a7a")}</g>)}</g>;
+    })}
+    {tx(930, Math.min(1258, y + 14), 34, "chưa xem", "#8a8a9a", "#fff")}
+  </g>);
+};
+/** Mit ngu: chu Zzz bay len. */
+const khoKho = (f: number) => <g>{[0, 1, 2].map((i) => { const k = (f * 0.02 + i / 3) % 1; return <g key={i} opacity={1 - k * 0.6}>{tx(940 + k * 70, 780 - k * 220, 50 + k * 50, "Z", "#fff", "#4a2a6a")}</g>; })}</g>;
+/** Dien thoai im lang tren chan, sang lien tuc. */
+const dtIm = (f: number) => { const sang = f % 14 < 9; return <g transform="rotate(-10 660 1280)">
+  {sang && <g opacity={0.45}>{ci(660, 1280, 150, "#fff6a0", 0)}</g>}
+  {rc(590, 1180, 140, 200, "#2a2a38", 22, 8)}{rc(606, 1200, 108, 160, sang ? "#eef6ff" : "#3a3a4a", 10, 4)}{sang && tx(660, 1282, 64, "17", "#e8303a", "#fff")}{sang && tx(660, 1334, 34, "cuộc", "#3a3a4a", "#fff")}
+</g>; };
+/** Cua mo, ngoai troi mua (ve SAU nhan vat). */
+const cuaMo = (f: number) => <g>{rc(56, 580, 408, 750, "#5a6c8a", 8, 9)}<g>{Array.from({ length: 16 }).map((_, i) => { const x = 90 + (i * 79) % 350, y = 590 + ((f * 26 + i * 113) % 670); return <line key={i} x1={x} x2={x - 10} y1={y} y2={y + 56} stroke="#dcecff" strokeWidth={6} strokeLinecap="round" />; })}</g>
+  <path d="M56 580 L-40 540 L-40 1380 L56 1330 Z" fill="#b98a5e" stroke={LINE} strokeWidth={9} strokeLinejoin="round" /></g>;
+/** Bo doi cap len dau chay mua (Bo o giua khung). */
+const capDau = (f: number) => <g transform={`translate(540 ${655 + Math.sin(f * 0.7) * 14}) rotate(${Math.sin(f * 0.35) * 5})`}>{net("M-54 -74 q0 -44 54 -44 q54 0 54 44", LINE, 18)}{rc(-190, -80, 380, 150, "#8a5a3a", 30, 10)}{rc(-190, -20, 380, 24, "#6a4028", 0, 0)}{rc(-34, -34, 68, 50, "#ffd45e", 10, 7)}</g>;
+const chiecDep = (x: number, y: number, rot = 0, k = 1) => <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${k})`}>{el(0, 0, 86, 34, "#3a9ad8", 9)}{net("M-30 -8 Q10 -58 46 -10", "#ffd45e", 22)}</g>;
+/** Dep vang ra khoi chan khi chay. */
+const depBay = (f: number, lf: number) => { const k = Math.min(1, Math.max(0, (lf - 14) / 34)); return <g>{chiecDep(470 - k * 330, 1330 - Math.sin(k * Math.PI) * 420 + k * 60, k * 620, 1.1)}{chiecDep(620, 1328 + Math.abs(Math.sin(f * 0.5)) * -18, 0)}</g>; };
+/** Bo ve nha: chi con mot chiec dep (chan trai). */
+const depMot = () => chiecDep(356, 1304);
+/** Nguoi ben TRAI uot nhep: giot nuoc nho. */
+const uot = (f: number) => <g>{[[90, 760], [492, 800], [130, 1010], [450, 1060], [290, 660]].map(([x, y], i) => { const k = (f * 0.035 + i * 0.23) % 1; return <path key={i} transform={`translate(${x} ${y + k * 190})`} opacity={1 - k * 0.7} d="M0 -30 Q24 6 0 18 Q-24 6 0 -30Z" fill="#9ad8ff" stroke="#4a90c0" strokeWidth={5} />; })}</g>;
+/** Mit cam dien thoai doc tin. */
+const dtMit = (f: number, lf: number, a: string) => <g transform={`translate(${a === "!" ? Math.sin(f * 2.4) * Math.max(0, 8 - lf / 4) : 0} 0) translate(150 0) rotate(8 668 1180)`}>{rc(588, 1076, 160, 230, "#2a2a38", 24, 8)}{rc(604, 1098, 128, 186, "#eef6ff", 10, 4)}{[1126, 1176, 1226].map((y, i) => <g key={i}>{rc(636, y, 86, 34, "#4aa8f0", 12, 4)}</g>)}</g>;
+/** Ro do do co chiec vo xanh, lo to tien 500. */
+const roDo = () => <g transform="translate(500 1460) scale(1.4) translate(-540 -1440)">
+  <g transform="translate(540 1190) rotate(-14)">{rc(8, -150, 130, 140, "#8ad0e8", 10, 7)}{tx(73, -100, 54, "500", "#1a5a7a", "#fff")}<path d="M-30 -60 H44 V30 Q44 56 70 64 Q112 78 96 114 Q80 144 36 130 Q-30 108 -30 56Z" fill="#3a9ad8" stroke={LINE} strokeWidth={8} strokeLinejoin="round" />{rc(-38, -80, 90, 32, "#fff", 12, 7)}</g>
+  <path d="M390 1250 H690 L655 1440 H425 Z" fill="#d8a060" stroke={LINE} strokeWidth={9} strokeLinejoin="round" />{net("M410 1310 H670 M420 1375 H660", "#a8763e", 12)}{rc(374, 1232, 332, 40, "#e8b878", 18, 8)}
+</g>;
+
 /** Dao cu ve SAU nhan vat (sau lung). */
-export const SAU = ["quaBo", "quaTo"];
-export const PROPS3: Record<string, (f: number, lf: number, a: string) => React.ReactNode> = { ly, hop, dienThoai, quaBo, quaTo, quaNho, quaChan, chan };
+export const SAU = ["quaBo", "quaTo", "cuaMo", ...SAU4];
+export const PROPS3: Record<string, (f: number, lf: number, a: string) => React.ReactNode> = { ly, hop, dienThoai, quaBo, quaTo, quaNho, quaChan, chan, goiVo, tin, khoKho, dtIm, cuaMo, capDau, depBay, depMot, uot, dtMit, roDo, ...PROPS4 };
