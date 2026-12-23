@@ -1,0 +1,114 @@
+[
+{
+"said": "Còn một phút. Nợ em năm món.",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 10.0,
+"nghe": "còn một phút nợ em năm món",
+"dai": 1.65
+},
+{
+"said": "Nợ gì?",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 9.0,
+"nghe": "nó gì",
+"dai": 0.55
+},
+{
+"said": "Bóp vai em nè.",
+"voice": "Trúc Ly",
+"ban": 14,
+"chu": 6.58,
+"nghe": "lóc vài em nè",
+"dai": 0.9
+},
+{
+"said": "Có liền!",
+"voice": "Hải Đăng",
+"ban": 3,
+"chu": 10.0,
+"nghe": "có liền",
+"dai": 0.53
+},
+{
+"said": "Còn bốn! Khen em đẹp đi.",
+"voice": "Trúc Ly",
+"ban": 1,
+"chu": 10.0,
+"nghe": "còn bốn khen em đẹp đi",
+"dai": 1.53
+},
+{
+"said": "Đẹp nhất xóm!",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 10.0,
+"nghe": "đẹp nhất xóm",
+"dai": 0.74
+},
+{
+"said": "Còn ba! Đổ rác.",
+"voice": "Trúc Ly",
+"ban": 6,
+"chu": 9.62,
+"nghe": "còn ba đổ rắc",
+"dai": 1.23
+},
+{
+"said": "Còn hai! Cõng em một vòng.",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 10.0,
+"nghe": "còn hai cõng em một vòng",
+"dai": 1.5
+},
+{
+"said": "Vợ nặng hơn năm ngoái.",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 10.0,
+"nghe": "vợ nặng hơn năm ngoái",
+"dai": 1.09
+},
+{
+"said": "Nói lại coi?",
+"voice": "Trúc Ly",
+"ban": 1,
+"chu": 10.0,
+"nghe": "nói lại coi",
+"dai": 0.73
+},
+{
+"said": "Nhẹ như bông gòn!",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 10.0,
+"nghe": "nhẹ như bông gòn",
+"dai": 0.88
+},
+{
+"said": "Món cuối. Thức đón giao thừa.",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 9.81,
+"nghe": "mòn cuối thức đón giao thừa",
+"dai": 1.57
+},
+{
+"said": "Năm nay chồng cực rồi ha.",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 10.0,
+"nghe": "năm nay chồng cực rồi ha",
+"dai": 1.26
+},
+{
+"said": "...Thương.",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 10.0,
+"nghe": "thương",
+"dai": 0.36
+}
+]

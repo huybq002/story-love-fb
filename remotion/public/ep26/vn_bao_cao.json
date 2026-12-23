@@ -1,0 +1,106 @@
+[
+{
+"said": "Ai nói trước rửa chén nha.",
+"voice": "Trúc Ly",
+"ban": 3,
+"chu": 10.0,
+"nghe": "ai nói trước rửa chén nha",
+"dai": 1.29
+},
+{
+"said": "Ừ.",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 10.0,
+"nghe": "ừ",
+"dai": 0.33
+},
+{
+"said": "Thua!",
+"voice": "Trúc Ly",
+"ban": 7,
+"chu": 6.25,
+"nghe": "chúa",
+"dai": 0.39
+},
+{
+"said": "Đã bắt đầu đâu!",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 10.0,
+"nghe": "đã bắt đầu đâu",
+"dai": 0.95
+},
+{
+"said": "Rồi, bắt đầu.",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 10.0,
+"nghe": "rồi bắt đầu",
+"dai": 0.74
+},
+{
+"said": "Chồng lạnh hông đó?",
+"voice": "Trúc Ly",
+"ban": 12,
+"chu": 9.17,
+"nghe": "chổng lệnh hông đó",
+"dai": 0.93
+},
+{
+"said": "Thua nha.",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 10.0,
+"nghe": "thua nha",
+"dai": 0.55
+},
+{
+"said": "Hổng tính! Em hỏi thăm thôi.",
+"voice": "Trúc Ly",
+"ban": 3,
+"chu": 9.81,
+"nghe": "hồng tính em hỏi thăm thôi",
+"dai": 1.62
+},
+{
+"said": "Thôi, tính anh thua.",
+"voice": "Hải Đăng",
+"ban": 3,
+"chu": 10.0,
+"nghe": "thôi tính anh thua",
+"dai": 1.19
+},
+{
+"said": "Em nói trước mà?",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 10.0,
+"nghe": "em nói trước mà",
+"dai": 0.85
+},
+{
+"said": "Nước lạnh, tay vợ buốt.",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 9.76,
+"nghe": "nước lạnh tay vỡ buốt",
+"dai": 1.26
+},
+{
+"said": "Vậy em ngồi kế nha.",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 10.0,
+"nghe": "vậy em ngồi kế nha",
+"dai": 0.99
+},
+{
+"said": "Ngồi sát vô cho ấm.",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 10.0,
+"nghe": "ngồi sát vô cho ấm",
+"dai": 1.14
+}
+]

@@ -1,0 +1,74 @@
+[
+{
+"said": "Em nhịn tới Tết nha chồng.",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 9.8,
+"nghe": "em nhìn tới tết nha chồng",
+"dai": 1.23
+},
+{
+"said": "Giỏi dữ. Anh dọn nhà.",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 9.23,
+"nghe": "giỏi giữ anh dọn nhà",
+"dai": 1.5
+},
+{
+"said": "Nhích chân giùm anh, vợ yêu.",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 10.0,
+"nghe": "nhích chân giùm anh vợ yêu",
+"dai": 1.39
+},
+{
+"said": "Gối này sạch lắm!",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 10.0,
+"nghe": "gối này sạch lắm",
+"dai": 0.99
+},
+{
+"said": "Đừng bỏ! Kỷ niệm đó chồng!",
+"voice": "Trúc Ly",
+"ban": 3,
+"chu": 9.59,
+"nghe": "đừng bỏ kỷ niệm đáo chồng",
+"dai": 1.53
+},
+{
+"said": "Thùng rỗng mà?",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 9.23,
+"nghe": "thùng dỗng mà",
+"dai": 0.67
+},
+{
+"said": "Bụng sao vậy vợ?",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 10.0,
+"nghe": "bụng sao vậy vợ",
+"dai": 0.89
+},
+{
+"said": "Dạ... nhịn đói nó sình.",
+"voice": "Trúc Ly",
+"ban": 8,
+"chu": 7.45,
+"nghe": "dạ nhịn đòi nó xinh",
+"dai": 1.69
+},
+{
+"said": "Một ngụm thôi mà...",
+"voice": "Trúc Ly",
+"ban": 1,
+"chu": 10.0,
+"nghe": "một ngụm thôi mà",
+"dai": 0.89
+}
+]

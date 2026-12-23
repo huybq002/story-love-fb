@@ -1,0 +1,114 @@
+[
+{
+"said": "Ai cầm điện thoại trước trả tiền.",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 10.0,
+"nghe": "ai cầm điện thoại trước trả tiền",
+"dai": 1.51
+},
+{
+"said": "Chơi luôn.",
+"voice": "Hải Đăng",
+"ban": 3,
+"chu": 10.0,
+"nghe": "chơi luôn",
+"dai": 0.47
+},
+{
+"said": "Chắc hổng quan trọng đâu ha.",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 9.64,
+"nghe": "chắc không quan trọng đâu ha",
+"dai": 1.22
+},
+{
+"said": "Chồng lật giùm em đi.",
+"voice": "Trúc Ly",
+"ban": 3,
+"chu": 6.66,
+"nghe": "xong lật dùm em đi",
+"dai": 1.07
+},
+{
+"said": "Anh đâu có dại.",
+"voice": "Hải Đăng",
+"ban": 7,
+"chu": 7.76,
+"nghe": "anh đâu có dạy",
+"dai": 0.78
+},
+{
+"said": "Mũi cũng tính nha.",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 9.71,
+"nghe": "mũi cũng tỉnh nha",
+"dai": 0.85
+},
+{
+"said": "Mũi đâu phải tay!",
+"voice": "Trúc Ly",
+"ban": 3,
+"chu": 10.0,
+"nghe": "mũi đâu phải tay",
+"dai": 0.89
+},
+{
+"said": "Sếp gọi kìa chồng!",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 7.91,
+"nghe": "xếp gọi kìa chồng",
+"dai": 0.93
+},
+{
+"said": "Kệ sếp.",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 6.83,
+"nghe": "kệ xếp",
+"dai": 0.5
+},
+{
+"said": "Sao chồng để hình này?",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 9.05,
+"nghe": "sao trồng để hình này",
+"dai": 1.03
+},
+{
+"said": "Nhìn cho đỡ nhớ vợ.",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 10.0,
+"nghe": "nhìn cho đỡ nhớ vợ",
+"dai": 1.04
+},
+{
+"said": "Mà em cầm trước nha.",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 10.0,
+"nghe": "mà em cầm trước nha",
+"dai": 0.99
+},
+{
+"said": "Em trả rồi đó nha.",
+"voice": "Trúc Ly",
+"ban": 5,
+"chu": 9.71,
+"nghe": "em trả rồi đó nhá",
+"dai": 0.96
+},
+{
+"said": "Ai cầm điện thoại trước... anh trả.",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 10.0,
+"nghe": "ai cầm điện thoại trước anh trả",
+"dai": 2.01
+}
+]

@@ -1,0 +1,90 @@
+[
+{
+"said": "Chồng đừng quên mai nha.",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 10.0,
+"nghe": "chồng đừng quên mai nha",
+"dai": 1.06
+},
+{
+"said": "Ừ, nhớ mà.",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 10.0,
+"nghe": "ừ nhớ mà",
+"dai": 0.79
+},
+{
+"said": "Mai là ngày gì?!",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 10.0,
+"nghe": "mai là ngày gì",
+"dai": 0.83
+},
+{
+"said": "Vợ thích màu gì nè?",
+"voice": "Hải Đăng",
+"ban": 3,
+"chu": 10.0,
+"nghe": "vợ thích màu gì nè",
+"dai": 1.02
+},
+{
+"said": "Vàng đó. Chồng quên hả?",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 10.0,
+"nghe": "vàng đó chồng quên hả",
+"dai": 1.39
+},
+{
+"said": "Trời, dễ thương dữ vậy?",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 10.0,
+"nghe": "trời dễ thương dữ vậy",
+"dai": 1.07
+},
+{
+"said": "Mai còn nữa.",
+"voice": "Hải Đăng",
+"ban": 3,
+"chu": 10.0,
+"nghe": "mai còn nữa",
+"dai": 0.78
+},
+{
+"said": "Mai của tụi mình hả chồng?",
+"voice": "Trúc Ly",
+"ban": 1,
+"chu": 10.0,
+"nghe": "mai của tụi mình hả chồng",
+"dai": 1.26
+},
+{
+"said": "Ừ, của tụi mình.",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 10.0,
+"nghe": "ừ của tụi mình",
+"dai": 1.1
+},
+{
+"said": "Ủa... cây mai sao khô queo?",
+"voice": "Trúc Ly",
+"ban": 3,
+"chu": 9.35,
+"nghe": "ủa cái mai sao khô queo",
+"dai": 1.76
+},
+{
+"said": "Mai... là cây mai hả?",
+"voice": "Hải Đăng",
+"ban": 9,
+"chu": 9.09,
+"nghe": "mai là cái mai hả",
+"dai": 1.44
+}
+]
