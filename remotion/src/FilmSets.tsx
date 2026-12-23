@@ -170,12 +170,12 @@ const dining = (f: number): SetOut => ({
   </>,
 });
 
-const bedroom = (f: number, open = false): SetOut => ({
+const bedroom = (f: number, open = false, day = false): SetOut => ({
   back: <>
-    <BG id={open ? "bd2" : "bd1"} a="#1a2048" b="#2e2a5a" />
-    {win(1350, 120, 400, 330, "#0e1440", true)}{ci(1560, 220, 40, "#fff6c0", 0)}
-    <rect width={W} height={H} fill="#0a0a30" opacity={open ? 0.35 : 0.2} />
-    {floor("#4a3a5a", "#3a2a4a", false)}
+    <BG id={day ? "bd3" : open ? "bd2" : "bd1"} a={day ? "#ffe9d0" : "#1a2048"} b={day ? "#ffd8c8" : "#2e2a5a"} />
+    {win(1350, 120, 400, 330, day ? "#bfe6ff" : "#0e1440", !day)}{ci(1560, 220, day ? 56 : 40, day ? "#ffd45a" : "#fff6c0", 0)}
+    {!day && <rect width={W} height={H} fill="#0a0a30" opacity={open ? 0.35 : 0.2} />}
+    {floor(day ? "#c89a7a" : "#4a3a5a", day ? "#b08060" : "#3a2a4a", false)}
     {rc(150, 460, 700, 340, "#8a6aa0", 14)}{rc(150, 380, 90, 420, "#6a4a80", 12)}{rc(240, 470, 580, 130, "#e8d8f0", 20)}{rc(240, 590, 580, 210, "#ff8ac8", 14, 7)}
     {rc(900, 560, 170, 240, "#c9a06a", 8)}{rc(920, 520, 130, 40, "#f4ead6", 8)}
     {rc(1130, 420, 360, 380, "#b88a5a", 12)}
@@ -186,6 +186,19 @@ const bedroom = (f: number, open = false): SetOut => ({
   </>,
 });
 const bedroom_open = (f: number) => bedroom(f, true);
+const bedroom_day = (f: number) => bedroom(f, false, true);
+
+/* Ban công buổi tối cho cảnh thân mật: lan can nằm SAU nhân vật để thấy rõ bàn tay. */
+const balcony_night = (f: number): SetOut => ({
+  back: <>
+    <BG id="bln" a="#1c1f4e" b="#6a4a8a" h={H} />
+    {ci(1520, 250, 90, "#fff6c0", 0)}{Array.from({ length: 30 }).map((_, i) => <circle key={i} cx={(i * 211) % W} cy={40 + ((i * 83) % 360)} r={3 + (i % 2)} fill="#fff" opacity={0.5 + 0.5 * Math.abs(Math.sin(f * 0.05 + i))} />)}
+    {Array.from({ length: 16 }).map((_, i) => <g key={i}>{rc(i * 125, 470 + (i * 71) % 160, 100, 340, "#24204a", 0, 0)}{Array.from({ length: 4 }).map((_, j) => ((i * 7 + j * 3) % 3 ? <rect key={j} x={i * 125 + 16 + (j % 2) * 40} y={500 + (i * 71) % 160 + Math.floor(j / 2) * 60} width={22} height={28} fill="#ffe9a0" /> : null))}</g>)}
+    {floor("#7a5a6a", "#5a3a4a", false)}
+    {rc(0, 620, W, 24, "#e8d8c8", 8)}{Array.from({ length: 24 }).map((_, i) => rc(i * 84 + 20, 644, 14, 156, "#c8b8b0", 4, 4))}
+    {plant(160, 800, 1.1)}{plant(1760, 800, 1)}
+  </>,
+});
 
 const balcony = (f: number): SetOut => ({
   back: <>
@@ -288,6 +301,46 @@ const hall2 = (f: number) => hallBase("hl4", f, <></>);
 const kitchen2 = (f: number): SetOut => ({ back: kitchen(f).back });
 const grocery2 = (f: number): SetOut => ({ back: grocery(f).back });
 
+/* Chợ chiều: hai sạp ở hai bên, giữa để trống cho nhân vật; rainy = lúc đổ mưa, có mái hiên. */
+const stall = (x: number, label: string, c: string, kind: "rau" | "ca") => <g>
+  {rc(x + 20, 330, 20, 470, "#8a5a3a", 4, 4)}{rc(x + 440, 330, 20, 470, "#8a5a3a", 4, 4)}
+  {poly(`${x - 20},340 ${x + 500},340 ${x + 460},250 ${x + 20},250`, c, 7)}
+  {[0, 1, 2, 3, 4].map((i) => <g key={i}>{ci(x + 30 + i * 105, 340, 34, c, 6)}</g>)}
+  {rc(x + 110, 262, 260, 62, "#fff6c0", 10, 5)}{tx(x + 240, 307, 40, label, "#6b2a1a", "#fff6c0")}
+  {rc(x, 640, 480, 160, "#c99a5a", 10)}{rc(x - 10, 624, 500, 30, "#e8c89a", 8)}
+  {kind === "rau" ? [0, 1, 2, 3, 4, 5, 6].map((i) => <g key={i}>{el(x + 40 + i * 66, 606 - (i % 2) * 14, 34, 24, ["#4cae5c", "#8ad86a", "#e86a5a", "#ffb02a"][i % 4], 5)}</g>)
+    : [0, 1, 2, 3].map((i) => <g key={i}>{el(x + 70 + i * 110, 602, 48, 20, "#9fc4e8", 5)}{poly(`${x + 112 + i * 110},602 ${x + 140 + i * 110},584 ${x + 140 + i * 110},620`, "#9fc4e8", 5)}{ci(x + 46 + i * 110, 598, 4, "#222", 0)}</g>)}
+</g>;
+const market = (f: number): SetOut => ({
+  back: <>
+    <BG id="mk" a="#ffb878" b="#ffe9b8" />
+    {ci(960, 430, 120, "#fff0b0", 0)}
+    {city0()}
+    <path d="M0 70 Q480 190 960 90 Q1440 190 1920 70" fill="none" stroke="#6b3a2a" strokeWidth="6" />
+    {[1, 2, 3, 5, 6, 7].map((i) => <g key={i}>{ci(i * 240, 70 + 62 * Math.sin((Math.PI * (i % 4)) / 4) + 26 + Math.sin(f * 0.08 + i) * 3, 24, i % 2 ? "#e84a4a" : "#ffd45a", 5)}</g>)}
+    {stall(60, "RAU TƯƠI", "#4a9a5a", "rau")}{stall(1380, "CÁ SÔNG", "#3a7ab8", "ca")}
+    {floor("#c8a878", "#b89868", false)}
+  </>,
+});
+const city0 = () => <>{Array.from({ length: 10 }).map((_, i) => rc(i * 200, 520 - ((i * 83) % 140), 180, 300 + ((i * 83) % 140), ["#e8b08a", "#d89a9a", "#c8a8b8"][i % 3], 0, 0))}</>;
+const drops = (f: number, n: number, x0: number, x1: number, y0: number, o: number) => <g opacity={o}>
+  {Array.from({ length: n }).map((_, i) => { const x = x0 + ((i * 137) % (x1 - x0)); const y = y0 + ((f * 26 + i * 91) % (H - y0)); return <line key={i} x1={x} y1={y} x2={x - 10} y2={y + 34} stroke="#dff2ff" strokeWidth="5" strokeLinecap="round" />; })}
+</g>;
+const market_rain = (f: number): SetOut => ({
+  back: <>
+    <BG id="mkr" a="#4a5a7a" b="#8a9ab8" />
+    {drops(f, 140, 0, W, 0, 0.55)}
+    {rc(150, 250, 1620, 550, "#b88a68", 12)}{rc(230, 420, 420, 380, "#8a5a3a", 8)}{rc(1270, 420, 420, 260, "#ffe9a0", 8)}
+    {floor("#8a7a6a", "#6a5a4a", false)}
+    {el(300, 880, 180, 24, "#a8c8e8", 0)}{el(1560, 930, 220, 30, "#a8c8e8", 0)}
+  </>,
+  front: <>
+    {poly("60,250 1860,250 1780,130 140,130", "#c8443a", 8)}
+    {Array.from({ length: 15 }).map((_, i) => <g key={i}>{ci(120 + i * 120, 250, 46, i % 2 ? "#fff6e0" : "#c8443a", 6)}</g>)}
+    {drops(f, 26, 0, 150, 300, 0.8)}{drops(f, 26, 1770, W, 300, 0.8)}
+  </>,
+});
+
 export const FSETS: Record<string, (f: number) => SetOut> = {
-  hall, hall_am, hall_cake, kitchen, desk, office, office2, office_boss, grocery, grocery_cake, grocery_cake2, grocery_night, dining, bedroom, bedroom_open, balcony, street, hall2, kitchen2, grocery2, teashop, teashop_out, goldshop, goldshop_out,
+  hall, hall_am, hall_cake, kitchen, desk, office, office2, office_boss, grocery, grocery_cake, grocery_cake2, grocery_night, dining, bedroom, bedroom_open, balcony, street, hall2, kitchen2, grocery2, teashop, teashop_out, goldshop, goldshop_out, market, market_rain, bedroom_day, balcony_night,
 };

@@ -104,7 +104,7 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
       const lookX = spp ? Math.max(-18, Math.min(18, (spp.x - pos.x) / 16)) : 0;
       return poseOf(((e?.[0]) ?? "open") as Eyes, ((e?.[1]) ?? "none") as Brow, [lookX, 0]);
     }, t, 30);
-    const popv = first.cont && !first.arr?.includes(n) ? 1 : spring({ frame: f - i * 4, fps, config: { damping: 8, stiffness: 170, mass: 0.7 } });
+    const popv = first.t0 === 0 || (first.cont && !first.arr?.includes(n)) ? 1 : spring({ frame: f - i * 4, fps, config: { damping: 8, stiffness: 170, mass: 0.7 } });
     let an: string | undefined;
     for (const l of ls) if (l.t0 <= t && l.anim && n in l.anim) an = l.anim[n] || undefined;
     let { x, y } = pos;
@@ -211,8 +211,10 @@ const PhoneScreen: React.FC<{ kind: string; name: string; who: string; t0: numbe
             <circle cx="1110" cy="250" r="26" fill="#c9915a" /><rect x="1082" y="280" width="56" height="60" rx="14" fill="#fff" />
           </> : <>
             {[0, 1, 2].map((i) => <circle key={i} cx={960} cy={420} r={90 + ((f * 2 + i * 40) % 120)} fill="none" stroke="#7ad0ff" strokeWidth="5" opacity={ring ? 0.6 - ((f * 2 + i * 40) % 120) / 200 : 0.15} />)}
-            <circle cx={960} cy={420} r={96} fill="#e8c98a" stroke="#fff" strokeWidth="6" />
-            <rect x="915" y="395" width="90" height="62" rx="14" fill="#fff" /><path d="M1005 410 q36 4 0 34" fill="none" stroke="#fff" strokeWidth="9" /><path d="M940 380 q8 -22 0 -38 M970 380 q8 -22 0 -38" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" opacity="0.8" />
+            <circle cx={960} cy={420} r={96} fill={kind === "wife" ? "#ffd0e4" : "#e8c98a"} stroke="#fff" strokeWidth="6" />
+            {kind === "gold" && <g><circle cx="960" cy="436" r="42" fill="none" stroke="#7a4a10" strokeWidth="20" /><circle cx="960" cy="436" r="42" fill="none" stroke="#ffd23a" strokeWidth="12" /><path d="M938 394 l22 -30 l22 30 l-22 20 z" fill="#dff6ff" stroke="#7a4a10" strokeWidth="6" /></g>}
+            {kind === "wife" && <><clipPath id="avw"><circle cx={960} cy={420} r={93} /></clipPath><g clipPath="url(#avw)"><Char who="mit" cast="mit" cos="home" x={960} y={448} sc={0.55} mouth={amp} pose={poseOf("happy" as Eyes, "up" as Brow)} blink={1} /></g></>}
+            {kind === "call" && <><rect x="915" y="395" width="90" height="62" rx="14" fill="#fff" /><path d="M1005 410 q36 4 0 34" fill="none" stroke="#fff" strokeWidth="9" /><path d="M940 380 q8 -22 0 -38 M970 380 q8 -22 0 -38" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" opacity="0.8" /></>}
             {!ring && Array.from({ length: 21 }).map((_, i) => <rect key={i} x={800 + i * 15} y={620 - (4 + amp * 50 * Math.abs(Math.sin(f * 0.4 + i))) } width="8" height={8 + amp * 100 * Math.abs(Math.sin(f * 0.4 + i))} rx="4" fill="#7ad0ff" />)}
           </>}
           {kind !== "msg" && <text x="960" y="215" textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize="38" fill={kind === "video" ? "#a8326e" : "#fff"}>{name}</text>}
@@ -248,10 +250,10 @@ const Title: React.FC<{ a: string; b: string; dur: number }> = ({ a, b, dur }) =
 const HookText: React.FC<{ text: string; dur: number }> = ({ text, dur }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const s = spring({ frame: f, fps, config: { damping: 9, stiffness: 220 } });
+  const s = 1 + 0.1 * Math.sin(Math.min(1, f / Math.round(fps * 0.3)) * Math.PI);   // đủ cỡ ngay từ khung 0 (ảnh bìa)
   const out = interpolate(f, [dur - 8, dur], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  return <div style={{ position: "absolute", left: 0, right: 0, top: 70, textAlign: "center", opacity: out, transform: `scale(${0.5 + 0.5 * s})` }}>
-    <span style={{ display: "inline-block", padding: "12px 44px", background: "#ffe36a", border: "9px solid #6b3a2a", borderRadius: 20, fontFamily: FONT, fontWeight: 900, fontSize: 74, color: "#3a1a10" }}>{text}</span>
+  return <div style={{ position: "absolute", left: 0, right: 0, top: 70, textAlign: "center", opacity: out, transform: `scale(${s})` }}>
+    <span style={{ display: "inline-block", padding: "12px 44px", background: "#ffe36a", border: "9px solid #6b3a2a", borderRadius: 20, fontFamily: FONT, fontWeight: 900, fontSize: 100, color: "#3a1a10" }}>{text}</span>
   </div>;
 };
 const EndQ: React.FC<{ text: string }> = ({ text }) => {

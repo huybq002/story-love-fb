@@ -52,8 +52,8 @@ def chup(viec): f = os.path.join(TAM, "viec.json"); json.dump(viec, open(f, "w")
 
 
 def xem(ma):
-    from episodes import EPISODES, nap_tap; from films import nap_phim; from kiem_tra import la_phim
-    phim = la_phim(ma); ls = (nap_phim if phim else nap_tap)(ma) if ma.endswith(".py") else EPISODES[ma]; ma = ("phim" if phim and ma.endswith(".py") else "") + os.path.basename(ma).replace(".py", "")
+    from episodes import EPISODES, nap_tap; from films import nap_phim, FILMS; from kiem_tra import la_phim
+    phim = la_phim(ma); ls = (nap_phim if phim else nap_tap)(ma) if ma.endswith(".py") else (FILMS if phim else EPISODES)[ma]; ma = ("phim" if phim and ma.endswith(".py") else "") + os.path.basename(ma).replace(".py", "")
     goi_code(); tl = nhap(ma, ls); tl["id"] = "film1" if phim else tl["id"]; f = os.path.join(TAM, ma + ".json"); json.dump(tl, open(f, "w")); D = os.path.join(TAM, "o_" + ma); shutil.rmtree(D, True); os.makedirs(D)
     viec, o = [dict(tl=f, frame=0, out=f"{D}/000.png")], [(f"{D}/000.png", "KHUNG ĐẦU TIÊN (ảnh bìa)")]
     for i, l in enumerate(tl["lines"]):
