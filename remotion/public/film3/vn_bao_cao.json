@@ -26,10 +26,10 @@
 {
 "said": "Khui cái gì vợ?",
 "voice": "Hải Đăng",
-"ban": 1,
-"chu": 7.81,
-"nghe": "khui cái gì vào",
-"dai": 0.89
+"ban": 8,
+"chu": 10.0,
+"nghe": "khui cái gì vợ",
+"dai": 0.94
 },
 {
 "said": "Khui bánh á. Thằng nhỏ há miệng là em đút liền.",
@@ -58,10 +58,10 @@
 {
 "said": "Mốt mới đó chồng. Đẹp hông nè?",
 "voice": "Trúc Ly",
-"ban": 2,
-"chu": 8.6,
-"nghe": "mốt mười đỏ trông đẹp hông nè",
-"dai": 2.01
+"ban": 6,
+"chu": 9.47,
+"nghe": "mốt mười đỏ chồng đẹp hông nè",
+"dai": 2.23
 },
 {
 "said": "Đẹp. Vợ anh dán giấy kiếng lên cũng đẹp.",
@@ -82,34 +82,34 @@
 {
 "said": "Chú Bo, đo chưa? Tối mai tui đổ khuôn đó.",
 "voice": "Thanh Bình",
-"ban": 4,
-"chu": 9.11,
-"nghe": "chú bảo đau chưa tối mai tôi đổi khuôn đó",
-"dai": 2.47
+"ban": 14,
+"chu": 9.47,
+"nghe": "chú bò đó chưa tối mai tôi đổ khuôn đó",
+"dai": 2.37
 },
 {
 "said": "Dạ cho con trễ một bữa được hông bác?",
 "voice": "Hải Đăng",
-"ban": 4,
-"chu": 9.04,
-"nghe": "dạ cho con chế một bưa được không bác",
-"dai": 1.64
+"ban": 6,
+"chu": 9.86,
+"nghe": "dạ cho con trễ một bữa được không bác",
+"dai": 1.76
 },
 {
 "said": "Trễ một bữa là qua Tết mới có nhẫn.",
 "voice": "Thanh Bình",
-"ban": 0,
-"chu": 7.47,
-"nghe": "chế một bữa là qua tết mời có nhấn",
-"dai": 2.27
+"ban": 12,
+"chu": 9.71,
+"nghe": "trễ một bữa là quả tết mới có nhấn",
+"dai": 2.48
 },
 {
 "said": "Ngăn kéo thứ ba hết linh rồi. Gửi ông hũ gạo giữ giùm.",
 "voice": "Hải Đăng",
-"ban": 0,
+"ban": 14,
 "chu": 7.92,
 "nghe": "ngăn kéo thứ ba hết linh rồi gửi ông hũ gạo giữ dùng",
-"dai": 2.96
+"dai": 3.05
 },
 {
 "said": "Chồng ơi, trưa nay ngủ với em một giấc hen?",
@@ -122,10 +122,10 @@
 {
 "said": "Ngủ trưa hả? Trời độ anh rồi!",
 "voice": "Hải Đăng",
-"ban": 4,
-"chu": 8.0,
-"nghe": "ngủ chưa hả chợi đôi anh rồi",
-"dai": 1.53
+"ban": 11,
+"chu": 7.64,
+"nghe": "ngủ chưa hả chơi đậu ánh rồi",
+"dai": 1.62
 },
 {
 "said": "Trời độ cái gì dạ?",
@@ -154,10 +154,10 @@
 {
 "said": "Chồng ơi... trà sữa... bảy chục phần trăm đường...",
 "voice": "Trúc Ly",
-"ban": 0,
+"ban": 7,
 "chu": 9.15,
 "nghe": "chồng ơi trà sữa bảy mươi phần trăm đường",
-"dai": 3.55
+"dai": 3.52
 },
 {
 "said": "Ngón nào cũng của chồng hết á...",
@@ -306,10 +306,10 @@
 {
 "said": "Hả? Đo gạo hả?",
 "voice": "Thục Đoan",
-"ban": 2,
-"chu": 8.8,
-"nghe": "hả đau gạo hả",
-"dai": 1.47
+"ban": 6,
+"chu": 9.58,
+"nghe": "hả đô gạo hả",
+"dai": 1.55
 },
 {
 "said": "Sao bà biết hũ gạo!",
@@ -378,10 +378,10 @@
 {
 "said": "Nắm liền. Nắm chặt cho khỏi ai giành.",
 "voice": "Hải Đăng",
-"ban": 0,
-"chu": 8.07,
-"nghe": "nắm liền nắm chặt cho khỏi ai dành",
-"dai": 2.07
+"ban": 5,
+"chu": 7.92,
+"nghe": "nắm liền nắm chặt cho khỏi ai danh",
+"dai": 2.18
 },
 {
 "said": "Bánh trái tim hết sạch rồi chị ơi! Người ta đòi đặt thêm!",
@@ -450,18 +450,18 @@
 {
 "said": "Con biết nó mua cái gì rồi, phải hông?",
 "voice": "Thục Đoan",
-"ban": 1,
-"chu": 7.96,
-"nghe": "con biết nắm mua cái gì rồi phải không",
-"dai": 2.32
+"ban": 0,
+"chu": 8.36,
+"nghe": "con biết nó mua cái gì rồi phải không",
+"dai": 2.27
 },
 {
 "said": "Bà đi guốc trong bụng tụi bây.",
 "voice": "Thục Đoan",
-"ban": 4,
-"chu": 9.12,
-"nghe": "bà đi guốc trong bộng tử bay",
-"dai": 1.64
+"ban": 13,
+"chu": 9.66,
+"nghe": "ba đi guốc trong bụng tụi bay",
+"dai": 1.67
 },
 {
 "said": "Bà giữ kín giùm nha. Con thương cái mặt ảnh lúc tưởng con hổng biết.",
@@ -682,18 +682,18 @@
 {
 "said": "Chồng dặn giấu vợ, vợ dặn giấu chồng. Tui mệt tim quá.",
 "voice": "Thanh Bình",
-"ban": 4,
-"chu": 8.74,
-"nghe": "chồng dặn dấu vợ vợ dặn dấu chồng thương mệt tìm quá",
-"dai": 3.13
+"ban": 14,
+"chu": 9.9,
+"nghe": "chồng dặn giấu vợ vợ dặn giấu chồng tui mệt tìm quá",
+"dai": 3.21
 },
 {
 "said": "Rồi khắc chữ gì?",
 "voice": "Thanh Bình",
-"ban": 3,
-"chu": 7.5,
-"nghe": "rồi khắc chú xì",
-"dai": 0.88
+"ban": 8,
+"chu": 10.0,
+"nghe": "rồi khắc chữ gì",
+"dai": 0.97
 },
 {
 "said": "Chà. Ổng đọc chữ này chắc ổng khóc.",
@@ -738,10 +738,10 @@
 {
 "said": "Khoan. Lửa thử vàng, gian nan thử sức.",
 "voice": "Thái Sơn",
-"ban": 4,
-"chu": 8.46,
-"nghe": "lửa thử vàng gian nạn thử sức",
-"dai": 2.31
+"ban": 10,
+"chu": 8.92,
+"nghe": "lửa thử vàng gian nang thử sức",
+"dai": 2.33
 },
 {
 "said": "Vàng gì ạ? Sếp cũng biết chuyện vàng hả?",
