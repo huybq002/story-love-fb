@@ -209,7 +209,7 @@
    "hai tay kéo má làm mặt xấu (người bên TRÁI)"
   ],
   "lyTra": [
-   "(tay|lung|goi|thung|ao|rut)",
+   "(tay|goi|thung|ao|rut)",
    "ly trà sữa to ở các chỗ giấu"
   ],
   "hutLoRa": [
@@ -267,6 +267,18 @@
   "dtGame": [
    "",
    "điện thoại chơi game của người bên TRÁI"
+  ],
+  "lyLung": [
+   "",
+   "ly trà sữa giấu sau lưng người bên PHẢI (vẽ sau lưng)"
+  ],
+  "hatXi": [
+   "",
+   "chữ HẮT XÌ cạnh người bên TRÁI"
+  ],
+  "omCo": [
+   "",
+   "tay Mít ôm cổ Bo khi được cõng"
   ]
  },
  "anh_mau": {
@@ -569,7 +581,7 @@
    "phongDon",
    [
     "tay",
-    "lung",
+    "goi",
     "ao"
    ]
   ],
@@ -657,6 +669,24 @@
   ],
   "dtGame": [
    "nhaMai",
+   [
+    ""
+   ]
+  ],
+  "lyLung": [
+   "phongDon",
+   [
+    ""
+   ]
+  ],
+  "hatXi": [
+   "cauAo",
+   [
+    ""
+   ]
+  ],
+  "omCo": [
+   "banCong",
    [
     ""
    ]

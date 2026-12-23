@@ -9,7 +9,7 @@ A.noi("mit", "Chắc hổng quan trọng đâu ha.", cam="nghi", do=["haiDt"], m
 A.im(1.2, do=["haiDt:ting"], mit="hoang@do", lam_mit="sink", mo_hoi="mit", tieng=[("ping", 0.1), ("ping", 0.45), ("creak", 0.8)])
 A.noi("mit", "Chồng lật giùm em đi.", cam="nung", mit="xin@nhau", lam_mit="shiver")
 A.noi("bo", "Anh đâu có dại.", cam="vui", bo="tinh_bo@nhau", lam_bo="no")
-A.im(1.8, do=["haiDt:ting"], mit_toi=[690, 1060, 1.0], mit="hoang@xuong", bo="ngo_ngac@phai", mo_hoi="", tieng=[("squeak", 0.5), ("pop", 0.9), ("pop", 1.3)])
+A.im(1.8, do=["haiDt:ting"], mit_toi=[680, 1100, 1.0], mit="hoang@xuong", bo="ngo_ngac@phai", mo_hoi="", tieng=[("squeak", 0.5), ("pop", 0.9), ("pop", 1.3)])
 A.noi("bo", "Mũi cũng tính nha.", cam="nghi", do=["haiDt"], bo="nghi_ngo@phai", mit="ngo_ngac@len")
 A.noi("mit", "Mũi đâu phải tay!", cam="gian", mit_toi=PHAI, mit="gian@nhau", lam_mit="jump")
 A.im(1.2, do=["haiDt:reo"], bo="tinh_bo@trai", mit="ngo_ngac@do", tieng=[("ring", 0.0)])

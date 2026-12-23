@@ -14,7 +14,7 @@ A.im(0.7, do=["dongHo:28", "bichRac:di"], bo_toi=NGOAI_TRAI, mit="ngay_tho@trai"
 A.im(0.8, do=["dongHo:23"], bo_toi=TRAI, bo="khoc@nhau", mo_hoi="bo", tieng=[("step", 0.0), ("step", 0.25), ("gasp", 0.5)])
 A.noi("mit", "Còn hai! Cõng em một vòng.", cam="nung", do=["dongHo:19"], mit="xin@nhau", bo="hoang@nhau", lam_mit="hop", tieng=[("ding", 0.0)])
 
-B = Canh("B", "banCong", do=["dongHo:15t"], bo=[540, 990, 0.92], mit=[560, 690, 0.78], tren="bo", may="hand", nhac="len", am="night", chuyen="flash")
+B = Canh("B", "banCong", do=["dongHo:15t", "omCo"], bo=[540, 990, 0.92], mit=[560, 730, 0.88], tren="bo", may="hand", nhac="len", am="night", chuyen="flash")
 B.im(1.8, bo="khoc@thang", mit="cuoi", lam_bo="shiver", mo_hoi="bo", tieng=[("creak", 0.1), ("squeak", 0.7), ("creak", 1.2)])
 B.noi("bo", "Vợ nặng hơn năm ngoái.", cam="buon", bo="buon@len", mit="nghi_ngo@xuong", lam_bo="shiver")
 B.noi("mit", "Nói lại coi?", cam="gian", giong="to", mit="gian@xuong", bo="hoang@len", lam_mit="jump", tieng=[("hit", 0.0)])
@@ -25,7 +25,7 @@ C.im(1.4, bo="khoc@xuong", lam_bo="sink", mo_hoi="bo", mit="ngay_tho@nhau", tien
 C.noi("mit", "Món cuối. Thức đón giao thừa.", cam="diu", do=["dongHo:05"], mit="xin@nhau", bo="tinh_bo@thang", mo_hoi="")
 C.im(1.4, do=["dongHo:03"], bo="cuoi", lam_bo="sleep", mit="ngo_ngac@nhau", tieng=[("snore", 0.1), ("snore", 0.8)])
 C.im(2.2, do=["dongHo:00", "phaoHoa", "chanBo:!"], bo="cuoi", mit="thuong@nhau", lam_bo="sleep", lam_mit="lean", nhac="am", tieng=[("thunder", 0.0), ("sparkle", 0.3), ("cheer", 0.6)])
-C.noi("mit", "Năm nay chồng cực rồi ha.", cam="diu", giong="diu", nghi=0.8, do=["phaoHoa", "chanBo"], mit="xin@nhau", gan="mit")
+C.noi("mit", "Năm nay chồng cực rồi ha.", cam="diu", giong="diu", nghi=0.8, do=["phaoHoa", "chanBo"], mit="cuoi_ngai@trai", gan="mit")
 C.im(2.2, do=["phaoHoa", "chanBo"], mit_toi=[640, 900, 1.0], mit="cuoi", bo="cuoi", lam_bo="sleep", tieng=[("heart", 0.6), ("heart", 1.4)])
 C.noi("bo", "...Thương.", cam="diu", giong="thi_tham", nghi=0.8, gan="bo", bo="cuoi")
 C.im(3.0, do=["phaoHoa", "chanBo"], may="push", mit="cuoi_ngai@trai", bo="cuoi", lam_bo="sleep", tieng=[("sparkle", 0.3), ("heart", 1.2)])
