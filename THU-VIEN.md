@@ -74,14 +74,14 @@ Các bối cảnh cũ trong `Sets.tsx`, `SetsNew.tsx` chưa căn cho bố cục 
 | `chanBo` | chăn mỏng phủ người bên TRÁI |
 | `haiDt` | hai điện thoại úp trên bàn |
 | `mayTayMit` | máy Bo trong tay Mít |
-| `viTien` | ví tiền đẩy ra bàn |
+| `viTien` | Mít thò tay kéo ví của Bo về (kèm tay:mit:an/-) |
 | `khoaMay` | khung màn hình khóa phủ lên ảnh toàn khung |
 | `chenBan` | chồng chén giữa hai người |
 | `diaXoai` | dĩa xoài; can = đã mất một miếng |
 | `tatNuoc` | nước tạt sang người bên TRÁI |
 | `khanTrum` | khăn trùm đầu người bên TRÁI |
 | `khanDoi` | một khăn phủ hai đầu sát nhau |
-| `matXau` | hai tay kéo má làm mặt xấu (người bên TRÁI) |
+| `matXau` | lè lưỡi làm mặt xấu (người bên TRÁI; kèm tay:bo kéo má) |
 | `lyTra` | ly trà sữa to ở các chỗ giấu |
 | `hutLoRa` | ống hút thò ra cổ áo người bên PHẢI |
 | `goiOm` | gối ôm; nhac = nhấc lên đập bụi |
@@ -95,11 +95,15 @@ Các bối cảnh cũ trong `Sets.tsx`, `SetsNew.tsx` chưa căn cho bố cục 
 | `mai` | chậu mai bên phải, 0 tươi đến 3 khô queo (vẽ sau lưng); ! = lá rớt |
 | `lichTrong` | tờ lịch tháng Chạp trống trơn |
 | `aoVang` | áo vàng |
-| `banhKem` | bánh kem MỪNG NGÀY MAI; che = đưa lên che mặt |
+| `banhKem` | bánh kem MỪNG NGÀY MAI, có tay Bo đỡ (kèm tay:bo:-/an); che = hai tay đưa lên che mặt (tay:bo:an/an) |
 | `dtGame` | điện thoại chơi game của người bên TRÁI |
 | `lyLung` | ly trà sữa giấu sau lưng người bên PHẢI (vẽ sau lưng) |
 | `hatXi` | chữ HẮT XÌ cạnh người bên TRÁI |
 | `omCo` | tay Mít ôm cổ Bo khi được cõng |
+| `tay` | tay đưa ra cầm đồ: tay:<bo|mit>:<tay trái>/<tay phải>; dx,dy tính từ tâm người đó (cằm ~y170, mặt bàn ~y360), ~ = cử động, - để tay buông, an = giấu |
+| `chanDoi` | một chăn đắp chung cả hai (đặt hai người gần nhau: [350,890] và [690,890]) |
+| `nuoc` | hai ly nước trên bàn; uong = Bo cầm ly lên hút (kèm tay:bo:10,300/82,292) |
+| `xoaiAn` | miếng xoài đưa lên miệng Mít (kèm xoaiAn@mit và tay:mit) |
 
 ## Biểu cảm (`bo="gian@nhau"`)
 `thuong`, `ngay_tho`, `xin`, `cuoi`, `cuoi_ngai`, `hoang`, `ngo_ngac`, `quat`, `tinh_bo`, `nghi_ngo`, `gian`, `buon`, `khoc`. Hướng nhìn sau `@`: `nhau` (sang người kia), `do` (xuống đạo cụ giữa), `trai`, `phai`, `len`, `xuong`, `thang`.

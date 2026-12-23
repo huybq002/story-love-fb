@@ -1,16 +1,17 @@
 """Tap 24: Mot phut tra no vo (KICH-BAN-TAP-24-28.md). Nen dang quanh toi 31/12."""
 from kit import *
 
-A = Canh("A", "banCong", do=["dongHo:59", "soNo:cuon"], may="drift", nhac="len", am="night")
+A = Canh("A", "banCong", do=["dongHo:59", "soNo:cuon", "tay:mit:10,232/160,232"], may="drift", nhac="len", am="night")
 A.noi("mit", "Còn một phút. Nợ em năm món.", cam="nung", mit="nghi_ngo@nhau", bo="ngo_ngac@nhau", tieng=[("tick", 0.0), ("tick", 0.6)])
 A.noi("bo", "Nợ gì?", cam="hoang", bo="hoang@nhau", mit="tinh_bo@nhau")
-A.im(1.2, do=["dongHo:52", "soNo:!"], bo="hoang@do", mit="cuoi@nhau", tieng=[("whoosh", 0.05), ("slap", 0.8)])
-A.noi("mit", "Bóp vai em nè.", cam="nung", do=["dongHo:50", "soNo"], mit="xin@nhau", bo="ngo_ngac@nhau", lam_mit="lean")
-A.noi("bo", "Có liền!", cam="vui", bo="cuoi@nhau", lam_bo="hop", tieng=[("boing", 0.0)])
-A.noi("mit", "Còn bốn! Khen em đẹp đi.", cam="vui", do=["dongHo:41", "soNo"], mit="cuoi@nhau", lam_mit="hop", bo="thuong@nhau", tieng=[("ding", 0.0)])
+A.im(1.2, do=["dongHo:52", "soNo:!", "tay:mit:10,232/160,232"], bo="hoang@do", mit="cuoi@nhau", tieng=[("whoosh", 0.05), ("slap", 0.8)])
+A.noi("mit", "Bóp vai em nè.", cam="nung", do=["dongHo:50", "soNo", "tay:mit:10,232/160,232"], mit="xin@nhau", bo="ngo_ngac@nhau", lam_mit="lean")
+A.noi("bo", "Có liền!", cam="vui", do=["dongHo:48", "soNo", "tay:mit:10,232/160,232", "tay:bo:168,311~/258,330~"], bo_toi=[520, 800, 0.95], bo="cuoi@nhau", mit="cuoi@nhau", tieng=[("boing", 0.0)])
+A.im(1.3, bo="cuoi@nhau", mit="cuoi", lam_mit="nod", tieng=[("squeak", 0.2), ("squeak", 0.8)])
+A.noi("mit", "Còn bốn! Khen em đẹp đi.", cam="vui", do=["dongHo:41", "soNo", "tay:mit:10,232/160,232"], bo_toi=TRAI, mit="cuoi@nhau", lam_mit="hop", bo="thuong@nhau", tieng=[("ding", 0.0)])
 A.noi("bo", "Đẹp nhất xóm!", cam="vui", giong="to", bo="cuoi@nhau", lam_bo="jump", mit="cuoi_ngai@nhau")
-A.noi("mit", "Còn ba! Đổ rác.", cam="vui", do=["dongHo:33", "bichRac"], mit="tinh_bo@nhau", bo="ngo_ngac@do", tieng=[("ding", 0.0)])
-A.im(0.7, do=["dongHo:28", "bichRac:di"], bo_toi=NGOAI_TRAI, mit="ngay_tho@trai", tieng=[("whoosh", 0.0), ("step", 0.2)])
+A.noi("mit", "Còn ba! Đổ rác.", cam="vui", do=["dongHo:33", "bichRac@bo", "tay:bo:-100,248/-"], mit="tinh_bo@nhau", bo="ngo_ngac@do", tieng=[("ding", 0.0)])
+A.im(0.7, do=["dongHo:28", "bichRac@bo", "tay:bo:-100,248/-"], bo_toi=NGOAI_TRAI, mit="ngay_tho@trai", tieng=[("whoosh", 0.0), ("step", 0.2)])
 A.im(0.8, do=["dongHo:23"], bo_toi=TRAI, bo="khoc@nhau", mo_hoi="bo", tieng=[("step", 0.0), ("step", 0.25), ("gasp", 0.5)])
 A.noi("mit", "Còn hai! Cõng em một vòng.", cam="nung", do=["dongHo:19"], mit="xin@nhau", bo="hoang@nhau", lam_mit="hop", tieng=[("ding", 0.0)])
 
@@ -24,11 +25,11 @@ C = Canh("C", "banCong", do=["dongHo:09"], mit=PHAI, may="drift", nhac="am", am=
 C.im(1.4, bo="khoc@xuong", lam_bo="sink", mo_hoi="bo", mit="ngay_tho@nhau", tieng=[("hit", 0.2), ("gasp", 0.6)])
 C.noi("mit", "Món cuối. Thức đón giao thừa.", cam="diu", do=["dongHo:05"], mit="xin@nhau", bo="tinh_bo@thang", mo_hoi="")
 C.im(1.4, do=["dongHo:03"], bo="cuoi", lam_bo="sleep", mit="ngo_ngac@nhau", tieng=[("snore", 0.1), ("snore", 0.8)])
-C.im(2.2, do=["dongHo:00", "phaoHoa", "chanBo:!"], bo="cuoi", mit="thuong@nhau", lam_bo="sleep", lam_mit="lean", nhac="am", tieng=[("thunder", 0.0), ("sparkle", 0.3), ("cheer", 0.6)])
-C.noi("mit", "Năm nay chồng cực rồi ha.", cam="diu", giong="diu", nghi=0.8, do=["phaoHoa", "chanBo"], mit="cuoi_ngai@trai", gan="mit")
-C.im(2.2, do=["phaoHoa", "chanBo"], mit_toi=[640, 900, 1.0], mit="cuoi", bo="cuoi", lam_bo="sleep", tieng=[("heart", 0.6), ("heart", 1.4)])
+C.im(2.2, do=["dongHo:00", "phaoHoa", "chanDoi:!"], bo_toi=[350, 890, 1.0], mit_toi=[690, 890, 1.0], bo="cuoi", mit="thuong@nhau", lam_bo="sleep", lam_mit="lean", nhac="am", tieng=[("thunder", 0.0), ("sparkle", 0.3), ("cheer", 0.6)])
+C.noi("mit", "Năm nay chồng cực rồi ha.", cam="diu", giong="diu", nghi=0.8, do=["phaoHoa", "chanDoi"], mit="cuoi_ngai@trai", gan="mit")
+C.im(2.2, do=["phaoHoa", "chanDoi"], mit_toi=[660, 900, 1.0], mit="cuoi", bo="cuoi", lam_bo="sleep", tieng=[("heart", 0.6), ("heart", 1.4)])
 C.noi("bo", "...Thương.", cam="diu", giong="thi_tham", nghi=0.8, gan="bo", bo="cuoi")
-C.im(3.0, do=["phaoHoa", "chanBo"], may="push", mit="cuoi_ngai@trai", bo="cuoi", lam_bo="sleep", tieng=[("sparkle", 0.3), ("heart", 1.2)])
+C.im(3.0, do=["phaoHoa", "chanDoi"], may="push", mit="cuoi_ngai@trai", bo="cuoi", lam_bo="sleep", tieng=[("sparkle", 0.3), ("heart", 1.2)])
 
 TAP = tap(A, B, C, hook="MỘT PHÚT TRẢ NỢ VỢ", cau_hoi="Năm nay bạn còn nợ ai lời hứa?", ru_gui="Gửi cho người đó nè ♥",
           kieu_cuoi="dem nguoc", kieu_ket="im lang roi mot chu", nhip=112)

@@ -1,12 +1,12 @@
 """Tap 28: Vo an kieng toi Tet (KICH-BAN-TAP-24-28.md)."""
 from kit import *
 
-A = Canh("A", "phongDon", do=["lyTra:tay"], bo=NGOAI_TRAI, mit=PHAI, may="drift", nhac="len")
+A = Canh("A", "phongDon", do=["lyTra:tay", "tay:mit:-132,310/-18,310"], bo=NGOAI_TRAI, mit=PHAI, may="drift", nhac="len")
 A.im(0.5, mit="cuoi", lam_mit="nod", tieng=[("water", 0.0)])
 A.im(0.5, do=["lyLung"], bo_toi=TRAI, mit="hoang@nhau", lam_mit="jump", tieng=[("whoosh", 0.0), ("step", 0.1)])
 A.noi("mit", "Em nhịn tới Tết nha chồng.", cam="nung", mit="cuoi_ngai@nhau", bo="ngo_ngac@nhau")
 A.noi("bo", "Giỏi dữ. Anh dọn nhà.", cam="vui", bo="cuoi@nhau", lam_bo="nod", mit="cuoi@nhau")
-A.im(1.4, do=["lyLung", "choiQuet:quet"], bo_toi=[360, 870, 1.0], bo="thuong@do", mit="hoang@trai", lam_mit="away", tieng=[("whoosh", 0.2), ("whoosh", 0.8)])
+A.im(1.4, do=["lyLung", "choiQuet:quet", "tay:bo:85,197/135,310"], bo_toi=[360, 870, 1.0], bo="thuong@do", mit="hoang@trai", lam_mit="away", tieng=[("whoosh", 0.2), ("whoosh", 0.8)])
 A.noi("bo", "Nhích chân giùm anh, vợ yêu.", cam="vui", bo="ngay_tho@nhau", mit="cuoi_ngai@nhau", mo_hoi="mit")
 
 B = Canh("B", "phongDon", do=["lyTra:goi", "goiOm"], may="drift", nhac="len", chuyen="wipe")

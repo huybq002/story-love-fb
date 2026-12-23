@@ -30,8 +30,9 @@ Repo tạo video ngắn dọc 9:16 (Facebook, YouTube) và phim dài 16:9 về �
 - Bối cảnh sinh ra từ kịch bản, không lặp lại tập trước. Thứ tự cảnh, kiểu gây cười và kiểu kết cũng không lặp.
 - Lời cute, nũng nịu, giọng Nam bộ nhẹ (hông, nè, nha). Đồ vật phải đủ to, không che mặt, không thừa.
 - Tiếng động nhỏ hơn lời nói. Không chói tai.
+- Hình phải hợp lý: đồ cầm được thì phải có tay cầm (`do=["tay:bo:…"]`, mẫu `tap/ep24.py`–`ep28.py`), không để trôi giữa khung; hành động trong kịch bản (bóp vai, đắp chăn) phải thấy trên hình và đủ người.
 - Ý tưởng tập ngắn ưu tiên **chuyện đời thường ai cũng từng gặp** (mẫu người dùng đưa: gọi, nhắn vợ mãi không trả lời, chồng lo sốt vó). Trò thi thố, hiểu lầm chữ vẫn được nếu gần đời thường: người dùng từng loại bộ tập 24–28 rồi lại chọn dựng.
-- Nét vẽ: đầu tròn, má hồng, tay mập, có bàn chân; **mắt giữ kiểu cũ** (to, tròng trắng). Đã bật mặc định trong `CharOtter.tsx`. Không chép nhân vật của người khác.
+- Nét vẽ: đầu tròn, má hồng, có bàn chân; **mắt và tay giữ kiểu cũ** (mắt to tròng trắng; tay nét mảnh, bàn tay tròn). Đã bật mặc định trong `CharOtter.tsx`. Không chép nhân vật của người khác.
 
 ## Bối cảnh hoặc đạo cụ mới
 Thêm vào `remotion/src/BoiCanh.tsx`, ghép từ các khối trong `Kit.tsx` (cửa sổ, kệ, đèn, sofa, bảng, cây, mặt bàn). Vị trí chuẩn ghi ở đầu `Kit.tsx`. Đạo cụ nằm **sau lưng** nhân vật: thêm tên vào danh sách `SAU` trong `BoiCanh.tsx`. Ghi mô tả vào `tools/thu_vien.json` (`boi_canh` hoặc `dao_cu`; `anh_mau` = nền và các tham số để chụp ảnh minh họa), chạy `python3 tools/dung.py thuvien` rồi mở ảnh ra xem. Mỗi tập nên có ít nhất một bối cảnh mới. Nét viền `LINE`, dày 7–9; không dùng emoji, không dùng chữ nhỏ hơn cỡ 34.

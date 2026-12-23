@@ -57,7 +57,7 @@ def kiem(ma, ls, moi_tap, ten):
             if n in ten["cu"] and not n.startswith("bepSang"): W(i, f"bối cảnh cũ '{n}' chưa căn cho bố cục mới, xem kỹ ảnh xem trước")
             elif n not in ten["moi"] + ten["cu"]: E(i, f"không có bối cảnh '{n}'")
         for p in l.get("pr", []):
-            n, _, a = p.partition(":")
+            n, _, a = re.sub(r"@(bo|mit)$", "", p).partition(":")
             if n not in ten["dao_cu"]: E(i, f"không có đạo cụ '{n}'")
             elif n in TV["dao_cu"] and not re.fullmatch(TV["dao_cu"][n][0], a): E(i, f"đạo cụ '{p}' sai tham số; {TV['dao_cu'][n][1]}")
         for k in ("ah", "aw"):
@@ -84,7 +84,7 @@ def kiem(ma, ls, moi_tap, ten):
             if d < 0.7: W(i, "hai cái đầu che nhau nhiều, giãn vị trí ra")
         if l.get("foc") and l["foc"][2] > 1.7: W(i, "cận cảnh quá 1.7 lần, mặt có thể tràn khung")
         if truoc is not None and not dau:
-            a, b = {p.split(":")[0] for p in truoc.get("pr", [])}, {p.split(":")[0] for p in l.get("pr", [])}
+            a, b = ({re.split("[:@]", p)[0] for p in q.get("pr", [])} - {"tay"} for q in (truoc, l))
             if a - b: W(i, f"đạo cụ biến mất giữa cảnh: {', '.join(a - b)}")
             hinh = lambda q: [q.get(k) for k in ("foc", "eH", "eW", "bH", "bW", "ah", "aw", "lookH", "lookW", "pr", "h", "w", "bites", "mkH", "mkW")]
             if hinh(truoc) == hinh(l): W(i, "hình y hệt câu trước (đứng hình): đổi biểu cảm, hành động hoặc cận cảnh")

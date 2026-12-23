@@ -104,7 +104,7 @@ def thuvien():
     for n in TV["boi_canh"]: N["boi-canh"] += [(p, n) for p in mot("b_" + n, n, [20], do=["blanket:1090"] if n == "phongNgu" else None)]
     for n in TV["dao_cu"]:
         v = TV["anh_mau"].get(n, ["bepChieu", [""]])
-        for a in v[1]: x = n + (":" + a if a else ""); N["dao-cu"] += [(p, x) for p in mot("d_" + x, v[0], [12], do=[x])]
+        for a in v[1]: x = n + (":" + a if a else ""); N["dao-cu"] += [(p, x) for p in mot("d_" + x.replace("/", "_"), v[0], [12], do=[x])]
     for n in BIEU_CAM: N["bieu-cam"] += [(p, n) for p in mot("c_" + n, "bepChieu", [20], bo=n, mit=n + "@nhau")]
     for n in TV["hanh_dong"]: N["hanh-dong"] += [(p, f"{n} khung {k}") for p, k in zip(mot("h_" + n, "bepChieu", [2, 7, 16], lam_bo=n, lam_mit=n), (2, 7, 16))]
     chup(viec)

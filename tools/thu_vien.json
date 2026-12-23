@@ -178,7 +178,7 @@
   ],
   "viTien": [
    "!?",
-   "ví tiền đẩy ra bàn"
+   "Mít thò tay kéo ví của Bo về (kèm tay:mit:an/-)"
   ],
   "khoaMay": [
    "",
@@ -206,7 +206,7 @@
   ],
   "matXau": [
    "",
-   "hai tay kéo má làm mặt xấu (người bên TRÁI)"
+   "lè lưỡi làm mặt xấu (người bên TRÁI; kèm tay:bo kéo má)"
   ],
   "lyTra": [
    "(tay|goi|thung|ao|rut)",
@@ -262,7 +262,7 @@
   ],
   "banhKem": [
    "(!|che)?",
-   "bánh kem MỪNG NGÀY MAI; che = đưa lên che mặt"
+   "bánh kem MỪNG NGÀY MAI, có tay Bo đỡ (kèm tay:bo:-/an); che = hai tay đưa lên che mặt (tay:bo:an/an)"
   ],
   "dtGame": [
    "",
@@ -279,6 +279,22 @@
   "omCo": [
    "",
    "tay Mít ôm cổ Bo khi được cõng"
+  ],
+  "tay": [
+   "(bo|mit):(-|an|-?\\d+,-?\\d+~?(,-?\\d+,-?\\d+)?~?)/(-|an|-?\\d+,-?\\d+~?(,-?\\d+,-?\\d+)?~?)",
+   "tay đưa ra cầm đồ: tay:<bo|mit>:<tay trái>/<tay phải>; dx,dy tính từ tâm người đó (cằm ~y170, mặt bàn ~y360), ~ = cử động, - để tay buông, an = giấu"
+  ],
+  "chanDoi": [
+   "!?",
+   "một chăn đắp chung cả hai (đặt hai người gần nhau: [350,890] và [690,890])"
+  ],
+  "nuoc": [
+   "(uong)?",
+   "hai ly nước trên bàn; uong = Bo cầm ly lên hút (kèm tay:bo:10,300/82,292)"
+  ],
+  "xoaiAn": [
+   "",
+   "miếng xoài đưa lên miệng Mít (kèm xoaiAn@mit và tay:mit)"
   ]
  },
  "anh_mau": {
@@ -687,6 +703,31 @@
   ],
   "omCo": [
    "banCong",
+   [
+    ""
+   ]
+  ],
+  "tay": [
+   "quanCaPhe",
+   [
+    "bo:-100,300/100,300"
+   ]
+  ],
+  "chanDoi": [
+   "banCong",
+   [
+    ""
+   ]
+  ],
+  "nuoc": [
+   "quanCaPhe",
+   [
+    "",
+    "uong"
+   ]
+  ],
+  "xoaiAn": [
+   "cauAo",
    [
     ""
    ]

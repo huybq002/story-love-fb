@@ -60,7 +60,7 @@ class Canh:
         if self.no: d["bowW"] = self.no
         if self.do: d["pr"] = list(self.do)
         # dao cu dang chay mot lan ("cart:2!") -> cau sau giu nguyen trang thai cuoi
-        self.do = [_XONG.get(p, p.rstrip("!").split(",")[0]) for p in self.do]
+        self.do = [p if p.startswith("tay:") else _XONG.get(p, p.rstrip("!").split(",")[0]) for p in self.do]
         if lam_bo: d["ah"] = lam_bo
         if lam_mit: d["aw"] = lam_mit
         if gan:

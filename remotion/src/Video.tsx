@@ -1,7 +1,7 @@
 import React, { createContext, useContext } from "react";
 import { AbsoluteFill, Audio, Sequence, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Eyes, Brow } from "./Char";
-import { Char } from "./CharOtter";
+import { Char, CAST } from "./CharOtter";
 import { poseOf, smoothPose } from "./rig";
 import { SETS as OLD_SETS } from "./Sets";
 import { NEW_SETS } from "./SetsNew";
@@ -244,6 +244,18 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
     return { p: [0, 1, 2].map((i) => from[i] + (to[i] - from[i]) * k), moving: raw < 1 };
   };
 
+  // "tay:bo:L/R": L, R la "-" (de tay buong), "an" (giau, dao cu tu ve) hoac "dx,dy[,cx,cy][~]" tinh tu tam nguoi do
+  const cam: Partial<Record<"h" | "w", string[]>> = {};
+  for (const p of cur.pr ?? []) if (p.startsWith("tay:")) { const [, ai, v] = p.split(":"); cam[ai === "bo" ? "h" : "w"] = v.split("/"); }
+  const dung: Partial<Record<"h" | "w", { x: number; y: number; sc: number }>> = {};
+  const tayCam = () => (["h", "w"] as const).map((who) => { const st = dung[who]; if (!st) return null; return (cam[who] ?? []).map((v, i) => {
+    if (v === "-" || v === "an") return null;
+    const s = i ? 1 : -1, rung = v.includes("~") ? Math.sin(f * 0.7 + i * 2) * 14 : 0, n = v.replace("~", "").split(",").map(Number);
+    const at = (dx: number, dy: number): [number, number] => [st.x + dx * st.sc, st.y + dy * st.sc];
+    const [x1, y1] = at(s * 104, 225), [x2, y2] = at(n[0], n[1] + rung), [cx, cy] = n.length > 3 ? at(n[2], n[3]) : [(x1 + x2) / 2 + s * 14, (y1 + y2) / 2 + 30];
+    return <g key={who + i}><path d={`M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}`} fill="none" stroke={LINE} strokeWidth={12 * st.sc} strokeLinecap="round" /><circle cx={x2} cy={y2} r={22 * st.sc} fill={CAST[who].head} stroke={LINE} strokeWidth={8 * st.sc} /></g>;
+  }); });
+
   const char = (who: "h" | "w", panelDy = 0) => {
     const st = posAt(who);
     if (!st) return null;
@@ -275,7 +287,9 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
     if (an === "sleep") { rot += 6; y += 20 + Math.sin(f * 0.1) * 6; }
     const puff = (cur.puff ?? "").includes(who) ? 1 : 0;
     const tint = who === "h" ? first.tH : first.tW; const cosv = who === "h" ? first.cH : first.cW;
-    const ch = <Char who={who} cos={cosv} x={x} y={y + act.bob * (an ? 0 : 1) + panelDy} sc={sc * act.s} sx={act.sx * (Math.abs(spin) < 0.12 ? 0.12 : spin)} sy={act.sy} rot={rot} mouth={act.amp} pose={act.pose} tear={act.tear}
+    const an2 = cam[who]?.map((v) => v !== "-") as [boolean, boolean] | undefined;
+    dung[who] = { x, y: y + act.bob * (an ? 0 : 1) + panelDy, sc: sc * act.s };
+    const ch = <Char anTay={an2} who={who} cos={cosv} x={x} y={y + act.bob * (an ? 0 : 1) + panelDy} sc={sc * act.s} sx={act.sx * (Math.abs(spin) < 0.12 ? 0.12 : spin)} sy={act.sy} rot={rot} mouth={act.amp} pose={act.pose} tear={act.tear}
       blink={act.blink} earRot={act.earRot} arm={act.arm} tilt={act.tilt} tailRot={act.tailRot} flip={(first.flip ?? "").includes(who)}
       holdPhone={(first.hold ?? "").includes(who)} puff={puff} bowc={who === "w" ? cur.bowW : undefined} mark={who === "h" ? cur.mkH : cur.mkW} shadowY={null} />;
     const cape = who === "h" && first.capeH ? <g transform={`translate(${x} ${y + act.bob}) scale(${sc * act.s})`}><path d={`M-120 180 Q${-230 + Math.sin(f * 0.3) * 20} 380 -170 480 L170 480 Q${230 + Math.sin(f * 0.3) * 20} 380 120 180 Z`} fill={first.capeH} stroke="#6b1010" strokeWidth="9" strokeLinejoin="round" /></g> : null;
@@ -294,7 +308,12 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
     </svg>;
   }
   const S = outs[0];
-  const prs = (sau: boolean) => (cur.pr ?? []).map((p, i) => { const [n, arg = ""] = p.split(":"); return PROPS[n] && SAU.includes(n) === sau ? <g key={i}>{PROPS[n](f, lf, arg)}</g> : null; });
+  const prs = (sau: boolean) => (cur.pr ?? []).map((p, i) => {
+    const [ten, theo] = p.split("@"), [n, arg = ""] = ten.split(":");
+    if (!PROPS[n] || SAU.includes(n) !== sau) return null;
+    const st = theo ? dung[theo === "bo" ? "h" : "w"] : undefined;   // "@bo": di theo Bo, lech so voi cho dung chuan
+    return <g key={i} transform={st ? `translate(${st.x - (theo === "bo" ? 290 : 790)} ${st.y - 870})` : undefined}>{PROPS[n](f, lf, arg)}</g>;
+  });
   const camOwn = cur !== first && (cur.cam !== undefined || cur.foc !== undefined);
   const lineDur = (cur.t1 - cur.t0) * tl.fps;
   return <>
@@ -304,6 +323,7 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
       {order.map((w) => <g key={w}>{char(w)}</g>)}
       {S?.front}
       {prs(false)}
+      {tayCam()}
       {cur.bites !== undefined && <EggPlate f={f} bites={cur.bites} />}
       {cur.bite && (() => { const q = posAt(cur.bite!)!.p; return <Fork k={lf / 13} x={q[0]} y={q[1] + 92 * q[2]} />; })()}
     </Cam>
