@@ -79,7 +79,7 @@ PHIM = [
     L("S4", "bo", "Bột nở, vòng mất. Đành đi hỏi người lớn.", 0.4, emo=dict(bo=D), mood="don"),
 
     # ===== 5. Tạp hóa
-    L("S5", "ba", "Anh thương... anh thương... ăn cơm chưa.", 0.3, set="grocery2", cam="push", nhac="nhe", am="hum", card="TẠP HÓA", tr="fade", cast=dict(ba=P(420), bo=P(900), tu=P(1460)), cos=dict(ba="main", bo="home", tu="main"),
+    L("S5", "ba", "Anh thương... anh thương... ăn cơm chưa.", 0.3, set="grocery2", cam="push", nhac="nhe", am="hum", card="TIỆM BÀ TƯ", tr="fade", cast=dict(ba=P(420), bo=P(900), tu=P(1460)), cos=dict(ba="main", bo="home", tu="main"),
       emo=dict(ba=D, bo=N, tu=HF), props=[PR("news", on="ba", dx=0, dy=295, s=0.85), PR("greens", on="tu", dx=-150, dy=250)], mood="don"),
     L("S5", "ba", "Anh thương... tiền điện tháng này.", 0.4, emo=dict(ba=WW, bo=("half", "up")), mood="don"),
     L("S5", "ba", "Cậu Bo, lại đây. Đo tay người ta mà người ta hổng hay, làm sao?", 0.3, emo=dict(ba=W, bo=N), go=dict(bo=P(800)), mv=0.8, mood="nghi"),
