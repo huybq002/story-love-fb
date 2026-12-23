@@ -14,7 +14,7 @@ A.im(0.7, do=["dongHo:28", "bichRac:di"], bo_toi=NGOAI_TRAI, mit="ngay_tho@trai"
 A.im(0.8, do=["dongHo:23"], bo_toi=TRAI, bo="khoc@nhau", mo_hoi="bo", tieng=[("step", 0.0), ("step", 0.25), ("gasp", 0.5)])
 A.noi("mit", "Còn hai! Cõng em một vòng.", cam="nung", do=["dongHo:19"], mit="xin@nhau", bo="hoang@nhau", lam_mit="hop", tieng=[("ding", 0.0)])
 
-B = Canh("B", "banCong", do=["dongHo:15t", "omCo"], bo=[540, 990, 0.92], mit=[560, 730, 0.88], tren="bo", may="hand", nhac="len", am="night", chuyen="flash")
+B = Canh("B", "banCong", do=["dongHo:15t", "omCo"], bo=[540, 990, 0.92], mit=[560, 690, 0.88], tren="bo", may="hand", nhac="len", am="night", chuyen="flash")
 B.im(1.8, bo="khoc@thang", mit="cuoi", lam_bo="shiver", mo_hoi="bo", tieng=[("creak", 0.1), ("squeak", 0.7), ("creak", 1.2)])
 B.noi("bo", "Vợ nặng hơn năm ngoái.", cam="buon", bo="buon@len", mit="nghi_ngo@xuong", lam_bo="shiver")
 B.noi("mit", "Nói lại coi?", cam="gian", giong="to", mit="gian@xuong", bo="hoang@len", lam_mit="jump", tieng=[("hit", 0.0)])

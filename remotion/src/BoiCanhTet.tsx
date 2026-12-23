@@ -49,7 +49,8 @@ const chanBo: P = (_f, lf, a) => { const k = a === "!" ? sm(lf / 20) : 1; return
 const mayUp = (x: number, mau: string, rung: number) => <g transform={`translate(${x + rung} 1300) rotate(-5)`}>{rc(-105, -66, 210, 136, mau, 30, 10)}{rc(40, -48, 48, 66, "#2a2a38", 16, 6)}{ci(64, -30, 11, "#9ad8ff", 3)}{ci(64, 0, 11, "#9ad8ff", 3)}{net("M-78 30 H-10", "#fff", 10)}</g>;
 /** Hai dien thoai up tren ban. ting = may Mit sang; reo = may Bo rung. */
 const haiDt: P = (f, _lf, a) => <g>
-  {a !== "mitgiu" && mayUp(410, "#5aa8e8", a === "reo" ? Math.sin(f * 2.6) * 10 : 0)}{mayUp(670, "#ff8ac8", a === "ting" ? Math.sin(f * 2.2) * 7 : 0)}
+  {a !== "mitgiu" && mayUp(410, "#5aa8e8", a === "reo" ? Math.sin(f * 2.6) * 10 : 0)}{a !== "mui" && mayUp(670, "#ff8ac8", a === "ting" ? Math.sin(f * 2.2) * 7 : 0)}
+  {a === "mui" && <g>{rc(598, 1205, 144, 176, "#ff8ac8", 24, 10)}{rc(614, 1224, 112, 136, "#eef6ff", 12, 5)}{[0, 1].map((i) => { const k = ((f + i * 9) % 18) / 18; return <circle key={i} cx={680} cy={1200} r={20 + k * 60} fill="none" stroke="#fff" strokeWidth={8} opacity={1 - k} />; })}</g>}
   {a === "ting" && tx(720, 1185, 72, "TING!", "#fff", "#c83a6a")}{a === "reo" && tx(380, 1185, 72, "RENG!", "#fff", "#2a6ac8")}
 </g>;
 /** May cua Bo nam trong tay Mit. */
@@ -161,7 +162,7 @@ const lyLung: P = () => lyTraSua(952, 1150, 1.05);
 /** Chu hat xi canh nguoi ben TRAI. */
 const hatXi: P = (_f, lf) => <g>{[0, 1].map((i) => lf >= 3 + i * 21 && <g key={i} transform={`rotate(${i ? 8 : -10} 290 ${560 - i * 90})`}>{tx(230 + i * 150, 600 - i * 90, 70, "HẮT XÌ!", "#fff", "#2a6a9a")}</g>)}</g>;
 /** Tay Mit om co Bo khi duoc cong (Bo o giua). */
-const omCo: P = (f) => <g transform={`translate(0 ${Math.sin(f * 0.5) * 6})`}>{[-1, 1].map((s) => <g key={s}>{net(`M${540 + s * 200} 1010 Q${540 + s * 170} 1150 ${540 + s * 40} 1170`, LINE, 74)}{net(`M${540 + s * 200} 1010 Q${540 + s * 170} 1150 ${540 + s * 40} 1170`, "#c8b4ee", 56)}</g>)}</g>;
+const omCo: P = (f) => <g transform={`translate(0 ${Math.sin(f * 0.5) * 6})`}>{[-1, 1].map((s) => <g key={s}>{net(`M${540 + s * 205} 1090 Q${540 + s * 160} 1215 ${540 + s * 36} 1215`, LINE, 70)}{net(`M${540 + s * 205} 1090 Q${540 + s * 160} 1215 ${540 + s * 36} 1215`, "#c8b4ee", 52)}</g>)}</g>;
 
 export const SETS4: Record<string, Fn> = { phongDon, nhaMai };
 export const SAU4 = ["mai", "tuLanh", "phaoHoa", "lyLung"];

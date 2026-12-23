@@ -1,0 +1,106 @@
+[
+{
+"said": "Vợ ơi, nghe máy đi.",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 10.0,
+"nghe": "vợ ơi nghe máy đi",
+"dai": 1.08
+},
+{
+"said": "Em giận anh hả?",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 9.64,
+"nghe": "em giận anh hà",
+"dai": 0.85
+},
+{
+"said": "Anh xin lỗi vụ hôm qua.",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 10.0,
+"nghe": "anh xin lỗi vụ hôm qua",
+"dai": 1.21
+},
+{
+"said": "Vụ hôm kia luôn.",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 10.0,
+"nghe": "vụ hôm kia luôn",
+"dai": 0.92
+},
+{
+"said": "Anh ăn bánh flan của em.",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 10.0,
+"nghe": "anh ăn bánh flan của em",
+"dai": 1.36
+},
+{
+"said": "Anh còn giấu năm trăm ngàn.",
+"voice": "Hải Đăng",
+"ban": 12,
+"chu": 7.46,
+"nghe": "anh còn giấu năm không không ngàn",
+"dai": 1.13
+},
+{
+"said": "Trong chiếc vớ xanh. Trả lời đi!",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 9.83,
+"nghe": "trong chiếc vở xanh trả lời đi",
+"dai": 1.64
+},
+{
+"said": "Vợ! Vợ ơi!",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 10.0,
+"nghe": "vợ vợ ơi",
+"dai": 1.24
+},
+{
+"said": "Ủa, chồng về sớm vậy?",
+"voice": "Trúc Ly",
+"ban": 5,
+"chu": 9.74,
+"nghe": "ủa chông về sớm vậy",
+"dai": 1.18
+},
+{
+"said": "Anh tưởng em bị gì.",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 10.0,
+"nghe": "anh tưởng em bị gì",
+"dai": 1.09
+},
+{
+"said": "Tối qua em thức chờ chồng.",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 10.0,
+"nghe": "tối qua em thức chờ chồng",
+"dai": 1.37
+},
+{
+"said": "Em ngủ tiếp đi. Anh canh.",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 10.0,
+"nghe": "em ngủ tiếp đi anh canh",
+"dai": 1.59
+},
+{
+"said": "Chiếc vớ xanh nào vậy chồng?",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 10.0,
+"nghe": "chiếc vớ xanh nào vậy chồng",
+"dai": 1.37
+}
+]
