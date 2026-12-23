@@ -1,4 +1,5 @@
 import React from "react";
+import { getInputProps } from "remotion";
 import type { Eyes, Brow } from "./Char";
 import { Pose, poseOf } from "./rig";
 import { Clothes, HeadBack, HeadFront, SLEEVE } from "./Costumes";
@@ -6,6 +7,8 @@ import { Clothes, HeadBack, HeadFront, SLEEVE } from "./Costumes";
 // Phong cach: vien nau day deu, dau vom rong, mat to tron sat nhau, mom nho, than hat dau, tay la net manh + ban tay.
 // Nhan vat goc: ca sau nau (chong) va ca sau tim oai huong (vo), khac mau/phu kien voi nguon.
 const LINE = "#6b3a2a";
+// Ve thu net tron ca video: npx remotion render ... --props='{"tron":true}'
+const TRON = !!(getInputProps() as { tron?: boolean }).tron;
 type Sty = { head: string; dark: string; muzzle: string; belly: string; blush: string; lash?: boolean; cheeks?: boolean; tuft?: boolean; bow?: boolean; hippo?: boolean };
 const H: Sty = { head: "#c9946a", dark: "#b07d55", muzzle: "#f6e4cf", belly: "#f6e4cf", blush: "#e8a08a", tuft: true };
 const W: Sty = { head: "#c8b4ee", dark: "#b09ad9", muzzle: "#fbefff", belly: "#fbefff", blush: "#ff9db8", lash: true, cheeks: true, bow: true };
@@ -26,7 +29,7 @@ type P = {
   pose?: Pose; tilt?: number; tailRot?: number; flip?: boolean; tron?: boolean; bags?: number; puff?: number; bowc?: string; mark?: string;
 };
 
-export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = "open", brow = "none", look = [0, 0], tear, rot = 0, sx = 1, sy = 1, blink = 1, earRot = 0, arm = 0, holdPhone, shadowY = null, pose, tilt = 0, tailRot = 0, flip = false, bags = 0, puff = 0, bowc, mark, tron = false }) => {
+export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = "open", brow = "none", look = [0, 0], tear, rot = 0, sx = 1, sy = 1, blink = 1, earRot = 0, arm = 0, holdPhone, shadowY = null, pose, tilt = 0, tailRot = 0, flip = false, bags = 0, puff = 0, bowc, mark, tron = TRON }) => {
   const key = cast ?? who;
   const c = CAST[key] ?? CAST.h;
   const ck = cos ? `${key === "h" ? "bo" : key === "w" ? "mit" : key}:${cos}` : "";
@@ -82,7 +85,9 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
   // mắt hạt, to lấp lánh khi vui
   const eyeTron = (s: number) => {
     const ex = s * 96, big = Math.max(ps.wide, ps.up * ps.happy);
-    const rx = 27 + 17 * big, ry = 33 + 19 * big;
+    const rx = 34 + 14 * big, ry = 42 + 16 * big;
+    // mi chi sup mot phan khi met/doi (mat hat nho, sup nhieu thanh soi chi); chop mat van nham han
+    const mi = Math.max(1 - blink, Math.min(1, ps.lid * 0.6 + hc * 2.2));
     const lx = ps.lookX * 0.6, ly = ps.lookY * 0.6;
     return (
       <g key={s}>
@@ -91,8 +96,8 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
           <ellipse rx={rx} ry={ry} fill="#2f1a14" />
           <circle cx={-rx * 0.3} cy={-ry * 0.34} r={rx * 0.36} fill="#fff" />
           <circle cx={rx * 0.34} cy={ry * 0.36} r={rx * 0.18} fill="#fff" />
-          <rect x={-rx - 4} y={-ry - 4} width={2 * rx + 8} height={(2 * ry + 8) * lidT} fill={c.head} clipPath={`url(#et${id}${s})`} />
-          {lidT > 0.02 && <path d={`M${-rx} ${-ry + 2 * ry * lidT} Q0 ${-ry + 2 * ry * lidT + 6} ${rx} ${-ry + 2 * ry * lidT}`} fill="none" {...L} strokeWidth={9} />}
+          <rect x={-rx - 4} y={-ry - 4} width={2 * rx + 8} height={(2 * ry + 8) * mi} fill={c.head} clipPath={`url(#et${id}${s})`} />
+          {mi > 0.02 && <path d={`M${-rx} ${-ry + 2 * ry * mi} Q0 ${-ry + 2 * ry * mi + 6} ${rx} ${-ry + 2 * ry * mi}`} fill="none" {...L} strokeWidth={9} />}
         </g>
         <path opacity={arcs * (ps.happy / Math.max(0.001, hc))} d={`M${ex - 32} 18 Q${ex} -26 ${ex + 32} 18`} fill="none" {...L} strokeWidth={12} />
         <path opacity={arcs * (ps.cry / Math.max(0.001, hc))} d={`M${ex - 32} -4 Q${ex} 32 ${ex + 32} -4`} fill="none" {...L} strokeWidth={12} />
