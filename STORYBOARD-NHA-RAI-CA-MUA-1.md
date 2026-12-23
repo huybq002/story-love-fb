@@ -20,6 +20,17 @@
 - **Cảnh cuối:** Tí giao gói hàng gửi **Bo**, Mít mở: vòng đo cỡ nhẫn và giấy nhắn của Ánh Vàng. **Mít biết quà là nhẫn**, tính tự đo trước cho chồng đỡ khổ. Cùng lúc Bo nhận tin: "Sếp Hà: Thứ hai họp riêng. Chuyện quan trọng."
 - **Chưa rõ, tập 3 phải trả lời:** Bo có biết Mít đã mở gói hàng không? Gói hàng giờ ở đâu?
 
+**Tập 3 "Đo ngón tay" (đã dựng, ghi theo phim thật):**
+- Mít nhét vội vòng đo vô hộp. Tí thấy Mít đã khui hộp, bị nhét bánh bao vô miệng để giữ bí mật ("Quai này giá ba cái bánh"). **Bo không biết Mít đã mở gói.**
+- Bác Vàng hối số đo. Bo gửi "ngăn kéo thứ ba hết linh" sang **hũ gạo**; Mít đứng cửa thấy hết. Bo đo lúc vợ ngủ, Mít giả nói mớ rồi **chụp luôn vòng đo**.
+- Bo in dấu tay lấy số, Tí đem bột đi hấp, hai dấu tay nở thành trái tim. **Bánh trái tim (logo của Mít) bán hết, có người đặt thêm.**
+- Chú Ba cũng muốn đo tay Bà Tư, lần đầu rủ được đi **chợ chiều**. Mưa, che hết dù cho bà, vẫn chỉ nói "Tôi thương... cái dù này". Bà Tư: "Câu kia tôi chờ tới **tháng mười hai** thôi."
+- **Bà Tư biết Mít giả vờ** và giữ kín. Bà cũng giả vờ chờ Chú Ba.
+- Đêm ban công: Mít đưa **sợi chỉ đỏ hồi đám cưới**. Bo quấn chỉ quanh ngón vợ, bấm móng làm dấu, tức là **đã có cỡ nhẫn của Mít**. Bo suýt khai chuyện tiệm Ánh Vàng, Mít bịt miệng.
+- Nửa đêm Mít đo ngón Bo bằng vòng đo, đặt Bác Vàng **thêm một chiếc cho chồng**, dặn khắc chữ (**khán giả chưa biết chữ gì**), rồi cột sợi chỉ đỏ lên ngón chồng.
+- **Cảnh cuối:** Sếp Hà muốn Bo làm **trưởng nhóm**, công tác liên tục tháng 12, chuyến đầu **tuần thứ hai**, mai trả lời. Mít gọi: nhớ để trống tuần đó, đã để dành tiền đặt bàn kỷ niệm cưới. Bo nhìn sợi chỉ trên tay: "...Ừ. Anh nhớ mà."
+- **Chưa rõ, tập 4 phải trả lời:** Bo nhận chức hay không, nói gì với vợ? Bo đã gửi số đo cho Bác Vàng kịp đổ khuôn chưa?
+
 ## 2. Bốn mạch xuyên mùa
 | Mạch | Hạt giống (T1) | Kết (T6) |
 |---|---|---|
