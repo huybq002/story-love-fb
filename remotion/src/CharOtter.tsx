@@ -23,10 +23,10 @@ type P = {
   who: string; cast?: string; cos?: string; x: number; y: number; sc: number; mouth?: number; eyes?: Eyes; brow?: Brow;
   look?: [number, number]; tear?: boolean; rot?: number; sx?: number; sy?: number; blink?: number;
   earRot?: number; arm?: number; holdPhone?: boolean; shadowY?: number | null;
-  pose?: Pose; tilt?: number; tailRot?: number; flip?: boolean; bags?: number; puff?: number; bowc?: string; mark?: string;
+  pose?: Pose; tilt?: number; tailRot?: number; flip?: boolean; tron?: boolean; bags?: number; puff?: number; bowc?: string; mark?: string;
 };
 
-export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = "open", brow = "none", look = [0, 0], tear, rot = 0, sx = 1, sy = 1, blink = 1, earRot = 0, arm = 0, holdPhone, shadowY = null, pose, tilt = 0, tailRot = 0, flip = false, bags = 0, puff = 0, bowc, mark }) => {
+export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = "open", brow = "none", look = [0, 0], tear, rot = 0, sx = 1, sy = 1, blink = 1, earRot = 0, arm = 0, holdPhone, shadowY = null, pose, tilt = 0, tailRot = 0, flip = false, bags = 0, puff = 0, bowc, mark, tron = false }) => {
   const key = cast ?? who;
   const c = CAST[key] ?? CAST.h;
   const ck = cos ? `${key === "h" ? "bo" : key === "w" ? "mit" : key}:${cos}` : "";
@@ -79,8 +79,30 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
     const sw2 = cfg.reduce((a, c2) => a + c2.sw * c2.w, 0) / tot;
     return <path key={s} opacity={Math.min(1, tot)} d={`M${q[0]} ${q[1]} Q${q[2]} ${q[3]} ${q[4]} ${q[5]}`} fill="none" {...L} strokeWidth={sw2} />;
   };
+  // mắt hạt, to lấp lánh khi vui
+  const eyeTron = (s: number) => {
+    const ex = s * 96, big = Math.max(ps.wide, ps.up * ps.happy);
+    const rx = 27 + 17 * big, ry = 33 + 19 * big;
+    const lx = ps.lookX * 0.6, ly = ps.lookY * 0.6;
+    return (
+      <g key={s}>
+        <g opacity={open} transform={`translate(${ex + lx} ${8 + ly})`}>
+          <clipPath id={`et${id}${s}`}><ellipse rx={rx} ry={ry} /></clipPath>
+          <ellipse rx={rx} ry={ry} fill="#2f1a14" />
+          <circle cx={-rx * 0.3} cy={-ry * 0.34} r={rx * 0.36} fill="#fff" />
+          <circle cx={rx * 0.34} cy={ry * 0.36} r={rx * 0.18} fill="#fff" />
+          <rect x={-rx - 4} y={-ry - 4} width={2 * rx + 8} height={(2 * ry + 8) * lidT} fill={c.head} clipPath={`url(#et${id}${s})`} />
+          {lidT > 0.02 && <path d={`M${-rx} ${-ry + 2 * ry * lidT} Q0 ${-ry + 2 * ry * lidT + 6} ${rx} ${-ry + 2 * ry * lidT}`} fill="none" {...L} strokeWidth={9} />}
+        </g>
+        <path opacity={arcs * (ps.happy / Math.max(0.001, hc))} d={`M${ex - 32} 18 Q${ex} -26 ${ex + 32} 18`} fill="none" {...L} strokeWidth={12} />
+        <path opacity={arcs * (ps.cry / Math.max(0.001, hc))} d={`M${ex - 32} -4 Q${ex} 32 ${ex + 32} -4`} fill="none" {...L} strokeWidth={12} />
+        {tear && ps.cry > 0.4 && <path opacity={ps.cry} d={`M${ex - 14} 30 Q${ex} 170 ${ex + 14} 30 Z`} fill="#8fd0ff" />}
+        {c.lash && <path d={`M${s * 128} -14 q${s * 18} -6 ${s * 24} -24`} fill="none" {...L} strokeWidth={7} opacity={1 - arcs} />}
+      </g>
+    );
+  };
   const Mouth = () => {
-    const my = 78;
+    const my = tron ? 66 : 78;
     if (mouth <= 0.08) {
       const h = ps.happy, cr = ps.cry, n = Math.max(0, 1 - h - cr);
       const endY = my - 8 * h + 12 * cr, ctlY = my + 16 + 28 * h - 34 * cr;
@@ -92,7 +114,7 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
       );
     }
     const m = Math.min(1, mouth);
-    const rx = m < 0.35 ? 20 + 18 * m : 32 + 22 * m, ry = 8 + 46 * m;
+    const k = tron ? 0.85 : 1, rx = k * (m < 0.35 ? 20 + 18 * m : 32 + 22 * m), ry = k * (8 + 46 * m);
     return (
       <g>
         <clipPath id={`mc${id}`}><ellipse cx={0} cy={my + ry * 0.6} rx={rx} ry={ry} /></clipPath>
@@ -121,11 +143,21 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
         {ck && <Clothes k={ck} id={id} />}
         {mark === "hole" && <g><ellipse cx={-98} cy={232} rx={24} ry={19} fill={c.head} stroke={LINE} strokeWidth={6} strokeDasharray="10 7" /></g>}
         {/* tay: net manh + ban tay */}
+        {tron && [-1, 1].map((s) => <ellipse key={`ch${s}`} cx={s * 66} cy={418} rx={56} ry={30} fill={c.head} {...L} />)}
         {[-1, 1].map((s) => {
           const a = holdPhone ? s * -26 : s === 1 ? 18 + arm : -18 - arm * 0.6;
           return <g key={s} transform={`translate(${s * 104} 225) rotate(${a})`}>
-                        <path d={`M0 0 Q${-s * 18} 50 0 96`} fill="none" stroke={LINE} strokeWidth={12} strokeLinecap="round" />
-                        <circle cx={0} cy={104} r={22} fill={c.head} {...L} strokeWidth={8} />
+                        {tron ? (
+                          <>
+                            <path d={`M0 6 Q${s * 14} 52 ${s * 2} 92`} fill="none" stroke={LINE} strokeWidth={76} strokeLinecap="round" />
+                            <path d={`M0 6 Q${s * 14} 52 ${s * 2} 92`} fill="none" stroke={c.head} strokeWidth={58} strokeLinecap="round" />
+                          </>
+                        ) : (
+                          <>
+                            <path d={`M0 0 Q${-s * 18} 50 0 96`} fill="none" stroke={LINE} strokeWidth={12} strokeLinecap="round" />
+                            <circle cx={0} cy={104} r={22} fill={c.head} {...L} strokeWidth={8} />
+                          </>
+                        )}
           </g>;
         })}
         <g transform={`rotate(${tilt} 0 165)`}>
@@ -138,12 +170,20 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
         ))}
         {!cos ? null : <HeadBack k={key} layer="behind" />}
         {/* dau vom rong, day phang */}
-        <path d="M-232 40 C-240 -120 -125 -190 0 -190 C125 -190 240 -120 232 40 C228 128 120 168 0 168 C-120 168 -228 128 -232 40Z" fill={c.head} {...L} />
+        {tron ? <path d="M-236 4 C-236 -132 -132 -204 0 -204 C132 -204 236 -132 236 4 C236 122 134 172 0 172 C-134 172 -236 122 -236 4Z" fill={c.head} {...L} /> : <path d="M-232 40 C-240 -120 -125 -190 0 -190 C125 -190 240 -120 232 40 C228 128 120 168 0 168 C-120 168 -228 128 -232 40Z" fill={c.head} {...L} />}
+        {tron && <>
+          <ellipse cx={0} cy={80} rx={104} ry={66} fill={c.muzzle} />
+          {[-1, 1].map((s) => <path key={`ri${s}`} d={`M${s * 72} 66 l${s * 46} -8 M${s * 72} 86 l${s * 46} 6`} fill="none" {...L} strokeWidth={5} opacity={0.6} />)}
+          {[-1, 1].map((s) => <g key={`ma${s}`}>
+            <ellipse cx={s * 166} cy={68} rx={46} ry={28} fill={c.blush} opacity={0.62} />
+            <path d={`M${s * 166 - 18} 76 l10 -18 M${s * 166 - 2} 76 l10 -18 M${s * 166 + 14} 76 l10 -18`} stroke="#e0607a" strokeWidth={5} strokeLinecap="round" opacity={0.8} />
+          </g>)}
+        </>}
         {/* mang mat sang o duoi, bien nhu giot */}
-        <path d="M-165 70 Q-150 20 -90 35 Q-40 40 0 45 Q40 40 90 35 Q150 20 165 70 Q150 140 0 150 Q-150 140 -165 70Z" fill={c.muzzle} />
-        <path d="M-120 -6 q-12 40 8 56 q22 -16 16 -56 Z M120 -6 q12 40 -8 56 q-22 -16 -16 -56 Z" fill={c.head} />
+        {!tron && <path d="M-165 70 Q-150 20 -90 35 Q-40 40 0 45 Q40 40 90 35 Q150 20 165 70 Q150 140 0 150 Q-150 140 -165 70Z" fill={c.muzzle} />}
+        {!tron && <path d="M-120 -6 q-12 40 8 56 q22 -16 16 -56 Z M120 -6 q12 40 -8 56 q-22 -16 -16 -56 Z" fill={c.head} />}
         {puff > 0.02 && [-1, 1].map((s) => <ellipse key={`pf${s}`} cx={s * 128} cy={92} rx={62 * puff} ry={50 * puff} fill={c.muzzle} {...L} strokeWidth={7} />)}
-        {c.cheeks && [-1, 1].map((s) => <ellipse key={s} cx={s * 150} cy={78} rx={30} ry={20} fill={c.blush} opacity={0.75} />)}
+        {!tron && c.cheeks && [-1, 1].map((s) => <ellipse key={s} cx={s * 150} cy={78} rx={30} ry={20} fill={c.blush} opacity={0.75} />)}
         {c.tuft && !ck.startsWith("ba:") && <path d="M-30 -186 q8 22 0 40 M0 -190 q8 26 0 46 M30 -186 q8 22 0 40" fill="none" stroke={c.dark} strokeWidth={9} strokeLinecap="round" />}
         {c.bow && (
           <g transform={`rotate(${earRot * 0.6} 0 -190)`}>
@@ -154,10 +194,10 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
         )}
         {bags > 0.02 && [-1, 1].map((s) => <path key={s} opacity={0.75 * bags} d={`M${s * 74 - 46} 52 Q${s * 74} 92 ${s * 74 + 46} 52 Q${s * 74} 76 ${s * 74 - 46} 52Z`} fill="#6a5a9a" />)}
         {!cos ? null : <HeadBack k={key} layer="over" />}
-        {[-1, 1].map(eye)}
+        {[-1, 1].map(tron ? eyeTron : eye)}
         {[-1, 1].map(browPath)}
         {mark === "sweat" && [[-190, -60, 1], [186, -30, 0.8], [150, -130, 0.7]].map(([sx2, sy2, k], i) => <path key={i} transform={`translate(${sx2} ${sy2}) scale(${k})`} d="M0 -34 Q26 6 0 20 Q-26 6 0 -34Z" fill="#9ad8ff" stroke="#4a90c0" strokeWidth={5} />)}
-        <ellipse cx={0} cy={52} rx={20} ry={13} fill="#4a2a22" />
+        <ellipse cx={0} cy={tron ? 42 : 52} rx={tron ? 16 : 20} ry={tron ? 10 : 13} fill="#4a2a22" />
         <Mouth />
         {!cos ? null : <HeadFront k={key} />}
         </g>
