@@ -15,8 +15,8 @@ def doc(jobs):
     from vieneu import Vieneu
     v = Vieneu()
     for n, j in enumerate(jobs):
-        for k, t in enumerate(NHIET):
-            f = f"{j['take']}.{k}.wav"
+        for k in range(j.get("so", len(NHIET))):
+            t, f = NHIET[k % len(NHIET)], f"{j['take']}.{k}.wav"
             if not os.path.exists(f):
                 v.save(v.infer(j["text"], voice=j["voice"], temperature=t), f)
         print("doc", n + 1, len(jobs), flush=True)
@@ -93,8 +93,13 @@ HOP = dict(vui=(.6, 1, -.6, .3), nung=(.8, 1, .4, 0), hoang=(.6, .8, -1, .3), gi
 
 def cham(m, job, f):
     x = doc_wav(f, 16000)
-    seg, _ = m.transcribe(x, language="vi", word_timestamps=True, beam_size=5, condition_on_previous_text=False)
-    tu = [(t, w.start, w.end) for s in seg for w in s.words for t in tach(w.word)]
+    nho = f + ".nghe.json"   # nhớ kết quả nghe, chọn lại không phải nghe lại
+    if os.path.exists(nho) and os.path.getmtime(nho) >= os.path.getmtime(f):
+        tu = json.load(open(nho, encoding="utf-8"))
+    else:
+        seg, _ = m.transcribe(x, language="vi", word_timestamps=True, beam_size=5, condition_on_previous_text=False)
+        tu = [(t, float(w.start), float(w.end)) for s in seg for w in s.words for t in tach(w.word)]
+        json.dump(tu, open(nho, "w", encoding="utf-8"), ensure_ascii=False)
     can, nghe = tach(job["said"]), [t for t, _, _ in tu]
     a, b = " ".join(can), " ".join(nghe)
     diem = 5 * difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() + 5 * difflib.SequenceMatcher(None, tran(a), tran(b), autojunk=False).ratio()
@@ -163,7 +168,7 @@ def chon(jobs):
     m = WhisperModel("medium", device="cpu", compute_type="int8", cpu_threads=4)
     bc = []
     for n, j in enumerate(jobs):
-        bans = [cham(m, j, f"{j['take']}.{k}.wav") for k in range(len(NHIET))]
+        bans = [cham(m, j, f"{j['take']}.{k}.wav") for k in range(j.get("so", len(NHIET)))]
         d = np.array([b["dac"] for b in bans], float)
         z = (d - d.mean(0)) / (d.std(0) + 1e-6)
         w = np.array(HOP.get(j.get("kieu") or "thuong", HOP["thuong"]), float)

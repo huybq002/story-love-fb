@@ -234,6 +234,16 @@ def dien_prepare(lines, out):
         cc = os.path.join(HERE, "tools", "dien.py")
         subprocess.run([VN_PY, cc, "doc", jf], check=True)
         subprocess.run([NGHE_PY, cc, "chon", jf], check=True)
+        # câu nào bản hay nhất vẫn còn méo chữ thì đọc thêm rồi chọn lại
+        bc = json.load(open(os.path.join(nhap, "jobs_bao_cao.json"), encoding="utf-8"))
+        xau = [i for i, b in enumerate(bc) if b["chu"] < 9.2]
+        if xau:
+            for i in xau: jobs[i]["so"] = 16
+            jf2 = os.path.join(nhap, "them.json"); json.dump([jobs[i] for i in xau], open(jf2, "w", encoding="utf-8"), ensure_ascii=False)
+            subprocess.run([VN_PY, cc, "doc", jf2], check=True)
+            subprocess.run([NGHE_PY, cc, "chon", jf2], check=True)
+            for i, b in zip(xau, json.load(open(os.path.join(nhap, "them_bao_cao.json"), encoding="utf-8"))): bc[i] = b
+            json.dump(bc, open(os.path.join(nhap, "jobs_bao_cao.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
         shutil.copy(os.path.join(nhap, "jobs_bao_cao.json"), os.path.join(out, "vn_bao_cao.json"))
     for fn in os.listdir(out):   # bo ban doc cu khong con dung
         if fn.startswith("vn_") and fn.endswith(".wav") and os.path.join(out, fn) not in {l.get("vn") for l in lines}: os.remove(os.path.join(out, fn))
