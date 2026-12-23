@@ -30,6 +30,7 @@ Repo tạo video ngắn dọc 9:16 (Facebook, YouTube) và phim dài 16:9 về �
 - Bối cảnh sinh ra từ kịch bản, không lặp lại tập trước. Thứ tự cảnh, kiểu gây cười và kiểu kết cũng không lặp.
 - Lời cute, nũng nịu, giọng Nam bộ nhẹ (hông, nè, nha). Đồ vật phải đủ to, không che mặt, không thừa.
 - Tiếng động nhỏ hơn lời nói. Không chói tai.
+- Ý tưởng tập ngắn phải là **chuyện đời thường ai cũng từng gặp** (mẫu người dùng đưa: gọi, nhắn vợ mãi không trả lời, chồng lo sốt vó). Không bày trò luật chơi, thi thố, đố chữ.
 - Nét vẽ: đầu tròn, má hồng, tay mập, có bàn chân; **mắt giữ kiểu cũ** (to, tròng trắng). Đã bật mặc định trong `CharOtter.tsx`. Không chép nhân vật của người khác.
 
 ## Bối cảnh hoặc đạo cụ mới

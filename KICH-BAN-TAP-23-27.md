@@ -1,5 +1,7 @@
 # Kịch bản tập 23–27 (chờ duyệt, chưa dựng)
 
+> **Không dùng.** Người dùng loại bản này: không sáng tạo, thiếu đời thường.
+
 Số trong ngoặc ở dòng hành động là số giây diễn không lời. Nét vẽ mới (tròn), mắt kiểu cũ.
 
 | Tập | Tên | Kiểu gây cười | Kiểu kết | Bối cảnh |
