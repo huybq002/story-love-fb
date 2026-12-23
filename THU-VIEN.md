@@ -103,6 +103,8 @@ Các bối cảnh cũ trong `Sets.tsx`, `SetsNew.tsx` chưa căn cho bố cục 
 | `tay` | tay đưa ra cầm đồ: tay:<bo|mit>:<tay trái>/<tay phải>; dx,dy tính từ tâm người đó (cằm ~y170, mặt bàn ~y360), ~ = cử động, - để tay buông, an = giấu |
 | `chanDoi` | một chăn đắp chung cả hai (đặt hai người gần nhau: [350,890] và [690,890]) |
 | `nuoc` | hai ly nước trên bàn; uong = Bo cầm ly lên hút (kèm tay:bo:10,300/82,292) |
+| `khanLau` | khăn lau đầu người bên trái (khanLau@bo, kèm tay:mit để có tay lau) |
+| `gio` | giỏ đi chợ của người bên phải (gio@mit, kèm tay:mit:-/146,317) |
 | `xoaiAn` | miếng xoài đưa lên miệng Mít (kèm xoaiAn@mit và tay:mit) |
 
 ## Biểu cảm (`bo="gian@nhau"`)

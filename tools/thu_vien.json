@@ -292,6 +292,14 @@
    "(uong)?",
    "hai ly nước trên bàn; uong = Bo cầm ly lên hút (kèm tay:bo:10,300/82,292)"
   ],
+  "khanLau": [
+   "",
+   "khăn lau đầu người bên trái (khanLau@bo, kèm tay:mit để có tay lau)"
+  ],
+  "gio": [
+   "",
+   "giỏ đi chợ của người bên phải (gio@mit, kèm tay:mit:-/146,317)"
+  ],
   "xoaiAn": [
    "",
    "miếng xoài đưa lên miệng Mít (kèm xoaiAn@mit và tay:mit)"
@@ -724,6 +732,18 @@
    [
     "",
     "uong"
+   ]
+  ],
+  "khanLau": [
+   "phongDon",
+   [
+    ""
+   ]
+  ],
+  "gio": [
+   "phongDon",
+   [
+    ""
    ]
   ],
   "xoaiAn": [

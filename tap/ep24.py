@@ -6,7 +6,7 @@ A.noi("mit", "Còn một phút. Nợ em năm món.", cam="nung", mit="nghi_ngo@n
 A.noi("bo", "Nợ gì?", cam="hoang", bo="hoang@nhau", mit="tinh_bo@nhau")
 A.im(1.2, do=["dongHo:52", "soNo:!", "tay:mit:10,232/160,232"], bo="hoang@do", mit="cuoi@nhau", tieng=[("whoosh", 0.05), ("slap", 0.8)])
 A.noi("mit", "Bóp vai em nè.", cam="nung", do=["dongHo:50", "soNo", "tay:mit:10,232/160,232"], mit="xin@nhau", bo="ngo_ngac@nhau", lam_mit="lean")
-A.noi("bo", "Có liền!", cam="vui", do=["dongHo:48", "soNo", "tay:mit:10,232/160,232", "tay:bo:168,311~/258,330~"], bo_toi=[520, 800, 0.95], bo="cuoi@nhau", mit="cuoi@nhau", tieng=[("boing", 0.0)])
+A.noi("bo", "Có liền!", cam="vui", do=["dongHo:48", "soNo", "tay:mit:10,232/160,232", "tay:bo:212,205~/258,185~"], bo_toi=[490, 880, 0.95], bo="cuoi@nhau", mit="cuoi@nhau", tieng=[("boing", 0.0)])
 A.im(1.3, bo="cuoi@nhau", mit="cuoi", lam_mit="nod", tieng=[("squeak", 0.2), ("squeak", 0.8)])
 A.noi("mit", "Còn bốn! Khen em đẹp đi.", cam="vui", do=["dongHo:41", "soNo", "tay:mit:10,232/160,232"], bo_toi=TRAI, mit="cuoi@nhau", lam_mit="hop", bo="thuong@nhau", tieng=[("ding", 0.0)])
 A.noi("bo", "Đẹp nhất xóm!", cam="vui", giong="to", bo="cuoi@nhau", lam_bo="jump", mit="cuoi_ngai@nhau")
@@ -15,7 +15,7 @@ A.im(0.7, do=["dongHo:28", "bichRac@bo", "tay:bo:-100,248/-"], bo_toi=NGOAI_TRAI
 A.im(0.8, do=["dongHo:23"], bo_toi=TRAI, bo="khoc@nhau", mo_hoi="bo", tieng=[("step", 0.0), ("step", 0.25), ("gasp", 0.5)])
 A.noi("mit", "Còn hai! Cõng em một vòng.", cam="nung", do=["dongHo:19"], mit="xin@nhau", bo="hoang@nhau", lam_mit="hop", tieng=[("ding", 0.0)])
 
-B = Canh("B", "banCong", do=["dongHo:15t", "omCo"], bo=[540, 990, 0.92], mit=[560, 690, 0.88], tren="bo", may="hand", nhac="len", am="night", chuyen="flash")
+B = Canh("B", "banCong", do=["dongHo:15t", "omCo", "tay:bo:-223,250/223,250"], bo=[540, 990, 0.92], mit=[560, 690, 0.88], tren="bo", may="hand", nhac="len", am="night", chuyen="flash")
 B.im(1.8, bo="khoc@thang", mit="cuoi", lam_bo="shiver", mo_hoi="bo", tieng=[("creak", 0.1), ("squeak", 0.7), ("creak", 1.2)])
 B.noi("bo", "Vợ nặng hơn năm ngoái.", cam="buon", bo="buon@len", mit="nghi_ngo@xuong", lam_bo="shiver")
 B.noi("mit", "Nói lại coi?", cam="gian", giong="to", mit="gian@xuong", bo="hoang@len", lam_mit="jump", tieng=[("hit", 0.0)])

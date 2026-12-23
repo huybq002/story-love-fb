@@ -193,7 +193,7 @@ const uot = (f: number) => <g>{[[90, 760], [492, 800], [130, 1010], [450, 1060],
 /** Mit cam dien thoai doc tin. */
 const dtMit = (f: number, lf: number, a: string) => <g transform={`translate(${a === "!" ? Math.sin(f * 2.4) * Math.max(0, 8 - lf / 4) : 0} 0) translate(150 0) rotate(8 668 1180)`}>{rc(588, 1076, 160, 230, "#2a2a38", 24, 8)}{rc(604, 1098, 128, 186, "#eef6ff", 10, 4)}{[1126, 1176, 1226].map((y, i) => <g key={i}>{rc(636, y, 86, 34, "#4aa8f0", 12, 4)}</g>)}</g>;
 /** Ro do do co chiec vo xanh, lo to tien 500. */
-const roDo = () => <g transform="translate(500 1460) scale(1.4) translate(-540 -1440)">
+const roDo = () => <g transform="translate(500 1600) scale(1.25) translate(-540 -1440)">
   <g transform="translate(540 1190) rotate(-14)">{rc(8, -150, 130, 140, "#8ad0e8", 10, 7)}{tx(73, -100, 54, "500", "#1a5a7a", "#fff")}<path d="M-30 -60 H44 V30 Q44 56 70 64 Q112 78 96 114 Q80 144 36 130 Q-30 108 -30 56Z" fill="#3a9ad8" stroke={LINE} strokeWidth={8} strokeLinejoin="round" />{rc(-38, -80, 90, 32, "#fff", 12, 7)}</g>
   <path d="M390 1250 H690 L655 1440 H425 Z" fill="#d8a060" stroke={LINE} strokeWidth={9} strokeLinejoin="round" />{net("M410 1310 H670 M420 1375 H660", "#a8763e", 12)}{rc(374, 1232, 332, 40, "#e8b878", 18, 8)}
 </g>;

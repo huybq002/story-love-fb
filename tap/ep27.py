@@ -3,10 +3,10 @@ from kit import *
 
 BO, MIT = [260, 870, 0.85], [600, 870, 0.82]   # chua cho cho cay mai ben phai
 
-A = Canh("A", "nhaMai", do=["mai:0", "dtGame", "tay:bo:-76,365/147,365"], bo=BO, mit=MIT, may="drift", nhac="len")
+A = Canh("A", "nhaMai", do=["mai:0", "dtGame", "tay:bo:-76,365/147,365", "gio@mit", "tay:mit:-/146,317"], bo=BO, mit=MIT, may="drift", nhac="len")
 A.noi("mit", "Chồng đừng quên mai nha.", cam="nung", mit="xin@nhau", bo="thuong@do", tieng=[("ding", 0.0)])
 A.noi("bo", "Ừ, nhớ mà.", cam="lanh", bo="tinh_bo@do", lam_bo="nod", mit="cuoi@nhau", tieng=[("beep", 0.0)])
-A.im(1.2, do=["mai:0"], mit_toi=NGOAI_PHAI, bo_toi=TRAI, bo="hoang@thang", lam_bo="shiver", may="push", tieng=[("step", 0.1), ("step", 0.45), ("tick", 0.8)])
+A.im(1.2, do=["mai:0", "gio@mit", "tay:mit:-/146,317"], mit_toi=NGOAI_PHAI, bo_toi=TRAI, bo="hoang@thang", lam_bo="shiver", may="push", tieng=[("step", 0.1), ("step", 0.45), ("tick", 0.8)])
 A.noi("bo", "Mai là ngày gì?!", cam="hoang", giong="to", bo="hoang@nhau", lam_bo="jump", may="shake", mo_hoi="bo", tieng=[("hit", 0.0)])
 A.im(1.6, do=["mai:1", "lichTrong", "tay:bo:-188,385/188,385"], bo="khoc@do", may="still", tieng=[("slap", 0.1), ("slap", 0.5), ("slap", 0.9)])
 

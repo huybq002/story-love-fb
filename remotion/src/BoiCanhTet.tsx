@@ -57,11 +57,11 @@ const mayUp = (x: number, mau: string, rung: number) => <g transform={`translate
 /** Hai dien thoai up tren ban. ting = may Mit sang; reo = may Bo rung. */
 const haiDt: P = (f, _lf, a) => <g>
   {a !== "mitgiu" && mayUp(410, "#5aa8e8", a === "reo" ? Math.sin(f * 2.6) * 10 : 0)}{a !== "mui" && mayUp(670, "#ff8ac8", a === "ting" ? Math.sin(f * 2.2) * 7 : 0)}
-  {a === "mui" && <g>{rc(606, 1150, 148, 132, "#ff8ac8", 20, 9)}{rc(620, 1166, 120, 100, "#eef6ff", 10, 5)}{[0, 1].map((i) => { const k = ((f + i * 9) % 18) / 18; return <circle key={i} cx={680} cy={1150} r={30 + k * 90} fill="none" stroke="#d83a7a" strokeWidth={10} opacity={1 - k} />; })}</g>}
+  {a === "mui" && <g transform="rotate(-8 700 1200)">{rc(636, 1098, 128, 220, "#ff8ac8", 24, 9)}{rc(652, 1122, 96, 166, "#eef6ff", 10, 5)}{rc(678, 1106, 44, 8, LINE, 4, 0)}{rc(662, 1150, 76, 30, "#ffd45e", 8, 4)}{rc(662, 1194, 76, 30, "#c8b4ee", 8, 4)}{[0, 1].map((i) => { const k = ((f + i * 9) % 18) / 18; return <circle key={i} cx={700} cy={1096} r={24 + k * 80} fill="none" stroke="#d83a7a" strokeWidth={10} opacity={1 - k} />; })}</g>}
   {a === "ting" && tx(720, 1185, 72, "TING!", "#fff", "#c83a6a")}{a === "reo" && tx(410, 1450, 68, "SẾP GỌI!", "#fff", "#2a6ac8")}
 </g>;
 /** May cua Bo nam trong tay Mit. */
-const mayTayMit: P = () => <g transform="rotate(10 700 1140)">{rc(630, 1040, 140, 200, "#5aa8e8", 24, 9)}{rc(646, 1062, 108, 156, "#8a80c0", 10, 4)}
+const mayTayMit: P = () => <g transform="translate(0 30) rotate(10 700 1140)">{rc(630, 1040, 140, 200, "#5aa8e8", 24, 9)}{rc(646, 1062, 108, 156, "#8a80c0", 10, 4)}
   {el(700, 1150, 44, 38, "#c8b4ee", 6)}{net("M676 1144 q10 10 20 0 M706 1144 q10 10 20 0", LINE, 5)}{el(701, 1170, 9, 12, "#8f2d38", 4)}{net("M700 1112 l-24 -14 v24 Z M700 1112 l24 -14 v24 Z", "#ffd45e", 9)}{tx(732, 1096, 28, "zZ", "#fff", "#4a4080")}
 </g>;
 /** Vi cua Bo: Mit tho tay keo ve phia minh (dung kem "tay:mit:an/-"). */
@@ -93,8 +93,16 @@ const diaXoai: P = (_f, lf, a) => { const k = a === "!" ? sm(lf / 14) : 1, x = l
 </g></g>; };
 /** Mieng xoai Mit cam dua len mieng (dung kem "tay:mit:..."). */
 const xoaiAn: P = (f) => <g transform={`translate(${762} ${985 + Math.abs(Math.sin(f * 0.35)) * 10}) rotate(-20)`}><path d="M-40 14 q40 -82 84 -6 q-40 30 -84 6Z" fill="#ffd23a" stroke={LINE} strokeWidth={8} strokeLinejoin="round" /></g>;
-const tatNuoc: P = (_f, lf) => { const k = Math.min(1, lf / 18); return <g opacity={lf > 30 ? Math.max(0, 1 - (lf - 30) / 10) : 1}>{Array.from({ length: 9 }).map((_, i) => { const p = Math.max(0, k - i * 0.05), x = lerp(615, 300 + (i % 3) * 50, p), y = lerp(1010, 860 + (i % 4) * 40, p) - Math.sin(p * Math.PI) * 190; return <path key={i} transform={`translate(${x} ${y})`} d="M0 -36 Q30 8 0 24 Q-30 8 0 -36Z" fill="#8fd8ff" stroke="#3a80b0" strokeWidth={6} />; })}</g>; };
+const tatNuoc: P = (_f, lf) => { const k = Math.min(1, lf / 18); return <g>
+  <g transform={`rotate(${-22 * Math.sin(k * Math.PI)} 700 1190)`}>{el(668, 1188, 66, 36, "#c8b4ee", 8)}{net("M628 1178 l-4 18 M648 1172 l-4 22", LINE, 5)}</g>
+  <g opacity={lf > 34 ? Math.max(0, 1 - (lf - 34) / 10) : 1}>{Array.from({ length: 14 }).map((_, i) => { const p = Math.max(0, k - i * 0.03), x = lerp(620, 170 + (i % 5) * 62, p), y = lerp(1150, 790 + (i % 4) * 70, p) - Math.sin(p * Math.PI) * 170; return <path key={i} transform={`translate(${x} ${y}) scale(1.35)`} d="M0 -36 Q30 8 0 24 Q-30 8 0 -36Z" fill="#8fd8ff" stroke="#3a80b0" strokeWidth={5} />; })}</g>
+</g>; };
 const khanTrum: P = (_f, lf, a) => { const k = a === "!" ? sm(lf / 16) : 1; return <g transform={`translate(0 ${(1 - k) * -220})`}><path d="M130 760 Q150 640 290 650 Q430 640 452 760 L470 870 Q430 850 410 790 Q290 720 170 790 Q150 850 110 870 Z" fill="#ff9ac0" stroke={LINE} strokeWidth={9} strokeLinejoin="round" />{net("M180 720 Q290 678 400 720", "#fff", 18)}</g>; };
+
+/** Khan lau dau nguoi ben TRAI (kem "tay:mit:..." de co tay lau); "khanLau@bo". */
+const khanLau: P = (f) => <g transform={`rotate(${5 * Math.sin(f * 0.7)} 290 760)`}><path d="M128 770 Q150 630 290 642 Q430 630 454 770 L476 884 Q428 866 410 796 Q290 716 172 796 Q154 866 104 884 Z" fill="#eef8ff" stroke={LINE} strokeWidth={9} strokeLinejoin="round" />{net("M178 716 Q290 672 404 716", "#6ab0e0", 18)}{net("M118 850 l46 -10 M416 840 l46 10", "#6ab0e0", 14)}</g>;
+/** Gio di cho cua nguoi ben PHAI (kem "tay:mit:..."); "gio@mit". */
+const gio: P = () => <g>{net("M856 1196 Q862 1126 910 1126 Q958 1126 964 1196", LINE, 24)}{net("M856 1196 Q862 1126 910 1126 Q958 1126 964 1196", "#c89a58", 12)}<path d="M836 1188 H984 L960 1300 H860 Z" fill="#d8a868" stroke={LINE} strokeWidth={9} strokeLinejoin="round" />{net("M848 1224 H972 M856 1262 H964", "#a8763e", 10)}</g>;
 
 // ---------------- tap 27: an kieng toi Tet
 const lyTraSua = (x: number, y: number, k = 1, giay = false) => <g transform={`translate(${x} ${y}) scale(${k})`}>
@@ -122,7 +130,7 @@ const choiQuet: P = (f, _lf, a) => { const q = a === "quet" ? Math.sin(f * 0.35)
 const tuLanh: P = (_f, lf, a) => { const k = a === "mo!" ? sm(lf / 12) : 1, ra = a === "mo!" ? sm((lf - 16) / 14) : 1; return <g>
   {rc(30, 640, 330, 700, "#dce8f0", 30, 10)}{rc(58, 670, 274, 640, "#fff8d0", 14, 6)}{net("M58 900 H332 M58 1120 H332", "#b8c8d8", 12)}
   <g transform={`translate(30 0) scale(${lerp(1, 0.18, k)} 1) translate(-30 0)`}>{rc(30, 640, 330, 700, "#c8dcea", 30, 10)}{rc(290, 900, 26, 170, "#8aa0b8", 12, 6)}</g>
-  <g opacity={ra > 0 ? 1 : 0}>{lyTraSua(lerp(190, 250, ra), lerp(1080, 1160, ra), 1, true)}</g>
+  <g opacity={ra > 0 ? 1 : 0}>{lyTraSua(lerp(190, 320, ra), lerp(1080, 1180, ra), 1, true)}</g>
 </g>; };
 /** Can to giay dan tren ly. */
 const toGiay: P = (_f, lf) => <g>
@@ -155,7 +163,7 @@ const aoVang: P = (f, _lf) => <g transform={`translate(570 ${1140 + Math.sin(f *
   <path d="M-70 -90 L-30 -110 Q0 -80 30 -110 L70 -90 L130 -30 L90 10 L66 -12 L96 180 H-96 L-66 -12 L-90 10 L-130 -30 Z" fill="#ffd21a" stroke={LINE} strokeWidth={9} strokeLinejoin="round" />
   {[[-30, 40], [34, 90], [-20, 130]].map(([x, y], i) => <g key={i}>{ci(x, y, 16, "#fff", 5)}</g>)}
 </g>;
-const banhKem: P = (f, lf, a) => { const k = a === "!" ? sm(lf / 12) : 1, che = a === "che" ? sm(lf / 12) : 0, dx = lerp(-420, 0, k) - che * 300, dy = -che * 320; return <g>
+const banhKem: P = (f, lf, a) => { const k = a === "!" ? sm(lf / 12) : 1, che = a === "che" ? sm(lf / 12) : 0, dx = lerp(-420, 0, k) - che * 360, dy = -che * 320; return <g>
   <g transform={`translate(${dx} ${dy})`}>
     {rc(370, 1170, 420, 180, "#ffd8e4", 30, 10)}{net("M380 1206 q35 36 70 0 t70 0 t70 0 t70 0 t70 0 t60 0", "#ff6a9a", 20)}
     {rc(400, 1244, 360, 74, "#fff", 14, 7)}{tx(580, 1296, 42, "MỪNG NGÀY MAI", "#c8305a", "#fff")}
@@ -176,10 +184,10 @@ const khanDoi: P = () => <g><path d="M170 800 Q190 660 350 660 Q450 690 540 690 
 /** Bung tron vo vi giau ly trong ao (nguoi ben PHAI). */
 const bungTron: P = (_f, lf, a) => { const k = a === "!" ? sm(lf / 10) : 1; return <g transform={`translate(790 1150) scale(${0.3 + 0.7 * k}) translate(-790 -1150)`}>
   <path d="M706 1070 Q790 1046 874 1070 Q960 1150 912 1228 Q790 1282 668 1228 Q620 1150 706 1070Z" fill="#ffd45e" stroke={LINE} strokeWidth={9} strokeLinejoin="round" />
-  <path d="M738 1112 H842 L822 1228 H758 Z" fill="none" stroke="#c89a20" strokeWidth={9} strokeDasharray="18 14" strokeLinejoin="round" />{net("M670 1150 q10 -46 56 -68", "#fff", 14)}</g>; };
+  <path d="M738 1112 H842 L822 1228 H758 Z" fill="none" stroke="#c89a20" strokeWidth={9} strokeDasharray="18 14" strokeLinejoin="round" />{net("M676 1186 H716 M866 1186 H908", "#ffe99a", 14)}{net("M670 1150 q10 -46 56 -68", "#fff", 14)}</g>; };
 /** Hai ly tra sua (mot ly co giay); "hut" = chia ong hut sang nguoi ben TRAI. */
 const haiLy: P = (f, _lf, a) => <g>
-  {a === "hut" && <g>{net("M680 1100 L450 1000", LINE, 32)}{net("M680 1100 L450 1000", "#6ad0ff", 18)}</g>}
+  {a === "hut" && <g>{net("M680 1100 L318 962", LINE, 32)}{net("M680 1100 L318 962", "#6ad0ff", 18)}</g>}
   {lyTraSua(700, 1262 + Math.sin(f * 0.1) * 3, 0.95)}{lyTraSua(880, 1262, 0.95, true)}
 </g>;
 
@@ -188,10 +196,10 @@ const lyLung: P = () => lyTraSua(952, 1150, 1.05);
 /** Chu hat xi canh nguoi ben TRAI. */
 const hatXi: P = (_f, lf) => <g>{[0, 1].map((i) => lf >= 3 + i * 21 && <g key={i} transform={`rotate(${i ? 8 : -10} 290 ${560 - i * 90})`}>{tx(230 + i * 150, 600 - i * 90, 70, "HẮT XÌ!", "#fff", "#2a6a9a")}</g>)}</g>;
 /** Tay Mit om co Bo khi duoc cong (Bo o giua). */
-const omCo: P = (f) => <g transform={`translate(0 ${Math.sin(f * 0.5) * 6})`}>{[-1, 1].map((s) => <g key={s}>{net(`M${540 + s * 182} 1058 Q${540 + s * 165} 1196 ${540 + s * 40} 1188`, LINE, 14)}{ci(540 + s * 36, 1188, 24, "#c8b4ee", 8)}</g>)}</g>;
+const omCo: P = (f) => <g transform={`translate(0 ${Math.sin(f * 0.5) * 6})`}>{[-1, 1].map((s) => <g key={"c" + s} transform={`rotate(${s * 24} ${540 + s * 212} 1215)`}>{el(540 + s * 212, 1215, 58, 40, "#c8b4ee", 8)}{net(`M${540 + s * 232} 1198 l${s * 16} 10 M${540 + s * 228} 1222 l${s * 18} 6`, LINE, 5)}</g>)}{[-1, 1].map((s) => <g key={s}>{net(`M${540 + s * 182} 1058 Q${540 + s * 165} 1196 ${540 + s * 40} 1188`, LINE, 14)}{ci(540 + s * 36, 1188, 24, "#c8b4ee", 8)}</g>)}</g>;
 /** Ten danh rieng cho tay cam do: Video.tsx tu ve. */
 const tay: P = () => null;
 
 export const SETS4: Record<string, Fn> = { phongDon, nhaMai };
 export const SAU4 = ["mai", "tuLanh", "phaoHoa", "lyLung"];
-export const PROPS4: Record<string, P> = { dongHo, soNo, bichRac, phaoHoa, chanBo, haiDt, mayTayMit, viTien, khoaMay, chenBan, diaXoai, tatNuoc, khanTrum, lyTra, hutLoRa, goiOm, thungDo, choiQuet, tuLanh, toGiay, giayTran, mai, lichTrong, aoVang, banhKem, dtGame, matXau, khanDoi, bungTron, haiLy, lyLung, hatXi, omCo, chanDoi, nuoc, xoaiAn, tay };
+export const PROPS4: Record<string, P> = { dongHo, soNo, bichRac, phaoHoa, chanBo, haiDt, mayTayMit, viTien, khoaMay, chenBan, diaXoai, tatNuoc, khanTrum, lyTra, hutLoRa, goiOm, thungDo, choiQuet, tuLanh, toGiay, giayTran, mai, lichTrong, aoVang, banhKem, dtGame, matXau, khanDoi, bungTron, haiLy, lyLung, hatXi, omCo, chanDoi, nuoc, xoaiAn, tay, khanLau, gio };
