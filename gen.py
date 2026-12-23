@@ -1,5 +1,6 @@
 """python gen.py ep1 ep2 ...  -> remotion/public/<ep>/timeline.json + mix.wav
 Giong edge-tts + SFX tong hop. Moi dong co the co: text (noi), dur (dong cam), sfx=[(ten, giay)], phone=True (giong qua dien thoai)."""
+import shutil
 import asyncio, hashlib, json, os, subprocess, sys, time, wave
 import numpy as np
 try: import edge_tts
@@ -208,7 +209,38 @@ def vn_text(l):
     return pre + l["text"] + post
 
 
+# Phim diễn giọng (dong co dien=True, xem tools/dien.py): KHONG tu gan the cam xuc; chi gan khi dong ghi cue="cuoi"/"thodai".
+DIEN_CUE = dict(cuoi=("", " [cười]"), thodai=("[thở dài] ", ""))
+NGHE_PY = os.path.join(HERE, ".venv-nghe", "bin", "python")
+
+
+def dien_text(l):
+    pre, post = DIEN_CUE.get(l.get("cue"), ("", ""))
+    return pre + l["text"].lstrip(".… ") + post
+
+
+def dien_prepare(lines, out):
+    nhap = os.path.join(HERE, ".giong_tam", os.path.basename(out)); os.makedirs(nhap, exist_ok=True)
+    jobs = []
+    for l in lines:
+        if not l.get("text"): continue
+        t, giong = dien_text(l), VN_VOICE[l["who"]]
+        h_doc = hashlib.md5((t + giong).encode()).hexdigest()[:8]
+        h = hashlib.md5(json.dumps([t, giong, l.get("nghi"), l.get("mood")]).encode()).hexdigest()[:8]
+        l["vn"] = os.path.join(out, f"vn_{h}.wav")
+        if not os.path.exists(l["vn"]): jobs.append(dict(text=t, said=l["text"], voice=giong, out=l["vn"], take=os.path.join(nhap, h_doc), kieu=l.get("mood"), nghi=l.get("nghi")))
+    if jobs:
+        jf = os.path.join(nhap, "jobs.json"); json.dump(jobs, open(jf, "w", encoding="utf-8"), ensure_ascii=False)
+        cc = os.path.join(HERE, "tools", "dien.py")
+        subprocess.run([VN_PY, cc, "doc", jf], check=True)
+        subprocess.run([NGHE_PY, cc, "chon", jf], check=True)
+        shutil.copy(os.path.join(nhap, "jobs_bao_cao.json"), os.path.join(out, "vn_bao_cao.json"))
+    for fn in os.listdir(out):   # bo ban doc cu khong con dung
+        if fn.startswith("vn_") and fn.endswith(".wav") and os.path.join(out, fn) not in {l.get("vn") for l in lines}: os.remove(os.path.join(out, fn))
+
+
 def vn_prepare(lines, out):
+    if any(l.get("dien") for l in lines): return dien_prepare(lines, out)
     """Tong hop truoc moi cau bang VieNeu (venv rieng), ghi vn_<i>.wav 48k."""
     jobs = []
     for i, l in enumerate(lines):
