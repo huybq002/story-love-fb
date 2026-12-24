@@ -17,13 +17,26 @@
   "anhDan": "ảnh nhòe đã dán vào album",
   "nk37": "cận cảnh nhiệt kế 37.0",
   "nk39": "cận cảnh nhiệt kế 39.0 đỏ rực",
-  "quanCaPhe": "quán cà phê, bảng menu, mặt bàn gỗ (CHƯA dùng tập nào)",
-  "banCong": "ban công đêm nhìn ra thành phố, trăng, lan can (CHƯA dùng tập nào)",
-  "cauAo": "cầu gỗ bên ao sen ban ngày (CHƯA dùng tập nào)",
+  "quanCaPhe": "quán cà phê, bảng menu, mặt bàn gỗ",
+  "banCong": "ban công đêm nhìn ra thành phố, trăng, lan can",
+  "cauAo": "cầu gỗ bên ao sen ban ngày",
   "phongNoel": "phòng khách đêm Noel: cây thông, đèn dây, cửa sổ tuyết; hợp với quaBo, quaTo",
   "choLam": "chỗ làm, cửa sổ mưa, đồng hồ, mặt bàn; hợp với goiVo, tin (chỉ một người ở TRAI)",
   "phongMit": "phòng ngủ trời mưa: cửa bên TRÁI, giường bên PHẢI (Mít nằm ở y=930), chăn vẽ sẵn",
   "duongMua": "đường phố trời mưa, chớp; hợp với capDau, depBay (người đứng giữa)",
+  "aoChieu": "cầu ao lúc hoàng hôn",
+  "aoToi": "cầu ao ban đêm, trăng, đom đóm",
+  "boTre": "cầu ao nhìn ngược vô bờ: nhà tranh, bụi tre",
+  "hemDem": "hẻm đêm, thùng rác bên PHẢI, đèn đường; một người ở TRAI",
+  "sanThuong": "sân thượng đêm: bồn nước, dây phơi, lan can thấp, thấy bàn chân",
+  "cuaKinh": "quán cà phê nhìn ra cửa kính, xe chạy ngoài đường",
+  "quayCaPhe": "quầy tính tiền quán cà phê, máy pha",
+  "choTet": "sạp quần áo chợ Tết, một người đứng giữa",
+  "tiemBanh": "tiệm bánh kem, tủ kính bên PHẢI; một người ở TRAI",
+  "gocSofa": "phòng khách sofa cam, cửa sổ nắng, thảm",
+  "nhaKho": "nhà kho, kệ thùng giấy, bóng đèn đung đưa",
+  "bepTet": "bếp ngày Tết, tủ lạnh đóng bên TRÁI trùng chỗ đạo cụ tuLanh",
+  "hienTet": "hiên nhà ngày Tết lúc chiều, lồng đèn, chậu hoa, có mặt bàn",
   "phongDon": "phòng đón Tết: câu đối, lồng đèn, cửa sổ nắng, mặt bàn",
   "nhaMai": "góc nhà sáng, kệ, mặt bàn; chừa bên phải cho đạo cụ mai"
  },
@@ -35,6 +48,10 @@
   "tin": [
    "[1-6]!?",
    "khung chat to bên PHẢI với các tin Bo gửi (tập 23); ! = tin cuối bật lên"
+  ],
+  "racThung": [
+   "",
+   "bịch rác bay vô thùng (chỉ dùng với nền hemDem)"
   ],
   "khoKho": [
    "",

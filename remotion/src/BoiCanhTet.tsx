@@ -1,5 +1,6 @@
 import React from "react";
 import type { SetOut } from "./Sets";
+import { racThung } from "./BoiCanhThem";
 import { Nen, CuaSo, Ke, DenTha, MatBan, net, rc, ci, el, tx, LINE } from "./Kit";
 
 /** Tap 24-28: boi canh va dao cu (BoiCanh.tsx gop vao). Vi tri chuan: TRAI (290,870), PHAI (790,870), mat ban 1230, phu de 1520. */
@@ -78,7 +79,7 @@ const nuoc: P = (_f, _lf, a) => <g>
   {net("M912 1205 L944 1130", LINE, 22)}{net("M912 1205 L944 1130", "#6ad0ff", 12)}{lyNuoc(900, 1270)}
 </g>;
 /** Vien man hinh khoa (ve de len anh). */
-const khoaMay: P = () => <g><path fillRule="evenodd" d="M0 0H1080V1920H0Z M96 250 Q96 220 126 220 H954 Q984 220 984 250 V1370 Q984 1400 954 1400 H126 Q96 1400 96 1370Z" fill="#20202c" />{rc(96, 220, 888, 1180, "none", 40, 14)}{tx(540, 180, 84, "20:15", "#fff", "#000")}{rc(440, 1420, 200, 16, "#fff", 8, 0)}</g>;
+const khoaMay: P = () => <g><path fillRule="evenodd" d="M0 0H1080V1920H0Z M96 250 Q96 220 126 220 H954 Q984 220 984 250 V1370 Q984 1400 954 1400 H126 Q96 1400 96 1370Z" fill="#20202c" />{rc(96, 220, 888, 1180, "none", 40, 14)}{tx(540, 180, 84, "15:20", "#fff", "#000")}{rc(440, 1420, 200, 16, "#fff", 8, 0)}</g>;
 
 // ---------------- tap 26: noi truoc la rua chen
 const chen = (x: number, y: number) => <g>{el(x, y, 74, 18, "#fff", 7)}<path d={`M${x - 70} ${y} Q${x - 60} ${y + 52} ${x} ${y + 54} Q${x + 60} ${y + 52} ${x + 70} ${y}`} fill="#eef6ff" stroke={LINE} strokeWidth={7} />{net(`M${x - 46} ${y + 30} q46 16 92 0`, "#5aa8e8", 8)}</g>;
@@ -202,4 +203,4 @@ const tay: P = () => null;
 
 export const SETS4: Record<string, Fn> = { phongDon, nhaMai };
 export const SAU4 = ["mai", "tuLanh", "phaoHoa", "lyLung"];
-export const PROPS4: Record<string, P> = { dongHo, soNo, bichRac, phaoHoa, chanBo, haiDt, mayTayMit, viTien, khoaMay, chenBan, diaXoai, tatNuoc, khanTrum, lyTra, hutLoRa, goiOm, thungDo, choiQuet, tuLanh, toGiay, giayTran, mai, lichTrong, aoVang, banhKem, dtGame, matXau, khanDoi, bungTron, haiLy, lyLung, hatXi, omCo, chanDoi, nuoc, xoaiAn, tay, khanLau, gio };
+export const PROPS4: Record<string, P> = { dongHo, soNo, bichRac, phaoHoa, chanBo, haiDt, mayTayMit, viTien, khoaMay, chenBan, diaXoai, tatNuoc, khanTrum, lyTra, hutLoRa, goiOm, thungDo, choiQuet, tuLanh, toGiay, giayTran, mai, lichTrong, aoVang, banhKem, dtGame, matXau, khanDoi, bungTron, haiLy, lyLung, hatXi, racThung, omCo, chanDoi, nuoc, xoaiAn, tay, khanLau, gio };

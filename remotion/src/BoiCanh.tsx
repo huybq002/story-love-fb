@@ -1,6 +1,7 @@
 import React from "react";
 import type { SetOut } from "./Sets";
 import { Nen, CuaSo, KhungAnh, Bang, Ke, DenTha, Cay, MatBan, Ly, net, rc, ci, el, tx, LINE } from "./Kit";
+import { SETS5 } from "./BoiCanhThem";
 import { SETS4, SAU4, PROPS4 } from "./BoiCanhTet";
 
 /** NOI THEM BOI CANH VA DAO CU MOI (cho tap 22 tro di). Moi boi canh: back = sau nhan vat, front = truoc nhan vat.
@@ -24,24 +25,34 @@ const banCong: Fn = (f) => ({
     {[[200, 560, 150], [800, 610, 190]].map(([x, y, w], i) => <g key={i} opacity={0.35} transform={`translate(${Math.sin(f * 0.012 + i * 2) * 30} 0)`}>{el(x, y, w, 26, "#ffc8d8", 0)}{el(x + 60, y - 22, w * 0.6, 24, "#ffc8d8", 0)}</g>)}
     {[[-30, 720, 170], [110, 780, 150], [300, 690, 160], [470, 760, 190], [690, 700, 150], [850, 800, 170], [980, 720, 160]].map(([x, y, w], i) => <g key={i}>{rc(x, y, w, 700, "#5a4a90", 6, 0)}</g>)}
     {[[0, 860, 190], [170, 780, 170], [330, 900, 210], [560, 820, 180], [760, 770, 160], [900, 880, 200]].map(([x, y, w], i) => <g key={i}>{rc(x, y, w, 700, i % 2 ? "#352c6e" : "#2d2662", 6, 6)}{i % 2 ? net(`M${x + w / 2} ${y} v-60`, LINE, 7) : rc(x + 20, y - 34, w - 40, 34, "#3f3580", 4, 6)}{[0, 1, 2, 3, 4, 5].map((k) => <g key={k}>{rc(x + 28 + (k % 2) * 70, y + 40 + Math.floor(k / 2) * 90, 38, 48, (k * 2 + i) % 3 ? "#ffd86a" : "#1f1a4c", 5, 4)}</g>)}</g>)}
-    {[0, 1].map((k) => <g key={k}>{net(k ? "M-10 250 Q270 350 560 236" : "M560 236 Q820 340 1090 220", "#3a2a5a", 6)}{Array.from({ length: 6 }).map((_, i) => { const q = (i + 0.5) / 6, x = k ? -10 + q * 570 : 560 + q * 530, y = (k ? 250 - 14 * q : 236 - 16 * q) + 4 * q * (1 - q) * 52 + 16; return <g key={i}>{ci(x, y, 34, "#ffe08a44", 0)}{ci(x, y, 14, i % 2 ? "#ffe08a" : "#ffb0a0", 5)}</g>; })}</g>)}
+    {[0, 1].map((k) => <g key={k}>{net(k ? "M-10 250 Q270 350 560 236" : "M560 236 Q820 340 1090 220", "#c8a8d8", 6)}{Array.from({ length: 6 }).map((_, i) => { const q = (i + 0.5) / 6, x = k ? -10 + q * 570 : 560 + q * 530, y = (k ? 250 - 14 * q : 236 - 16 * q) + 4 * q * (1 - q) * 52 + 16; return <g key={i}>{ci(x, y, 34, "#ffe08a44", 0)}{ci(x, y, 14, i % 2 ? "#ffe08a" : "#ffb0a0", 5)}</g>; })}</g>)}
   </>,
   front: <>{rc(-20, 1130, 1120, 36, "#e8e0f0", 16)}<rect y={1138} width={1080} height={9} fill="#fff" opacity={0.8} />{Array.from({ length: 10 }).map((_, i) => <g key={i}>{rc(30 + i * 112, 1166, 22, 190, "#d6cce4", 6, 6)}</g>)}<MatBan mau="#7a5a6a" vien="#a8808e" y={1350} /></>,
 });
-const cauAo: Fn = (f) => ({
+/** Cau ao theo gio: trua, chieu, toi. */
+const AO = {
+  trua: { a: "#8fdcf6", b: "#fff2cc", tron: "#ffe36a", tx: 860, ty: 400, may: "#fff", doi: "#a4dca0", cay: "#6fc06a", bo: "#5cae54", n1: "#a4e4ee", n2: "#3a9cc6", go: "#b8804e", phu: "" },
+  chieu: { a: "#ff8a6a", b: "#ffe49a", tron: "#fff0a0", tx: 540, ty: 520, may: "#ffd0b8", doi: "#d8a06a", cay: "#a0904a", bo: "#8a8a48", n1: "#ffd08a", n2: "#d86a6a", go: "#b06a44", phu: "#ff9a4a" },
+  toi: { a: "#141a4c", b: "#4a5aa0", tron: "#fff6cf", tx: 240, ty: 390, may: "#6a74b8", doi: "#34508a", cay: "#2f6a6a", bo: "#2a5a5a", n1: "#4a78b8", n2: "#1f2f70", go: "#7a5a5e", phu: "#2a2a7a" },
+};
+const ao = (gio: keyof typeof AO): Fn => (f) => { const m = AO[gio]; return {
   back: <>
-    <Nen id="cao" a="#8fdcf6" b="#fff2cc" />{quang("mtr", 860, 400, 300, "#fff0a0", 0.8)}{ci(860, 400, 74, "#ffe36a", 0)}
-    {[[150, 380], [560, 330]].map(([x, y], i) => <g key={i} transform={`translate(${Math.sin(f * 0.02 + i) * 24} 0)`}>{el(x, y + 8, 110, 32, "#d4effa", 0)}{el(x, y, 104, 32, "#fff", 0)}{el(x + 46, y - 28, 58, 38, "#fff", 0)}{el(x - 30, y - 18, 44, 28, "#fff", 0)}</g>)}
-    <path d="M-10 640 Q160 500 360 600 Q560 480 760 590 Q930 510 1090 610 V720 H-10Z" fill="#a4dca0" />
-    {[70, 230, 640, 1010].map((x, i) => <g key={i}>{rc(x - 11, 590, 22, 80, "#9a6a44", 4, 6)}{el(x, 550, 66 + (i % 2) * 14, 72, "#6fc06a", 7)}{el(x - 20, 526, 24, 18, "#93d88a", 0)}</g>)}
-    {rc(-10, 652, 1100, 60, "#5cae54", 0, 7)}<rect y={656} width={1080} height={14} fill="#8ad47c" />
-    <defs><linearGradient id="nuoc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a4e4ee" /><stop offset="1" stopColor="#3a9cc6" /></linearGradient></defs><rect y={712} width={1080} height={700} fill="url(#nuoc)" />
+    <Nen id={`cao${gio}`} a={m.a} b={m.b} />{quang(`mtr${gio}`, m.tx, m.ty, 320, "#fff0a0", 0.8)}{ci(m.tx, m.ty, 74, m.tron, 0)}
+    {gio === "toi" && Array.from({ length: 20 }).map((_, i) => <g key={i} opacity={0.4 + 0.5 * Math.abs(Math.sin(f * 0.06 + i))}>{ci((Math.abs(Math.sin(i * 12.99 + 1)) * 43758) % 1080, 40 + (Math.abs(Math.sin(i * 78.23 + 2)) * 23421) % 480, i % 5 ? 4 : 7, "#fff", 0)}</g>)}
+    {[[150, 380], [560, 330]].map(([x, y], i) => <g key={i} transform={`translate(${Math.sin(f * 0.02 + i) * 24} 0)`}>{el(x, y + 8, 110, 32, gio === "trua" ? "#d4effa" : m.may, 0)}{el(x, y, 104, 32, m.may, 0)}{el(x + 46, y - 28, 58, 38, m.may, 0)}{el(x - 30, y - 18, 44, 28, m.may, 0)}</g>)}
+    <path d="M-10 640 Q160 500 360 600 Q560 480 760 590 Q930 510 1090 610 V720 H-10Z" fill={m.doi} />
+    {[70, 230, 640, 1010].map((x, i) => <g key={i}>{rc(x - 11, 590, 22, 80, "#9a6a44", 4, 6)}{el(x, 550, 66 + (i % 2) * 14, 72, m.cay, 7)}{el(x - 20, 526, 24, 18, "#ffffff33", 0)}</g>)}
+    {rc(-10, 652, 1100, 60, m.bo, 0, 7)}<rect y={656} width={1080} height={14} fill="#fff" opacity={0.25} />
+    <defs><linearGradient id={`nuoc${gio}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={m.n1} /><stop offset="1" stopColor={m.n2} /></linearGradient></defs><rect y={712} width={1080} height={700} fill={`url(#nuoc${gio})`} />
     {[[60, "M0 0"], [130, ""], [960, ""], [1030, ""]].map(([x], i) => <g key={i} transform={`rotate(${Math.sin(f * 0.04 + i) * 3} ${x} 760)`}>{net(`M${x} 770 V${590 - (i % 2) * 40}`, "#4a9a4a", 10)}{rc((x as number) - 13, 560 - (i % 2) * 40, 26, 76, "#a8683c", 13, 6)}</g>)}
     {[0, 1, 2, 3, 4, 5].map((i) => <g key={i} opacity={0.75} transform={`translate(${((f * 0.8 + i * 230) % 1300) - 150} ${770 + i * 78})`}>{net("M0 0 q30 -16 60 0 t60 0", "#e0f8ff", 7)}</g>)}
+    {gio !== "trua" && [0, 1, 2, 3, 4].map((i) => <g key={i} opacity={0.5}>{el(m.tx + Math.sin(f * 0.08 + i) * 10, 750 + i * 60, 70 - i * 9, 9, m.tron, 0)}</g>)}
     {[[90, 1130], [980, 1090]].map(([x, y], i) => <g key={i} transform={`translate(0 ${Math.sin(f * 0.06 + i * 2) * 5})`}>{el(x, y + 12, 98, 26, "#2f86ae66", 0)}<path d={`M${x} ${y} L${x + 88} ${y - 12} A90 28 0 1 0 ${x + 80} ${y + 14}Z`} fill="#6ac07a" stroke={LINE} strokeWidth={7} strokeLinejoin="round" />{[-34, 0, 34].map((a) => <ellipse key={a} transform={`rotate(${a} ${x} ${y - 14})`} cx={x} cy={y - 40} rx={15} ry={30} fill={a ? "#ff9ac0" : "#ffbcd6"} stroke={LINE} strokeWidth={5} />)}</g>)}
   </>,
-  front: <>{rc(-20, 1240, 1120, 700, "#b8804e", 0, 9)}{[0, 1, 2, 3, 4].map((i) => <g key={i}>{i % 2 === 0 && <rect y={1244 + i * 130} width={1080} height={126} fill="#fff" opacity={0.07} />}<rect y={1244 + i * 130} width={1080} height={9} fill="#ffe2b8" opacity={0.5} />{net(`M0 ${1370 + i * 130} H1080`, "#7a4a2a", 7)}{net(`M${120 + i * 190} ${1310 + i * 130} q90 -14 190 4`, "#7a4a2a55", 5)}{ci(50, 1306 + i * 130, 9, "#7a4a2a", 0)}{ci(1030, 1306 + i * 130, 9, "#7a4a2a", 0)}</g>)}</>,
-});
+  front: <>{m.phu && <rect width={1080} height={1920} fill={m.phu} opacity={0.12} />}{gio === "toi" && Array.from({ length: 9 }).map((_, i) => { const x = 60 + ((i * 247) % 960) + Math.sin(f * 0.03 + i * 2) * 40, y = 420 + ((i * 131) % 330) + Math.cos(f * 0.04 + i) * 30; return <g key={i} opacity={0.35 + 0.65 * Math.abs(Math.sin(f * 0.07 + i * 1.3))}>{ci(x, y, 24, "#e8ff8a44", 0)}{ci(x, y, 8, "#f4ffb0", 0)}</g>; })}
+    {rc(-20, 1240, 1120, 700, m.go, 0, 9)}{[0, 1, 2, 3, 4].map((i) => <g key={i}>{i % 2 === 0 && <rect y={1244 + i * 130} width={1080} height={126} fill="#fff" opacity={0.07} />}<rect y={1244 + i * 130} width={1080} height={9} fill="#ffe2b8" opacity={0.5} />{net(`M0 ${1370 + i * 130} H1080`, "#7a4a2a", 7)}{net(`M${120 + i * 190} ${1310 + i * 130} q90 -14 190 4`, "#7a4a2a55", 5)}{ci(50, 1306 + i * 130, 9, "#7a4a2a", 0)}{ci(1030, 1306 + i * 130, 9, "#7a4a2a", 0)}</g>)}</>,
+}; };
+const cauAo = ao("trua"), aoChieu = ao("chieu"), aoToi = ao("toi");
 
 // ================= TAP 22: dem Noel
 const phongNoel: Fn = (f) => ({
@@ -98,7 +109,7 @@ const duongMua: Fn = (f) => ({
   front: <>{mua(f, 46, "#dcecff")}{Math.floor(f / 6) === 4 && rc(0, 0, 1080, 1920, "rgba(255,255,255,0.45)", 0, 0)}</>,
 });
 
-export const SETS3: Record<string, Fn> = { quanCaPhe, banCong, cauAo, phongNoel, choLam, phongMit, duongMua, ...SETS4 };
+export const SETS3: Record<string, Fn> = { quanCaPhe, banCong, cauAo, aoChieu, aoToi, phongNoel, choLam, phongMit, duongMua, ...SETS4, ...SETS5 };
 
 
 /** Dao cu moi: (f = khung hinh trong canh, lf = khung tinh tu dau cau, a = tham so sau dau ":"). */

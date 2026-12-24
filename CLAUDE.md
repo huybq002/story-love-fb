@@ -27,6 +27,7 @@ Repo tạo video ngắn dọc 9:16 (Facebook, YouTube) và phim dài 16:9 về �
 
 ## Điều người dùng đã chốt
 - Tối đa 45 giây. Hook mạnh ngay khung đầu, nhưng không rập một công thức.
+- **Mỗi tập đi qua 3–5 bối cảnh** (người dùng chê đứng một chỗ cả tập). Đổi cảnh phải có lý do trong chuyện: chạy đi mua, ra quầy trả tiền, trời tối dần, đổi góc nhìn cùng một nơi. Mẫu: `tap/ep24.py`–`ep28.py`, hình ở `BoiCanhThem.tsx`.
 - Bối cảnh sinh ra từ kịch bản, không lặp lại tập trước. Thứ tự cảnh, kiểu gây cười và kiểu kết cũng không lặp.
 - Lời cute, nũng nịu, giọng Nam bộ nhẹ (hông, nè, nha). Đồ vật phải đủ to, không che mặt, không thừa.
 - Tiếng động nhỏ hơn lời nói. Không chói tai.

@@ -55,6 +55,8 @@ Trong một bộ 4–5 tập: người thắng, người làm việc thương, n
 ## Bước 5: ghi "Đồ cầm tay"
 Mỗi đồ vật trong hành động: **ai cầm, tay nào, lấy ở đâu ra, cất đi đâu.** Việc làm cho người khác (đắp, lau, bóp, dắt) thì ghi rõ chạm vào đâu và cả hai người có trong hình không. Không trả lời được thì đổi hành động khác.
 
+Cùng lúc ghi "Bối cảnh": 3–5 nơi, mỗi nơi kèm lý do đổi. Kiểm sự liền mạch khi đổi: còn ướt không, đang cầm gì, đồng hồ và ánh sáng ngoài cửa sổ có khớp giờ không, đồ vật đã ở cảnh sau hay chưa.
+
 ## Bước 6: soát bằng máy rồi tự chấm
 `python3 tools/dung.py soat KICH-BAN-TAP-NN.md` bắt câu dài, câu trùng tập cũ, kiểu và khung lặp, một người thắng hoài, đối đáp quá dài. Hết LỖI mới gửi duyệt. Cách trình bày: chép theo `KICH-BAN-TAP-29-32.md`. Khi được duyệt, thêm một dòng cho tập đó vào `tools/so_khung.json`.
 
