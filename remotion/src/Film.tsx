@@ -123,7 +123,7 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
     for (const l of ls) if (l.t0 <= t && l.lean && n in l.lean) leanv = l.lean[n];
     const talk = speaking ? Math.sin(f * 0.9) * 0.02 + amp * 0.05 : 0;
     return {
-      n, feet: y + 420 * base, node: <Char key={n} who={n} cast={n} cos={first.cos?.[n]} x={x} y={y + (an ? 0 : bob)} sc={base * (0.8 + 0.2 * popv)} sx={1 - talk} sy={1 + talk}
+      n, feet: y + 420 * base, node: <Char tay="a" key={n} who={n} cast={n} cos={first.cos?.[n]} x={x} y={y + (an ? 0 : bob)} sc={base * (0.8 + 0.2 * popv)} sx={1 - talk} sy={1 + talk}
         rot={rot} mouth={amp} pose={pose} tear={pose.cry > 0.5} blink={(f + i * 37) % 100 < 4 ? 0.1 : 1} earRot={Math.sin(f * 0.4 - 1.2) * (speaking ? 9 : 3)}
         arm={speaking ? Math.sin(f * 0.5) * 14 : 0} tilt={Math.sin(f * 0.12 + i) * (speaking ? 5 : 2) + (speaking ? amp * 3 : 0) + leanv} tailRot={Math.sin(f * 0.18 + i) * 9}
         flip={first.flip?.includes(n)} holdPhone={false} shadowY={null} />,
@@ -206,14 +206,14 @@ const PhoneScreen: React.FC<{ kind: string; name: string; who: string; t0: numbe
               <foreignObject x="772" y={334 + i * 230} width="376" height="130"><div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 31, lineHeight: 1.2, color: "#222" }}>{rest.join(":").trim()}</div></foreignObject></g>; })}
           </> : kind === "video" ? <>
             <rect x="730" y="150" width="460" height="780" fill="#f9d6e8" />
-            <Char who={who} cast={who} cos="home" x={960} y={500} sc={0.78} mouth={amp} pose={pose} blink={(f % 100 < 4) ? 0.1 : 1} earRot={Math.sin(f * 0.4) * 4} tilt={Math.sin(f * 0.15) * 3} />
+            <Char tay="a" who={who} cast={who} cos="home" x={960} y={500} sc={0.78} mouth={amp} pose={pose} blink={(f % 100 < 4) ? 0.1 : 1} earRot={Math.sin(f * 0.4) * 4} tilt={Math.sin(f * 0.15) * 3} />
             <rect x="1050" y="190" width="120" height="170" rx="14" fill="#7ad0ff" stroke="#fff" strokeWidth="4" />
             <circle cx="1110" cy="250" r="26" fill="#c9915a" /><rect x="1082" y="280" width="56" height="60" rx="14" fill="#fff" />
           </> : <>
             {[0, 1, 2].map((i) => <circle key={i} cx={960} cy={420} r={90 + ((f * 2 + i * 40) % 120)} fill="none" stroke="#7ad0ff" strokeWidth="5" opacity={ring ? 0.6 - ((f * 2 + i * 40) % 120) / 200 : 0.15} />)}
             <circle cx={960} cy={420} r={96} fill={kind === "wife" ? "#ffd0e4" : "#e8c98a"} stroke="#fff" strokeWidth="6" />
             {kind === "gold" && <g><circle cx="960" cy="436" r="42" fill="none" stroke="#7a4a10" strokeWidth="20" /><circle cx="960" cy="436" r="42" fill="none" stroke="#ffd23a" strokeWidth="12" /><path d="M938 394 l22 -30 l22 30 l-22 20 z" fill="#dff6ff" stroke="#7a4a10" strokeWidth="6" /></g>}
-            {kind === "wife" && <><clipPath id="avw"><circle cx={960} cy={420} r={93} /></clipPath><g clipPath="url(#avw)"><Char who="mit" cast="mit" cos="home" x={960} y={448} sc={0.55} mouth={amp} pose={poseOf("happy" as Eyes, "up" as Brow)} blink={1} /></g></>}
+            {kind === "wife" && <><clipPath id="avw"><circle cx={960} cy={420} r={93} /></clipPath><g clipPath="url(#avw)"><Char tay="a" who="mit" cast="mit" cos="home" x={960} y={448} sc={0.55} mouth={amp} pose={poseOf("happy" as Eyes, "up" as Brow)} blink={1} /></g></>}
             {kind === "call" && <><rect x="915" y="395" width="90" height="62" rx="14" fill="#fff" /><path d="M1005 410 q36 4 0 34" fill="none" stroke="#fff" strokeWidth="9" /><path d="M940 380 q8 -22 0 -38 M970 380 q8 -22 0 -38" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" opacity="0.8" /></>}
             {!ring && Array.from({ length: 21 }).map((_, i) => <rect key={i} x={800 + i * 15} y={620 - (4 + amp * 50 * Math.abs(Math.sin(f * 0.4 + i))) } width="8" height={8 + amp * 100 * Math.abs(Math.sin(f * 0.4 + i))} rx="4" fill="#7ad0ff" />)}
           </>}

@@ -33,7 +33,7 @@ Repo tạo video ngắn dọc 9:16 (Facebook, YouTube) và phim dài 16:9 về �
 - Tiếng động nhỏ hơn lời nói. Không chói tai.
 - Hình phải hợp lý: đồ cầm được thì phải có tay cầm (`do=["tay:bo:…"]`, mẫu `tap/ep24.py`–`ep28.py`), không để trôi giữa khung; hành động trong kịch bản (bóp vai, đắp chăn) phải thấy trên hình và đủ người.
 - Ý tưởng tập ngắn ưu tiên **chuyện đời thường ai cũng từng gặp** (mẫu người dùng đưa: gọi, nhắn vợ mãi không trả lời, chồng lo sốt vó). Trò thi thố, hiểu lầm chữ vẫn được nếu gần đời thường: người dùng từng loại bộ tập 24–28 rồi lại chọn dựng.
-- Nét vẽ: đầu tròn, má hồng, **không có bàn chân** (người dùng bỏ 24/12); **mắt và tay giữ kiểu cũ** (mắt to tròng trắng; tay nét mảnh, bàn tay tròn). Đã bật mặc định trong `CharOtter.tsx`. Không chép nhân vật của người khác.
+- Nét vẽ: đầu tròn, má hồng, **không có bàn chân** (người dùng bỏ 24/12); **mắt giữ kiểu cũ** (to, tròng trắng); **tay kiểu 2** (ống tay có màu lông, mọc từ vai, có tay áo ngắn khi mặc đồ; người dùng chốt 24/12). Tay vẽ ở một chỗ duy nhất là `Tay.tsx`: đạo cụ cần tay riêng thì gọi `NetTay`, đừng tự vẽ que. Đã bật mặc định trong `CharOtter.tsx`. Không chép nhân vật của người khác.
 
 ## Lớp hình đẹp (`remotion/src/Dep.tsx`, tự bật cho video ngắn, không áp cho phim dài)
 Bóng khối trên đầu và thân, bóng đổ sau nhân vật và dưới đạo cụ, ánh sáng phủ khung, mặt bàn gỗ, phông Baloo 2. Muốn bản phẳng cũ: thêm `--props='{"dep":false}'` khi render. Bối cảnh mới phải theo cùng mức chi tiết:

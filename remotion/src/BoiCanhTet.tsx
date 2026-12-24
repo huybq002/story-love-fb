@@ -1,5 +1,6 @@
 import React from "react";
 import type { SetOut } from "./Sets";
+import { NetTay } from "./Tay";
 import { racThung } from "./BoiCanhThem";
 import { Nen, CuaSo, Ke, DenTha, MatBan, net, rc, ci, el, tx, LINE } from "./Kit";
 
@@ -8,8 +9,8 @@ type Fn = (f: number) => SetOut;
 type P = (f: number, lf: number, a: string) => React.ReactNode;
 const sm = (p: number) => { const q = Math.min(1, Math.max(0, p)); return q * q * (3 - 2 * q); };
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
-/** Tay mo dac cu (kieu cu: net manh, ban tay tron): dung khi tay phai chay theo do vat. */
-const canhTay = (x1: number, y1: number, x2: number, y2: number, ai: "bo" | "mit" = "bo") => <g>{net(`M${x1} ${y1} Q${(x1 + x2) / 2} ${Math.max(y1, y2) + 34} ${x2} ${y2}`, LINE, 12)}{ci(x2, y2, 22, ai === "bo" ? "#c9946a" : "#c8b4ee", 8)}</g>;
+/** Tay mo dac cu (cung net voi Tay.tsx): dung khi tay phai chay theo do vat. */
+const canhTay = (x1: number, y1: number, x2: number, y2: number, ai: "bo" | "mit" = "bo") => <NetTay d={`M${x1} ${y1} Q${(x1 + x2) / 2} ${Math.max(y1, y2) + 34} ${x2} ${y2}`} x={x2} y={y2} mau={ai === "bo" ? "#c9946a" : "#c8b4ee"} />;
 
 // ---------------- boi canh moi
 /** Phong don Tet: cau doi, long den, cua so nang. */
@@ -156,10 +157,10 @@ const mai: P = (f, lf, a) => {
     {a.startsWith("3") && <g transform={`translate(${860 + Math.sin(la * 9) * 50} ${lerp(820, 1190, la)}) rotate(${la * 260})`}><path d="M0 -40 Q34 0 0 40 Q-34 0 0 -40Z" fill="#b88a40" stroke={LINE} strokeWidth={7} /></g>}
   </g>;
 };
-const lichTrong: P = (_f, lf) => <g transform={`translate(-380 ${70 + (1 - sm(lf / 9)) * 200})`}>
+const lichTrong: P = (_f, lf) => <g transform="translate(39 62)"><g transform={`translate(-380 ${70 + (1 - sm(lf / 9)) * 200})`}>
   {rc(470, 1010, 340, 330, "#fff", 20, 10)}{rc(470, 1010, 340, 80, "#e8505a", 20, 8)}{tx(640, 1066, 46, "THÁNG CHẠP", "#fff", "#7a1420")}
   {Array.from({ length: 12 }).map((_, i) => <g key={i}>{rc(500 + (i % 4) * 74, 1122 + Math.floor(i / 4) * 68, 54, 46, "#eef2f8", 8, 5)}</g>)}
-</g>;
+</g></g>;
 const aoVang: P = (f, _lf) => <g transform={`translate(570 ${1140 + Math.sin(f * 0.2) * 6})`}>
   <path d="M-70 -90 L-30 -110 Q0 -80 30 -110 L70 -90 L130 -30 L90 10 L66 -12 L96 180 H-96 L-66 -12 L-90 10 L-130 -30 Z" fill="#ffd21a" stroke={LINE} strokeWidth={9} strokeLinejoin="round" />
   {[[-30, 40], [34, 90], [-20, 130]].map(([x, y], i) => <g key={i}>{ci(x, y, 16, "#fff", 5)}</g>)}
@@ -197,7 +198,7 @@ const lyLung: P = () => lyTraSua(952, 1150, 1.05);
 /** Chu hat xi canh nguoi ben TRAI. */
 const hatXi: P = (_f, lf) => <g>{[0, 1].map((i) => lf >= 3 + i * 21 && <g key={i} transform={`rotate(${i ? 8 : -10} 290 ${560 - i * 90})`}>{tx(230 + i * 150, 600 - i * 90, 70, "HẮT XÌ!", "#fff", "#2a6a9a")}</g>)}</g>;
 /** Tay Mit om co Bo khi duoc cong (Bo o giua). */
-const omCo: P = (f) => <g transform={`translate(0 ${Math.sin(f * 0.5) * 6})`}>{[-1, 1].map((s) => <g key={s}>{net(`M${540 + s * 182} 1058 Q${540 + s * 165} 1196 ${540 + s * 40} 1188`, LINE, 14)}{ci(540 + s * 36, 1188, 24, "#c8b4ee", 8)}</g>)}</g>;
+const omCo: P = (f) => <g transform={`translate(0 ${Math.sin(f * 0.5) * 6})`}>{[-1, 1].map((s) => <g key={s}><NetTay d={`M${540 + s * 186} 1060 Q${540 + s * 168} 1196 ${540 + s * 32} 1190`} x={540 + s * 32} y={1190} mau="#c8b4ee" /></g>)}</g>;
 /** Ten danh rieng cho tay cam do: Video.tsx tu ve. */
 const tay: P = () => null;
 

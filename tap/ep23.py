@@ -34,7 +34,7 @@ E.noi("bo", "Vợ! Vợ ơi!", giong="to", may="shake", bo="hoang@nhau", mit="cu
 E.im(1.6, mit="ngo_ngac@nhau", lam_mit="jump", bo="ngo_ngac@nhau", may="still", tieng=[("tick", 0.6), ("splash", 1.0)])
 E.noi("mit", "Ủa, chồng về sớm vậy?", mit="ngo_ngac@nhau", bo="buon@nhau", lam_mit="lean")
 E.noi("bo", "Anh tưởng em bị gì.", nghi=0.8, giong="diu", gan="bo", bo="khoc@nhau", nhac="am")
-E.im(2.4, do=["cuaMo", "depMot@bo", "khanLau@bo", "tay:mit:-225,-170~,-260,60/-"], bo_toi=[420, 870, 1.0], may="push", bo="thuong@nhau", mit="xin@nhau", lam_mit="lean", tieng=[("whoosh", 0.1), ("heart", 0.9), ("heart", 1.7)])
+E.im(2.4, do=["cuaMo", "depMot@bo", "khanLau@bo", "tay:mit:-196,-96~,-222,84/-"], bo_toi=[420, 870, 1.0], may="push", bo="thuong@nhau", mit="xin@nhau", lam_mit="lean", tieng=[("whoosh", 0.1), ("heart", 0.9), ("heart", 1.7)])
 E.noi("mit", "Tối qua em thức chờ chồng.", nghi=0.7, giong="diu", mit="xin@nhau", bo="ngo_ngac@nhau")
 E.noi("bo", "Em ngủ tiếp đi. Anh canh.", nghi=0.6, giong="diu", bo="cuoi@nhau", mit="cuoi@nhau", lam_bo="lean")
 

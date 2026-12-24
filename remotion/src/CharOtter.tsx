@@ -1,6 +1,6 @@
 import React from "react";
 import { getInputProps } from "remotion";
-import { KIEU_TAY, TayBuong } from "./Tay";
+import { KIEU_TAY, TayBuong, type KieuTay } from "./Tay";
 import type { Eyes, Brow } from "./Char";
 import { Pose, poseOf } from "./rig";
 import { Khoi3 } from "./Dep";
@@ -9,7 +9,7 @@ import { Clothes, HeadBack, HeadFront, SLEEVE } from "./Costumes";
 // Phong cach: vien nau day deu, dau vom rong, mat to tron sat nhau, mom nho, than hat dau, tay la net manh + ban tay.
 // Nhan vat goc: ca sau nau (chong) va ca sau tim oai huong (vo), khac mau/phu kien voi nguon.
 const LINE = "#6b3a2a";
-// Net tron (dau tron, ma hong, KHONG ban chan; mat va tay giu kieu cu): nguoi dung chot, mac dinh bat.
+// Net tron (dau tron, ma hong, KHONG ban chan; mat giu kieu cu, tay xem Tay.tsx): nguoi dung chot, mac dinh bat.
 // Muon xuat lai theo net cu: npx remotion render ... --props='{"tron":false}'
 const TRON = (getInputProps() as { tron?: boolean }).tron !== false;
 type Sty = { head: string; dark: string; muzzle: string; belly: string; blush: string; lash?: boolean; cheeks?: boolean; tuft?: boolean; bow?: boolean; hippo?: boolean };
@@ -28,12 +28,12 @@ export const CAST: Record<string, Sty> = {
 type P = {
   who: string; cast?: string; cos?: string; x: number; y: number; sc: number; mouth?: number; eyes?: Eyes; brow?: Brow;
   look?: [number, number]; tear?: boolean; rot?: number; sx?: number; sy?: number; blink?: number;
-  earRot?: number; arm?: number; holdPhone?: boolean; shadowY?: number | null;
+  earRot?: number; tay?: KieuTay; arm?: number; holdPhone?: boolean; shadowY?: number | null;
   pose?: Pose; tilt?: number; tailRot?: number; flip?: boolean; tron?: boolean; bags?: number; puff?: number; bowc?: string; mark?: string; anTay?: [boolean, boolean];
   /** khoi: them bong va vet sang cho dau, than (chi video ngan bat). */ khoi?: boolean;
 };
 
-export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = "open", brow = "none", look = [0, 0], tear, rot = 0, sx = 1, sy = 1, blink = 1, earRot = 0, arm = 0, holdPhone, shadowY = null, pose, tilt = 0, tailRot = 0, flip = false, bags = 0, puff = 0, bowc, mark, tron = TRON, anTay, khoi = false }) => {
+export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = "open", brow = "none", look = [0, 0], tear, rot = 0, sx = 1, sy = 1, blink = 1, earRot = 0, arm = 0, holdPhone, shadowY = null, pose, tilt = 0, tailRot = 0, flip = false, bags = 0, puff = 0, bowc, mark, tron = TRON, anTay, khoi = false, tay = KIEU_TAY }) => {
   const key = cast ?? who;
   const c = CAST[key] ?? CAST.h;
   const ck = cos ? `${key === "h" ? "bo" : key === "w" ? "mit" : key}:${cos}` : "";
@@ -131,7 +131,7 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
         {/* tay: net manh + ban tay */}
         {[-1, 1].map((s) => {
           if (anTay?.[s === -1 ? 0 : 1]) return null;   // tay nay dang cam do: Video.tsx ve rieng
-          if (tron && KIEU_TAY !== "a") return <TayBuong key={s} s={s} a={s === 1 ? arm : -arm * 0.6} mau={c.head} vien={LINE} />;
+          if (tron && tay !== "a") return <TayBuong key={s} kieu={tay} ao={ck ? SLEEVE[ck] : undefined} s={s} a={s === 1 ? arm : -arm * 0.6} mau={c.head} vien={LINE} />;
           const a = holdPhone ? s * -26 : s === 1 ? 18 + arm : -18 - arm * 0.6;
           return <g key={s} transform={`translate(${s * 104} 225) rotate(${a})`}>
             <path d={`M0 0 Q${-s * 18} 50 0 96`} fill="none" stroke={LINE} strokeWidth={12} strokeLinecap="round" />
