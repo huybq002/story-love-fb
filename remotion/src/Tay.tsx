@@ -2,9 +2,9 @@ import React from "react";
 import { getInputProps } from "remotion";
 
 // Mot cho ve tay duy nhat cho video ngan (tay buong o CharOtter, tay cam do o Video).
-// kieu: a = que manh dan truoc bung (cu, phim dai van dung); b = que manh moc tu vai, buong ngoai than; c = ong tay co mau, lien ban tay, co tay ao theo trang phuc (nguoi dung chot 24/12); d = que manh, hai tay chap truoc bung.
+// kieu: a = que manh dan truoc bung (MAC DINH, nguoi dung chot lai 24/12 sau khi thu c); b = que manh moc tu vai, buong ngoai than; c = ong tay co mau, lien ban tay, co tay ao theo trang phuc (da thu, nguoi dung bo); d = que manh, hai tay chap truoc bung.
 export type KieuTay = "a" | "b" | "c" | "d";
-export const KIEU_TAY = ((getInputProps() as { tay?: KieuTay }).tay ?? "c") as KieuTay;
+export const KIEU_TAY = ((getInputProps() as { tay?: KieuTay }).tay ?? "a") as KieuTay;
 const LINE = "#6b3a2a";
 
 type N = { d: string; x: number; y: number; mau: string; sc?: number; kieu?: KieuTay; vien?: string; ao?: string; vai?: [number, number, number] };
