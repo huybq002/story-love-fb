@@ -10,7 +10,7 @@ Repo tạo video ngắn dọc 9:16 (Facebook, YouTube) và phim dài 16:9 về �
 0. **Máy mới** (chưa có `remotion/node_modules`, phiên cloud nào cũng vậy): `bash tools/cai_dat.sh`, khoảng một phút.
 1. **Đọc trước khi viết:** `HUONG-DAN-KICH-BAN.md`, `LUAT-VIET-THOAI-VIET-HOA.md` (chỉ mục 1–5; mục 6–7 dành cho phim dài), `tap/_mau.py` (mẫu có chú giải), `THU-VIEN.md` và mở các ảnh trong `thu-vien/`.
 2. Chạy `python3 tools/dung.py gan epNN` để biết 5 tập gần nhất đã dùng gì. **Đưa 3 ý tưởng** khác nhau về kiểu gây cười, kiểu kết và bối cảnh. Mỗi ý 3 dòng: hook, cú lật, câu cuối. Người dùng chọn. (Bỏ bước này nếu người dùng đã đưa sẵn kịch bản.)
-3. **Viết kịch bản chữ** (thoại + hành động trong ngoặc) vào `KICH-BAN-TAP-NN.md`, tự chấm theo bảng cuối `HUONG-DAN-KICH-BAN.md`, rồi gửi duyệt. **Chưa duyệt thì chưa dựng.**
+3. **Viết kịch bản chữ** (thoại + hành động trong ngoặc) vào `KICH-BAN-TAP-NN.md`, đi đủ 6 bước trong `HUONG-DAN-KICH-BAN.md`, chạy `python3 tools/dung.py soat KICH-BAN-TAP-NN.md` tới khi hết LỖI, tự chấm, rồi gửi duyệt. Được duyệt thì ghi tập đó vào `tools/so_khung.json`. **Chưa duyệt thì chưa dựng.**
 4. **Viết `tap/epNN.py`** bằng `kit.py`. Không sửa `episodes.py`, `music.py`, `Root.tsx`: tập mới tự được nhận.
 5. `python3 tools/dung.py kiem epNN` → hết LỖI, xử lý hoặc giải thích từng NHẮC.
 6. `python3 tools/dung.py xem epNN` → **mở tất cả ảnh `xem/epNN_*.jpg`**, soi theo 7 câu hỏi nó in ra, liệt kê ô hỏng, sửa, xem lại. Làm ít nhất 2 vòng; vòng cuối phải không còn ô hỏng.
@@ -45,4 +45,4 @@ Thêm vào `remotion/src/BoiCanh.tsx`, ghép từ các khối trong `Kit.tsx` (c
 Skill `lam-phim-dai`. Series "Nhà Rái Cá", các tập nối nhau thành một câu chuyện. Đọc `STORYBOARD-NHA-RAI-CA-MUA-1.md` và chạy `python3 tools/dung.py mach filmN` trước. Tập N mở bằng hậu quả tập N-1; viết ý tưởng tập N+1 vào storyboard trước khi viết tập N. Tập mới viết ở `phim/filmN.py` (mẫu `phim/_mau.py`), chi tiết gieo và trả ghi ở `phim/so_mach.json`. Tập 1 đã đăng: không sửa. Tập 1, 2 ở `films.py`, bộ máy hình ở `Film.tsx`.
 
 ## File cũ
-`KICH-BAN-TAP-7-11*`, `12-16`, `17-21` và `PHIM-DAI-RA-SOAT*` là lịch sử, theo cách viết cũ (câu dài). Đừng học theo. Mẫu tốt: `tap/_mau.py`, `KICH-BAN-TAP-18-21-v5.md`; lời tập 17 bản mới nằm ở `ep17b` trong `episodes.py`.
+`KICH-BAN-TAP-7-11*`, `12-16`, `17-21` và `PHIM-DAI-RA-SOAT*` là lịch sử, theo cách viết cũ (câu dài). Đừng học theo. Mẫu tốt: `KICH-BAN-TAP-29-32.md` (cách trình bày), `tap/_mau.py`, `KICH-BAN-TAP-18-21-v5.md`; lời tập 17 bản mới nằm ở `ep17b` trong `episodes.py`.

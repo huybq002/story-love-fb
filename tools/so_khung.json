@@ -1,0 +1,10 @@
+{
+ "_ghi_chu": "Mỗi tập một dòng, ghi khi kịch bản được duyệt. khung: bộ xương chuyện (danh sách ở HUONG-DAN-KICH-BAN.md). thang: ai được phần hơn ở cuối. thuong: ai làm việc thương người kia. mo: ai nói câu đầu.",
+ "ep22": {"khung": "lời nói dối phình to", "thang": "hòa", "thuong": "cả hai", "mo": "mit"},
+ "ep23": {"khung": "người xem biết trước", "thang": "mit", "thuong": "cả hai", "mo": "bo"},
+ "ep24": {"khung": "trò chơi có luật", "thang": "mit", "thuong": "cả hai", "mo": "mit"},
+ "ep25": {"khung": "trò chơi có luật", "thang": "mit", "thuong": "bo", "mo": "mit"},
+ "ep26": {"khung": "trò chơi có luật", "thang": "mit", "thuong": "cả hai", "mo": "mit"},
+ "ep27": {"khung": "người xem biết trước", "thang": "mit", "thuong": "bo", "mo": "mit"},
+ "ep28": {"khung": "lời nói dối phình to", "thang": "mit", "thuong": "bo", "mo": "mit"}
+}

@@ -1,5 +1,6 @@
 """Lenh gop cho video ngan (ep22) va phim dai (film3). Dung theo thu tu:
   python3 tools/dung.py gan ep22       5 tap gan nhat da dung kieu gay cuoi, kieu ket, boi canh nao
+  python3 tools/dung.py soat FILE.md   soát kịch bản chữ trước khi gửi duyệt
   python3 tools/dung.py kiem ep22      kiem tra kich ban (khong can giong)
   python3 tools/dung.py xem ep22       + anh tong hop tung cau -> xem/ep22_*.jpg (khong can giong)
   python3 tools/dung.py giong ep22     tao giong + nhac + tieng dong
@@ -153,13 +154,14 @@ Nhạc: `len` rón rén hài, `nhe` hài không trống, `am` ấm áp, `lang` t
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2 or sys.argv[1] not in ("gan", "kiem", "xem", "giong", "xuat", "thuvien", "mach", "ten"): sys.exit(__doc__)
+    if len(sys.argv) < 2 or sys.argv[1] not in ("gan", "soat", "kiem", "xem", "giong", "xuat", "thuvien", "mach", "ten"): sys.exit(__doc__)
     lenh, ds = sys.argv[1], sys.argv[2:]
     if lenh == "thuvien": thuvien(); sys.exit()
     import kiem_tra
     if lenh == "ten": t = kiem_tra.ten_code(); print("\n".join(f"{n}: {', '.join(t[k])}" for n, k in (("Bối cảnh (set)", "phim_canh"), ("Đạo cụ (props)", "phim_do"), ("Trang phục (cos)", "phim_ao")))); sys.exit()
     if not ds: sys.exit(__doc__)
     if lenh == "mach": import kiem_phim; [kiem_phim.in_mach(int(re.search(r"\d+", m)[0])) for m in ds]; sys.exit()
+    if lenh == "soat": import soat_kich_ban; sys.exit(1 if soat_kich_ban.main(ds) else 0)
     if lenh == "gan":
         from episodes import EPISODES
         for m in ds: kiem_tra.in_gan(m, EPISODES)

@@ -15,10 +15,12 @@ Người dùng đưa sẵn kịch bản hoặc nói "duyệt" thì bỏ qua đi�
 
 ## Tự soát trước khi đưa 3 ý tưởng
 - Ba ý có **ba kiểu gây cười khác nhau thật** không? Hai ý cùng là "ai làm trước thì thua" là trùng, dù khác bối cảnh.
+- Ba ý có **ba khung chuyện khác nhau** không, và khác 2 tập gần nhất không (`tools/so_khung.json`)? Câu "Nhà nào cũng từng ___" của mỗi ý có làm người ta gật đầu không?
 - Có ý nào ăn theo dịp sắp tới (lễ, Tết, mùa mưa) không?
 - Đánh dấu ý mình khuyên chọn và nói lý do trong một câu.
 
 ## Tự soát trước khi gửi kịch bản
+- Đã chạy `python3 tools/dung.py soat KICH-BAN-TAP-NN.md` hết LỖI chưa? Dòng "Đồ cầm tay" đã trả lời ai cầm gì chưa?
 - **Câu kết:** người xem chưa biết gì trước đó có hiểu không? Nếu cần nghe đầu dây bên kia nói gì, phải cho họ nghe.
 - **Đồ vật có hợp lý không?** Hộp to hơn người thì trước đó giấu ở đâu? Đồ vật có tự đổi cỡ không?
 - **Đoạn cuối có vội không?** So với số giây ở mục "Nhịp đoạn cuối" trong `HUONG-DAN-KICH-BAN.md`.
