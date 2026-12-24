@@ -166,13 +166,13 @@ const aoVang: P = (f, _lf) => <g transform={`translate(570 ${1140 + Math.sin(f *
   {[[-30, 40], [34, 90], [-20, 130]].map(([x, y], i) => <g key={i}>{ci(x, y, 16, "#fff", 5)}</g>)}
 </g>;
 const banhKem: P = (f, lf, a) => { const k = a === "!" ? sm(lf / 12) : 1, che = a === "che" ? sm(lf / 12) : 0, dx = lerp(-420, 0, k) - che * 360, dy = -che * 320; return <g>
+  {a === "che" && <>{canhTay(172, 1061, lerp(380, 410 + dx, che), 1346 + dy)}{canhTay(348, 1061, lerp(420, 750 + dx, che), 1346 + dy)}</>}
   <g transform={`translate(${dx} ${dy})`}>
     {rc(370, 1170, 420, 180, "#ffd8e4", 30, 10)}{net("M380 1206 q35 36 70 0 t70 0 t70 0 t70 0 t70 0 t60 0", "#ff6a9a", 20)}
     {rc(400, 1244, 360, 74, "#fff", 14, 7)}{tx(580, 1296, 42, "MỪNG NGÀY MAI", "#c8305a", "#fff")}
     {[470, 580, 690].map((x, i) => <g key={x}>{rc(x - 9, 1100, 18, 74, "#6ad0ff", 6, 5)}{el(x, 1080 + Math.sin(f * 0.6 + i) * 4, 13, 22, "#ffb23a", 5)}</g>)}
   </g>
-  {a === "che" && canhTay(172, 1061, lerp(375, 385 + dx, che), 1290 + dy)}
-  {canhTay(348, 1061, a === "che" ? lerp(385, 780 + dx, che) : Math.max(120, 385 + dx), 1260 + dy)}
+  {a !== "che" && canhTay(348, 1061, Math.max(120, 385 + dx), 1260 + dy)}
 </g>; };
 const dtGame: P = (f) => <g transform={`rotate(${Math.sin(f * 0.5) * 5} 290 1150)`}>{rc(190, 1100, 200, 120, "#2a2a38", 22, 8)}{rc(212, 1116, 156, 88, "#8ae07a", 8, 4)}{ci(250 + (f * 6) % 90, 1160, 14, "#ffd45e", 4)}</g>;
 
