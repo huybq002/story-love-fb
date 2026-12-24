@@ -7,6 +7,8 @@ import { SETS as OLD_SETS } from "./Sets";
 import { NEW_SETS } from "./SetsNew";
 import { SETS2, PROPS as PROPS2 } from "./Short2";
 import { SETS3, PROPS3, SAU } from "./BoiCanh";
+import { DEP, FONT, taiPhong, BongSau, AnhSang } from "./Dep";
+taiPhong();
 const PROPS = { ...PROPS2, ...PROPS3 };
 const SETS = { ...OLD_SETS, ...NEW_SETS, ...SETS2, ...SETS3 };
 
@@ -26,7 +28,6 @@ export type Line = {
 export type Timeline = { id: string; fps: number; total: number; lines: Line[] };
 
 const Ctx = createContext<Timeline>(null as unknown as Timeline);
-const FONT = "Arial, 'Segoe UI', sans-serif";
 const LINE = "#6b3a2a";
 const ease = (p: number) => p * p * (3 - 2 * p);
 
@@ -217,6 +218,7 @@ const Fork: React.FC<{ k: number; x: number; y: number }> = ({ k, x, y }) => {
   </g>;
 };
 
+const BONG: React.CSSProperties | undefined = DEP ? { filter: "drop-shadow(8px 14px 0 rgba(74,30,48,0.2))" } : undefined;   // bong do cua dao cu
 type Act = ReturnType<typeof useAct>;
 
 const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
@@ -289,11 +291,11 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
     const tint = who === "h" ? first.tH : first.tW; const cosv = who === "h" ? first.cH : first.cW;
     const an2 = cam[who]?.map((v) => v !== "-") as [boolean, boolean] | undefined;
     dung[who] = { x, y: y + act.bob * (an ? 0 : 1) + panelDy, sc: sc * act.s };
-    const ch = <Char anTay={an2} who={who} cos={cosv} x={x} y={y + act.bob * (an ? 0 : 1) + panelDy} sc={sc * act.s} sx={act.sx * (Math.abs(spin) < 0.12 ? 0.12 : spin)} sy={act.sy} rot={rot} mouth={act.amp} pose={act.pose} tear={act.tear}
+    const ch = <Char khoi={DEP} anTay={an2} who={who} cos={cosv} x={x} y={y + act.bob * (an ? 0 : 1) + panelDy} sc={sc * act.s} sx={act.sx * (Math.abs(spin) < 0.12 ? 0.12 : spin)} sy={act.sy} rot={rot} mouth={act.amp} pose={act.pose} tear={act.tear}
       blink={act.blink} earRot={act.earRot} arm={act.arm} tilt={act.tilt} tailRot={act.tailRot} flip={(first.flip ?? "").includes(who)}
       holdPhone={(first.hold ?? "").includes(who)} puff={puff} bowc={who === "w" ? cur.bowW : undefined} mark={who === "h" ? cur.mkH : cur.mkW} shadowY={null} />;
     const cape = who === "h" && first.capeH ? <g transform={`translate(${x} ${y + act.bob}) scale(${sc * act.s})`}><path d={`M-120 180 Q${-230 + Math.sin(f * 0.3) * 20} 380 -170 480 L170 480 Q${230 + Math.sin(f * 0.3) * 20} 380 120 180 Z`} fill={first.capeH} stroke="#6b1010" strokeWidth="9" strokeLinejoin="round" /></g> : null;
-    return <>{cape}{tint ? <g style={{ filter: tint }}>{ch}</g> : ch}</>;
+    return <>{<BongSau id={who} x={x} y={y + panelDy} sc={sc} />}{cape}{tint ? <g style={{ filter: tint }}>{ch}</g> : ch}</>;
   };
 
   const order = (first.order ?? "wh").split("") as ("h" | "w")[];
@@ -319,14 +321,16 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
   return <>
     <Cam dur={camOwn ? lineDur : dur} at={camOwn ? (cur.t0 - t0) * tl.fps : 0} cam={cur.cam ?? first.cam} foc={cur.foc}>
       {S?.back}
-      {prs(true)}
+      {DEP && <rect width="1080" height="1920" fill="#fff" opacity={0.05} />}
+      <g style={BONG}>{prs(true)}</g>
       {order.map((w) => <g key={w}>{char(w)}</g>)}
       {S?.front}
-      {prs(false)}
+      <g style={BONG}>{prs(false)}</g>
       {tayCam()}
       {cur.bites !== undefined && <EggPlate f={f} bites={cur.bites} />}
       {cur.bite && (() => { const q = posAt(cur.bite!)!.p; return <Fork k={lf / 13} x={q[0]} y={q[1] + 92 * q[2]} />; })()}
     </Cam>
+    {tl.lines[0].safe && <AnhSang />}
     {first.dim ? <Vignette a={first.dim} /> : null}
   </>;
 };
@@ -346,7 +350,7 @@ export const Video: React.FC<{ tl: Timeline }> = ({ tl }) => {
   const wipe = scenes.reduce((m, s) => (s.first.tr === "wipe" && t >= s.t0 && t - s.t0 < 0.35 ? (t - s.t0) / 0.35 : m), -1);
   return (
     <Ctx.Provider value={tl}>
-      <AbsoluteFill style={{ background: "#000" }}>
+      <AbsoluteFill style={{ background: "#000", "--chu": FONT } as React.CSSProperties}>
         {scenes.map((s, i) => {
           const from = Math.round(s.t0 * fps), dur = Math.round(s.t1 * fps) - from;
           return <Sequence key={s.id} from={from} durationInFrames={dur + (i === scenes.length - 1 ? 12 : 0)}>

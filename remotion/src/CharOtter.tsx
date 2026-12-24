@@ -2,6 +2,7 @@ import React from "react";
 import { getInputProps } from "remotion";
 import type { Eyes, Brow } from "./Char";
 import { Pose, poseOf } from "./rig";
+import { Khoi3 } from "./Dep";
 import { Clothes, HeadBack, HeadFront, SLEEVE } from "./Costumes";
 
 // Phong cach: vien nau day deu, dau vom rong, mat to tron sat nhau, mom nho, than hat dau, tay la net manh + ban tay.
@@ -28,9 +29,10 @@ type P = {
   look?: [number, number]; tear?: boolean; rot?: number; sx?: number; sy?: number; blink?: number;
   earRot?: number; arm?: number; holdPhone?: boolean; shadowY?: number | null;
   pose?: Pose; tilt?: number; tailRot?: number; flip?: boolean; tron?: boolean; bags?: number; puff?: number; bowc?: string; mark?: string; anTay?: [boolean, boolean];
+  /** khoi: them bong va vet sang cho dau, than (chi video ngan bat). */ khoi?: boolean;
 };
 
-export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = "open", brow = "none", look = [0, 0], tear, rot = 0, sx = 1, sy = 1, blink = 1, earRot = 0, arm = 0, holdPhone, shadowY = null, pose, tilt = 0, tailRot = 0, flip = false, bags = 0, puff = 0, bowc, mark, tron = TRON, anTay }) => {
+export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = "open", brow = "none", look = [0, 0], tear, rot = 0, sx = 1, sy = 1, blink = 1, earRot = 0, arm = 0, holdPhone, shadowY = null, pose, tilt = 0, tailRot = 0, flip = false, bags = 0, puff = 0, bowc, mark, tron = TRON, anTay, khoi = false }) => {
   const key = cast ?? who;
   const c = CAST[key] ?? CAST.h;
   const ck = cos ? `${key === "h" ? "bo" : key === "w" ? "mit" : key}:${cos}` : "";
@@ -123,6 +125,7 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
         <path d="M-122 310 Q-140 205 -92 172 Q0 148 92 172 Q140 205 122 310 Q132 418 0 420 Q-132 418 -122 310 Z" fill={c.head} {...L} />
         <ellipse cx={0} cy={322} rx={70} ry={84} fill={c.belly} />
         {ck && <Clothes k={ck} id={id} />}
+        {khoi && <Khoi3 id={`b${id}`} d="M-122 310 Q-140 205 -92 172 Q0 148 92 172 Q140 205 122 310 Q132 418 0 420 Q-132 418 -122 310 Z" sang={[-14, 290, 116, 150]} bot={<ellipse cx={8} cy={150} rx={150} ry={62} fill="#4a1e30" opacity={0.2} />} />}
         {mark === "hole" && <g><ellipse cx={-98} cy={232} rx={24} ry={19} fill={c.head} stroke={LINE} strokeWidth={6} strokeDasharray="10 7" /></g>}
         {/* tay: net manh + ban tay */}
         {tron && [-1, 1].map((s) => <ellipse key={`ch${s}`} cx={s * 66} cy={418} rx={56} ry={30} fill={c.head} {...L} />)}
@@ -145,6 +148,7 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
         {!cos ? null : <HeadBack k={key} layer="behind" />}
         {/* dau vom rong, day phang */}
         {tron ? <path d="M-236 4 C-236 -132 -132 -204 0 -204 C132 -204 236 -132 236 4 C236 122 134 172 0 172 C-134 172 -236 122 -236 4Z" fill={c.head} {...L} /> : <path d="M-232 40 C-240 -120 -125 -190 0 -190 C125 -190 240 -120 232 40 C228 128 120 168 0 168 C-120 168 -228 128 -232 40Z" fill={c.head} {...L} />}
+        {tron && khoi && <Khoi3 id={`h${id}`} d="M-236 4 C-236 -132 -132 -204 0 -204 C132 -204 236 -132 236 4 C236 122 134 172 0 172 C-134 172 -236 122 -236 4Z" sang={[-22, -34, 236, 186]} bot={<><ellipse cx={-120} cy={-122} rx={74} ry={34} transform="rotate(-34 -120 -122)" fill="#fff" opacity={0.15} /><path d="M-214 40 Q-222 -60 -168 -122" fill="none" stroke="#fff" strokeWidth={9} strokeLinecap="round" opacity={0.2} /></>} />}
         {tron && <>
           <ellipse cx={0} cy={80} rx={104} ry={66} fill={c.muzzle} />
           {[-1, 1].map((s) => <path key={`ri${s}`} d={`M${s * 72} 66 l${s * 46} -8 M${s * 72} 86 l${s * 46} 6`} fill="none" {...L} strokeWidth={5} opacity={0.6} />)}

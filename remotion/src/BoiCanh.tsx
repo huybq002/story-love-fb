@@ -9,35 +9,44 @@ type Fn = (f: number) => SetOut;
 
 const quanCaPhe: Fn = (f) => ({
   back: <>
-    <Nen id="qcp" a="#f4dcc0" b="#d9a878" />
+    <Nen tuong="mat" id="qcp" a="#f4dcc0" b="#d9a878" />
     <Bang x={70} y={300} w={430} h={250} chu="CÀ PHÊ AO" co={64} />{tx(285, 515, 38, "sữa đá 20K", "#ffe36a", "#2a1a14")}
     <Ke x={580} y={400} w={440} seed={1} /><Ke x={580} y={580} w={440} seed={3} /><DenTha x={300} /><DenTha x={800} />
   </>,
   front: <MatBan mau="#8a5a3a" vien="#b8804e" />,
 });
+/** Quang sang quanh trang, mat troi. */
+const quang = (id: string, x: number, y: number, r: number, c: string, o = 0.55) => <><defs><radialGradient id={id}><stop offset="0.2" stopColor={c} stopOpacity={o} /><stop offset="1" stopColor={c} stopOpacity={0} /></radialGradient></defs><circle cx={x} cy={y} r={r} fill={`url(#${id})`} /></>;
 const banCong: Fn = (f) => ({
   back: <>
-    <Nen id="bcg" a="#2a2560" b="#c8708a" />{ci(830, 380, 70, "#fff3c0", 0)}
-    {[[120, 330], [300, 420], [560, 310], [660, 470], [960, 560]].map(([x, y], i) => <g key={i} opacity={0.6 + 0.4 * Math.sin(f * 0.12 + i)}>{ci(x, y, 7, "#fff", 0)}</g>)}
-    {[[0, 760, 190], [170, 660, 170], [330, 800, 210], [560, 700, 180], [760, 640, 160], [900, 780, 200]].map(([x, y, w], i) => <g key={i}>{rc(x, y, w, 700, "#3a3470", 6, 6)}{[0, 1, 2, 3].map((k) => <g key={k}>{rc(x + 26 + (k % 2) * 70, y + 40 + Math.floor(k / 2) * 90, 36, 46, (k + i) % 3 ? "#ffd45e" : "#2a2560", 4, 4)}</g>)}</g>)}
+    <Nen id="bcg" a="#1d1a52" b="#e07a92" />{quang("trg", 830, 380, 330, "#fff0b8")}{ci(830, 380, 78, "#fff6cf", 0)}{ci(806, 362, 14, "#f0dfa0", 0)}{ci(856, 404, 20, "#f0dfa0", 0)}{ci(850, 346, 9, "#f0dfa0", 0)}
+    {Array.from({ length: 26 }).map((_, i) => <g key={i} opacity={0.45 + 0.45 * Math.sin(f * 0.1 + i * 1.7)}>{ci((Math.abs(Math.sin(i * 12.99 + 1)) * 43758) % 1080, 40 + (Math.abs(Math.sin(i * 78.23 + 2)) * 23421) % 600, i % 5 ? 4 : 8, "#fff", 0)}</g>)}
+    {[[200, 560, 150], [800, 610, 190]].map(([x, y, w], i) => <g key={i} opacity={0.35} transform={`translate(${Math.sin(f * 0.012 + i * 2) * 30} 0)`}>{el(x, y, w, 26, "#ffc8d8", 0)}{el(x + 60, y - 22, w * 0.6, 24, "#ffc8d8", 0)}</g>)}
+    {[[-30, 720, 170], [110, 780, 150], [300, 690, 160], [470, 760, 190], [690, 700, 150], [850, 800, 170], [980, 720, 160]].map(([x, y, w], i) => <g key={i}>{rc(x, y, w, 700, "#5a4a90", 6, 0)}</g>)}
+    {[[0, 860, 190], [170, 780, 170], [330, 900, 210], [560, 820, 180], [760, 770, 160], [900, 880, 200]].map(([x, y, w], i) => <g key={i}>{rc(x, y, w, 700, i % 2 ? "#352c6e" : "#2d2662", 6, 6)}{i % 2 ? net(`M${x + w / 2} ${y} v-60`, LINE, 7) : rc(x + 20, y - 34, w - 40, 34, "#3f3580", 4, 6)}{[0, 1, 2, 3, 4, 5].map((k) => <g key={k}>{rc(x + 28 + (k % 2) * 70, y + 40 + Math.floor(k / 2) * 90, 38, 48, (k * 2 + i) % 3 ? "#ffd86a" : "#1f1a4c", 5, 4)}</g>)}</g>)}
+    {[0, 1].map((k) => <g key={k}>{net(k ? "M-10 250 Q270 350 560 236" : "M560 236 Q820 340 1090 220", "#3a2a5a", 6)}{Array.from({ length: 6 }).map((_, i) => { const q = (i + 0.5) / 6, x = k ? -10 + q * 570 : 560 + q * 530, y = (k ? 250 - 14 * q : 236 - 16 * q) + 4 * q * (1 - q) * 52 + 16; return <g key={i}>{ci(x, y, 34, "#ffe08a44", 0)}{ci(x, y, 14, i % 2 ? "#ffe08a" : "#ffb0a0", 5)}</g>; })}</g>)}
   </>,
-  front: <>{rc(-20, 1130, 1120, 36, "#e8e0f0", 16)}{Array.from({ length: 10 }).map((_, i) => <g key={i}>{rc(30 + i * 112, 1166, 22, 190, "#e8e0f0", 6, 6)}</g>)}<MatBan mau="#7a5a6a" vien="#a8808e" y={1350} /></>,
+  front: <>{rc(-20, 1130, 1120, 36, "#e8e0f0", 16)}<rect y={1138} width={1080} height={9} fill="#fff" opacity={0.8} />{Array.from({ length: 10 }).map((_, i) => <g key={i}>{rc(30 + i * 112, 1166, 22, 190, "#d6cce4", 6, 6)}</g>)}<MatBan mau="#7a5a6a" vien="#a8808e" y={1350} /></>,
 });
 const cauAo: Fn = (f) => ({
   back: <>
-    <Nen id="cao" a="#bfe8f4" b="#8ad0c0" />{ci(860, 400, 74, "#ffe36a", 0)}
-    {[[150, 380], [560, 330]].map(([x, y], i) => <g key={i} transform={`translate(${Math.sin(f * 0.02 + i) * 24} 0)`}>{el(x, y, 100, 34, "#fff", 0)}{el(x + 50, y - 26, 60, 34, "#fff", 0)}</g>)}
-    {rc(0, 640, 1080, 60, "#6ab85a", 0, 7)}{rc(0, 700, 1080, 700, "#5ab0d0", 0, 0)}
-    {[0, 1, 2, 3, 4].map((i) => <g key={i} transform={`translate(${((f * 0.8 + i * 230) % 1300) - 150} ${800 + i * 90})`}>{net("M0 0 q30 -18 60 0 t60 0", "#c8f0fa", 8)}</g>)}
-    {[[90, 1130], [980, 1090]].map(([x, y], i) => <g key={i}>{el(x, y, 90, 26, "#6ac07a", 7)}{ci(x, y - 26, 26, "#ff9ac0", 6)}</g>)}
+    <Nen id="cao" a="#8fdcf6" b="#fff2cc" />{quang("mtr", 860, 400, 300, "#fff0a0", 0.8)}{ci(860, 400, 74, "#ffe36a", 0)}
+    {[[150, 380], [560, 330]].map(([x, y], i) => <g key={i} transform={`translate(${Math.sin(f * 0.02 + i) * 24} 0)`}>{el(x, y + 8, 110, 32, "#d4effa", 0)}{el(x, y, 104, 32, "#fff", 0)}{el(x + 46, y - 28, 58, 38, "#fff", 0)}{el(x - 30, y - 18, 44, 28, "#fff", 0)}</g>)}
+    <path d="M-10 640 Q160 500 360 600 Q560 480 760 590 Q930 510 1090 610 V720 H-10Z" fill="#a4dca0" />
+    {[70, 230, 640, 1010].map((x, i) => <g key={i}>{rc(x - 11, 590, 22, 80, "#9a6a44", 4, 6)}{el(x, 550, 66 + (i % 2) * 14, 72, "#6fc06a", 7)}{el(x - 20, 526, 24, 18, "#93d88a", 0)}</g>)}
+    {rc(-10, 652, 1100, 60, "#5cae54", 0, 7)}<rect y={656} width={1080} height={14} fill="#8ad47c" />
+    <defs><linearGradient id="nuoc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a4e4ee" /><stop offset="1" stopColor="#3a9cc6" /></linearGradient></defs><rect y={712} width={1080} height={700} fill="url(#nuoc)" />
+    {[[60, "M0 0"], [130, ""], [960, ""], [1030, ""]].map(([x], i) => <g key={i} transform={`rotate(${Math.sin(f * 0.04 + i) * 3} ${x} 760)`}>{net(`M${x} 770 V${590 - (i % 2) * 40}`, "#4a9a4a", 10)}{rc((x as number) - 13, 560 - (i % 2) * 40, 26, 76, "#a8683c", 13, 6)}</g>)}
+    {[0, 1, 2, 3, 4, 5].map((i) => <g key={i} opacity={0.75} transform={`translate(${((f * 0.8 + i * 230) % 1300) - 150} ${770 + i * 78})`}>{net("M0 0 q30 -16 60 0 t60 0", "#e0f8ff", 7)}</g>)}
+    {[[90, 1130], [980, 1090]].map(([x, y], i) => <g key={i} transform={`translate(0 ${Math.sin(f * 0.06 + i * 2) * 5})`}>{el(x, y + 12, 98, 26, "#2f86ae66", 0)}<path d={`M${x} ${y} L${x + 88} ${y - 12} A90 28 0 1 0 ${x + 80} ${y + 14}Z`} fill="#6ac07a" stroke={LINE} strokeWidth={7} strokeLinejoin="round" />{[-34, 0, 34].map((a) => <ellipse key={a} transform={`rotate(${a} ${x} ${y - 14})`} cx={x} cy={y - 40} rx={15} ry={30} fill={a ? "#ff9ac0" : "#ffbcd6"} stroke={LINE} strokeWidth={5} />)}</g>)}
   </>,
-  front: <>{rc(-20, 1240, 1120, 700, "#b8804e", 0, 9)}{[0, 1, 2, 3].map((i) => <line key={i} x1={0} x2={1080} y1={1320 + i * 120} y2={1320 + i * 120} stroke="#8a5a34" strokeWidth={7} />)}</>,
+  front: <>{rc(-20, 1240, 1120, 700, "#b8804e", 0, 9)}{[0, 1, 2, 3, 4].map((i) => <g key={i}>{i % 2 === 0 && <rect y={1244 + i * 130} width={1080} height={126} fill="#fff" opacity={0.07} />}<rect y={1244 + i * 130} width={1080} height={9} fill="#ffe2b8" opacity={0.5} />{net(`M0 ${1370 + i * 130} H1080`, "#7a4a2a", 7)}{net(`M${120 + i * 190} ${1310 + i * 130} q90 -14 190 4`, "#7a4a2a55", 5)}{ci(50, 1306 + i * 130, 9, "#7a4a2a", 0)}{ci(1030, 1306 + i * 130, 9, "#7a4a2a", 0)}</g>)}</>,
 });
 
 // ================= TAP 22: dem Noel
 const phongNoel: Fn = (f) => ({
   back: <>
-    <Nen id="noel" a="#ffe3c4" b="#f2b592" sang={[540, 560, "#fff1b8"]} />
+    <Nen tuong="mat" id="noel" a="#ffe3c4" b="#f2b592" sang={[540, 560, "#fff1b8"]} />
     <CuaSo f={f} x={60} y={330} w={260} h={300} troi="dem" rem="#d8505a" />
     {Array.from({ length: 14 }).map((_, i) => <g key={i}>{ci(70 + (i * 53) % 250, 340 + (f * 1.6 + i * 47) % 270, 6, "#fff", 0)}</g>)}
     <KhungAnh x={790} y={350} w={220} h={180} />
@@ -54,7 +63,7 @@ const phongNoel: Fn = (f) => ({
 const mua = (f: number, n: number, mau: string, o = 0.7) => <g opacity={o}>{Array.from({ length: n }).map((_, i) => { const x = (i * 137) % 1140 - 20, y = ((f * 34 + i * 271) % 2100) - 120; return <line key={i} x1={x} x2={x - 14} y1={y} y2={y + 70} stroke={mau} strokeWidth={6} strokeLinecap="round" />; })}</g>;
 const choLam: Fn = (f) => ({
   back: <>
-    <Nen id="clm" a="#dcecf8" b="#aac4dc" />
+    <Nen tuong="mat" id="clm" a="#dcecf8" b="#aac4dc" />
     <CuaSo f={f} x={70} y={520} w={300} h={300} troi="mua" />
     <g>{ci(700, 380, 76, "#fff", 10)}{net("M700 380 V330 M700 380 l34 22", LINE, 9)}</g>
     {rc(410, 690, 120, 150, "#fff", 8, 6)}{net("M430 730 H510 M430 764 H510 M430 798 H480", "#8aa0b8", 8)}
@@ -64,11 +73,13 @@ const choLam: Fn = (f) => ({
 /** Phong ngu co cua o ben TRAI, giuong ben PHAI (Mit nam), chan ve de len nguoi. */
 const phongMit: Fn = (f) => ({
   back: <>
-    <Nen id="pmt" a="#e8d8f4" b="#c4a8d8" />
+    <Nen tuong="mat" id="pmt" a="#e8d8f4" b="#c4a8d8" />
     <CuaSo f={f} x={640} y={330} w={300} h={280} troi="mua" rem="#8a6ac8" />
     {rc(40, 560, 440, 770, "#b98a5e", 18, 10)}{rc(80, 610, 360, 300, "#c89a6e", 12, 7)}{rc(80, 950, 360, 330, "#c89a6e", 12, 7)}{ci(420, 930, 20, "#ffd45e", 6)}
     {rc(560, 800, 500, 520, "#9a6a4a", 60, 10)}{el(800, 960, 210, 100, "#fff", 8)}
-    {rc(0, 1330, 1080, 590, "#b89ab8", 0, 0)}{net("M0 1330 H1080", LINE, 8)}
+    {rc(0, 1330, 1080, 590, "#c49a84", 0, 0)}{[0, 1, 2, 3, 4].map((i) => <g key={i}>{net(`M0 ${1420 + i * 110} H1080`, "#8a5a4a88", 6)}{net(`M${180 + (i % 2) * 420} ${1310 + i * 110} v110 M${760 + (i % 2) * 200} ${1310 + i * 110} v110`, "#8a5a4a88", 6)}</g>)}
+    <rect y={1330} width={1080} height={44} fill="#4a1e30" opacity={0.14} />{rc(-10, 1306, 1100, 28, "#fff4ea", 0, 7)}
+    {el(420, 1640, 520, 150, "#8a6ac8", 8)}{el(420, 1640, 450, 122, "#c8b0f0", 0)}{el(420, 1640, 330, 84, "#a88ae0", 0)}
   </>,
   front: <>
     <path d="M540 1150 Q640 1100 790 1140 Q940 1100 1100 1140 L1100 1440 L540 1440 Z" fill="#ff9ac0" stroke={LINE} strokeWidth={9} strokeLinejoin="round" />

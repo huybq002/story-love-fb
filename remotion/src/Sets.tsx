@@ -25,7 +25,7 @@ const ci = (x: number, y: number, r: number, fill: string, sw = 8) =>
 const el = (x: number, y: number, rx: number, ry: number, fill: string, sw = 8) =>
   <ellipse cx={x} cy={y} rx={rx} ry={ry} fill={fill} stroke={sw ? LINE : "none"} strokeWidth={sw} />;
 const tx = (x: number, y: number, s: number, t: string, fill = "#fff", stroke = "#502814", rot = 0) =>
-  <text x={x} y={y} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={s} fill={fill} stroke={stroke} strokeWidth={s * 0.14} paintOrder="stroke"
+  <text x={x} y={y} textAnchor="middle" style={{ fontFamily: `var(--chu, ${FONT})` }} fontWeight={900} fontSize={s} fill={fill} stroke={stroke} strokeWidth={s * 0.14} paintOrder="stroke"
     transform={rot ? `rotate(${rot} ${x} ${y})` : undefined}>{t}</text>;
 const heart = (x: number, y: number, r: number, fill = "#ff78a0", rot = 0) =>
   <path transform={`translate(${x} ${y}) rotate(${rot}) scale(${r / 30})`} fill={fill} d="M0 30 C-45 -5 -30 -40 0 -18 C30 -40 45 -5 0 30Z" />;

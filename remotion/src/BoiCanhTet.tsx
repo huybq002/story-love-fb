@@ -14,7 +14,7 @@ const canhTay = (x1: number, y1: number, x2: number, y2: number, ai: "bo" | "mit
 /** Phong don Tet: cau doi, long den, cua so nang. */
 const phongDon: Fn = (f) => ({
   back: <>
-    <Nen id="pdn" a="#fff0d0" b="#f6c890" />
+    <Nen tuong="nang" id="pdn" a="#fff0d0" b="#f6c890" />
     <CuaSo f={f} x={390} y={340} w={300} h={280} troi="ngay" rem="#e8605a" />
     {[[70, "PHÚC"], [920, "LỘC"]].map(([x, c]) => <g key={x as number}>{rc(x as number, 500, 90, 380, "#d8303a", 10, 8)}{String(c).split("").map((k, i) => <g key={i}>{tx((x as number) + 45, 580 + i * 80, 56, k, "#ffe36a", "#7a1420")}</g>)}</g>)}
     {[200, 880].map((x, i) => <g key={x} transform={`rotate(${Math.sin(f * 0.05 + i * 2) * 4} ${x} 220)`}>{net(`M${x} 0 V250`, LINE, 7)}{el(x, 330, 82, 78, "#e8404a", 9)}{rc(x - 36, 244, 72, 22, "#ffd45e", 8, 6)}{rc(x - 36, 398, 72, 22, "#ffd45e", 8, 6)}{net(`M${x} 420 V478`, "#ffd45e", 16)}</g>)}
@@ -24,7 +24,7 @@ const phongDon: Fn = (f) => ({
 /** Nha co chau mai (cay mai ve bang dao cu "mai"). */
 const nhaMai: Fn = (f) => ({
   back: <>
-    <Nen id="nmi" a="#e4f4e8" b="#b8dcc8" />
+    <Nen tuong="nang" id="nmi" a="#e4f4e8" b="#b8dcc8" />
     <CuaSo f={f} x={80} y={360} w={300} h={300} troi="ngay" />
     <Ke x={470} y={480} w={260} n={3} seed={2} /><DenTha x={600} y={250} mau="#7ac0a0" />
   </>,
