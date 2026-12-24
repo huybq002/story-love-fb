@@ -95,7 +95,7 @@ const diaXoai: P = (_f, lf, a) => { const k = a === "!" ? sm(lf / 14) : 1, x = l
 /** Mieng xoai Mit cam dua len mieng (dung kem "tay:mit:..."). */
 const xoaiAn: P = (f) => <g transform={`translate(${762} ${985 + Math.abs(Math.sin(f * 0.35)) * 10}) rotate(-20)`}><path d="M-40 14 q40 -82 84 -6 q-40 30 -84 6Z" fill="#ffd23a" stroke={LINE} strokeWidth={8} strokeLinejoin="round" /></g>;
 const tatNuoc: P = (_f, lf) => { const k = Math.min(1, lf / 18); return <g>
-  <g transform={`rotate(${-22 * Math.sin(k * Math.PI)} 700 1190)`}>{el(668, 1188, 66, 36, "#c8b4ee", 8)}{net("M628 1178 l-4 18 M648 1172 l-4 22", LINE, 5)}</g>
+  {canhTay(686, 1095, 660 - 70 * Math.sin(k * Math.PI), 1200 - 70 * Math.sin(k * Math.PI), "mit")}
   <g opacity={lf > 34 ? Math.max(0, 1 - (lf - 34) / 10) : 1}>{Array.from({ length: 14 }).map((_, i) => { const p = Math.max(0, k - i * 0.03), x = lerp(620, 170 + (i % 5) * 62, p), y = lerp(1150, 790 + (i % 4) * 70, p) - Math.sin(p * Math.PI) * 170; return <path key={i} transform={`translate(${x} ${y}) scale(1.35)`} d="M0 -36 Q30 8 0 24 Q-30 8 0 -36Z" fill="#8fd8ff" stroke="#3a80b0" strokeWidth={5} />; })}</g>
 </g>; };
 const khanTrum: P = (_f, lf, a) => { const k = a === "!" ? sm(lf / 16) : 1; return <g transform={`translate(0 ${(1 - k) * -220})`}><path d="M130 760 Q150 640 290 650 Q430 640 452 760 L470 870 Q430 850 410 790 Q290 720 170 790 Q150 850 110 870 Z" fill="#ff9ac0" stroke={LINE} strokeWidth={9} strokeLinejoin="round" />{net("M180 720 Q290 678 400 720", "#fff", 18)}</g>; };
@@ -197,7 +197,7 @@ const lyLung: P = () => lyTraSua(952, 1150, 1.05);
 /** Chu hat xi canh nguoi ben TRAI. */
 const hatXi: P = (_f, lf) => <g>{[0, 1].map((i) => lf >= 3 + i * 21 && <g key={i} transform={`rotate(${i ? 8 : -10} 290 ${560 - i * 90})`}>{tx(230 + i * 150, 600 - i * 90, 70, "HẮT XÌ!", "#fff", "#2a6a9a")}</g>)}</g>;
 /** Tay Mit om co Bo khi duoc cong (Bo o giua). */
-const omCo: P = (f) => <g transform={`translate(0 ${Math.sin(f * 0.5) * 6})`}>{[-1, 1].map((s) => <g key={"c" + s} transform={`rotate(${s * 24} ${540 + s * 212} 1215)`}>{el(540 + s * 212, 1215, 58, 40, "#c8b4ee", 8)}{net(`M${540 + s * 232} 1198 l${s * 16} 10 M${540 + s * 228} 1222 l${s * 18} 6`, LINE, 5)}</g>)}{[-1, 1].map((s) => <g key={s}>{net(`M${540 + s * 182} 1058 Q${540 + s * 165} 1196 ${540 + s * 40} 1188`, LINE, 14)}{ci(540 + s * 36, 1188, 24, "#c8b4ee", 8)}</g>)}</g>;
+const omCo: P = (f) => <g transform={`translate(0 ${Math.sin(f * 0.5) * 6})`}>{[-1, 1].map((s) => <g key={s}>{net(`M${540 + s * 182} 1058 Q${540 + s * 165} 1196 ${540 + s * 40} 1188`, LINE, 14)}{ci(540 + s * 36, 1188, 24, "#c8b4ee", 8)}</g>)}</g>;
 /** Ten danh rieng cho tay cam do: Video.tsx tu ve. */
 const tay: P = () => null;
 

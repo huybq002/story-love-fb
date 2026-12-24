@@ -14,7 +14,7 @@ A.im(0.9, do=["chenBan", "diaXoai:can", "xoaiAn@mit", "tay:mit:-42,142,-150,240/
 # doi goc may: nhin nguoc vo bo
 A2 = Canh("A2", "boTre", do=["chenBan", "diaXoai:can"], may="drift", nhac="len")
 A2.im(1.8, do=["chenBan", "diaXoai:can", "matXau", "tay:bo:-165,68,-235,235/165,68,235,235"], bo="quat@nhau", mit="cuoi_ngai@nhau", lam_mit="shiver", may="push", tieng=[("boing", 0.1), ("squeak", 0.9)])
-A2.im(1.6, do=["chenBan", "tatNuoc"], mit="cuoi@nhau", lam_mit="hop", bo="hoang@nhau", lam_bo="jump", may="still", tieng=[("water", 0.0), ("splash", 0.5)])
+A2.im(1.6, do=["chenBan", "tatNuoc", "tay:mit:an/-"], mit="cuoi@nhau", lam_mit="hop", bo="hoang@nhau", lam_bo="jump", may="still", tieng=[("water", 0.0), ("splash", 0.5)])
 A2.im(1.4, do=["chenBan", "hatXi", "uot"], bo="khoc@xuong", lam_bo="shiver", mit="ngo_ngac@nhau", tieng=[("sneeze", 0.1), ("sneeze", 0.8)])
 A2.im(2.0, do=["chenBan", "uot"], mit="buon@nhau", bo="buon@xuong", gan="mit", mo_hoi="mit", tieng=[("tick", 0.4), ("tick", 1.2)])
 

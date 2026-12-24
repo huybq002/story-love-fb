@@ -20,7 +20,7 @@ R.im(0.8, do=["dongHo:24", "racThung"], bo="khoc@thang", mo_hoi="bo", lam_bo="ho
 A2 = Canh("A2", "banCong", do=["dongHo:19"], may="drift", nhac="len", am="night", chuyen="wipe")
 A2.noi("mit", "Còn hai! Cõng em một vòng.", cam="nung", mit="xin@nhau", bo="hoang@nhau", mo_hoi="bo", lam_mit="hop", tieng=[("ding", 0.0)])
 
-B = Canh("B", "sanThuong", do=["dongHo:15t", "omCo", "tay:bo:-223,250/223,250"], bo=[540, 990, 0.92], mit=[560, 690, 0.88], tren="bo", may="hand", nhac="len", am="night", chuyen="flash")
+B = Canh("B", "sanThuong", do=["dongHo:15t", "omCo"], bo=[540, 990, 0.92], mit=[560, 690, 0.88], tren="bo", may="hand", nhac="len", am="night", chuyen="flash")
 B.im(1.8, bo="khoc@thang", mit="cuoi", lam_bo="shiver", mo_hoi="bo", tieng=[("creak", 0.1), ("squeak", 0.7), ("creak", 1.2)])
 B.noi("bo", "Vợ nặng hơn năm ngoái.", cam="buon", bo="buon@len", mit="nghi_ngo@xuong", lam_bo="shiver")
 B.noi("mit", "Nói lại coi?", cam="gian", giong="to", mit="gian@xuong", bo="hoang@len", lam_mit="jump", tieng=[("hit", 0.0)])

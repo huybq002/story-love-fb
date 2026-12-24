@@ -295,7 +295,7 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
       blink={act.blink} earRot={act.earRot} arm={act.arm} tilt={act.tilt} tailRot={act.tailRot} flip={(first.flip ?? "").includes(who)}
       holdPhone={(first.hold ?? "").includes(who)} puff={puff} bowc={who === "w" ? cur.bowW : undefined} mark={who === "h" ? cur.mkH : cur.mkW} shadowY={null} />;
     const cape = who === "h" && first.capeH ? <g transform={`translate(${x} ${y + act.bob}) scale(${sc * act.s})`}><path d={`M-120 180 Q${-230 + Math.sin(f * 0.3) * 20} 380 -170 480 L170 480 Q${230 + Math.sin(f * 0.3) * 20} 380 120 180 Z`} fill={first.capeH} stroke="#6b1010" strokeWidth="9" strokeLinejoin="round" /></g> : null;
-    return <>{<BongSau id={who} x={x} y={y + panelDy} sc={sc} />}{cape}{tint ? <g style={{ filter: tint }}>{ch}</g> : ch}</>;
+    return <>{DEP && y0 > 800 && <ellipse cx={x} cy={y0 + 420 * sc} rx={150 * sc} ry={20 * sc} fill="#4a1e30" opacity={0.24} />}{<BongSau id={who} x={x} y={y + panelDy} sc={sc} />}{cape}{tint ? <g style={{ filter: tint }}>{ch}</g> : ch}</>;
   };
 
   const order = (first.order ?? "wh").split("") as ("h" | "w")[];

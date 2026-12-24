@@ -8,7 +8,7 @@ import { Clothes, HeadBack, HeadFront, SLEEVE } from "./Costumes";
 // Phong cach: vien nau day deu, dau vom rong, mat to tron sat nhau, mom nho, than hat dau, tay la net manh + ban tay.
 // Nhan vat goc: ca sau nau (chong) va ca sau tim oai huong (vo), khac mau/phu kien voi nguon.
 const LINE = "#6b3a2a";
-// Net tron (dau tron, ma hong, ban chan; mat va tay giu kieu cu): nguoi dung chot, mac dinh bat.
+// Net tron (dau tron, ma hong, KHONG ban chan; mat va tay giu kieu cu): nguoi dung chot, mac dinh bat.
 // Muon xuat lai theo net cu: npx remotion render ... --props='{"tron":false}'
 const TRON = (getInputProps() as { tron?: boolean }).tron !== false;
 type Sty = { head: string; dark: string; muzzle: string; belly: string; blush: string; lash?: boolean; cheeks?: boolean; tuft?: boolean; bow?: boolean; hippo?: boolean };
@@ -128,7 +128,6 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
         {khoi && <Khoi3 id={`b${id}`} d="M-122 310 Q-140 205 -92 172 Q0 148 92 172 Q140 205 122 310 Q132 418 0 420 Q-132 418 -122 310 Z" sang={[-14, 290, 116, 150]} bot={<ellipse cx={8} cy={150} rx={150} ry={62} fill="#4a1e30" opacity={0.2} />} />}
         {mark === "hole" && <g><ellipse cx={-98} cy={232} rx={24} ry={19} fill={c.head} stroke={LINE} strokeWidth={6} strokeDasharray="10 7" /></g>}
         {/* tay: net manh + ban tay */}
-        {tron && [-1, 1].map((s) => <ellipse key={`ch${s}`} cx={s * 66} cy={418} rx={56} ry={30} fill={c.head} {...L} />)}
         {[-1, 1].map((s) => {
           if (anTay?.[s === -1 ? 0 : 1]) return null;   // tay nay dang cam do: Video.tsx ve rieng
           const a = holdPhone ? s * -26 : s === 1 ? 18 + arm : -18 - arm * 0.6;

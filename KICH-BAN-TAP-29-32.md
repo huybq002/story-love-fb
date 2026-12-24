@@ -120,7 +120,7 @@ Bối cảnh: bàn làm việc ở nhà, bên máy tính, bên kệ tủ có h�
 - *(1.6 – Bo nhìn thẳng cây kéo. Nhìn vợ. Úp cái nón lá lên cây kéo.)*
 - Bo: Hổng có vợ ơi!
 - Mít: Bên trái của chồng đó.
-- *(1.4 – Bo ngồi luôn lên ghế, đung đưa chân, chờ.)*
+- *(1.4 – Bo ngồi luôn lên ghế, đung đưa người, chờ.)*
 - Bo: Tìm nát nhà luôn rồi nè.
 - *(1.8 – Mít thở dài, đứng dậy đi qua. Bo vuốt lại tóc.)*
 - *(1.4 – Mít lật nón. Cây kéo. Nhìn Bo.)*
