@@ -1,3 +1,4 @@
+import { NetTay } from "./Tay";
 import React, { createContext, useContext } from "react";
 import { AbsoluteFill, Audio, Sequence, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Eyes, Brow } from "./Char";
@@ -255,7 +256,7 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
     const s = i ? 1 : -1, rung = v.includes("~") ? Math.sin(f * 0.7 + i * 2) * 14 : 0, n = v.replace("~", "").split(",").map(Number);
     const at = (dx: number, dy: number): [number, number] => [st.x + dx * st.sc, st.y + dy * st.sc];
     const [x1, y1] = at(s * 104, 225), [x2, y2] = at(n[0], n[1] + rung), [cx, cy] = n.length > 3 ? at(n[2], n[3]) : [(x1 + x2) / 2 + s * 14, (y1 + y2) / 2 + 30];
-    return <g key={who + i}><path d={`M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}`} fill="none" stroke={LINE} strokeWidth={12 * st.sc} strokeLinecap="round" /><circle cx={x2} cy={y2} r={22 * st.sc} fill={CAST[who].head} stroke={LINE} strokeWidth={8 * st.sc} /></g>;
+    return <g key={who + i}><NetTay d={`M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}`} x={x2} y={y2} mau={CAST[who].head} sc={st.sc} vien={LINE} /></g>;
   }); });
 
   const char = (who: "h" | "w", panelDy = 0) => {

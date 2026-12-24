@@ -1,5 +1,6 @@
 import React from "react";
 import { getInputProps } from "remotion";
+import { KIEU_TAY, TayBuong } from "./Tay";
 import type { Eyes, Brow } from "./Char";
 import { Pose, poseOf } from "./rig";
 import { Khoi3 } from "./Dep";
@@ -130,6 +131,7 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
         {/* tay: net manh + ban tay */}
         {[-1, 1].map((s) => {
           if (anTay?.[s === -1 ? 0 : 1]) return null;   // tay nay dang cam do: Video.tsx ve rieng
+          if (tron && KIEU_TAY !== "a") return <TayBuong key={s} s={s} a={s === 1 ? arm : -arm * 0.6} mau={c.head} vien={LINE} />;
           const a = holdPhone ? s * -26 : s === 1 ? 18 + arm : -18 - arm * 0.6;
           return <g key={s} transform={`translate(${s * 104} 225) rotate(${a})`}>
             <path d={`M0 0 Q${-s * 18} 50 0 96`} fill="none" stroke={LINE} strokeWidth={12} strokeLinecap="round" />
