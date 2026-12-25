@@ -6,5 +6,9 @@
  "ep25": {"khung": "trò chơi có luật", "thang": "mit", "thuong": "bo", "mo": "mit"},
  "ep26": {"khung": "trò chơi có luật", "thang": "mit", "thuong": "cả hai", "mo": "mit"},
  "ep27": {"khung": "người xem biết trước", "thang": "mit", "thuong": "bo", "mo": "mit"},
- "ep28": {"khung": "lời nói dối phình to", "thang": "mit", "thuong": "bo", "mo": "mit"}
+ "ep28": {"khung": "lời nói dối phình to", "thang": "mit", "thuong": "bo", "mo": "mit"},
+ "ep29": {"khung": "một câu lặp lại, nghĩa đổi", "thang": "bo", "thuong": "mit", "mo": "bo"},
+ "ep30": {"khung": "việc nhỏ hỏng dần", "thang": "hòa", "thuong": "cả hai", "mo": "mit"},
+ "ep31": {"khung": "lật bí mật giữa chừng", "thang": "mit", "thuong": "bo", "mo": "mit"},
+ "ep32": {"khung": "người xem biết trước", "thang": "hòa", "thuong": "mit", "mo": "bo"}
 }

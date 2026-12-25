@@ -1,6 +1,6 @@
 import React from "react";
 
-export type Eyes = "open" | "angry" | "down" | "half" | "wide" | "happy" | "cry";
+export type Eyes = "open" | "angry" | "down" | "half" | "wide" | "happy" | "cry" | "sleep";
 export type Brow = "none" | "angry" | "worry" | "up";
 
 // Mau theo tung nhan vat: net vien cung tong mau (mem hon vien nau dam), do bong 2 lop.

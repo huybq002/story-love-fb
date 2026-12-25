@@ -1,6 +1,6 @@
-# Kịch bản tập 29–32, bản 2 (chờ duyệt, chưa dựng)
+# Kịch bản tập 29–32, bản 2 (đã duyệt và dựng 25/12)
 
-Viết theo cách mới trong `HUONG-DAN-KICH-BAN.md`. Số trong ngoặc là số giây diễn không lời.
+Viết theo cách mới trong `HUONG-DAN-KICH-BAN.md`. Số trong ngoặc là số giây diễn không lời. Khi dựng, lời giữ nguyên; bối cảnh chia thành 4–6 nơi mỗi tập (xem `tap/ep29.py`–`ep32.py`).
 
 | Tập | Nhà nào cũng từng... | Điều riêng của nhà này | Tình cảm nằm ở |
 |---|---|---|---|

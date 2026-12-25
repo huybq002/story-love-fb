@@ -3,8 +3,8 @@ import json, os, re, subprocess, sys, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__)); GOC = os.path.dirname(HERE); sys.path.insert(0, GOC)
 TV = json.load(open(os.path.join(HERE, "thu_vien.json"), encoding="utf-8"))
 CHU_CAU, CHU_HOOK, GIAY_MAX = 8, 6, 45
-KHOA = set("scene who text pad rate pitch vol dur cap mood sfx set cam h w flip hold order card cardc tr dim ccap eH eW bH bW ah aw lookH lookW pop bw cH cW tH tW capeH hook endq endq2 foc chew puff bites bite safe pr mkH mkW bowW nhac am kc kk bpm phone cy cs cc dien nghi cue".split())
-MAT, MAY = {"open", "angry", "down", "half", "wide", "happy", "cry"}, {"none", "angry", "worry", "up"}
+KHOA = set("scene who text pad rate pitch vol dur cap mood sfx set cam h w flip hold order card cardc tr dim ccap eH eW bH bW ah aw lookH lookW pop bw cH cW tH tW capeH hook endq endq2 foc chew puff bites bite safe pr mkH mkW bowW nhac am kc kk bpm phone cy cs cc dien nghi cue lien".split())
+MAT, MAY = {"open", "angry", "down", "half", "wide", "happy", "cry", "sleep"}, {"none", "angry", "worry", "up"}
 # tap da lam truoc khi co kit.py: (kieu gay cuoi, kieu ket, boi canh)
 DA_LAM = {"ep17b": ("an vung sau lung", "doi thua de thuong", {"bepSang0", "bepSang1"}), "ep18b": ("do day dan", "quay lai cau dau", {"sieuThi", "quayTinh", "bepChieu"}),
           "ep19b": ("may vach mat", "do vat noi thay", {"phongToi", "phongAm"}), "ep20b": ("lat anh lo su that", "dung hinh tam anh", {"phongMua"}), "ep21b": ("gia benh doi vai", "bat chuoc nguoc lai", {"phongNgu"})}

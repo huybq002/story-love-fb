@@ -44,6 +44,25 @@ Mở ảnh trong `thu-vien/` trước khi chọn: `boi-canh.jpg`, `dao-cu.jpg`, 
 | `hienTet` | hiên nhà ngày Tết lúc chiều, lồng đèn, chậu hoa, có mặt bàn |
 | `phongDon` | phòng đón Tết: câu đối, lồng đèn, cửa sổ nắng, mặt bàn |
 | `nhaMai` | góc nhà sáng, kệ, mặt bàn; chừa bên phải cho đạo cụ mai |
+| `phoDem` | phố ăn đêm chạy vèo sau lưng (đi với xeMay) |
+| `phoBunBo` | xe trờ tới quán BÚN BÒ rồi thắng lại (1 giây) |
+| `phoComTam` | xe trờ tới quán CƠM TẤM rồi thắng lại (1 giây) |
+| `phoVang` | đường khuya vắng, cửa cuốn đóng, đứng yên |
+| `phoVangDi` | như phoVang nhưng trôi chậm (dắt xe) |
+| `xeHuTieu` | xe hủ tiếu gõ lề đường, mặt bàn inox |
+| `giuongSang` | giường nhìn từ cuối giường, đèn sáng; hai người ở [330,930] và [750,930], kèm goiKe và chanGiuong |
+| `giuongToi` | như giuongSang lúc tắt đèn (kèm bongToi) |
+| `mongPho` | giấc mơ hai tô phở có cánh bên TRÁI, một người ở PHAI trên mây |
+| `gocCongTac` | góc phòng ngủ có công tắc to, cái gối dưới sàn; một người ở PHAI |
+| `phongDem` | phòng ngủ tối nhìn rộng: giường bên TRÁI (người nằm ở [270,930]), lối đi bên PHẢI (kèm ghe, bongToi) |
+| `gocTrangDiem` | góc trang điểm gương đèn bên PHẢI, cửa bên trái (kèm dongHoTreo) |
+| `thiepCuoi` | cận tấm thiệp TIỆC CƯỚI 8 GIỜ, không có nhân vật |
+| `tiecTan` | sảnh cưới đã dọn, ghế chồng, bảng TIỆC TÀN |
+| `cuaNha` | cửa nhà mở ra trời tối, móc áo, kệ giày |
+| `banLamViec` | bàn làm việc ở nhà: tủ hộc kéo bên TRÁI, máy tính bên PHẢI |
+| `gocTu` | góc tủ nhìn gần: ghế bên TRÁI, mặt tủ bên PHẢI |
+| `gocTuChieu` | cái tủ nằm giữa, nắng chiều |
+| `banMay` | phía bàn của Mít, kệ sách, cửa sổ chiều (kèm baLy, lapTop) |
 
 Các bối cảnh cũ trong `Sets.tsx`, `SetsNew.tsx` chưa căn cho bố cục mới, tránh dùng.
 
@@ -120,9 +139,35 @@ Các bối cảnh cũ trong `Sets.tsx`, `SetsNew.tsx` chưa căn cho bố cục 
 | `khanLau` | khăn lau đầu người bên trái (khanLau@bo, kèm tay:mit để có tay lau) |
 | `gio` | giỏ đi chợ của người bên phải (gio@mit, kèm tay:mit:-/146,317) |
 | `xoaiAn` | miếng xoài đưa lên miệng Mít (kèm xoaiAn@mit và tay:mit) |
+| `xeMay` | xe máy đầu bên TRÁI che nửa dưới hai người; dung = đứng yên, khuc = khục khục, dat = dắt bộ |
+| `nonBH` | mũ bảo hiểm (kèm @bo hoặc @mit) |
+| `kimXang` | đồng hồ xăng tụt về hết |
+| `otOt` | tiếng bụng kêu ỌT |
+| `doiDua` | đôi đũa của Mít: lau, giơ lên dọa (kèm @mit và tay:mit) |
+| `ongDua` | ống đũa trên bàn |
+| `toHuTieu` | tô hủ tiếu bốc khói giữa bàn |
+| `goiKe` | gối kê đầu: 2 = đủ, 1 = Bo đã ném gối (vẽ sau lưng) |
+| `chanGiuong` | chăn chung trên giường, mép trên ở y; 'y,yCu' = kéo từ yCu tới y (985 tới mũi, 1110 tới cằm) |
+| `goiNem` | gối bay trật công tắc (vẽ sau lưng) |
+| `ghe` | ghế gỗ giữa lối đi; va = bị đụng (vẽ sau lưng) |
+| `bongToi` | lớp tối phủ khung; soi = vệt đèn từ giường ra lối đi (phongDem), chan = đèn hắt trong chăn, tat = tối hẳn |
+| `matCuoi` | mắt cười sáng trong tối (kèm @bo, @mit) |
+| `heMat` | hé một mắt khi đang nhắm (kèm @bo) |
+| `haMieng` | há miệng ngủ thiệt (kèm @bo) |
+| `quangMat` | quầng mắt vì mệt (kèm @bo) |
+| `dongHoTreo` | đồng hồ treo tường: 1800, hoặc 1800>1830 = kim quay vèo (vẽ sau lưng) |
+| `loCuon` | lô cuốn tóc (kèm @mit) |
+| `coMa` | cọ má Mít cầm (kèm @mit và tay:mit); khung = dừng tay |
+| `bapRang` | tô bắp rang trong lòng (kèm @bo hoặc đặt người ở TRAI); an = có hạt bay lên miệng |
+| `thiepLo` | góc thiệp cưới thò ra dưới tô bắp (kèm @bo) |
+| `vunBap` | bắp rang dính đầy người (kèm @bo) |
+| `baLy` | ba ly nguội dán giấy ghi giờ |
+| `lapTop` | máy tính trước mặt Mít; gap! = đang gập lại |
+| `keo` | cây kéo đỏ trên mặt tủ, hoặc trong tay phải Mít |
+| `nonLa` | nón lá: treo trên móc, úp lên kéo, lật (trong tay trái Mít) |
 
 ## Biểu cảm (`bo="gian@nhau"`)
-`thuong`, `ngay_tho`, `xin`, `cuoi`, `cuoi_ngai`, `hoang`, `ngo_ngac`, `quat`, `tinh_bo`, `nghi_ngo`, `gian`, `buon`, `khoc`. Hướng nhìn sau `@`: `nhau` (sang người kia), `do` (xuống đạo cụ giữa), `trai`, `phai`, `len`, `xuong`, `thang`.
+`thuong`, `ngay_tho`, `xin`, `cuoi`, `cuoi_ngai`, `hoang`, `ngo_ngac`, `quat`, `tinh_bo`, `nghi_ngo`, `gian`, `buon`, `khoc`, `ngu`. Hướng nhìn sau `@`: `nhau` (sang người kia), `do` (xuống đạo cụ giữa), `trai`, `phai`, `len`, `xuong`, `thang`.
 
 ## Hành động (`lam_bo=`, `lam_mit=`)
 | Tên | Ý nghĩa |

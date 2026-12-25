@@ -12,7 +12,7 @@ BIEU_CAM = {
     "cuoi": ("happy", "up"), "cuoi_ngai": ("happy", "worry"),
     "hoang": ("wide", "worry"), "ngo_ngac": ("wide", "up"), "quat": ("wide", "angry"),
     "tinh_bo": ("half", "none"), "nghi_ngo": ("half", "up"), "gian": ("half", "angry"), "buon": ("half", "worry"),
-    "khoc": ("cry", "worry"),
+    "khoc": ("cry", "worry"), "ngu": ("sleep", "none"),
 }
 # ---- huong nhin: ten -> (x, y); "nhau" = nhin sang nguoi kia, "do" = nhin xuong dao cu giua khung
 NHIN = {"thang": (0, 0), "trai": (-20, 0), "phai": (20, 0), "len": (0, -24), "xuong": (0, 28)}

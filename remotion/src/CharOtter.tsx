@@ -28,12 +28,12 @@ export const CAST: Record<string, Sty> = {
 type P = {
   who: string; cast?: string; cos?: string; x: number; y: number; sc: number; mouth?: number; eyes?: Eyes; brow?: Brow;
   look?: [number, number]; tear?: boolean; rot?: number; sx?: number; sy?: number; blink?: number;
-  earRot?: number; tay?: KieuTay; arm?: number; holdPhone?: boolean; shadowY?: number | null;
+  earRot?: number; tay?: KieuTay; ngu?: boolean; arm?: number; holdPhone?: boolean; shadowY?: number | null;
   pose?: Pose; tilt?: number; tailRot?: number; flip?: boolean; tron?: boolean; bags?: number; puff?: number; bowc?: string; mark?: string; anTay?: [boolean, boolean];
   /** khoi: them bong va vet sang cho dau, than (chi video ngan bat). */ khoi?: boolean;
 };
 
-export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = "open", brow = "none", look = [0, 0], tear, rot = 0, sx = 1, sy = 1, blink = 1, earRot = 0, arm = 0, holdPhone, shadowY = null, pose, tilt = 0, tailRot = 0, flip = false, bags = 0, puff = 0, bowc, mark, tron = TRON, anTay, khoi = false, tay = KIEU_TAY }) => {
+export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = "open", brow = "none", look = [0, 0], tear, rot = 0, sx = 1, sy = 1, blink = 1, earRot = 0, arm = 0, holdPhone, shadowY = null, pose, tilt = 0, tailRot = 0, flip = false, bags = 0, puff = 0, bowc, mark, tron = TRON, anTay, khoi = false, tay = KIEU_TAY, ngu = false }) => {
   const key = cast ?? who;
   const c = CAST[key] ?? CAST.h;
   const ck = cos ? `${key === "h" ? "bo" : key === "w" ? "mit" : key}:${cos}` : "";
@@ -89,7 +89,7 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
   const Mouth = () => {
     const my = 78;
     if (mouth <= 0.08) {
-      const h = ps.happy, cr = ps.cry, n = Math.max(0, 1 - h - cr);
+      const h = ps.happy, cr = ngu ? 0 : ps.cry, n = Math.max(0, 1 - h - cr);
       const endY = my - 8 * h + 12 * cr, ctlY = my + 16 + 28 * h - 34 * cr;
       return (
         <g>

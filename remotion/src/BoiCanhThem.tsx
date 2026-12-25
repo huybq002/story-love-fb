@@ -6,16 +6,16 @@ import { Nen, CuaSo, KhungAnh, Bang, Ke, DenTha, Cay, Sofa, MatBan, net, rc, ci,
 type Fn = (f: number) => SetOut;
 const DAM = "#4a1e30";
 /** San van go (hoac gach) co bong o chan tuong. */
-const San: React.FC<{ mau: string; y?: number; gach?: boolean }> = ({ mau, y = 1190, gach }) => <g>
+export const San: React.FC<{ mau: string; y?: number; gach?: boolean }> = ({ mau, y = 1190, gach }) => <g>
   {rc(-10, y, 1100, 1920 - y, mau, 0, 7)}
   <g stroke={DAM} strokeWidth={5} opacity={0.2}>{gach
     ? <>{[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M0 ${y + 60 + i * i * 34 + i * 50} H1080`} />)}{[-3, -2, -1, 0, 1, 2, 3].map((i) => <path key={i} d={`M${540 + i * 170} ${y} L${540 + i * 330} 1920`} />)}</>
     : [0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M0 ${y + 110 + i * 110} H1080 M${160 + (i % 2) * 380} ${y + i * 110} v110 M${720 + (i % 2) * 230} ${y + i * 110} v110`} />)}</g>
   <rect y={y + 4} width={1080} height={46} fill={DAM} opacity={0.14} />
 </g>;
-const Tham: React.FC<{ mau: string; nhat: string }> = ({ mau, nhat }) => <g>{el(540, 1420, 500, 130, mau, 8)}{el(540, 1420, 430, 104, nhat, 0)}{el(540, 1420, 330, 76, mau, 0)}</g>;
-const sao = (f: number, n: number, h: number) => <g>{Array.from({ length: n }).map((_, i) => <g key={i} opacity={0.4 + 0.5 * Math.abs(Math.sin(f * 0.06 + i * 1.7))}>{ci((Math.abs(Math.sin(i * 12.99 + 1)) * 43758) % 1080, 30 + (Math.abs(Math.sin(i * 78.23 + 2)) * 23421) % h, i % 5 ? 4 : 7, "#fff", 0)}</g>)}</g>;
-const quang = (id: string, x: number, y: number, r: number, c: string, o = 0.55) => <><defs><radialGradient id={id}><stop offset="0.1" stopColor={c} stopOpacity={o} /><stop offset="1" stopColor={c} stopOpacity={0} /></radialGradient></defs><circle cx={x} cy={y} r={r} fill={`url(#${id})`} /></>;
+export const Tham: React.FC<{ mau: string; nhat: string }> = ({ mau, nhat }) => <g>{el(540, 1420, 500, 130, mau, 8)}{el(540, 1420, 430, 104, nhat, 0)}{el(540, 1420, 330, 76, mau, 0)}</g>;
+export const sao = (f: number, n: number, h: number) => <g>{Array.from({ length: n }).map((_, i) => <g key={i} opacity={0.4 + 0.5 * Math.abs(Math.sin(f * 0.06 + i * 1.7))}>{ci((Math.abs(Math.sin(i * 12.99 + 1)) * 43758) % 1080, 30 + (Math.abs(Math.sin(i * 78.23 + 2)) * 23421) % h, i % 5 ? 4 : 7, "#fff", 0)}</g>)}</g>;
+export const quang = (id: string, x: number, y: number, r: number, c: string, o = 0.55) => <><defs><radialGradient id={id}><stop offset="0.1" stopColor={c} stopOpacity={o} /><stop offset="1" stopColor={c} stopOpacity={0} /></radialGradient></defs><circle cx={x} cy={y} r={r} fill={`url(#${id})`} /></>;
 const long = (f: number, x: number, y: number, k = 1, mau = "#e8404a") => <g transform={`translate(${x} ${y}) rotate(${Math.sin(f * 0.05 + x) * 4}) scale(${k})`}>{net("M0 -300 V-70", LINE, 7)}{el(0, 0, 80, 74, mau, 9)}{net("M-34 -64 Q-52 0 -34 64 M34 -64 Q52 0 34 64", LINE, 5)}{rc(-34, -84, 68, 22, "#ffd45e", 8, 6)}{rc(-34, 62, 68, 22, "#ffd45e", 8, 6)}{net("M0 86 V140", "#ffd45e", 14)}</g>;
 const boHoa = (x: number, y: number, hoa: string, k = 1) => <g transform={`translate(${x} ${y}) scale(${k})`}>
   {[-32, -12, 12, 32].map((a) => <g key={a} transform={`rotate(${a} 0 -40)`}>{net("M0 -40 V-170", "#5a9a4a", 10)}{[0, 1, 2, 3, 4].map((n) => <g key={n}>{ci(Math.cos(n * 1.257) * 20, -186 + Math.sin(n * 1.257) * 20, 17, hoa, 5)}</g>)}{ci(0, -186, 11, "#ff9a3a", 4)}</g>)}

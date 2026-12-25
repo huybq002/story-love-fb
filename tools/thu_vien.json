@@ -38,7 +38,26 @@
   "bepTet": "bếp ngày Tết, tủ lạnh đóng bên TRÁI trùng chỗ đạo cụ tuLanh",
   "hienTet": "hiên nhà ngày Tết lúc chiều, lồng đèn, chậu hoa, có mặt bàn",
   "phongDon": "phòng đón Tết: câu đối, lồng đèn, cửa sổ nắng, mặt bàn",
-  "nhaMai": "góc nhà sáng, kệ, mặt bàn; chừa bên phải cho đạo cụ mai"
+  "nhaMai": "góc nhà sáng, kệ, mặt bàn; chừa bên phải cho đạo cụ mai",
+  "phoDem": "phố ăn đêm chạy vèo sau lưng (đi với xeMay)",
+  "phoBunBo": "xe trờ tới quán BÚN BÒ rồi thắng lại (1 giây)",
+  "phoComTam": "xe trờ tới quán CƠM TẤM rồi thắng lại (1 giây)",
+  "phoVang": "đường khuya vắng, cửa cuốn đóng, đứng yên",
+  "phoVangDi": "như phoVang nhưng trôi chậm (dắt xe)",
+  "xeHuTieu": "xe hủ tiếu gõ lề đường, mặt bàn inox",
+  "giuongSang": "giường nhìn từ cuối giường, đèn sáng; hai người ở [330,930] và [750,930], kèm goiKe và chanGiuong",
+  "giuongToi": "như giuongSang lúc tắt đèn (kèm bongToi)",
+  "mongPho": "giấc mơ hai tô phở có cánh bên TRÁI, một người ở PHAI trên mây",
+  "gocCongTac": "góc phòng ngủ có công tắc to, cái gối dưới sàn; một người ở PHAI",
+  "phongDem": "phòng ngủ tối nhìn rộng: giường bên TRÁI (người nằm ở [270,930]), lối đi bên PHẢI (kèm ghe, bongToi)",
+  "gocTrangDiem": "góc trang điểm gương đèn bên PHẢI, cửa bên trái (kèm dongHoTreo)",
+  "thiepCuoi": "cận tấm thiệp TIỆC CƯỚI 8 GIỜ, không có nhân vật",
+  "tiecTan": "sảnh cưới đã dọn, ghế chồng, bảng TIỆC TÀN",
+  "cuaNha": "cửa nhà mở ra trời tối, móc áo, kệ giày",
+  "banLamViec": "bàn làm việc ở nhà: tủ hộc kéo bên TRÁI, máy tính bên PHẢI",
+  "gocTu": "góc tủ nhìn gần: ghế bên TRÁI, mặt tủ bên PHẢI",
+  "gocTuChieu": "cái tủ nằm giữa, nắng chiều",
+  "banMay": "phía bàn của Mít, kệ sách, cửa sổ chiều (kèm baLy, lapTop)"
  },
  "dao_cu": {
   "goiVo": [
@@ -320,6 +339,110 @@
   "xoaiAn": [
    "",
    "miếng xoài đưa lên miệng Mít (kèm xoaiAn@mit và tay:mit)"
+  ],
+  "xeMay": [
+   "(dung|khuc|dat)?",
+   "xe máy đầu bên TRÁI che nửa dưới hai người; dung = đứng yên, khuc = khục khục, dat = dắt bộ"
+  ],
+  "nonBH": [
+   "(bo|mit)",
+   "mũ bảo hiểm (kèm @bo hoặc @mit)"
+  ],
+  "kimXang": [
+   "!?",
+   "đồng hồ xăng tụt về hết"
+  ],
+  "otOt": [
+   "",
+   "tiếng bụng kêu ỌT"
+  ],
+  "doiDua": [
+   "(lau|gio)",
+   "đôi đũa của Mít: lau, giơ lên dọa (kèm @mit và tay:mit)"
+  ],
+  "ongDua": [
+   "",
+   "ống đũa trên bàn"
+  ],
+  "toHuTieu": [
+   "!?",
+   "tô hủ tiếu bốc khói giữa bàn"
+  ],
+  "goiKe": [
+   "[12]",
+   "gối kê đầu: 2 = đủ, 1 = Bo đã ném gối (vẽ sau lưng)"
+  ],
+  "chanGiuong": [
+   "\\d+(,\\d+)?",
+   "chăn chung trên giường, mép trên ở y; 'y,yCu' = kéo từ yCu tới y (985 tới mũi, 1110 tới cằm)"
+  ],
+  "goiNem": [
+   "!?",
+   "gối bay trật công tắc (vẽ sau lưng)"
+  ],
+  "ghe": [
+   "(va)?",
+   "ghế gỗ giữa lối đi; va = bị đụng (vẽ sau lưng)"
+  ],
+  "bongToi": [
+   "(soi|chan|tat)?",
+   "lớp tối phủ khung; soi = vệt đèn từ giường ra lối đi (phongDem), chan = đèn hắt trong chăn, tat = tối hẳn"
+  ],
+  "matCuoi": [
+   "",
+   "mắt cười sáng trong tối (kèm @bo, @mit)"
+  ],
+  "heMat": [
+   "",
+   "hé một mắt khi đang nhắm (kèm @bo)"
+  ],
+  "haMieng": [
+   "",
+   "há miệng ngủ thiệt (kèm @bo)"
+  ],
+  "quangMat": [
+   "",
+   "quầng mắt vì mệt (kèm @bo)"
+  ],
+  "dongHoTreo": [
+   "\\d{4}(>\\d{4})?",
+   "đồng hồ treo tường: 1800, hoặc 1800>1830 = kim quay vèo (vẽ sau lưng)"
+  ],
+  "loCuon": [
+   "",
+   "lô cuốn tóc (kèm @mit)"
+  ],
+  "coMa": [
+   "(khung)?",
+   "cọ má Mít cầm (kèm @mit và tay:mit); khung = dừng tay"
+  ],
+  "bapRang": [
+   "(an|thap)?",
+   "tô bắp rang trong lòng (kèm @bo hoặc đặt người ở TRAI); an = có hạt bay lên miệng"
+  ],
+  "thiepLo": [
+   "",
+   "góc thiệp cưới thò ra dưới tô bắp (kèm @bo)"
+  ],
+  "vunBap": [
+   "",
+   "bắp rang dính đầy người (kèm @bo)"
+  ],
+  "baLy": [
+   "",
+   "ba ly nguội dán giấy ghi giờ"
+  ],
+  "lapTop": [
+   "(gap!?)?",
+   "máy tính trước mặt Mít; gap! = đang gập lại"
+  ],
+  "keo": [
+   "(trai|phai|giua|tay)",
+   "cây kéo đỏ trên mặt tủ, hoặc trong tay phải Mít"
+  ],
+  "nonLa": [
+   "(treo|upTrai|upPhai|upGiua|lat)!?",
+   "nón lá: treo trên móc, úp lên kéo, lật (trong tay trái Mít)"
   ]
  },
  "anh_mau": {
@@ -767,6 +890,167 @@
    "cauAo",
    [
     ""
+   ]
+  ],
+  "xeMay": [
+   "phoVang",
+   [
+    "",
+    "dat"
+   ]
+  ],
+  "nonBH": [
+   "phoVang",
+   [
+    "bo@bo",
+    "mit@mit"
+   ]
+  ],
+  "kimXang": [
+   "phoVang",
+   [
+    ""
+   ]
+  ],
+  "otOt": [
+   "phoVang",
+   [
+    ""
+   ]
+  ],
+  "doiDua": [
+   "xeHuTieu",
+   [
+    "lau@mit",
+    "gio@mit"
+   ]
+  ],
+  "ongDua": [
+   "xeHuTieu",
+   [
+    ""
+   ]
+  ],
+  "toHuTieu": [
+   "xeHuTieu",
+   [
+    ""
+   ]
+  ],
+  "goiKe": [
+   "giuongSang",
+   [
+    "2",
+    "1"
+   ]
+  ],
+  "chanGiuong": [
+   "giuongSang",
+   [
+    "1110"
+   ]
+  ],
+  "goiNem": [
+   "giuongSang",
+   [
+    "!"
+   ]
+  ],
+  "ghe": [
+   "phongDem",
+   [
+    ""
+   ]
+  ],
+  "bongToi": [
+   "phongDem",
+   [
+    "soi"
+   ]
+  ],
+  "matCuoi": [
+   "giuongToi",
+   [
+    "@mit"
+   ]
+  ],
+  "heMat": [
+   "giuongSang",
+   [
+    "@bo"
+   ]
+  ],
+  "haMieng": [
+   "giuongSang",
+   [
+    "@bo"
+   ]
+  ],
+  "quangMat": [
+   "giuongSang",
+   [
+    "@bo"
+   ]
+  ],
+  "dongHoTreo": [
+   "gocTrangDiem",
+   [
+    "1800"
+   ]
+  ],
+  "loCuon": [
+   "gocTrangDiem",
+   [
+    "@mit"
+   ]
+  ],
+  "coMa": [
+   "gocTrangDiem",
+   [
+    "@mit"
+   ]
+  ],
+  "bapRang": [
+   "gocTrangDiem",
+   [
+    "an"
+   ]
+  ],
+  "thiepLo": [
+   "gocTrangDiem",
+   [
+    ""
+   ]
+  ],
+  "vunBap": [
+   "cuaNha",
+   [
+    ""
+   ]
+  ],
+  "baLy": [
+   "banMay",
+   [
+    ""
+   ]
+  ],
+  "lapTop": [
+   "banMay",
+   [
+    ""
+   ]
+  ],
+  "keo": [
+   "banLamViec",
+   [
+    "trai"
+   ]
+  ],
+  "nonLa": [
+   "banLamViec",
+   [
+    "treo",
+    "upTrai"
    ]
   ]
  },

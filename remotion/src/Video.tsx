@@ -9,6 +9,7 @@ import { SETS as OLD_SETS } from "./Sets";
 import { NEW_SETS } from "./SetsNew";
 import { SETS2, PROPS as PROPS2 } from "./Short2";
 import { SETS3, PROPS3, SAU } from "./BoiCanh";
+import { DAU29, PHU29 } from "./BoiCanh29";
 import { DEP, FONT, taiPhong, BongSau, AnhSang } from "./Dep";
 taiPhong();
 const PROPS = { ...PROPS2, ...PROPS3 };
@@ -23,7 +24,7 @@ export type Line = {
   eH?: string; eW?: string; bH?: string; bW?: string; ah?: string; aw?: string; lookH?: [number, number]; lookW?: [number, number];
   pop?: [string, number, number]; bw?: boolean; cH?: string; cW?: string; tH?: string; tW?: string; capeH?: string; hook?: string; endq?: string;
   /** foc: cat can canh [x, y, zoom] cho rieng cau nay. chew/puff: nhai / phong ma ("h"|"w"). bites: so mieng trung da mat. bite: dang dua nia len mieng. */
-  foc?: [number, number, number]; chew?: string; puff?: string; bites?: number; bite?: "h" | "w";
+  lien?: boolean; foc?: [number, number, number]; chew?: string; puff?: string; bites?: number; bite?: "h" | "w";
   /** safe (dong dau tap): phu de va hook nam trong vung khong bi giao dien app che. pr: dao cu "ten:thamso" ve truoc nhan vat. mkH/mkW: hole | sweat. bowW: mau no. */
   safe?: boolean; pr?: string[]; mkH?: string; mkW?: string; bowW?: string; endq2?: string;
 };
@@ -64,7 +65,7 @@ const useAct = (who: "h" | "w", ls: Line[], t0: number, delay = 0) => {
   }, t, 30);
   const cur = activeAt(ls, t);
   return {
-    f, t, amp, pose, tear: (who === "h" ? cur.eH : cur.eW) === "cry", s: t0 === 0 && tl.lines[0].safe ? 1 : 0.8 + 0.2 * pop, sx: 1 - talk, sy: 1 + talk,
+    f, t, amp, pose, tear: (who === "h" ? cur.eH : cur.eW) === "cry", s: tl.lines[0].lien || (t0 === 0 && tl.lines[0].safe) ? 1 : 0.8 + 0.2 * pop, sx: 1 - talk, sy: 1 + talk,
     rot: speaking ? Math.sin(f * 0.4) * 1.8 : Math.sin(f * 0.08) * 0.8, blink,
     bob: Math.sin(f * 0.25) * (speaking ? 8 : 3), earRot: Math.sin(f * 0.4 - 1.2) * (speaking ? 9 : 3),
     arm: speaking ? Math.sin(f * 0.5) * 14 : 0,
@@ -110,10 +111,11 @@ const Sub: React.FC<{ l: Line }> = ({ l }) => {
   const subY = useContext(Ctx).lines[0].safe ? SUB_SAFE : SUB_Y;
   const t = f / fps;
   const words = (l.cap ?? l.text).split(" ").filter(Boolean);
+  const ngat = words.findIndex((w, i) => /[.?!]$/.test(w) && i < words.length - 1), dai = words.join(" ").length > SUB_MAX;   // cau dai: ngat o cuoi cau truoc, khoi roi mot chu le
   const chunks: string[][] = [];
   let cur: string[] = [];
-  for (const w of words) {
-    if (cur.length && [...cur, w].join(" ").length > SUB_MAX) { chunks.push(cur); cur = []; }
+  for (const [i, w] of words.entries()) {
+    if (cur.length && ([...cur, w].join(" ").length > SUB_MAX || (dai && i === ngat + 1))) { chunks.push(cur); cur = []; }
     cur.push(w);
   }
   if (cur.length) chunks.push(cur);
@@ -251,7 +253,7 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
   // "tay:bo:L/R": L, R la "-" (de tay buong), "an" (giau, dao cu tu ve) hoac "dx,dy[,cx,cy][~]" tinh tu tam nguoi do
   const cam: Partial<Record<"h" | "w", string[]>> = {};
   for (const p of cur.pr ?? []) if (p.startsWith("tay:")) { const [, ai, v] = p.split(":"); cam[ai === "bo" ? "h" : "w"] = v.split("/"); }
-  const dung: Partial<Record<"h" | "w", { x: number; y: number; sc: number }>> = {};
+  const dung: Partial<Record<"h" | "w", { x: number; y: number; sc: number; rot: number; tilt: number }>> = {};
   const tayCam = () => (["h", "w"] as const).map((who) => { const st = dung[who]; if (!st) return null; return (cam[who] ?? []).map((v, i) => {
     if (v === "-" || v === "an") return null;
     const s = i ? 1 : -1, rung = v.includes("~") ? Math.sin(f * 0.7 + i * 2) * 14 : 0, n = v.replace("~", "").split(",").map(Number);
@@ -292,8 +294,8 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
     const puff = (cur.puff ?? "").includes(who) ? 1 : 0;
     const tint = who === "h" ? first.tH : first.tW; const cosv = who === "h" ? first.cH : first.cW;
     const an2 = cam[who]?.map((v) => v !== "-") as [boolean, boolean] | undefined;
-    dung[who] = { x, y: y + act.bob * (an ? 0 : 1) + panelDy, sc: sc * act.s };
-    const ch = <Char khoi={DEP} anTay={an2} who={who} cos={cosv} x={x} y={y + act.bob * (an ? 0 : 1) + panelDy} sc={sc * act.s} sx={act.sx * (Math.abs(spin) < 0.12 ? 0.12 : spin)} sy={act.sy} rot={rot} mouth={act.amp} pose={act.pose} tear={act.tear}
+    dung[who] = { x, y: y + act.bob * (an ? 0 : 1) + panelDy, sc: sc * act.s, rot, tilt: act.tilt };
+    const ch = <Char khoi={DEP} ngu={(who === "h" ? cur.eH : cur.eW) === "sleep"} anTay={an2} who={who} cos={cosv} x={x} y={y + act.bob * (an ? 0 : 1) + panelDy} sc={sc * act.s} sx={act.sx * (Math.abs(spin) < 0.12 ? 0.12 : spin)} sy={act.sy} rot={rot} mouth={act.amp} pose={act.pose} tear={act.tear}
       blink={act.blink} earRot={act.earRot} arm={act.arm} tilt={act.tilt} tailRot={act.tailRot} flip={(first.flip ?? "").includes(who)}
       holdPhone={(first.hold ?? "").includes(who)} puff={puff} bowc={who === "w" ? cur.bowW : undefined} mark={who === "h" ? cur.mkH : cur.mkW} shadowY={null} />;
     const cape = who === "h" && first.capeH ? <g transform={`translate(${x} ${y + act.bob}) scale(${sc * act.s})`}><path d={`M-120 180 Q${-230 + Math.sin(f * 0.3) * 20} 380 -170 480 L170 480 Q${230 + Math.sin(f * 0.3) * 20} 380 120 180 Z`} fill={first.capeH} stroke="#6b1010" strokeWidth="9" strokeLinejoin="round" /></g> : null;
@@ -312,10 +314,11 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
     </svg>;
   }
   const S = outs[0];
-  const prs = (sau: boolean) => (cur.pr ?? []).map((p, i) => {
+  const prs = (sau: boolean, phu = false) => (cur.pr ?? []).map((p, i) => {
     const [ten, theo] = p.split("@"), [n, arg = ""] = ten.split(":");
-    if (!PROPS[n] || SAU.includes(n) !== sau) return null;
+    if (!PROPS[n] || SAU.includes(n) !== sau || PHU29.includes(n) !== phu) return null;
     const st = theo ? dung[theo === "bo" ? "h" : "w"] : undefined;   // "@bo": di theo Bo, lech so voi cho dung chuan
+    if (st && DAU29.includes(n)) return <g key={i} transform={`translate(${st.x} ${st.y}) rotate(${st.rot}) scale(${st.sc}) rotate(${st.tilt} 0 165)`}>{PROPS[n](f, lf, arg)}</g>;   // doi tren dau: nghieng theo dau
     return <g key={i} transform={st ? `translate(${st.x - (theo === "bo" ? 290 : 790)} ${st.y - 870})` : undefined}>{PROPS[n](f, lf, arg)}</g>;
   });
   const camOwn = cur !== first && (cur.cam !== undefined || cur.foc !== undefined);
@@ -329,6 +332,7 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
       {S?.front}
       <g style={BONG}>{prs(false)}</g>
       {tayCam()}
+      {prs(false, true)}
       {cur.bites !== undefined && <EggPlate f={f} bites={cur.bites} />}
       {cur.bite && (() => { const q = posAt(cur.bite!)!.p; return <Fork k={lf / 13} x={q[0]} y={q[1] + 92 * q[2]} />; })()}
     </Cam>
