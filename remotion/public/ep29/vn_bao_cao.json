@@ -1,0 +1,106 @@
+[
+{
+"said": "Vợ ăn gì nè?",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 9.46,
+"nghe": "vỡ ăn gì nè",
+"dai": 0.76
+},
+{
+"said": "Gì cũng được à.",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 10.0,
+"nghe": "gì cũng được à",
+"dai": 0.88
+},
+{
+"said": "Bún bò nha?",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 10.0,
+"nghe": "bún bò nha",
+"dai": 0.68
+},
+{
+"said": "Nóng lắm.",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 10.0,
+"nghe": "nóng lắm",
+"dai": 0.59
+},
+{
+"said": "Cơm tấm?",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 10.0,
+"nghe": "cơm tấm",
+"dai": 0.53
+},
+{
+"said": "Hồi trưa ăn rồi.",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 10.0,
+"nghe": "hồi trưa ăn rồi",
+"dai": 0.83
+},
+{
+"said": "Quán này mình qua ba lần.",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 10.0,
+"nghe": "quán này mình qua ba lần",
+"dai": 1.25
+},
+{
+"said": "Bụng em kêu hả?",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 10.0,
+"nghe": "bụng em kêu hả",
+"dai": 0.84
+},
+{
+"said": "Bụng anh. Từ năm giờ.",
+"voice": "Hải Đăng",
+"ban": 3,
+"chu": 10.0,
+"nghe": "bụng anh từ năm giờ",
+"dai": 1.55
+},
+{
+"said": "Bữa nay chồng chọn đi.",
+"voice": "Trúc Ly",
+"ban": 1,
+"chu": 10.0,
+"nghe": "bữa nay chồng chọn đi",
+"dai": 1.14
+},
+{
+"said": "Gì cũng được à.",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 9.97,
+"nghe": "gì cũng được à",
+"dai": 0.78
+},
+{
+"said": "Hủ tiếu nha?",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 9.51,
+"nghe": "hủ tiếu nhá",
+"dai": 0.6
+},
+{
+"said": "Nóng lắm.",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 10.0,
+"nghe": "nóng lắm",
+"dai": 0.55
+}
+]

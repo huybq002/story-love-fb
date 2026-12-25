@@ -1,0 +1,90 @@
+[
+{
+"said": "Năm phút nữa em xong!",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 10.0,
+"nghe": "năm phút nữa em xong",
+"dai": 1.1
+},
+{
+"said": "Ừ, từ từ thôi vợ.",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 10.0,
+"nghe": "ừ từ từ thôi vợ",
+"dai": 1.36
+},
+{
+"said": "Năm phút nữa thiệt nè!",
+"voice": "Trúc Ly",
+"ban": 1,
+"chu": 10.0,
+"nghe": "năm phút nữa thiệt nè",
+"dai": 0.99
+},
+{
+"said": "Cứ thong thả.",
+"voice": "Hải Đăng",
+"ban": 3,
+"chu": 9.58,
+"nghe": "cứ thông thả",
+"dai": 0.63
+},
+{
+"said": "Sao bữa nay hổng hối?",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 10.0,
+"nghe": "sao bữa nay hổng hối",
+"dai": 1.07
+},
+{
+"said": "Đâu có gì đâu.",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 10.0,
+"nghe": "đâu có gì đâu",
+"dai": 0.78
+},
+{
+"said": "Tám giờ? Chồng nói sáu giờ!",
+"voice": "Trúc Ly",
+"ban": 11,
+"chu": 10.0,
+"nghe": "tám giờ chồng nói sáu giờ",
+"dai": 1.59
+},
+{
+"said": "Anh làm chồng em lâu rồi.",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 10.0,
+"nghe": "anh làm chồng em lâu rồi",
+"dai": 1.34
+},
+{
+"said": "Vậy là em xong sớm!",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 10.0,
+"nghe": "vậy là em xong sớm",
+"dai": 1.07
+},
+{
+"said": "Đi thôi chồng!",
+"voice": "Trúc Ly",
+"ban": 1,
+"chu": 10.0,
+"nghe": "đi thôi chồng",
+"dai": 0.72
+},
+{
+"said": "...Năm phút nữa anh xong.",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 10.0,
+"nghe": "năm phút nữa anh xong",
+"dai": 1.04
+}
+]

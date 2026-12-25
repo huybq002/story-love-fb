@@ -1,0 +1,90 @@
+[
+{
+"said": "Chồng quên tắt đèn kìa.",
+"voice": "Trúc Ly",
+"ban": 1,
+"chu": 9.77,
+"nghe": "chồng quên tắt đèn kia",
+"dai": 1.14
+},
+{
+"said": "Anh ngủ rồi.",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 10.0,
+"nghe": "anh ngủ rồi",
+"dai": 0.7
+},
+{
+"said": "Ngủ mà trả lời hả?",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 9.71,
+"nghe": "ngủ mà trả lời hà",
+"dai": 1.04
+},
+{
+"said": "Nói mớ đó.",
+"voice": "Hải Đăng",
+"ban": 6,
+"chu": 9.44,
+"nghe": "nói mơ đó",
+"dai": 0.65
+},
+{
+"said": "Ngủ mà quăng gối hả?",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 9.23,
+"nghe": "ngủ mặc quang gối hả",
+"dai": 1.03
+},
+{
+"said": "Mơ thấy ăn trộm.",
+"voice": "Hải Đăng",
+"ban": 3,
+"chu": 10.0,
+"nghe": "mơ thấy ăn trộm",
+"dai": 0.84
+},
+{
+"said": "Em mơ thấy hai tô phở.",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 10.0,
+"nghe": "em mơ thấy hai tô phở",
+"dai": 1.22
+},
+{
+"said": "...Có tô nào của anh hông?",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 9.71,
+"nghe": "có tô nào của anh hồng",
+"dai": 1.09
+},
+{
+"said": "Ui da, cái ghế.",
+"voice": "Trúc Ly",
+"ban": 14,
+"chu": 9.23,
+"nghe": "ui dạ cái ghê",
+"dai": 0.89
+},
+{
+"said": "Ngủ mà soi đèn hả?",
+"voice": "Trúc Ly",
+"ban": 11,
+"chu": 10.0,
+"nghe": "ngủ mà soi đèn hả",
+"dai": 1.07
+},
+{
+"said": "...Khò.",
+"voice": "Hải Đăng",
+"ban": 8,
+"chu": 6.67,
+"nghe": "khá",
+"dai": 0.4
+}
+]

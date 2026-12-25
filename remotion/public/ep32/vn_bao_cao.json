@@ -1,0 +1,90 @@
+[
+{
+"said": "Vợ ơi, kéo đâu rồi?",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 10.0,
+"nghe": "vợ ơi kéo đâu rồi",
+"dai": 1.18
+},
+{
+"said": "Trên tủ, bên trái.",
+"voice": "Trúc Ly",
+"ban": 6,
+"chu": 10.0,
+"nghe": "trên tủ bên trái",
+"dai": 1.01
+},
+{
+"said": "Hổng có vợ ơi!",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 9.62,
+"nghe": "hồng có vợ ơi",
+"dai": 0.83
+},
+{
+"said": "Bên trái của chồng đó.",
+"voice": "Trúc Ly",
+"ban": 3,
+"chu": 10.0,
+"nghe": "bên trái của chồng đó",
+"dai": 1.19
+},
+{
+"said": "Tìm nát nhà luôn rồi nè.",
+"voice": "Hải Đăng",
+"ban": 3,
+"chu": 10.0,
+"nghe": "tìm nát nhà luôn rồi nè",
+"dai": 1.3
+},
+{
+"said": "Ai đội nón cho cây kéo?",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 9.56,
+"nghe": "ai đuổi nón cho cây kéo",
+"dai": 1.32
+},
+{
+"said": "Chắc nó sợ nắng.",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 10.0,
+"nghe": "chắc nó sợ nắng",
+"dai": 0.96
+},
+{
+"said": "Chồng cần kéo làm chi?",
+"voice": "Trúc Ly",
+"ban": 1,
+"chu": 10.0,
+"nghe": "chồng cần kéo làm chi",
+"dai": 1.16
+},
+{
+"said": "...Từ sáng vợ chưa ngó anh.",
+"voice": "Hải Đăng",
+"ban": 11,
+"chu": 9.78,
+"nghe": "tứ sáng vợ chưa ngó anh",
+"dai": 1.12
+},
+{
+"said": "Ủa, kéo đâu mất tiêu rồi?",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 10.0,
+"nghe": "ủa kéo đâu mất tiêu rồi",
+"dai": 1.32
+},
+{
+"said": "Để anh tìm với vợ!",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 9.95,
+"nghe": "để anh tìm với vợ",
+"dai": 0.93
+}
+]
