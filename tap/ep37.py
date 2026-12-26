@@ -29,7 +29,7 @@ E.im(0.9, bo="ngo_ngac@trai", mit="ngo_ngac@phai", nhac="im", tieng=[("freeze", 
 E.im(1.3, do=[TOC, "duaLeo:4@mit", "duaRoi:!"], bo="hoang@nhau", mit="hoang@nhau", tieng=[("creak", 0.0), ("slap", 0.4), ("tick", 0.9)])
 E.noi("mit", "Đầu hẻm nhà mình đây hả?", cam="gian", do=[TOC, "duaLeo:4@mit", "duaRoi"], mit="nghi_ngo@nhau", bo="hoang@nhau")
 E.noi("bo", "Canh em nấu đây hả?", cam="nghi", bo="nghi_ngo@nhau", mit="hoang@nhau")
-E.im(1.0, do=[TOC, "duaLeo:4@mit", "hopCom:dong"], bo="ngo_ngac@xuong", mit="ngo_ngac@xuong", tieng=[("dish", 0.0), ("tick", 0.6)])
+E.im(1.0, do=[TOC, "duaLeo:4@mit", "duaRoi", "hopCom:dong"], bo="ngo_ngac@xuong", mit="ngo_ngac@xuong", tieng=[("dish", 0.0), ("tick", 0.6)])
 E.im(1.0, bo="cuoi@nhau", mit="cuoi@nhau", lam_bo="nod", lam_mit="nod", tieng=[("squeak", 0.2), ("squeak", 0.5)])
 
 BB, BM = [270, 890, 0.92], [810, 890, 0.92]
@@ -42,7 +42,7 @@ G.im(1.4, tieng=[("ring", 0.0), ("ring", 0.7)])
 H = Canh("H", "banQuan", do=[TOC, "duaLeo:4@mit", "hopCom:mo"], bo=BB, mit=BM, ao_bo="khan", may="still", nhac="im")
 H.im(1.4, bo="hoang@nhau", mit="hoang@nhau", tieng=[("freeze", 0.0), ("tick", 0.6), ("tick", 1.0)])
 H.noi("mit", "Dạ, tới đầu hẻm rồi chị!", cam="vui", nhac="len", do=[TOC, "duaLeo:4@mit", "hopCom:mo", "dtTai:mit@mit", "tay:mit:-235,130,-240,260/-"], mit="cuoi_ngai@len", bo="cuoi_ngai@nhau")
-H.im(0.8, do=[TOC, "duaLeo:4@mit", "hopTay:bo@bo", "hopTay:mit@mit", "tay:bo:-120,290/120,290", "tay:mit:-120,290/120,290"], bo_toi=NGOAI_TRAI, mit_toi=NGOAI_PHAI, bo="hoang@trai", mit="hoang@phai", tieng=[("whoosh", 0.0), ("step", 0.1), ("step", 0.4)])
+H.im(0.8, do=[TOC, "duaLeo:3@mit", "duaRoi:!", "hopTay:bo@bo", "hopTay:mit@mit", "tay:bo:-120,290/120,290", "tay:mit:-120,290/120,290"], bo_toi=NGOAI_TRAI, mit_toi=NGOAI_PHAI, bo="hoang@trai", mit="hoang@phai", tieng=[("whoosh", 0.0), ("step", 0.1), ("step", 0.4)])
 
 I = Canh("I", "banQuan", do=["duaRoi"], bo=None, mit=None, may="push", nhac="nhe")
 I.im(2.7, gan=[620, 1010, 1.3], tieng=[("slap", 0.1), ("tick", 0.9), ("ding", 1.7)])

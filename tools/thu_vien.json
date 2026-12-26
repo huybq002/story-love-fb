@@ -513,8 +513,8 @@
    "bóng lưng Mít và mác giá trong gương của gocTuAo"
   ],
   "hopAo": [
-   "(dat)?",
-   "hộp giấy hồng trong tay Mít"
+   "(dat|yen)?",
+   "hộp giấy hồng trong tay Mít; yen = nằm nguyên trên sàn khi Mít bước đi"
   ],
   "lapLanh": [
    "",
@@ -529,8 +529,8 @@
    "điện thoại áp tai (đi theo đầu)"
   ],
   "mayTinh": [
-   "",
-   "máy tính bấm số tràn màn hình, giữa bàn"
+   "(xong)?",
+   "máy tính bấm số tràn màn hình, giữa bàn; xong = đã bấm xong, nằm yên trên bàn"
   ],
   "toTien": [
    "",
@@ -581,8 +581,8 @@
    "ly xu ôm trên tay Mít"
   ],
   "nhip": [
-   "(bo|khong)?",
-   "nhíp kẹp sợi tóc bạc (Mít); bo = nhíp của Bo"
+   "(bo|khong|nho|giu|tay)?",
+   "nhíp kẹp sợi tóc bạc (Mít); bo = nhíp của Bo; nho = nhíp chạm đầu Bo rồi giật lên, giu = giữ trên cao (Mít [690,830,0.92], kèm tay:mit:an/-); tay = Bo cầm hờ bên hông (@bo)"
   ],
   "namToc": [
    "",
@@ -667,6 +667,10 @@
   "dayCho": [
    "!?",
    "dây ràng quấn eo hai đứa ngồi xeCho (Bo 420, Mít 735)"
+  ],
+  "goiKet": [
+   "!?",
+   "gối xanh mắc trên cây màn cửa, ngay trên đầu Bo; ! = vừa văng tới"
   ]
  },
  "anh_mau": {
@@ -1510,6 +1514,12 @@
   ],
   "dayCho": [
    "nhaTrua",
+   [
+    ""
+   ]
+  ],
+  "goiKet": [
+   "sofaToi",
    [
     ""
    ]

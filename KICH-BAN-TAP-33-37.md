@@ -69,7 +69,7 @@ Bối cảnh: góc tủ áo có gương → cận màn hình tin nhắn → phò
 - *(Khung đầu: Mít xoay trước gương, đầm mới lấp lánh, giấy gói đầy sàn. Bo ló đầu vô.)*
 - Bo: Đầm mới hả vợ?
 - Mít: Đồ xả kho, có năm chục à.
-- *(1.4 – Mít cười, lùi vô góc. Trong gương: mác giá sau lưng ghi 950.000.)*
+- *(1.4 – Mít cười, lùi vô góc. Trong gương: mác giá sau lưng ghi 950K.)*
 - Bo: Rẻ dữ vậy!
 - *(1.2 – Bo rút điện thoại, bấm lia lịa. Mít hết cười.)*
 - *(2.0 – Cận mấy dòng tin nhắn nhảy lên: MẸ LẤY 2 CÁI. DÌ BA LẤY 5 CÁI. CẢ XÓM LẤY 23 CÁI. Ting ting ting. Chưa thấy ai gửi.)*
@@ -81,12 +81,23 @@ Bối cảnh: góc tủ áo có gương → cận màn hình tin nhắn → phò
 - Mít: Chín trăm rưỡi lận đó!
 - *(2.0 – Im. Bo tỉnh bơ, xoay điện thoại lại cho thấy trọn màn hình: "GHI CHÚ CỦA BO". Nãy giờ Bo tự gõ một mình.)*
 - Bo: Anh thấy cái mác từ nãy.
-- *(2.0 – Mít quê, ôm hộp ra hiên bỏ. Sau chậu cây lòi ra cây cần câu mới tinh.)*
+- *(2.0 – Mít quê, ôm hộp ra hiên bỏ cái bịch. Chậu cây rung, sau chậu lòi ra cây cần câu mới tinh.)*
 - Mít: Cần câu này nhiêu vậy chồng?
 - *(1.2 – Bo nuốt nước miếng.)*
 - Bo: ...Có ba chục à.
 - Mít: Rẻ dữ vậy!
 - *(3.2 – Mít rút điện thoại ra bấm. Bo bay tới chụp. Dừng hình giữa không trung.)*
+
+Soát hành động:
++ Mít lùi vô góc · đứng trên thảm, lưng quay về gương · hai tay ôm hộp che đầm · sợ Bo thấy mác, quên mất cái gương sau lưng
++ Bo rút điện thoại · Bo đứng cạnh tủ · tay phải Bo bấm · Bo thấy mác trong gương rồi nên bày trò
++ Cận ba dòng đặt hàng · không có người · không · người xem tưởng tin nhắn thật, chưa thấy ai gửi
++ Mít bấm máy tính · hai đứa đứng sau bàn · tay trái Mít bấm, máy nằm yên trên bàn tới hết cảnh · 30 cái nhân 950K ra 28.500.000 nên toát mồ hôi
++ Bo chìa tờ năm chục · Bo bên trái, Mít ngả ra xa · tay phải Bo đưa tiền, Mít ôm đầm · giá Mít khai là năm chục nên Bo trả đúng năm chục
++ Bo xoay điện thoại · cận màn hình · hai tay Bo cầm · Mít đã khai thật nên Bo lật bài
++ Mít đem hộp ra hiên · Mít đi từ phải vô, đứng cạnh chậu cây · hai tay ôm hộp rồi đặt xuống · đặt cái bịch làm chậu rung nên cần câu trồi ra
++ Bo nuốt nước miếng · Bo theo ra, đứng bên kia chậu · tay buông · bị bắt quả tang y như Mít
++ Bo bay tới chụp · Mít đứng cầm máy, Bo giữa không trung · tay phải Mít cầm điện thoại, hai tay Bo với tới · sợ Mít đặt cho cả xóm thiệt
 
 Câu hỏi cuối: Gửi người hay khai "có năm chục à".
 
@@ -102,7 +113,7 @@ Bối cảnh: sofa có bức tường gối → màn hình điện thoại, bế
 - Mít: Gối nói hổng đói.
 - *(1.2 – Mít chồng thêm một cái gối nữa.)*
 - *(1.4 – Điện thoại reo: MẸ gọi video. Hai đứa quay phắt lại nhìn nhau.)*
-- *(1.4 – Gối bay tứ tung. Hai đứa dính sát vai, cười toe.)*
+- *(1.4 – Gối bay tứ tung, một cái mắc lên cây màn cửa. Hai đứa dính sát vai, cười toe.)*
 - Mít: Dạ, tụi con đang vui lắm!
 - Mẹ: Ôm cái coi mẹ tin.
 - *(1.6 – Bo ôm cứng đơ như khúc gỗ. Dưới tầm máy, Mít nhéo hông Bo.)*
@@ -119,7 +130,19 @@ Bối cảnh: sofa có bức tường gối → màn hình điện thoại, bế
 - Bo: Mạng lag. Ôm thêm xíu nữa.
 - *(1.4 – Mít cười, dụi đầu vô vai Bo.)*
 - Mẹ: Mạng nhà mẹ tốt lắm.
-- *(3.2 – Hai đứa giật bắn. Màn hình sáng lại, mẹ cầm vá cười. Cái gối cuối cùng rớt trúng đầu Bo. Giữ hình.)*
+- *(3.2 – Hai đứa giật bắn. Màn hình sáng lại, mẹ cầm vá cười. Cái gối mắc trên cây màn cửa rớt trúng đầu Bo. Giữ hình.)*
+
+Soát hành động:
++ Mít chồng thêm gối · ngồi đầu sofa · tay trái Mít đặt gối · còn giận; Bo ngồi bên kia tường gối ngước nhìn
++ Mẹ gọi · điện thoại dựng sẵn trên bàn từ đầu tập · không ai cầm · hai đứa giật mình quay lại nhìn nhau
++ Gối bay · hai đứa nhích vô giữa · Bo hất tay phải, Mít hất tay trái · phải giấu mẹ; cái gối xanh mắc lên cây màn cửa ngay trên đầu Bo
++ Bo ôm cứng đơ · ngồi sát nhau · tay phải Bo vòng sau lưng Mít, Mít nhéo hông Bo dưới tầm máy · mẹ biểu ôm mà chưa hết giận
++ Bo nhìn mắt vợ · vẫn đang ôm · tay để yên · mẹ nhắc nên giờ Bo mới để ý
++ Nhớ tối qua · Mít ngồi một mình sau mâm cơm · tay dưới bàn · lý do giận: Bo về trễ, 11 giờ đêm
++ Bo chùi mắt vợ · ngồi sát hơn · một tay ôm, một tay chùi · hiểu ra lỗi của mình
++ Mẹ úp điện thoại · cận màn hình tối, đồng hồ cuộc gọi vẫn chạy · không · mẹ bận coi nồi cá; hai đứa thấy tối thui nên tưởng tắt
++ Mít dụi đầu · vẫn trên sofa · Bo ôm · hết diễn, ôm thiệt
++ Gối rớt trúng Bo · hai đứa ngồi yên trên sofa · tay buông · chính cái gối xanh mắc trên cây màn từ đầu
 
 Câu hỏi cuối: Đang giận mà mẹ gọi, bạn làm sao?
 
@@ -128,7 +151,7 @@ Hook: **MỘT SỢI MỘT NGÀN NHA**
 Khung: đổi vai trọn · Ai thắng: Bo · Ai thương: Bo
 Kiểu gây cười: ăn gian bị bắt · Kiểu kết: đồ vật nói thay lời
 Bối cảnh: hiên nhà nắng sớm → phòng khách (trời đổ mưa, ôm ghế chạy vô, đổi lượt) → bàn gương phòng ngủ ban đêm (Mít tháo nơ)
-Đồ cầm tay: Mít cầm nhíp tay phải, tóc nhổ được nắm trong tay trái. Ly đựng tiền xu đặt trên bàn nhỏ bên cạnh. Tới lượt Bo thì Bo cầm nhíp. Ban đêm Mít cầm một đồng xu, đặt vô lòng bàn tay Bo đang ngủ.
+Đồ cầm tay: Mít cầm nhíp tay trái, tóc nhổ được nắm trong tay phải. Ly đựng tiền xu đặt trên bàn nhỏ bên cạnh. Tới lượt Bo thì Bo cầm nhíp. Ban đêm Mít cầm một đồng xu, đặt vô lòng bàn tay Bo đang ngủ.
 
 - *(Khung đầu: Bo ngồi trước nhăn mặt, Mít đứng sau giơ nhíp lên cao. Phựt!)*
 - Mít: Bạc nè! Một ngàn!
@@ -151,6 +174,18 @@ Bối cảnh: hiên nhà nắng sớm → phòng khách (trời đổ mưa, ôm 
 - Mít: Chồng nói xạo dở ghê.
 - *(3.4 – Mít lấy một đồng xu trong ly, đặt vô lòng bàn tay Bo. Tay Bo nắm lại. Giữ hình.)*
 
+Soát hành động:
++ Đồng xu rớt vô ly · Bo ngồi ghế đẩu, Mít đứng sau · tay trái Mít cầm nhíp · nhổ được một sợi, tính một ngàn
++ Nhổ liên tiếp · y như trên · nhíp chạm đầu Bo rồi giật lên từng cái · Mít ham tiền nên càng lúc càng nhanh; Bo không thấy sợi gì
++ Mít xòe tay · Mít sau lưng Bo · tay phải Mít nắm chùm tóc nâu · lén coi; Bo quay lưng nên không thấy
++ Bo soi tóc · Bo vẫn ngồi trên ghế, xoay qua · tay phải Bo cầm chùm tóc · nghi nên đòi coi
++ Chạy mưa · chạy dưới hiên vô nhà · Bo đội ghế đẩu bằng hai tay, Mít một tay giữ bàn nhỏ trên đầu, một tay ôm ly · trời đổ mưa, đem đủ hai món vô
++ Bo kéo ly tiền · Mít ngồi ghế, Bo đứng sau · tay phải Bo cầm nhíp, tay trái kéo ly · tới lượt Bo nên tiền về phía Bo
++ Bo thấy sợi bạc · y như trên · tay phải vạch tóc, tay trái còn cầm nhíp · tóc bạc thiệt nằm dưới nơ; Mít không thấy đỉnh đầu mình
++ Bo sửa lại nơ · y như trên · đã bỏ nhíp xuống, tay phải vuốt tóc · thương nên giấu giùm
++ Mít tháo nơ · Mít đứng trước gương, Bo ngủ phía sau · tay trái cầm nơ · tháo nơ đi ngủ nên mới lộ sợi bạc
++ Mít đặt đồng xu · Bo nằm ngủ, Mít đứng cạnh giường · Mít đặt xu, tay Bo nắm lại · trả công nói xạo; ly còn ba đồng
+
 Câu hỏi cuối: Ai đang nhổ tóc bạc cho bạn?
 
 ## Tập 37: Tới đầu hẻm rồi
@@ -158,7 +193,7 @@ Hook: **ANH TỚI ĐẦU HẺM RỒI**
 Khung: người xem biết trước · Ai thắng: hòa · Ai thương: cả hai
 Kiểu gây cười: cả hai cùng xạo · Kiểu kết: quay lại câu đầu
 Bối cảnh: tiệm hớt tóc → sofa nhà, bếp lạnh tanh phía sau → đường phố (Bo chạy) → quán cơm tấm vỉa hè
-Đồ cầm tay: Bo cầm điện thoại tay phải, khăn choàng hớt tóc đeo trên cổ tới cuối tập. Mít cầm điện thoại tay trái, dưa leo dán trên mặt. Ở quán mỗi đứa một hộp cơm trên quầy, cuối tập mỗi đứa một cái muỗng.
+Đồ cầm tay: Bo cầm điện thoại tay phải, khăn choàng hớt tóc đeo trên cổ tới cuối tập. Mít cầm điện thoại tay trái, dưa leo dán trên mặt. Ở quán mỗi đứa một hộp cơm trên quầy, cuối tập mỗi đứa một đôi đũa.
 
 - *(Khung đầu: Bo ngồi ghế tiệm hớt tóc, nửa đầu xù bông, nửa đầu láng o, kéo bay lách cách. Tay cầm điện thoại.)*
 - Bo: Anh tới đầu hẻm rồi vợ!
@@ -176,11 +211,24 @@ Bối cảnh: tiệm hớt tóc → sofa nhà, bếp lạnh tanh phía sau → �
 - Mít: Đầu hẻm nhà mình đây hả?
 - Bo: Canh em nấu đây hả?
 - *(2.0 – Im. Hai đứa cùng nhìn xuống hai hộp cơm giống hệt nhau, phì cười.)*
-- *(2.0 – Ngồi ăn chung một bàn. Bo gắp trứng qua cho Mít, Mít gắp bì qua cho Bo.)*
+- *(2.0 – Ngồi ăn chung một bàn. Bo gắp bì qua cho Mít, Mít gắp trứng qua cho Bo.)*
 - *(1.4 – Điện thoại reo: CHỊ HAI. Trên màn hình: "CẢ NHÀ CHỜ CƠM NÈ!")*
 - *(1.4 – Hai đứa nhìn nhau. Quên mất tiêu.)*
 - Mít: Dạ, tới đầu hẻm rồi chị!
 - *(3.2 – Hai đứa ôm hộp cơm bỏ chạy. Giữ hình: cái bàn trống, một lát dưa leo.)*
+
+Soát hành động:
++ Tông-đơ kêu · Bo ngồi ghế tiệm, tay thợ cầm tông-đơ từ bên phải · tay phải Bo cầm máy, tay trái bịt lại · sợ vợ nghe tiếng máy
++ Mít nằm sofa · nằm dài, đầu kê gối · tay trái cầm máy · nói "đang dọn" mà bếp trống trơn; Bo không thấy
++ Cúp máy · Mít bật dậy, Bo nhổm trên ghế · đã cất máy · ai cũng tưởng người kia sắp tới nơi
++ Bo chạy ngoài đường · trời chiều, chạy qua bên phải · hai tay vung · chưa hớt xong cũng phải chạy, nên còn khăn choàng và nửa đầu tóc
++ Tới quán · Bo vô từ trái, Mít vô từ phải · tay để trên quầy · đi mua cơm chữa cháy; mỗi đứa ngó một bên nên không thấy nhau
++ Quay lại · đứng sau quầy · tay buông · nghe giọng quen; dưa leo trên má Mít rớt xuống quầy, trên mặt còn bốn lát
++ Nhìn hai hộp cơm · đứng sau quầy · tay buông · hai hộp giống nhau, hai lời xạo cũng giống nhau
++ Gắp cho nhau · ngồi chung bàn · tay phải Bo gắp bì cho Mít, tay trái Mít gắp trứng cho Bo · đúng món mỗi đứa vừa mua cho người kia
++ Chị Hai gọi · cận điện thoại Mít để trên bàn · không · hai đứa quên nhà chị đang chờ cơm
++ Nhìn nhau · ngồi yên · tay buông · nhớ ra
++ Bỏ chạy · Bo ra trái, Mít ra phải · mỗi đứa ôm một hộp đã đậy · trễ rồi; Mít rớt thêm một lát dưa leo, trên mặt còn ba lát
 
 Câu hỏi cuối: Gửi người hay "tới đầu hẻm rồi".
 
