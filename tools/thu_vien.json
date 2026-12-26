@@ -1401,6 +1401,78 @@
    [
     ""
    ]
+  ],
+  "kemTrang": [
+   "nhaTrua",
+   [
+    "@mit"
+   ]
+  ],
+  "dtTai": [
+   "tiemToc",
+   [
+    "bo@bo"
+   ]
+  ],
+  "goiRoi": [
+   "sofaToi",
+   [
+    "@bo"
+   ]
+  ],
+  "matSung": [
+   "sofaToi",
+   [
+    "@mit"
+   ]
+  ],
+  "tocBac": [
+   "phongTru",
+   [
+    "@mit"
+   ]
+  ],
+  "tocDo": [
+   "tiemToc",
+   [
+    "@bo"
+   ]
+  ],
+  "duaLeo": [
+   "quanCom",
+   [
+    "5@mit"
+   ]
+  ],
+  "doiGhe": [
+   "hienMua",
+   [
+    "@bo"
+   ]
+  ],
+  "khanBay": [
+   "phoChay",
+   [
+    "@bo"
+   ]
+  ],
+  "dt": [
+   "banTinh",
+   [
+    "bo@bo"
+   ]
+  ],
+  "nhip": [
+   "hienTre",
+   [
+    "@mit"
+   ]
+  ],
+  "hopTay": [
+   "banQuan",
+   [
+    "mit@mit"
+   ]
   ]
  },
  "hanh_dong": {

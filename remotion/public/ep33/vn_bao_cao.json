@@ -1,0 +1,90 @@
+[
+{
+"said": "Khoan! Khóa cửa chưa chồng?",
+"voice": "Trúc Ly",
+"ban": 1,
+"chu": 10.0,
+"nghe": "khoan khóa cửa chưa chồng",
+"dai": 1.35
+},
+{
+"said": "Rồi... Hình như rồi.",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 10.0,
+"nghe": "rồi hình như rồi",
+"dai": 1.51
+},
+{
+"said": "Còn bếp, tắt chưa?",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 10.0,
+"nghe": "còn bếp tắt chưa",
+"dai": 1.05
+},
+{
+"said": "Bếp lạnh ngắt luôn.",
+"voice": "Hải Đăng",
+"ban": 3,
+"chu": 10.0,
+"nghe": "bếp lạnh ngắt luôn",
+"dai": 0.88
+},
+{
+"said": "Đủ hết rồi. Đi nha vợ!",
+"voice": "Hải Đăng",
+"ban": 3,
+"chu": 9.75,
+"nghe": "đủ hết rồi đi nhà vợ",
+"dai": 1.42
+},
+{
+"said": "Bữa nay vợ ngoan ghê.",
+"voice": "Hải Đăng",
+"ban": 14,
+"chu": 10.0,
+"nghe": "bữa nay vợ ngoan ghê",
+"dai": 1.02
+},
+{
+"said": "Im re vậy, giận anh hả?",
+"voice": "Hải Đăng",
+"ban": 12,
+"chu": 9.29,
+"nghe": "im đê vậy giận anh hả",
+"dai": 1.51
+},
+{
+"said": "Chồng quên gì hông ta?",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 10.0,
+"nghe": "chồng quên gì hông ta",
+"dai": 1.08
+},
+{
+"said": "Quên... kem chống nắng.",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 10.0,
+"nghe": "quên kem chống nắng",
+"dai": 1.62
+},
+{
+"said": "Cột em chi vậy?",
+"voice": "Trúc Ly",
+"ban": 9,
+"chu": 10.0,
+"nghe": "cột em chi vậy",
+"dai": 0.86
+},
+{
+"said": "Đồ quý phải ràng cho kỹ.",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 9.57,
+"nghe": "đồ quý phải dàng cho kỹ",
+"dai": 1.2
+}
+]
