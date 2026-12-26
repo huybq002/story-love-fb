@@ -203,11 +203,11 @@ Các bối cảnh cũ trong `Sets.tsx`, `SetsNew.tsx` chưa căn cho bố cục 
 | `xeXa` | xe chạy khuất dần về bên trái |
 | `macGia` | mác giá 950K ló sau lưng Mít |
 | `guongLung` | bóng lưng Mít và mác giá trong gương của gocTuAo |
-| `hopAo` | hộp giấy hồng trong tay Mít |
+| `hopAo` | hộp giấy hồng trong tay Mít; yen = nằm nguyên trên sàn khi Mít bước đi |
 | `lapLanh` | sao lấp lánh quanh đầm |
 | `dt` | điện thoại cầm tay; cao = Mít giơ ra xa |
 | `dtTai` | điện thoại áp tai (đi theo đầu) |
-| `mayTinh` | máy tính bấm số tràn màn hình, giữa bàn |
+| `mayTinh` | máy tính bấm số tràn màn hình, giữa bàn; xong = đã bấm xong, nằm yên trên bàn |
 | `toTien` | tờ 50K trong tay phải Bo |
 | `canCau` | chậu cây giấu cần câu; lo! = lòi ra |
 | `canCauSau` | như canCau nhưng nằm sau nhân vật |
@@ -220,7 +220,7 @@ Các bối cảnh cũ trong `Sets.tsx`, `SetsNew.tsx` chưa căn cho bố cục 
 | `xuTay` | đồng xu rơi vào tay Bo, tay nắm lại |
 | `lyXu` | ly đựng xu trên bàn nhỏ; 3-phai! = một đồng đang rớt; 4-keo! = kéo sang trái |
 | `lyOm` | ly xu ôm trên tay Mít |
-| `nhip` | nhíp kẹp sợi tóc bạc (Mít); bo = nhíp của Bo |
+| `nhip` | nhíp kẹp sợi tóc bạc (Mít); bo = nhíp của Bo; nho = nhíp chạm đầu Bo rồi giật lên, giu = giữ trên cao (Mít [690,830,0.92], kèm tay:mit:an/-); tay = Bo cầm hờ bên hông (@bo) |
 | `namToc` | nắm tóc nâu trong tay phía xa Bo |
 | `soiToc` | Bo soi nắm tóc: 1 bạc 9 nâu, ở giữa |
 | `tocBac` | một sợi tóc bạc trên đầu (đi theo đầu) |
@@ -242,6 +242,7 @@ Các bối cảnh cũ trong `Sets.tsx`, `SetsNew.tsx` chưa căn cho bố cục 
 | `doCho` | vali và nồi cơm cột giữa yên xeCho; sau = dời ra cuối yên |
 | `vitCho` | phao vịt cột giữa yên xeCho; chom = xe thắng gấp, vịt chồm sát mặt Bo; dat = đặt xuống đất; nha = bị bỏ quên trước thềm (cảnh xe đi xa) |
 | `dayCho` | dây ràng quấn eo hai đứa ngồi xeCho (Bo 420, Mít 735) |
+| `goiKet` | gối xanh mắc trên cây màn cửa, ngay trên đầu Bo; ! = vừa văng tới |
 
 ## Biểu cảm (`bo="gian@nhau"`)
 `thuong`, `ngay_tho`, `xin`, `cuoi`, `cuoi_ngai`, `hoang`, `ngo_ngac`, `quat`, `tinh_bo`, `nghi_ngo`, `gian`, `buon`, `khoc`, `ngu`. Hướng nhìn sau `@`: `nhau` (sang người kia), `do` (xuống đạo cụ giữa), `trai`, `phai`, `len`, `xuong`, `thang`.
