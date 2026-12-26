@@ -77,8 +77,8 @@ class Canh:
         self.dong.append(d); return self
 
     def noi(self, ai, loi, nghi=0.1, giong=None, cam=None, **kw):
-        """ai: 'bo' | 'mit' | 'dan' (nguoi dan chuyen). nghi: khoang lang sau cau. giong: diu|thi_tham|to. cam: vui|nung (them tieng cuoi), buon (tho dai), gian (hang giong)."""
-        who = {"bo": "h", "mit": "w", "dan": "g"}[ai]
+        """ai: 'bo' | 'mit' | 'dan' (nguoi dan chuyen) | 'me' (me goi dien, phu de xanh la). nghi: khoang lang sau cau. giong: diu|thi_tham|to. cam: vui|nung (them tieng cuoi), buon (tho dai), gian (hang giong)."""
+        who = {"bo": "h", "mit": "w", "dan": "g", "me": "me"}[ai]
         d = dict(who=who, text=loi, pad=nghi, rate="+0%", pitch="+0Hz", vol=GIONG[giong])
         if cam: d["mood"] = cam
         return self._them(d, **kw)

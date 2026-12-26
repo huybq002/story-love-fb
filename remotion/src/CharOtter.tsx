@@ -17,6 +17,7 @@ const H: Sty = { head: "#c9946a", dark: "#b07d55", muzzle: "#f6e4cf", belly: "#f
 const W: Sty = { head: "#c8b4ee", dark: "#b09ad9", muzzle: "#fbefff", belly: "#fbefff", blush: "#ff9db8", lash: true, cheeks: true, bow: true };
 export const CAST: Record<string, Sty> = {
   h: H, w: W, bo: H, mit: W,
+  me: { head: "#b8a4d8", dark: "#9a88c0", muzzle: "#f6ecff", belly: "#f6ecff", blush: "#ff9db8", lash: true, cheeks: true },
   tu: { head: "#b9a088", dark: "#9a8268", muzzle: "#f0e6d6", belly: "#f0e6d6", blush: "#e8a08a", lash: true, cheeks: true },
   ti: { head: "#d6aa78", dark: "#bc905c", muzzle: "#f8e8d0", belly: "#f8e8d0", blush: "#e8a08a" },
   lan: { head: "#e2a47a", dark: "#c88a62", muzzle: "#fbeadb", belly: "#fbeadb", blush: "#ff9d88", lash: true, cheeks: true },
@@ -36,7 +37,7 @@ type P = {
 export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = "open", brow = "none", look = [0, 0], tear, rot = 0, sx = 1, sy = 1, blink = 1, earRot = 0, arm = 0, holdPhone, shadowY = null, pose, tilt = 0, tailRot = 0, flip = false, bags = 0, puff = 0, bowc, mark, tron = TRON, anTay, khoi = false, tay = KIEU_TAY, ngu = false }) => {
   const key = cast ?? who;
   const c = CAST[key] ?? CAST.h;
-  const ck = cos ? `${key === "h" ? "bo" : key === "w" ? "mit" : key}:${cos}` : "";
+  const ck = cos || key === "me" ? `${key === "h" ? "bo" : key === "w" ? "mit" : key}:${cos ?? "main"}` : "";
   const ps = pose ?? poseOf(eyes, brow, look);
   const mid = (a: number, b: number, w: number) => a + (b - a) * w;
   const L = { stroke: LINE, strokeWidth: 9, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
@@ -146,7 +147,7 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
             <path d={`M${s * 205} -42 Q${s * 232} -48 ${s * 226} -14`} fill="none" stroke={c.dark} strokeWidth={8} strokeLinecap="round" />
           </g>
         ))}
-        {!cos ? null : <HeadBack k={key} layer="behind" />}
+        {!cos && key !== "me" ? null : <HeadBack k={key} layer="behind" />}
         {/* dau vom rong, day phang */}
         {tron ? <path d="M-236 4 C-236 -132 -132 -204 0 -204 C132 -204 236 -132 236 4 C236 122 134 172 0 172 C-134 172 -236 122 -236 4Z" fill={c.head} {...L} /> : <path d="M-232 40 C-240 -120 -125 -190 0 -190 C125 -190 240 -120 232 40 C228 128 120 168 0 168 C-120 168 -228 128 -232 40Z" fill={c.head} {...L} />}
         {tron && khoi && <Khoi3 id={`h${id}`} d="M-236 4 C-236 -132 -132 -204 0 -204 C132 -204 236 -132 236 4 C236 122 134 172 0 172 C-134 172 -236 122 -236 4Z" sang={[-22, -34, 236, 186]} bot={<><ellipse cx={-120} cy={-122} rx={74} ry={34} transform="rotate(-34 -120 -122)" fill="#fff" opacity={0.15} /><path d="M-214 40 Q-222 -60 -168 -122" fill="none" stroke="#fff" strokeWidth={9} strokeLinecap="round" opacity={0.2} /></>} />}
@@ -164,7 +165,7 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
         {puff > 0.02 && [-1, 1].map((s) => <ellipse key={`pf${s}`} cx={s * 128} cy={92} rx={62 * puff} ry={50 * puff} fill={c.muzzle} {...L} strokeWidth={7} />)}
         {!tron && c.cheeks && [-1, 1].map((s) => <ellipse key={s} cx={s * 150} cy={78} rx={30} ry={20} fill={c.blush} opacity={0.75} />)}
         {c.tuft && !ck.startsWith("ba:") && <path d="M-30 -186 q8 22 0 40 M0 -190 q8 26 0 46 M30 -186 q8 22 0 40" fill="none" stroke={c.dark} strokeWidth={9} strokeLinecap="round" />}
-        {c.bow && (
+        {c.bow && bowc !== "khong" && (
           <g transform={`rotate(${earRot * 0.6} 0 -190)`}>
             <path d="M0 -186 L-78 -240 Q-100 -190 -78 -142 Z" fill={bowc ?? "#ffd45e"} {...L} strokeWidth={7} />
             <path d="M0 -186 L78 -240 Q100 -190 78 -142 Z" fill={bowc ?? "#ffd45e"} {...L} strokeWidth={7} />
@@ -178,7 +179,7 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
         {mark === "sweat" && [[-190, -60, 1], [186, -30, 0.8], [150, -130, 0.7]].map(([sx2, sy2, k], i) => <path key={i} transform={`translate(${sx2} ${sy2}) scale(${k})`} d="M0 -34 Q26 6 0 20 Q-26 6 0 -34Z" fill="#9ad8ff" stroke="#4a90c0" strokeWidth={5} />)}
         <ellipse cx={0} cy={52} rx={20} ry={13} fill="#4a2a22" />
         <Mouth />
-        {!cos ? null : <HeadFront k={key} />}
+        {!cos && key !== "me" ? null : <HeadFront k={key} />}
         </g>
       </g>
     </g>

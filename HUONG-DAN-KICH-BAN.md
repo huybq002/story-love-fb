@@ -34,6 +34,7 @@ Viết cho được câu: **"Nhà nào cũng từng ___."** Người nghe phải
 | việc nhỏ hỏng dần | xem còn hỏng tới đâu |
 | hậu quả trước, chuyện sau | muốn biết vì sao ra nông nỗi này |
 | lật bí mật giữa chừng | mọi thứ trước đó đổi nghĩa |
+| đóng kịch cho người ngoài coi | chờ lộ, rồi diễn mà hóa thật (35) |
 | gần như không lời | phải nhìn mới hiểu |
 | trò chơi có luật | xem ai thua (đã dùng 3 tập liền, nghỉ lâu) |
 

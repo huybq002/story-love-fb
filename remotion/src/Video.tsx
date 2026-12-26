@@ -10,6 +10,8 @@ import { NEW_SETS } from "./SetsNew";
 import { SETS2, PROPS as PROPS2 } from "./Short2";
 import { SETS3, PROPS3, SAU } from "./BoiCanh";
 import { DAU29, PHU29 } from "./BoiCanh29";
+import { DAU33 } from "./BoiCanh33";
+const DAU = [...DAU29, ...DAU33];
 import { DEP, FONT, taiPhong, BongSau, AnhSang } from "./Dep";
 taiPhong();
 const PROPS = { ...PROPS2, ...PROPS3 };
@@ -18,7 +20,7 @@ const SETS = { ...OLD_SETS, ...NEW_SETS, ...SETS2, ...SETS3 };
 /** Moi canh tu khai bao "khung hinh" (set, may quay, vi tri nhan vat). Khong con 5 bo cuc co dinh. */
 export type Pos = number[]; // [x, y, scale] hoac [x0, y0, s0, x1, y1, s1] (di chuyen trong canh)
 export type Line = {
-  scene: string; who: "h" | "w" | "g" | "-"; text: string; cap?: string; t0: number; start: number; end: number; t1: number; env: number[];
+  scene: string; who: "h" | "w" | "g" | "me" | "-"; text: string; cap?: string; t0: number; start: number; end: number; t1: number; env: number[];
   set?: string | string[]; cam?: string; h?: Pos; w?: Pos; flip?: string; hold?: string; order?: string;
   card?: string; cardc?: string; cy?: number; cs?: number; cc?: string; tr?: string; dim?: number; ccap?: boolean;
   eH?: string; eW?: string; bH?: string; bW?: string; ah?: string; aw?: string; lookH?: [number, number]; lookW?: [number, number];
@@ -100,7 +102,7 @@ const Cam: React.FC<{ dur: number; cam?: string; at?: number; foc?: [number, num
   </svg>;
 };
 
-const SUB_COL: Record<string, string> = { h: "#7ad0ff", w: "#ff8ac8", g: "#ffe36a", "-": "#ffe36a" };
+const SUB_COL: Record<string, string> = { h: "#7ad0ff", w: "#ff8ac8", g: "#ffe36a", me: "#a8f0a0", "-": "#ffe36a" };
 const SUB_Y = 1810, SUB_SAFE = 1520;   // vach phu de co dinh o day duoi khung hinh, khong che vat the
 const SUB_MAX = 26;   // toi da ky tu tren MOT dong, dai hon thi tach thanh cum lan luot
 
@@ -318,9 +320,10 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
     const [ten, theo] = p.split("@"), [n, arg = ""] = ten.split(":");
     if (!PROPS[n] || SAU.includes(n) !== sau || PHU29.includes(n) !== phu) return null;
     const st = theo ? dung[theo === "bo" ? "h" : "w"] : undefined;   // "@bo": di theo Bo, lech so voi cho dung chuan
-    if (st && DAU29.includes(n)) return <g key={i} transform={`translate(${st.x} ${st.y}) rotate(${st.rot}) scale(${st.sc}) rotate(${st.tilt} 0 165)`}>{PROPS[n](f, lf, arg)}</g>;   // doi tren dau: nghieng theo dau
+    if (st && DAU.includes(n)) return <g key={i} transform={`translate(${st.x} ${st.y}) rotate(${st.rot}) scale(${st.sc}) rotate(${st.tilt} 0 165)`}>{PROPS[n](f, lf, arg)}</g>;   // doi tren dau: nghieng theo dau
     return <g key={i} transform={st ? `translate(${st.x - (theo === "bo" ? 290 : 790)} ${st.y - 870})` : undefined}>{PROPS[n](f, lf, arg)}</g>;
   });
+  const nguoi = order.map((w) => <g key={w}>{char(w)}</g>);   // tinh truoc de dao cu sau lung (@bo, @mit) biet cho dung
   const camOwn = cur !== first && (cur.cam !== undefined || cur.foc !== undefined);
   const lineDur = (cur.t1 - cur.t0) * tl.fps;
   return <>
@@ -328,7 +331,7 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
       {S?.back}
       {DEP && <rect width="1080" height="1920" fill="#fff" opacity={0.05} />}
       <g style={BONG}>{prs(true)}</g>
-      {order.map((w) => <g key={w}>{char(w)}</g>)}
+      {nguoi}
       {S?.front}
       <g style={BONG}>{prs(false)}</g>
       {tayCam()}

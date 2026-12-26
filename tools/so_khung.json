@@ -10,5 +10,10 @@
  "ep29": {"khung": "một câu lặp lại, nghĩa đổi", "thang": "bo", "thuong": "mit", "mo": "bo"},
  "ep30": {"khung": "việc nhỏ hỏng dần", "thang": "hòa", "thuong": "cả hai", "mo": "mit"},
  "ep31": {"khung": "lật bí mật giữa chừng", "thang": "mit", "thuong": "bo", "mo": "mit"},
- "ep32": {"khung": "người xem biết trước", "thang": "hòa", "thuong": "mit", "mo": "bo"}
+ "ep32": {"khung": "người xem biết trước", "thang": "hòa", "thuong": "mit", "mo": "bo"},
+ "ep33": {"khung": "việc nhỏ hỏng dần", "thang": "mit", "thuong": "bo", "mo": "mit"},
+ "ep34": {"khung": "lời nói dối phình to", "thang": "hòa", "thuong": "không ai", "mo": "bo"},
+ "ep35": {"khung": "đóng kịch cho người ngoài coi", "thang": "bo", "thuong": "cả hai", "mo": "bo"},
+ "ep36": {"khung": "đổi vai trọn", "thang": "bo", "thuong": "bo", "mo": "mit"},
+ "ep37": {"khung": "người xem biết trước", "thang": "hòa", "thuong": "cả hai", "mo": "bo"}
 }

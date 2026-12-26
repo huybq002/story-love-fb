@@ -63,6 +63,34 @@ Mở ảnh trong `thu-vien/` trước khi chọn: `boi-canh.jpg`, `dao-cu.jpg`, 
 | `gocTu` | góc tủ nhìn gần: ghế bên TRÁI, mặt tủ bên PHẢI |
 | `gocTuChieu` | cái tủ nằm giữa, nắng chiều |
 | `banMay` | phía bàn của Mít, kệ sách, cửa sổ chiều (kèm baLy, lapTop) |
+| `dauHem` | đầu hẻm buổi sáng, nhà dân, bảng tên hẻm; xe vừa ra tới thì thắng lại |
+| `oKhoa` | cận ổ khóa vàng và ba vòng xích trên cửa |
+| `nhaSang` | mặt tiền nhà buổi sáng, cửa bên phải (860) mở |
+| `duongBien` | đường ven biển, dừa và lan can chạy vùn vụt |
+| `nhaTrua` | mặt tiền nhà nắng gắt, cửa bên phải mở |
+| `nhaMo` | mặt tiền nhà nắng gắt, cửa ở giữa mở toang |
+| `gocTuAo` | góc tủ áo, gương đứng bên phải, giấy gói đầy sàn |
+| `tinDat` | cận 3 tin nhắn đặt hàng nhảy lên (không có người) |
+| `ghiChuBo` | cận điện thoại: ghi chú Bo tự gõ (không có người) |
+| `banTinh` | phòng khách có bàn gỗ, kệ, cửa sổ ngày |
+| `hienCau` | hiên nhà ban ngày, lan can trắng, giữa để trống cho chậu cây |
+| `sofaToi` | sofa buổi tối, bàn thấp phía trước để điện thoại |
+| `meVui` | màn hình gọi video: mẹ cười |
+| `meLo` | màn hình gọi video: mẹ lo |
+| `meVa` | màn hình gọi video: mẹ cầm vá cười |
+| `manToi` | màn hình tối thui, cuộc gọi vẫn chạy |
+| `comToiQua` | bàn cơm đậy lồng bàn, đồng hồ 11 giờ, mưa đêm |
+| `hienTre` | hiên nhà nắng sớm có giàn hoa |
+| `hienMua` | hiên nhà lúc mưa ào xuống |
+| `phongTru` | phòng khách lúc mưa, đèn ấm |
+| `guongDem` | nhìn từ trong gương ban đêm, Bo ngủ phía sau bên trái |
+| `giuongKhuya` | bên giường ban đêm, Bo nằm bên trái |
+| `tiemToc` | tiệm hớt tóc: gương, cột đèn xoay, ghế da đỏ ở giữa |
+| `bepLanh` | sofa hồng, phía sau là bếp trống trơn, nồi úp ngược |
+| `phoChay` | phố ban ngày chạy ngang (người chạy sang phải) |
+| `quanCom` | quán cơm tấm vỉa hè, quầy inox |
+| `banQuan` | bàn nhựa vỉa hè chiều tà, đèn dây |
+| `manChiHai` | cận điện thoại: chị Hai gọi |
 
 Các bối cảnh cũ trong `Sets.tsx`, `SetsNew.tsx` chưa căn cho bố cục mới, tránh dùng.
 
@@ -165,6 +193,51 @@ Các bối cảnh cũ trong `Sets.tsx`, `SetsNew.tsx` chưa căn cho bố cục 
 | `lapTop` | máy tính trước mặt Mít; gap! = đang gập lại |
 | `keo` | cây kéo đỏ trên mặt tủ, hoặc trong tay phải Mít |
 | `nonLa` | nón lá: treo trên móc, úp lên kéo, lật (trong tay trái Mít) |
+| `hanhLy` | chồng vali và nồi cơm trên yên; sau = lùi ra sau lưng Mít |
+| `xeDau` | hành lý của xe đậu cỡ nhỏ (đi cùng xeTruoc) |
+| `xeTruoc` | xe đậu cỡ nhỏ có phao vịt; người ngồi: Bo [160,967,0.66], Mít [585,967,0.68] |
+| `phaoVit` | phao vịt: trên yên, gan = sát mặt Bo, dat300 = dưới đất |
+| `chaiKem` | chai kem chống nắng trong tay trái Mít |
+| `kemTrang` | kem trắng bóc cả mặt (đi theo đầu) |
+| `dayRang` | dây ràng quanh eo hai đứa; ! = đang quấn |
+| `xeXa` | xe chạy khuất dần về bên trái |
+| `macGia` | mác giá 950K ló sau lưng Mít |
+| `guongLung` | bóng lưng Mít và mác giá trong gương của gocTuAo |
+| `hopAo` | hộp giấy hồng trong tay Mít |
+| `lapLanh` | sao lấp lánh quanh đầm |
+| `dt` | điện thoại cầm tay; cao = Mít giơ ra xa |
+| `dtTai` | điện thoại áp tai (đi theo đầu) |
+| `mayTinh` | máy tính bấm số tràn màn hình, giữa bàn |
+| `toTien` | tờ 50K trong tay phải Bo |
+| `canCau` | chậu cây giấu cần câu; lo! = lòi ra |
+| `canCauSau` | như canCau nhưng nằm sau nhân vật |
+| `tuongGoi` | tường gối giữa sofa; bay! = gối văng tứ tung |
+| `goiRai` | gối nằm la liệt, sau lưng |
+| `goiRoi` | gối rớt trúng đầu (đi theo đầu) |
+| `dtBan` | điện thoại dựng trên bàn thấp, lưng quay về người xem; reo có chữ MẸ GỌI |
+| `matSung` | mắt sưng (đi theo đầu) |
+| `chanKhuya` | chăn xanh cho giuongKhuya |
+| `xuTay` | đồng xu rơi vào tay Bo, tay nắm lại |
+| `lyXu` | ly đựng xu trên bàn nhỏ; 3-phai! = một đồng đang rớt; 4-keo! = kéo sang trái |
+| `lyOm` | ly xu ôm trên tay Mít |
+| `nhip` | nhíp kẹp sợi tóc bạc (Mít); bo = nhíp của Bo |
+| `namToc` | nắm tóc nâu trong tay phía xa Bo |
+| `soiToc` | Bo soi nắm tóc: 1 bạc 9 nâu, ở giữa |
+| `tocBac` | một sợi tóc bạc trên đầu (đi theo đầu) |
+| `noCam` | cái nơ cầm trong tay |
+| `gheDau` | ghế đẩu dưới người ngồi |
+| `doiGhe` | ghế đội đầu chạy mưa (đi theo đầu, mỗi đứa một cái) |
+| `tocDo` | tóc nửa xù nửa láng (đi theo đầu Bo) |
+| `tongDo` | tay thợ cầm tông-đơ thò vô |
+| `khanBay` | khăn choàng bay sau lưng |
+| `duaLeo` | dưa leo dán mặt (đi theo đầu) |
+| `duaRoi` | lát dưa leo rớt xuống quầy |
+| `hopCom` | hai hộp cơm trên quầy hoặc bàn |
+| `hopTay` | hộp cơm ôm trên tay |
+| `gapQua` | hai đứa gắp trứng và bì cho nhau |
+| `tayOm` | tay Bo vòng sau lưng, đặt lên vai ngoài của Mít |
+| `namSofa` | Mít nằm dài trên sofa (Mít ở [320,990,0.9], cần tay an) |
+| `goiKeSofa` | gối kê đầu trên sofa (đi với namSofa) |
 
 ## Biểu cảm (`bo="gian@nhau"`)
 `thuong`, `ngay_tho`, `xin`, `cuoi`, `cuoi_ngai`, `hoang`, `ngo_ngac`, `quat`, `tinh_bo`, `nghi_ngo`, `gian`, `buon`, `khoc`, `ngu`. Hướng nhìn sau `@`: `nhau` (sang người kia), `do` (xuống đạo cụ giữa), `trai`, `phai`, `len`, `xuong`, `thang`.
@@ -204,7 +277,7 @@ Các bối cảnh cũ trong `Sets.tsx`, `SetsNew.tsx` chưa căn cho bố cục 
 `tick` tích tắc im lặng, `freeze` đứng hình, `pop` tách nhẹ, `ding` đúng, vui, `sparkle` lấp lánh, `bonk` rơi cộp, `hit` va mạnh, `slap` lật giấy, vỗ, `boing` bật lò xo, `squeak` chít, dễ thương, `step` bước chân, `gasp` hít hơi, `whoosh` vút, `beep` tít điện tử, `te` máy kêu TÈ, `sneeze` hắt xì, `shutter` chụp ảnh, `crush` nhai rộp, `stamp` đóng dấu, `knock` gõ cửa, `ring` chuông, `ping` tin nhắn, `dish` chén đĩa, `water` nước chảy, `splash` bõm, `heart` tim đập, `creak` cọt kẹt, `snore` ngáy, `buzz` sai, `cash` máy tính tiền, `bell` chuông nhỏ, `whistle` huýt sáo, `sizzle` xèo xèo, `wind` gió, `thunder` sấm, `type` gõ phím, `cheer` reo hò, `power` tắt điện, `honk` còi xe, `gavel` búa tòa, `nav` báo dẫn đường, `wash` máy giặt
 
 ## Trang phục
-Bo: home, pj, work. Mít: home, pj, dress, apron.
+Bo: home, pj, work, khan. Mít: home, pj, dress, apron, dam.
 
 ## Nhạc theo cảnh (`nhac=`) và tiếng nền (`am=`)
 Nhạc: `len` rón rén hài, `nhe` hài không trống, `am` ấm áp, `lang` thưa và lắng, `im` không nhạc. Tiếng nền: `hum`, `rain`, `night`, `crowd`, `traffic`, `wash`, `car`.

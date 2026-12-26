@@ -1,4 +1,4 @@
-# Kịch bản tập 33–37 (chờ duyệt, chưa dựng)
+# Kịch bản tập 33–37 (đã duyệt 26/12)
 
 Số trong ngoặc là số giây diễn không lời.
 
