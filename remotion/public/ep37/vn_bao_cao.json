@@ -1,0 +1,74 @@
+[
+{
+"said": "Anh tới đầu hẻm rồi vợ!",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 9.77,
+"nghe": "anh tới đầu hẻm rồi vỡ",
+"dai": 1.14
+},
+{
+"said": "Cơm chín chưa vợ?",
+"voice": "Hải Đăng",
+"ban": 12,
+"chu": 10.0,
+"nghe": "cơm chín chưa vợ",
+"dai": 0.85
+},
+{
+"said": "Chín rồi, em đang dọn nè.",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 10.0,
+"nghe": "chín rồi em đang dọn nè",
+"dai": 1.36
+},
+{
+"said": "Về lẹ nha, canh nguội đó.",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 9.15,
+"nghe": "về lại nhà canh nguội đó",
+"dai": 1.31
+},
+{
+"said": "Thêm bì nha cô, vợ con thích.",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 9.63,
+"nghe": "thêm bì nhà cô vợ còn thích",
+"dai": 1.61
+},
+{
+"said": "Thêm trứng nha cô, chồng con thích.",
+"voice": "Trúc Ly",
+"ban": 3,
+"chu": 9.39,
+"nghe": "thêm chứng nha cô chồng con thích",
+"dai": 1.48
+},
+{
+"said": "Đầu hẻm nhà mình đây hả?",
+"voice": "Trúc Ly",
+"ban": 3,
+"chu": 9.78,
+"nghe": "đâu hẻm nhà mình đây hả",
+"dai": 1.27
+},
+{
+"said": "Canh em nấu đây hả?",
+"voice": "Hải Đăng",
+"ban": 13,
+"chu": 10.0,
+"nghe": "canh em nấu đây hả",
+"dai": 1.03
+},
+{
+"said": "Dạ, tới đầu hẻm rồi chị!",
+"voice": "Trúc Ly",
+"ban": 3,
+"chu": 10.0,
+"nghe": "dạ tới đầu hẻm rồi chị",
+"dai": 1.38
+}
+]
