@@ -1,0 +1,74 @@
+[
+{
+"said": "Bạc nè! Một ngàn!",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 8.71,
+"nghe": "bác nấy một ngàn",
+"dai": 1.24
+},
+{
+"said": "Sao anh già lẹ vậy?",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 8.57,
+"nghe": "sao anh ra lẽ vậy",
+"dai": 1.19
+},
+{
+"said": "Tại chồng hay cãi vợ đó.",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 10.0,
+"nghe": "tại chồng hay cãi vợ đó",
+"dai": 1.28
+},
+{
+"said": "Đưa anh coi mấy sợi đó.",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 10.0,
+"nghe": "đưa anh coi mấy sợi đó",
+"dai": 1.15
+},
+{
+"said": "Mấy sợi này... sắp bạc.",
+"voice": "Trúc Ly",
+"ban": 3,
+"chu": 10.0,
+"nghe": "mấy sợi này sắp bạc",
+"dai": 1.65
+},
+{
+"said": "Giờ tới lượt anh nhổ!",
+"voice": "Hải Đăng",
+"ban": 3,
+"chu": 9.93,
+"nghe": "giờ tới lượt anh nhổ",
+"dai": 0.94
+},
+{
+"said": "Có sợi nào hông chồng?",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 10.0,
+"nghe": "có sợi nào hông chồng",
+"dai": 1.11
+},
+{
+"said": "Hổng có. Còn trẻ măng à.",
+"voice": "Hải Đăng",
+"ban": 5,
+"chu": 9.55,
+"nghe": "hông có con trẻ măng à",
+"dai": 1.59
+},
+{
+"said": "Chồng nói xạo dở ghê.",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 9.5,
+"nghe": "chồng nói sạo dở ghê",
+"dai": 1.08
+}
+]

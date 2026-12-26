@@ -1,0 +1,90 @@
+[
+{
+"said": "Đầm mới hả vợ?",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 9.62,
+"nghe": "đâm mới hả vợ",
+"dai": 0.8
+},
+{
+"said": "Đồ xả kho, có năm chục à.",
+"voice": "Trúc Ly",
+"ban": 9,
+"chu": 8.48,
+"nghe": "đồ xả kho có năm mươi à",
+"dai": 1.39
+},
+{
+"said": "Rẻ dữ vậy!",
+"voice": "Hải Đăng",
+"ban": 7,
+"chu": 10.0,
+"nghe": "rẻ dữ vậy",
+"dai": 0.8
+},
+{
+"said": "Cả xóm đặt ba chục cái.",
+"voice": "Hải Đăng",
+"ban": 9,
+"chu": 9.55,
+"nghe": "cả xóm đặt ba thục cái",
+"dai": 1.29
+},
+{
+"said": "Hết... hết hàng rồi chồng.",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 10.0,
+"nghe": "hết hết hàng rồi chồng",
+"dai": 1.67
+},
+{
+"said": "Vậy mẹ lấy cái em mặc.",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 9.9,
+"nghe": "vậy mẹ lấy cái em mặc",
+"dai": 1.08
+},
+{
+"said": "Chín trăm rưỡi lận đó!",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 10.0,
+"nghe": "chín trăm rưỡi lận đó",
+"dai": 1.09
+},
+{
+"said": "Anh thấy cái mác từ nãy.",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 9.57,
+"nghe": "anh thấy cái mát từ nãy",
+"dai": 1.14
+},
+{
+"said": "Cần câu này nhiêu vậy chồng?",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 9.23,
+"nghe": "cấn câu này như vậy chồng",
+"dai": 1.22
+},
+{
+"said": "...Có ba chục à.",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 10.0,
+"nghe": "có ba chục à",
+"dai": 0.79
+},
+{
+"said": "Rẻ dữ vậy!",
+"voice": "Trúc Ly",
+"ban": 10,
+"chu": 7.39,
+"nghe": "sẻ dữ vậy",
+"dai": 0.65
+}
+]

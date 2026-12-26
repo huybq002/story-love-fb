@@ -1,0 +1,98 @@
+[
+{
+"said": "Gối ơi, vợ anh đói chưa?",
+"voice": "Hải Đăng",
+"ban": 11,
+"chu": 10.0,
+"nghe": "gối ơi vợ anh đói chưa",
+"dai": 1.19
+},
+{
+"said": "Gối nói hổng đói.",
+"voice": "Trúc Ly",
+"ban": 15,
+"chu": 7.62,
+"nghe": "người nói hổng đói",
+"dai": 0.96
+},
+{
+"said": "Dạ, tụi con đang vui lắm!",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 10.0,
+"nghe": "dạ tụi con đang vui lắm",
+"dai": 1.25
+},
+{
+"said": "Ôm cái coi mẹ tin.",
+"voice": "Thục Đoan",
+"ban": 4,
+"chu": 10.0,
+"nghe": "ôm cái coi mẹ tin",
+"dai": 1.33
+},
+{
+"said": "Vợ con... hiền lắm mẹ.",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 10.0,
+"nghe": "vợ con hiền lắm mẹ",
+"dai": 1.71
+},
+{
+"said": "Sao mắt con sưng vậy?",
+"voice": "Thục Đoan",
+"ban": 0,
+"chu": 9.75,
+"nghe": "sao mắt còn sưng vậy",
+"dai": 1.18
+},
+{
+"said": "Dạ... con mới xắt hành.",
+"voice": "Trúc Ly",
+"ban": 3,
+"chu": 9.49,
+"nghe": "dạ con mới xuất hành",
+"dai": 1.67
+},
+{
+"said": "Tại con về trễ đó mẹ.",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 9.76,
+"nghe": "tại con về trễ đói mẹ",
+"dai": 1.18
+},
+{
+"said": "Ừ. Mẹ coi nồi cá đã.",
+"voice": "Thục Đoan",
+"ban": 4,
+"chu": 10.0,
+"nghe": "ừ mẹ coi nồi cá đã",
+"dai": 1.81
+},
+{
+"said": "Mẹ tắt máy rồi kìa.",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 10.0,
+"nghe": "mẹ tắt máy rồi kìa",
+"dai": 1.09
+},
+{
+"said": "Mạng lag. Ôm thêm xíu nữa.",
+"voice": "Hải Đăng",
+"ban": 6,
+"chu": 9.38,
+"nghe": "mạng lác ôm thêm xíu nữa",
+"dai": 1.77
+},
+{
+"said": "Mạng nhà mẹ tốt lắm.",
+"voice": "Thục Đoan",
+"ban": 0,
+"chu": 10.0,
+"nghe": "mạng nhà mẹ tốt lắm",
+"dai": 1.19
+}
+]
