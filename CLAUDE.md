@@ -10,7 +10,7 @@ Repo tạo video ngắn dọc 9:16 (Facebook, YouTube) và phim dài 16:9 về �
 0. **Máy mới** (chưa có `remotion/node_modules`, phiên cloud nào cũng vậy): `bash tools/cai_dat.sh`, khoảng một phút.
 1. **Đọc trước khi viết:** `HUONG-DAN-KICH-BAN.md`, `LUAT-VIET-THOAI-VIET-HOA.md` (chỉ mục 1–5; mục 6–7 dành cho phim dài), `tap/_mau.py` (mẫu có chú giải), `THU-VIEN.md` và mở các ảnh trong `thu-vien/`.
 2. Chạy `python3 tools/dung.py gan epNN` để biết 5 tập gần nhất đã dùng gì. **Đưa 3 ý tưởng** khác nhau về kiểu gây cười, kiểu kết và bối cảnh. Mỗi ý 3 dòng: hook, cú lật, câu cuối. Người dùng chọn. (Bỏ bước này nếu người dùng đã đưa sẵn kịch bản.)
-3. **Viết kịch bản chữ** (thoại + hành động trong ngoặc) vào `KICH-BAN-TAP-NN.md`, đi đủ 6 bước trong `HUONG-DAN-KICH-BAN.md`, chạy `python3 tools/dung.py soat KICH-BAN-TAP-NN.md` tới khi hết LỖI, tự chấm, rồi gửi duyệt. Được duyệt thì ghi tập đó vào `tools/so_khung.json`. **Chưa duyệt thì chưa dựng.**
+3. **Viết kịch bản chữ** (thoại + hành động trong ngoặc) vào `KICH-BAN-TAP-NN.md`, đi đủ 7 bước trong `HUONG-DAN-KICH-BAN.md`. **Viết xong lời thì diễn thử từng hành động (Bước 6) và ghi mục "Soát hành động"**: thân ở đâu, tay làm gì, vì sao. Rồi chạy `python3 tools/dung.py soat KICH-BAN-TAP-NN.md` tới khi hết LỖI, tự chấm, rồi gửi duyệt. Được duyệt thì ghi tập đó vào `tools/so_khung.json`. **Chưa duyệt thì chưa dựng.**
 4. **Viết `tap/epNN.py`** bằng `kit.py`. Không sửa `episodes.py`, `music.py`, `Root.tsx`: tập mới tự được nhận.
 5. `python3 tools/dung.py kiem epNN` → hết LỖI, xử lý hoặc giải thích từng NHẮC.
 6. `python3 tools/dung.py xem epNN` → **mở tất cả ảnh `xem/epNN_*.jpg`**, soi theo 7 câu hỏi nó in ra, liệt kê ô hỏng, sửa, xem lại. Làm ít nhất 2 vòng; vòng cuối phải không còn ô hỏng.
@@ -32,6 +32,7 @@ Repo tạo video ngắn dọc 9:16 (Facebook, YouTube) và phim dài 16:9 về �
 - Lời cute, nũng nịu, giọng Nam bộ nhẹ (hông, nè, nha). Đồ vật phải đủ to, không che mặt, không thừa.
 - Tiếng động nhỏ hơn lời nói. Không chói tai.
 - Hình phải hợp lý: đồ cầm được thì phải có tay cầm (`do=["tay:bo:…"]`, mẫu `tap/ep24.py`–`ep28.py`), không để trôi giữa khung; hành động trong kịch bản (bóp vai, đắp chăn) phải thấy trên hình và đủ người.
+- **Kịch bản phải logic, chặt chẽ nhưng vẫn vô tư, dễ thương** (người dùng góp ý ở tập 33: Bo lái xe mà ngồi trên bánh trước). Thân người và đồ vật phải thật; tính tình thì cứ ngây ngô. Đi xe dùng `xeCho` hoặc `xeMay`: người lái ngồi trên yên, sau tay lái, hai tay nắm tay lái.
 - Ý tưởng tập ngắn ưu tiên **chuyện đời thường ai cũng từng gặp** (mẫu người dùng đưa: gọi, nhắn vợ mãi không trả lời, chồng lo sốt vó). Trò thi thố, hiểu lầm chữ vẫn được nếu gần đời thường: người dùng từng loại bộ tập 24–28 rồi lại chọn dựng.
 - Nét vẽ: đầu tròn, má hồng, **không có bàn chân** (người dùng bỏ 24/12); **mắt và tay giữ kiểu cũ** (mắt to tròng trắng; **tay nét mảnh, bàn tay tròn**). Người dùng đã bỏ tay mập và tay ống có màu: đừng đổi tay nữa trừ khi họ yêu cầu rõ. Tay vẽ ở một chỗ duy nhất là `Tay.tsx`: đạo cụ cần tay riêng thì gọi `NetTay`, đừng tự vẽ que. Đã bật mặc định trong `CharOtter.tsx`. Không chép nhân vật của người khác.
 

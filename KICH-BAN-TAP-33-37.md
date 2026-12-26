@@ -17,7 +17,7 @@ Hook: **MÌNH QUÊN GÌ HÔNG TA?**
 Khung: việc nhỏ hỏng dần · Ai thắng: Mít · Ai thương: Bo
 Kiểu gây cười: quên trước quên sau · Kiểu kết: phát hiện muộn
 Bối cảnh: đầu hẻm buổi sáng (vừa đi đã nhớ ra) → trước cửa nhà (quay về kiểm) → đường ven biển (chạy một mình) → trước cửa nhà nắng gắt (quay lại đón vợ)
-Đồ cầm tay: Bo hai tay nắm tay lái. Phao vịt và vali cột trên yên, nằm giữa hai người nên Bo không thấy vợ. Mít cầm chai kem chống nắng tay phải, lấy trong nhà ra. Sợi dây ràng Bo tháo từ vali, quấn quanh eo hai đứa.
+Đồ cầm tay: Bo ngồi trên yên, sau tay lái, hai tay nắm tay lái. Phao vịt và vali cột giữa yên, Mít ngồi cuối yên, nên Bo không thấy vợ. Mít cầm chai kem chống nắng tay phải, lấy trong nhà ra. Sợi dây ràng Bo tháo từ vali, quấn quanh eo hai đứa.
 
 - *(Khung đầu: xe máy chất đồ cao hơn đầu, phao vịt to đùng kẹp giữa hai đứa, vừa ra tới đầu hẻm.)*
 - Mít: Khoan! Khóa cửa chưa chồng?
@@ -28,6 +28,7 @@ Bối cảnh: đầu hẻm buổi sáng (vừa đi đã nhớ ra) → trước c
 - Bo: Bếp lạnh ngắt luôn.
 - *(1.6 – Mít vỗ trán, tuột xuống xe, chạy vô nhà. Bo đang siết dây phía trước, không hay.)*
 - Bo: Đủ hết rồi. Đi nha vợ!
+- *(0.7 – Phao vịt kêu "chít". Bo tưởng vợ dạ, cười toe.)*
 - *(1.6 – Xe vọt đi. Mít ôm chai kem chống nắng đứng ở cửa, há miệng.)*
 - *(Biển xanh chạy ngang. Bo phơi phới. Sau lưng, phao vịt gật gù theo xe.)*
 - Bo: Bữa nay vợ ngoan ghê.
@@ -41,6 +42,20 @@ Bối cảnh: đầu hẻm buổi sáng (vừa đi đã nhớ ra) → trước c
 - Mít: Cột em chi vậy?
 - Bo: Đồ quý phải ràng cho kỹ.
 - *(3.4 – Xe chạy xa dần. Phao vịt ngồi lại trước thềm. Sau lưng nó, cửa nhà mở toang. Giữ hình.)*
+
+Soát hành động:
++ Ra đầu hẻm · Bo trên yên sau tay lái, Mít cuối yên · Bo nắm tay lái, Mít vịn phao · đồ cao chắn giữa nên hai đứa không thấy nhau
++ Coi khóa cửa · cận ổ khóa, không có người · không · Mít hỏi nên phải quay về
++ Bo chạy vô bếp · Mít vẫn ngồi trên yên, Bo xuống xe vô cửa · tay không, trở ra giơ tay OK · vì Mít hỏi bếp; Bo mở khóa nên từ đây cửa mở
++ Mít vỗ trán, tuột xuống vô nhà · Bo đã lên yên lại, đang cúi · Bo siết dây, Mít vỗ trán · nhớ ra kem; Bo cúi nên không hay
++ Vịt kêu "chít" · Bo trên yên, chỗ Mít trống · Bo nắm tay lái · gió đè vịt; Bo tưởng vợ dạ nên mới dám đi
++ Xe vọt đi · xe chạy về phía đầu xe, Mít đứng bậc thềm · Mít cầm chai kem · vừa lấy kem ra thì xe đã chạy
++ Vịt gật gù · Bo trên yên, vịt giữa yên · Bo nắm tay lái · đường xóc; Bo nhìn đường nên tưởng là vợ
++ Bo quay lại · xe thắng, vịt chồm tới · Bo vẫn nắm tay lái · hỏi hoài không ai trả lời
++ Về tới nhà · Bo đứng trước thềm, còn đội nón; Mít ngồi thềm, không đội nón · Mít khoanh tay · Bo vừa xuống xe, Mít chờ nãy giờ
++ Mít lên xe · Mít ngồi sát lưng Bo, đồ dời ra cuối yên, vịt xuống đất · Bo đỡ vợ · nhường chỗ của vịt cho vợ
++ Ràng dây · cả hai trên yên · Bo quấn dây rồi nắm lại tay lái · sợ quên vợ lần nữa
++ Xe đi xa · hai đứa trên xe, vịt ở thềm · Bo nắm tay lái · lo ràng vợ nên quên vịt, quên luôn cửa
 
 Câu hỏi cuối: Nhà bạn hay quên gì nhất?
 

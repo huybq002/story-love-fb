@@ -21,12 +21,13 @@ Người dùng đưa sẵn kịch bản hoặc nói "duyệt" thì bỏ qua đi�
 
 ## Tự soát trước khi gửi kịch bản
 - Đã chạy `python3 tools/dung.py soat KICH-BAN-TAP-NN.md` hết LỖI chưa? Dòng "Đồ cầm tay" đã trả lời ai cầm gì chưa?
+- Đã **diễn thử từng hành động** (Bước 6 trong `HUONG-DAN-KICH-BAN.md`) và ghi mục "Soát hành động" chưa? Tự đứng dậy làm theo từng nhịp trong đầu: ngồi đâu, tay nào, vì sao.
 - **Câu kết:** người xem chưa biết gì trước đó có hiểu không? Nếu cần nghe đầu dây bên kia nói gì, phải cho họ nghe.
 - **Đồ vật có hợp lý không?** Hộp to hơn người thì trước đó giấu ở đâu? Đồ vật có tự đổi cỡ không?
 - **Đoạn cuối có vội không?** So với số giây ở mục "Nhịp đoạn cuối" trong `HUONG-DAN-KICH-BAN.md`.
 
 ## Tự soát ảnh xem trước
-Ngoài 7 câu hỏi máy in ra: phụ đề có chạm đạo cụ ở nửa dưới khung không, và cỡ đạo cụ có giữ nguyên giữa hai câu liền nhau không.
+Mở mục "Soát hành động" của kịch bản, so từng dòng với ô ảnh tương ứng: **thân có đúng chỗ không** (ngồi trên yên hay trên bánh xe), tay có chạm đúng món không. Đừng chỉ soi mặt và phụ đề. Ngoài 7 câu hỏi máy in ra: phụ đề có chạm đạo cụ ở nửa dưới khung không, và cỡ đạo cụ có giữ nguyên giữa hai câu liền nhau không.
 
 ## Khi giao video
 Nói: dài bao nhiêu giây, đã soi khung hình mấy vòng, âm lượng đo được, **chưa nghe tiếng**, và những câu cần người dùng nghe. Rồi đề nghị viết tài liệu đăng bằng skill `dang-youtube`.

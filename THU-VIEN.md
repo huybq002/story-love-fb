@@ -238,6 +238,10 @@ Các bối cảnh cũ trong `Sets.tsx`, `SetsNew.tsx` chưa căn cho bố cục 
 | `tayOm` | tay Bo vòng sau lưng, đặt lên vai ngoài của Mít |
 | `namSofa` | Mít nằm dài trên sofa (Mít ở [320,990,0.9], cần tay an) |
 | `goiKeSofa` | gối kê đầu trên sofa (đi với namSofa) |
+| `xeCho` | xe máy yên dài, vẽ trước người ngồi. Người lái PHẢI ở [420,887,0.78] (trên yên, sau tay lái), hai tay: tay:bo:-337,244,-220,330/-188,244,-20,330; người sau [885,…] hoặc sát lưng [735,…] |
+| `doCho` | vali và nồi cơm cột giữa yên xeCho; sau = dời ra cuối yên |
+| `vitCho` | phao vịt cột giữa yên xeCho; chom = xe thắng gấp, vịt chồm sát mặt Bo; dat = đặt xuống đất; nha = bị bỏ quên trước thềm (cảnh xe đi xa) |
+| `dayCho` | dây ràng quấn eo hai đứa ngồi xeCho (Bo 420, Mít 735) |
 
 ## Biểu cảm (`bo="gian@nhau"`)
 `thuong`, `ngay_tho`, `xin`, `cuoi`, `cuoi_ngai`, `hoang`, `ngo_ngac`, `quat`, `tinh_bo`, `nghi_ngo`, `gian`, `buon`, `khoc`, `ngu`. Hướng nhìn sau `@`: `nhau` (sang người kia), `do` (xuống đạo cụ giữa), `trai`, `phai`, `len`, `xuong`, `thang`.

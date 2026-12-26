@@ -82,6 +82,17 @@ def kiem(ma, ls, moi_tap, ten):
         if "h" in sc and "w" in sc and 0 < sc["h"][0] < 1080 and 0 < sc["w"][0] < 1080:
             d = abs(sc["h"][0] - sc["w"][0]) / (464 * (sc["h"][2] + sc["w"][2]) / 2)
             if d < 0.7: W(i, "hai cái đầu che nhau nhiều, giãn vị trí ra")
+        # di xe: nguoi lai tren yen, sau tay lai, tay nam tay lai (loi tap 33 ban dau)
+        for p in l.get("pr", []):
+            n, _, a = p.partition(":"); X = TV.get("cho_ngoi", {}).get(n)
+            if not X or a == "dat": continue
+            for k, ten_ai in (("h", "Bo"), ("w", "Mít")):
+                q = sc.get(k); lai = k == "h"
+                if not q or q[0] > 1080 or (a == "dung" and not lai): continue
+                if q[0] < X["tay_lai"] + 40: E(i, f"{ten_ai} ngồi trước tay lái của {n} (x={q[0]}): phải ngồi trên yên, x từ {X['tay_lai'] + 40} tới {X['yen'][1]}")
+                elif q[0] > X["yen"][1]: E(i, f"{ten_ai} ngồi lọt ra sau yên {n} (x={q[0]})")
+                if abs(q[1] + 421 * q[2] - X["mat_yen"]) > 45: E(i, f"{ten_ai} không chạm mặt yên {n}: y + 421*cỡ phải gần {X['mat_yen']}")
+            if a != "dung" and "h" in sc and not any(z.startswith("tay:bo:") and "-/" not in z and not z.endswith("/-") for z in l["pr"]): E(i, f"{n} đang chạy mà Bo không nắm tay lái bằng hai tay (tay:bo:.../...)")
         if l.get("foc") and l["foc"][2] > 1.7: W(i, "cận cảnh quá 1.7 lần, mặt có thể tràn khung")
         if truoc is not None and not dau:
             a, b = ({re.split("[:@]", p)[0] for p in q.get("pr", [])} - {"tay"} for q in (truoc, l))

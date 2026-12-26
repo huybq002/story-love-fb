@@ -651,6 +651,22 @@
   "goiKeSofa": [
    "",
    "gối kê đầu trên sofa (đi với namSofa)"
+  ],
+  "xeCho": [
+   "(dung)?",
+   "xe máy yên dài, vẽ trước người ngồi. Người lái PHẢI ở [420,887,0.78] (trên yên, sau tay lái), hai tay: tay:bo:-337,244,-220,330/-188,244,-20,330; người sau [885,…] hoặc sát lưng [735,…]"
+  ],
+  "doCho": [
+   "(sau)?",
+   "vali và nồi cơm cột giữa yên xeCho; sau = dời ra cuối yên"
+  ],
+  "vitCho": [
+   "(chom|dat|nha)?",
+   "phao vịt cột giữa yên xeCho; chom = xe thắng gấp, vịt chồm sát mặt Bo; dat = đặt xuống đất; nha = bị bỏ quên trước thềm (cảnh xe đi xa)"
+  ],
+  "dayCho": [
+   "!?",
+   "dây ràng quấn eo hai đứa ngồi xeCho (Bo 420, Mít 735)"
   ]
  },
  "anh_mau": {
@@ -1473,6 +1489,30 @@
    [
     "mit@mit"
    ]
+  ],
+  "xeCho": [
+   "duongBien",
+   [
+    "dung"
+   ]
+  ],
+  "doCho": [
+   "duongBien",
+   [
+    ""
+   ]
+  ],
+  "vitCho": [
+   "duongBien",
+   [
+    ""
+   ]
+  ],
+  "dayCho": [
+   "nhaTrua",
+   [
+    ""
+   ]
   ]
  },
  "hanh_dong": {
@@ -1560,5 +1600,23 @@
    "apron",
    "dam"
   ]
+ },
+ "cho_ngoi": {
+  "xeMay": {
+   "tay_lai": 343,
+   "yen": [
+    436,
+    916
+   ],
+   "mat_yen": 1228
+  },
+  "xeCho": {
+   "tay_lai": 304,
+   "yen": [
+    345,
+    1035
+   ],
+   "mat_yen": 1228
+  }
  }
 }

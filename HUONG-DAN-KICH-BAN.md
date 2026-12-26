@@ -58,7 +58,23 @@ Mỗi đồ vật trong hành động: **ai cầm, tay nào, lấy ở đâu ra,
 
 Cùng lúc ghi "Bối cảnh": 3–5 nơi, mỗi nơi kèm lý do đổi. Kiểm sự liền mạch khi đổi: còn ướt không, đang cầm gì, đồng hồ và ánh sáng ngoài cửa sổ có khớp giờ không, đồ vật đã ở cảnh sau hay chưa.
 
-## Bước 6: soát bằng máy rồi tự chấm
+## Bước 6: diễn thử từng hành động (bắt buộc, làm sau khi viết xong lời)
+Người dùng bắt lỗi ở tập 33: Bo "lái xe" mà ngồi trên bánh trước, yên thì trống. Kịch bản chỉ ghi "Bo nắm tay lái", không ai hỏi Bo **ngồi ở đâu**.
+
+**Nguyên tắc: thân người và đồ vật phải thật, tính tình thì cứ vô tư.** Bo được quên vợ, được tưởng phao vịt là vợ (vô tư, dễ thương). Bo không được lái xe khi không ngồi trên yên (sai). Đừng sửa cho nhân vật khôn ra; chỉ sửa cho việc họ làm có thể xảy ra.
+
+Đi từng nhịp trong ngoặc, trả lời đủ 5 câu. Câu nào phải ngập ngừng thì sửa kịch bản, đừng để tới lúc dựng:
+1. **Thân ở đâu?** Ngồi, đứng, nằm trên cái gì, quay mặt hướng nào. Đi xe: người lái trên yên, sau tay lái, hai tay nắm tay lái; người sau trên yên; đồ chở cũng phải có chỗ trên xe; xe chạy về phía đầu xe.
+2. **Tay làm gì?** Mỗi người chỉ có hai tay. Tay đang cầm món này thì không cầm thêm món kia.
+3. **Từ nhịp trước qua đây bằng cách nào?** Ai mở cửa, ai xuống xe, đồ để lại đâu, còn đội nón không. Đồ không tự hiện, tự mất, tự đổi cỡ.
+4. **Vì sao làm vậy, và người kia có thấy không?** Mỗi nhịp là hậu quả của nhịp trước ("vì vậy", "nhưng"), không phải "rồi thì". Nếu một người không hay biết, hình phải cho thấy vì sao (bị che, đang cúi, đang ngủ).
+5. **Hình có vẽ được không?** Khung dọc hẹp: đủ chỗ cho hai cái đầu và món đồ không? Không đủ thì đổi đồ, đừng nhét.
+
+Ghi kết quả vào mục **Soát hành động**, mỗi nhịp diễn một dòng bắt đầu bằng `+`, theo mẫu ở tập 33 trong `KICH-BAN-TAP-33-37.md`:
+`+ việc · thân ở đâu · tay · vì sao, người kia có thấy không`
+Từ tập 38, thiếu mục này là máy báo LỖI. Cuối cùng đọc lại lần nữa: sửa logic xong mà mất nét ngây ngô, nũng nịu thì sửa cách khác.
+
+## Bước 7: soát bằng máy rồi tự chấm
 `python3 tools/dung.py soat KICH-BAN-TAP-NN.md` bắt câu dài, câu trùng tập cũ, kiểu và khung lặp, một người thắng hoài, đối đáp quá dài. Hết LỖI mới gửi duyệt. Cách trình bày: chép theo `KICH-BAN-TAP-29-32.md`. Khi được duyệt, thêm một dòng cho tập đó vào `tools/so_khung.json`.
 
 Máy không biết kịch bản có hay không. Phần đó vẫn phải tự chấm ở cuối file này.
@@ -114,11 +130,12 @@ Thiếu thời gian thì bỏ bớt câu ở nửa đầu, đừng ép đoạn c
 ## Phân tích nhanh tập 17 "Mèo ăn đó"
 Bo rời đi ba lần (muối, tiêu, tương). Mỗi lần Mít ăn một miếng, trứng nhỏ dần. Khán giả thấy, Bo không thấy. Lần thứ tư trò cười **đổi kiểu**: Bo buồn thật, nói mai không nấu nữa, Mít hoảng và lộ ra "Em chê để mai anh nấu lại mà". Sau khoảng lặng ấm, tập phim **không** dừng ở đó mà bẻ về trò cũ: "Mèo ăn đó". Bài học: ba lần lặp, lần cuối phải lật; cảm xúc đặt trước cú cười cuối, không đặt sau.
 
-## Tự chấm trước khi gửi duyệt (mỗi mục 0–2 điểm, dưới 12/16 thì viết lại)
+## Tự chấm trước khi gửi duyệt (mỗi mục 0–2 điểm, dưới 14/18 thì viết lại)
 | Mục | 0 | 2 |
 |---|---|---|
 | 3 giây đầu | giới thiệu | đã có va chạm |
 | Che lời, chỉ xem hình | không hiểu | hiểu trò cười |
+| Hành động | có nhịp không thể xảy ra | nhịp nào cũng làm theo được, mà vẫn ngây ngô |
 | Leo thang | các bậc bằng nhau | bậc sau bất ngờ hơn |
 | Đổi vai | không có | có, và hợp lý |
 | Tình cảm | bằng câu nói | bằng việc làm |
@@ -126,4 +143,4 @@ Bo rời đi ba lần (muối, tiêu, tương). Mỗi lần Mít ăn một miế
 | Khác 5 tập gần nhất | chỉ khác nhãn, cùng khung chuyện | khác khung, khác người thắng |
 | Người xem có ai để gửi | không | nghĩ ra ngay một người |
 
-Chấm thật: đừng cho cả bộ 14–15 điểm. Xếp hạng các tập từ mạnh tới yếu, tập yếu nhất thì viết lại hoặc bỏ. Ghi **một điểm yếu nhất** và cách đã sửa nó. Sau đó thử bỏ bớt 2 câu; nếu chuyện vẫn hiểu thì bỏ luôn.
+Chấm thật: đừng cho cả bộ 16–17 điểm. Xếp hạng các tập từ mạnh tới yếu, tập yếu nhất thì viết lại hoặc bỏ. Ghi **một điểm yếu nhất** và cách đã sửa nó. Sau đó thử bỏ bớt 2 câu; nếu chuyện vẫn hiểu thì bỏ luôn.

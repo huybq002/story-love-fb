@@ -4,6 +4,7 @@ import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); GOC = os.path.dirname(HERE); sys.path[:0] = [GOC, HERE]
 from kiem_tra import kieu, so_chu, uoc, da_dung, CHU_CAU, CHU_HOOK, GIAY_MAX, CHAO
 MUC = {"khung": "Khung", "thang": "Ai thắng", "thuong": "Ai thương", "kc": "Kiểu gây cười", "kk": "Kiểu kết", "tay": "Đồ cầm tay", "boi": "Bối cảnh"}
+SOAT_TU = 38
 AI = {"Mít": "mit", "Bo": "bo"}
 
 
@@ -11,11 +12,12 @@ def doc(p):
     """-> {29: dict(hook, muc, dong=[(ai|None, loi, giay)])}"""
     ra = {}
     for kh in re.split(r"(?m)^## (?=Tập \d+)", open(p, encoding="utf-8").read())[1:]:
-        kh = re.split(r"(?m)^## ", kh)[0]; so = int(re.match(r"Tập (\d+)", kh)[1]); d = dict(muc={}, dong=[], hook="")
+        kh = re.split(r"(?m)^## ", kh)[0]; so = int(re.match(r"Tập (\d+)", kh)[1]); d = dict(muc={}, dong=[], hook="", soat=[])
         for l in kh.splitlines():
             if m := re.match(r"Hook:\s*\*\*(.+?)\*\*", l): d["hook"] = m[1]
             for k, t in MUC.items():
                 if m := re.search(rf"(?:^|· ){t}:\s*([^·]+)", l): d["muc"].setdefault(k, m[1].strip(" .*"))
+            if l.startswith("+ "): d["soat"].append(l[2:])
             if not l.startswith("- "): continue
             for g in re.findall(r"\*\((\d+(?:[.,]\d+)?) –", l): d["dong"].append((None, "", float(g.replace(",", "."))))
             loi = re.sub(r"\*\(.*?\)\*", "", l[2:]).strip()
@@ -38,6 +40,11 @@ def soat(so, d, truoc, cu):
         if so_chu(t) > CHU_CAU: E(f"{so_chu(t)} chữ, tối đa {CHU_CAU}: {t}")
         if re.search(r"\b(yêu|thương) (em|anh|vợ|chồng)\b", t.lower()) and "vợ yêu" not in t.lower(): W(f"nói thẳng tình cảm, thử thay bằng việc làm: {t}")
         if so_chu(t) >= 3 and (c := cu.get(kieu(t.strip(" .!?")))): W(f"câu đã dùng ở {c}: {t}")
+    # Buoc 6: dien thu tung hanh dong, bat buoc tu tap 38
+    if so >= SOAT_TU or d["soat"]:
+        if len(d["soat"]) < len(im): E(f"mục 'Soát hành động' có {len(d['soat'])} dòng '+', cần {len(im)} (mỗi nhịp diễn một dòng: việc · thân ở đâu · tay · vì sao)")
+        for x in d["soat"]:
+            if x.count("·") < 3: E(f"soát hành động thiếu ý (cần 4 phần cách nhau bằng '·'): {x[:60]}")
     giay = sum(uoc(dict(text=t)) + 0.15 for _, t in noi) + sum(im)
     if giay > GIAY_MAX: E(f"ước {giay:.0f} giây, tối đa {GIAY_MAX}")
     if len(im) < 5: E(f"{len(im)} nhịp chỉ diễn, cần ít nhất 5")

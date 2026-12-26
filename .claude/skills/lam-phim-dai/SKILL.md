@@ -75,3 +75,6 @@ Tập cuối mùa trả hết hạt giống mạch A–D. Trước khi viết t�
 
 ## Khi giao video
 Nói: dài bao lâu, đã soi khung hình mấy vòng, âm lượng đo được, **chưa nghe tiếng**, câu nào cần người dùng nghe, và tập này trả gì, gieo gì. Hỏi trước khi viết bài đăng: tập 1 đã có bài đăng riêng, khung của `dang-youtube` dành cho Shorts.
+
+## Diễn thử từng hành động (sau khi viết xong lời)
+Áp dụng Bước 6 trong `HUONG-DAN-KICH-BAN.md` cho từng cảnh: thân ở đâu, tay làm gì, từ nhịp trước qua bằng cách nào, vì sao, người kia có thấy không. Thân người và đồ vật phải thật, tính tình thì cứ vô tư. Ghi kết quả vào kịch bản trước khi gửi duyệt.
