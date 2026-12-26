@@ -1,0 +1,186 @@
+# Kịch bản tập 33–37 (chờ duyệt, chưa dựng)
+
+Số trong ngoặc là số giây diễn không lời.
+
+| Tập | Nhà nào cũng từng... | Điều riêng của nhà này | Tình cảm nằm ở |
+|---|---|---|---|
+| 33 | ra khỏi nhà rồi quay lại vì quên đồ | món bị quên cuối cùng là vợ | gần cuối, bằng sợi dây ràng |
+| 34 | mua đồ rồi khai giá thấp | chồng tin thiệt, đặt giùm cả xóm | không có, cười tới cuối |
+| 35 | đang giận mà mẹ gọi tới | đóng kịch ôm nhau, rồi hổng ai chịu buông | giữa tập |
+| 36 | nhổ tóc bạc cho nhau | người nhổ ăn gian, người kia nói xạo để thương | cuối tập |
+| 37 | nói "tới đầu hẻm rồi" mà chưa đi | cả hai cùng xạo, đụng mặt ở quán cơm | trong câu gọi món |
+
+---
+
+## Tập 33: Mình quên gì hông ta
+Hook: **MÌNH QUÊN GÌ HÔNG TA?**
+Khung: việc nhỏ hỏng dần · Ai thắng: Mít · Ai thương: Bo
+Kiểu gây cười: quên trước quên sau · Kiểu kết: phát hiện muộn
+Bối cảnh: đầu hẻm buổi sáng (vừa đi đã nhớ ra) → trước cửa nhà (quay về kiểm) → đường ven biển (chạy một mình) → trước cửa nhà nắng gắt (quay lại đón vợ)
+Đồ cầm tay: Bo hai tay nắm tay lái. Phao vịt và vali cột trên yên, nằm giữa hai người nên Bo không thấy vợ. Mít cầm chai kem chống nắng tay phải, lấy trong nhà ra. Sợi dây ràng Bo tháo từ vali, quấn quanh eo hai đứa.
+
+- *(Khung đầu: xe máy chất đồ cao hơn đầu, phao vịt to đùng kẹp giữa hai đứa, vừa ra tới đầu hẻm.)*
+- Mít: Khoan! Khóa cửa chưa chồng?
+- Bo: Rồi... Hình như rồi.
+- *(1.4 – Xe quay đầu. Về tới cửa: khóa kỹ, còn quấn thêm ba vòng xích.)*
+- Mít: Còn bếp, tắt chưa?
+- *(1.2 – Bo mở khóa, chạy vô, chạy ra, tay làm dấu OK.)*
+- Bo: Bếp lạnh ngắt luôn.
+- *(1.6 – Mít vỗ trán, tuột xuống xe, chạy vô nhà. Bo đang siết dây phía trước, không hay.)*
+- Bo: Đủ hết rồi. Đi nha vợ!
+- *(1.6 – Xe vọt đi. Mít ôm chai kem chống nắng đứng ở cửa, há miệng.)*
+- *(Biển xanh chạy ngang. Bo phơi phới. Sau lưng, phao vịt gật gù theo xe.)*
+- Bo: Bữa nay vợ ngoan ghê.
+- *(1.4 – Phao vịt gật gật.)*
+- Bo: Im re vậy, giận anh hả?
+- *(2.0 – Bo quay lại. Mặt vịt sát mặt Bo. Hai đứa nhìn nhau. Xe thắng két.)*
+- *(1.4 – Trước cửa nhà. Mít ngồi bậc thềm, kem trắng bóc cả mặt. Bo thở hồng hộc.)*
+- Mít: Chồng quên gì hông ta?
+- Bo: Quên... kem chống nắng.
+- *(2.2 – Mít quay lưng. Bo bê phao vịt xuống đất, đỡ vợ lên ngồi sát lưng mình, lấy dây ràng quấn eo hai đứa.)*
+- Mít: Cột em chi vậy?
+- Bo: Đồ quý phải ràng cho kỹ.
+- *(3.4 – Xe chạy xa dần. Phao vịt ngồi lại trước thềm. Sau lưng nó, cửa nhà mở toang. Giữ hình.)*
+
+Câu hỏi cuối: Nhà bạn hay quên gì nhất?
+
+## Tập 34: Có năm chục à
+Hook: **CÁI NÀY CÓ NĂM CHỤC À**
+Khung: lời nói dối phình to · Ai thắng: hòa · Ai thương: không ai
+Kiểu gây cười: giấu đồ hụt · Kiểu kết: dừng hình
+Bối cảnh: góc tủ áo có gương → cận màn hình tin nhắn → phòng khách (Mít ngồi tính tiền) → hiên nhà (Mít đem hộp ra giấu, lòi cây cần câu)
+Đồ cầm tay: Mít mặc đầm mới, mác giá còn đeo sau lưng, hai tay ôm hộp giấy. Bo cầm điện thoại tay phải. Mít bấm máy tính trên bàn. Cần câu Bo giấu sau chậu cây. Cuối tập Mít cầm điện thoại, Bo với tay chụp.
+
+- *(Khung đầu: Mít xoay trước gương, đầm mới lấp lánh, giấy gói đầy sàn. Bo ló đầu vô.)*
+- Bo: Đầm mới hả vợ?
+- Mít: Đồ xả kho, có năm chục à.
+- *(1.4 – Mít cười, lùi vô góc. Trong gương: mác giá sau lưng ghi 950.000.)*
+- Bo: Rẻ dữ vậy!
+- *(1.2 – Bo rút điện thoại, bấm lia lịa. Mít hết cười.)*
+- *(2.0 – Cận mấy dòng tin nhắn nhảy lên: MẸ LẤY 2 CÁI. DÌ BA LẤY 5 CÁI. CẢ XÓM LẤY 23 CÁI. Ting ting ting. Chưa thấy ai gửi.)*
+- Bo: Cả xóm đặt ba chục cái.
+- *(1.6 – Phòng khách. Mít bấm máy tính, số dài tràn màn hình, mồ hôi rớt lộp độp.)*
+- Mít: Hết... hết hàng rồi chồng.
+- Bo: Vậy mẹ lấy cái em mặc.
+- *(1.4 – Bo chìa tờ năm chục. Mít ôm chặt cái đầm.)*
+- Mít: Chín trăm rưỡi lận đó!
+- *(2.0 – Im. Bo tỉnh bơ, xoay điện thoại lại cho thấy trọn màn hình: "GHI CHÚ CỦA BO". Nãy giờ Bo tự gõ một mình.)*
+- Bo: Anh thấy cái mác từ nãy.
+- *(2.0 – Mít quê, ôm hộp ra hiên bỏ. Sau chậu cây lòi ra cây cần câu mới tinh.)*
+- Mít: Cần câu này nhiêu vậy chồng?
+- *(1.2 – Bo nuốt nước miếng.)*
+- Bo: ...Có ba chục à.
+- Mít: Rẻ dữ vậy!
+- *(3.2 – Mít rút điện thoại ra bấm. Bo bay tới chụp. Dừng hình giữa không trung.)*
+
+Câu hỏi cuối: Gửi người hay khai "có năm chục à".
+
+## Tập 35: Đang giận mà mẹ gọi
+Hook: **ĐANG GIẬN MÀ MẸ GỌI**
+Khung: đóng kịch cho người ngoài coi · Ai thắng: Bo · Ai thương: cả hai
+Kiểu gây cười: giả vờ rồi thành thật · Kiểu kết: người thứ ba xen vào
+Bối cảnh: sofa có bức tường gối → màn hình điện thoại, bếp nhà mẹ → bàn cơm tối qua (nhớ lại vì sao giận) → sofa, gối nằm la liệt
+Đồ cầm tay: Mít hai tay chồng gối. Điện thoại dựng trên bàn trước sofa, không ai cầm. Bo một tay ôm vai Mít, tay kia lau mắt vợ. Mít nhéo hông Bo dưới tầm máy.
+
+- *(Khung đầu: hai đứa ngồi hai đầu sofa, quay lưng, giữa là tường gối cao tới mũi.)*
+- Bo: Gối ơi, vợ anh đói chưa?
+- Mít: Gối nói hổng đói.
+- *(1.2 – Mít chồng thêm một cái gối nữa.)*
+- *(1.4 – Điện thoại reo: MẸ gọi video. Hai đứa quay phắt lại nhìn nhau.)*
+- *(1.4 – Gối bay tứ tung. Hai đứa dính sát vai, cười toe.)*
+- Mít: Dạ, tụi con đang vui lắm!
+- Mẹ: Ôm cái coi mẹ tin.
+- *(1.6 – Bo ôm cứng đơ như khúc gỗ. Dưới tầm máy, Mít nhéo hông Bo.)*
+- Bo: Vợ con... hiền lắm mẹ.
+- Mẹ: Sao mắt con sưng vậy?
+- *(1.6 – Mít hết cười. Bo quay qua nhìn mắt vợ, giờ mới thấy.)*
+- *(2.0 – Tối qua: mâm cơm đậy lồng bàn, đồng hồ 11 giờ, Mít ngồi gục một mình.)*
+- Mít: Dạ... con mới xắt hành.
+- *(2.2 – Tay Bo đang ôm hờ, từ từ siết lại. Tay kia chùi khóe mắt vợ.)*
+- Bo: Tại con về trễ đó mẹ.
+- Mẹ: Ừ. Mẹ coi nồi cá đã.
+- *(2.0 – Mẹ úp điện thoại xuống bàn, màn hình tối thui. Hai đứa vẫn ôm, hổng ai nhúc nhích.)*
+- Mít: Mẹ tắt máy rồi kìa.
+- Bo: Mạng lag. Ôm thêm xíu nữa.
+- *(1.4 – Mít cười, dụi đầu vô vai Bo.)*
+- Mẹ: Mạng nhà mẹ tốt lắm.
+- *(3.2 – Hai đứa giật bắn. Màn hình sáng lại, mẹ cầm vá cười. Cái gối cuối cùng rớt trúng đầu Bo. Giữ hình.)*
+
+Câu hỏi cuối: Đang giận mà mẹ gọi, bạn làm sao?
+
+## Tập 36: Một sợi một ngàn
+Hook: **MỘT SỢI MỘT NGÀN NHA**
+Khung: đổi vai trọn · Ai thắng: Bo · Ai thương: Bo
+Kiểu gây cười: ăn gian bị bắt · Kiểu kết: đồ vật nói thay lời
+Bối cảnh: hiên nhà nắng sớm → phòng khách (trời đổ mưa, ôm ghế chạy vô, đổi lượt) → bàn gương phòng ngủ ban đêm (Mít tháo nơ)
+Đồ cầm tay: Mít cầm nhíp tay phải, tóc nhổ được nắm trong tay trái. Ly đựng tiền xu đặt trên bàn nhỏ bên cạnh. Tới lượt Bo thì Bo cầm nhíp. Ban đêm Mít cầm một đồng xu, đặt vô lòng bàn tay Bo đang ngủ.
+
+- *(Khung đầu: Bo ngồi trước nhăn mặt, Mít đứng sau giơ nhíp lên cao. Phựt!)*
+- Mít: Bạc nè! Một ngàn!
+- *(1.0 – Đồng xu rớt vô ly. Keng.)*
+- *(1.6 – Phựt, keng. Phựt, keng. Phựt, keng. Mỗi lần một nhanh hơn.)*
+- Bo: Sao anh già lẹ vậy?
+- Mít: Tại chồng hay cãi vợ đó.
+- *(1.8 – Sau lưng Bo, Mít xòe tay: toàn tóc nâu. Mít ngó quanh, giấu ra sau.)*
+- Bo: Đưa anh coi mấy sợi đó.
+- *(1.4 – Bo cầm lên soi: một sợi bạc, chín sợi nâu.)*
+- Mít: Mấy sợi này... sắp bạc.
+- *(1.4 – Sấm. Mưa ào xuống. Hai đứa ôm ghế, ôm ly tiền chạy vô nhà.)*
+- Bo: Giờ tới lượt anh nhổ!
+- *(1.4 – Đổi chỗ. Bo hí hửng kéo ly tiền về phía mình, bấm nhíp tách tách.)*
+- *(2.4 – Bo vạch tóc vợ. Dưới cái nơ: một sợi bạc. Nụ cười Bo tắt từ từ.)*
+- Mít: Có sợi nào hông chồng?
+- *(2.2 – Bo bỏ nhíp xuống. Vuốt tóc che lại, sửa cái nơ cho ngay.)*
+- Bo: Hổng có. Còn trẻ măng à.
+- *(2.2 – Ban đêm. Mít tháo nơ trước gương, thấy sợi bạc. Quay lại nhìn Bo ngủ khò.)*
+- Mít: Chồng nói xạo dở ghê.
+- *(3.4 – Mít lấy một đồng xu trong ly, đặt vô lòng bàn tay Bo. Tay Bo nắm lại. Giữ hình.)*
+
+Câu hỏi cuối: Ai đang nhổ tóc bạc cho bạn?
+
+## Tập 37: Tới đầu hẻm rồi
+Hook: **ANH TỚI ĐẦU HẺM RỒI**
+Khung: người xem biết trước · Ai thắng: hòa · Ai thương: cả hai
+Kiểu gây cười: cả hai cùng xạo · Kiểu kết: quay lại câu đầu
+Bối cảnh: tiệm hớt tóc → sofa nhà, bếp lạnh tanh phía sau → đường phố (Bo chạy) → quán cơm tấm vỉa hè
+Đồ cầm tay: Bo cầm điện thoại tay phải, khăn choàng hớt tóc đeo trên cổ tới cuối tập. Mít cầm điện thoại tay trái, dưa leo dán trên mặt. Ở quán mỗi đứa một hộp cơm trên quầy, cuối tập mỗi đứa một cái muỗng.
+
+- *(Khung đầu: Bo ngồi ghế tiệm hớt tóc, nửa đầu xù bông, nửa đầu láng o, kéo bay lách cách. Tay cầm điện thoại.)*
+- Bo: Anh tới đầu hẻm rồi vợ!
+- *(1.2 – Tông-đơ kêu rè rè. Bo bịt điện thoại lại.)*
+- Bo: Cơm chín chưa vợ?
+- Mít: Chín rồi, em đang dọn nè.
+- *(1.4 – Mít nằm dài trên sofa, dưa leo đầy mặt. Phía sau, bếp trống trơn, nồi úp ngược.)*
+- Mít: Về lẹ nha, canh nguội đó.
+- *(1.2 – Cúp máy. Cả hai cùng mở mắt to.)*
+- *(1.6 – Bo phóng ra đường, khăn choàng bay phấp phới, nửa đầu tóc rung rung.)*
+- *(1.4 – Quán cơm tấm. Hai đứa chen tới quầy từ hai bên, quay lưng vô nhau, thở dốc.)*
+- Bo: Thêm bì nha cô, vợ con thích.
+- Mít: Thêm trứng nha cô, chồng con thích.
+- *(2.2 – Đứng hình. Từ từ quay lại. Một lát dưa leo rớt cái bẹp xuống quầy.)*
+- Mít: Đầu hẻm nhà mình đây hả?
+- Bo: Canh em nấu đây hả?
+- *(2.0 – Im. Hai đứa cùng nhìn xuống hai hộp cơm giống hệt nhau, phì cười.)*
+- *(2.0 – Ngồi ăn chung một bàn. Bo gắp trứng qua cho Mít, Mít gắp bì qua cho Bo.)*
+- *(1.4 – Điện thoại reo: CHỊ HAI. Trên màn hình: "CẢ NHÀ CHỜ CƠM NÈ!")*
+- *(1.4 – Hai đứa nhìn nhau. Quên mất tiêu.)*
+- Mít: Dạ, tới đầu hẻm rồi chị!
+- *(3.2 – Hai đứa ôm hộp cơm bỏ chạy. Giữ hình: cái bàn trống, một lát dưa leo.)*
+
+Câu hỏi cuối: Gửi người hay "tới đầu hẻm rồi".
+
+---
+
+## Tự chấm (xếp từ mạnh tới yếu)
+| Hạng | Tập | Điểm /16 | Điểm yếu nhất và cách đã sửa |
+|---|---|---|---|
+| 1 | 37 | 15 | Hai đầu dây dễ rối. Đã cho mỗi lời xạo có ngay một hình vạch mặt đi kèm. |
+| 2 | 35 | 15 | Dễ sướt mướt ở đoạn mắt sưng. Đã kéo về cười bằng "Mạng lag" và câu của mẹ. |
+| 3 | 36 | 14 | Hết hơi buồn. Nửa đầu cho Mít ăn gian để còn cười trước khi lắng. |
+| 4 | 33 | 13 | Người xem đoán được Bo sẽ quên vợ. Đã giữ thêm cái cửa mở toang tới giây cuối. |
+| 5 | 34 | 12 | Nhiều câu nhất, nhịp dày. Cố ý không có đoạn lắng, để cả bộ có một tập cười trọn. |
+
+## Phải vẽ thêm khi dựng
+- Nhân vật: Bo nửa đầu xù nửa đầu láng (37), Mít dán dưa leo (37), Mít trét kem trắng (33), sợi tóc bạc dưới nơ (36).
+- Giọng mẹ (35): cần chọn thêm một giọng nữ lớn tuổi, gửi nghe thử trước khi dựng cả tập.
+- Hình mẹ (35): chỉ hiện trong màn hình điện thoại.

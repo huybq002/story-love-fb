@@ -1,1 +1,1 @@
-chỉnh thêm nhiều bối cảnh hơn
+viết kịch bản cho các tập tiếp theo
