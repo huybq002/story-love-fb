@@ -1,0 +1,90 @@
+[
+{
+"said": "Ủa, anh làm gì đâu?",
+"voice": "Hải Đăng",
+"ban": 3,
+"chu": 10.0,
+"nghe": "ủa anh làm gì đâu",
+"dai": 1.28
+},
+{
+"said": "Chồng ăn hết tô của em.",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 10.0,
+"nghe": "chồng ăn hết tô của em",
+"dai": 1.21
+},
+{
+"said": "Hồi nào?",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 10.0,
+"nghe": "hồi nào",
+"dai": 0.49
+},
+{
+"said": "Trong mơ.",
+"voice": "Trúc Ly",
+"ban": 5,
+"chu": 10.0,
+"nghe": "trong mơ",
+"dai": 0.55
+},
+{
+"said": "Ăn xong còn cười nữa chớ!",
+"voice": "Trúc Ly",
+"ban": 13,
+"chu": 8.08,
+"nghe": "ăn xong còn cười nữa chứ",
+"dai": 1.22
+},
+{
+"said": "Anh đền tô này nè.",
+"voice": "Hải Đăng",
+"ban": 3,
+"chu": 10.0,
+"nghe": "anh đền tô này nè",
+"dai": 1.04
+},
+{
+"said": "Ông trong mơ mới phải đền.",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 10.0,
+"nghe": "ông trong mơ mới phải đền",
+"dai": 1.23
+},
+{
+"said": "Trả tô cho vợ tui!",
+"voice": "Hải Đăng",
+"ban": 12,
+"chu": 10.0,
+"nghe": "trả tô cho vợ tui",
+"dai": 1.03
+},
+{
+"said": "Ông đó xin lỗi em rồi.",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 9.52,
+"nghe": "ông đã xin lỗi em rồi",
+"dai": 1.17
+},
+{
+"said": "Ủa, em làm gì đâu?",
+"voice": "Trúc Ly",
+"ban": 3,
+"chu": 10.0,
+"nghe": "ủa em làm gì đâu",
+"dai": 1.04
+},
+{
+"said": "Vợ đút cho ổng ăn.",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 9.71,
+"nghe": "vợ đút cho ông ăn",
+"dai": 0.99
+}
+]

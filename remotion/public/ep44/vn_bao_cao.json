@@ -1,0 +1,82 @@
+[
+{
+"said": "Chồng đưa chìa khóa đây.",
+"voice": "Trúc Ly",
+"ban": 3,
+"chu": 10.0,
+"nghe": "chồng đưa chìa khóa đây",
+"dai": 1.11
+},
+{
+"said": "Vợ cầm mà?",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 9.44,
+"nghe": "vỡ cầm mà",
+"dai": 0.81
+},
+{
+"said": "Để anh chui vô mở.",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 9.71,
+"nghe": "để anh chui vô mờ",
+"dai": 1.04
+},
+{
+"said": "Chồng hít bụng vô coi!",
+"voice": "Trúc Ly",
+"ban": 3,
+"chu": 9.3,
+"nghe": "chổng hiết bụng vô coi",
+"dai": 1.04
+},
+{
+"said": "Anh hít nãy giờ đó.",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 10.0,
+"nghe": "anh hít nãy giờ đó",
+"dai": 1.05
+},
+{
+"said": "Anh thấy chìa khóa rồi!",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 9.77,
+"nghe": "anh thấy chia khóa rồi",
+"dai": 1.03
+},
+{
+"said": "Chồng vô bằng đường nào vậy?",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 10.0,
+"nghe": "chồng vô bằng đường nào vậy",
+"dai": 1.26
+},
+{
+"said": "Đường tắt.",
+"voice": "Hải Đăng",
+"ban": 7,
+"chu": 10.0,
+"nghe": "đường tắt",
+"dai": 0.48
+},
+{
+"said": "Từ giờ nhớ khóa cửa nha.",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 9.57,
+"nghe": "từ giờ như khóa cửa nha",
+"dai": 1.24
+},
+{
+"said": "Chồng có cầm chìa khóa hông?",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 7.57,
+"nghe": "trong có cầm chìa khóa hông",
+"dai": 1.19
+}
+]
