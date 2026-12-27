@@ -112,7 +112,37 @@
   "soHinh": "mắt Bo nhìn: hình Mít trong điện thoại cạnh Mít thật (không có nhân vật khác)",
   "hienNang": "hiên nhà, nắng trên vách bò từ vàng qua cam",
   "hienCam": "như hienNang, nắng đã cam",
-  "guongTam": "nhìn từ trong gương phòng tắm"
+  "guongTam": "nhìn từ trong gương phòng tắm",
+  "giuongSang43": "giường buổi sáng nắng, mền hồng tim; kèm tuongGoi43, hai người ở [245,900] và [835,900]",
+  "moMay": "giấc mơ mây hồng, có bàn mây phía trước",
+  "moTrong": "giấc mơ mây hồng, không bàn",
+  "bepSang43": "bàn bếp gạch xanh ngọc buổi sáng",
+  "bepNangChieu": "như bepSang43 lúc nắng chiều",
+  "sofaTrua": "sofa xanh rêu ban ngày, người ngồi",
+  "sofaChieu": "như sofaTrua lúc nắng chiều",
+  "themChieu": "thềm trước cửa nhà lúc chiều, cửa là đạo cụ cuaNha43",
+  "themToi": "như themChieu lúc tối",
+  "hongNha": "hông nhà có cửa sổ ở giữa, bãi cỏ; kèm mongBo",
+  "khachTrong": "phòng khách nhìn từ trong, cửa sổ bên trái (kèm boKet), chùm chìa khóa trên bàn",
+  "khachLo": "như khachTrong khi cửa sổ đã mất khung",
+  "chotCua": "cận tay Bo gạt chốt cửa, không có người",
+  "haiKet": "hai cái đầu kẹt chung lỗ cửa sổ, nhìn từ trong, đã có sẵn hai người",
+  "khachGon": "phòng khách gọn gàng, ghế ở giữa để máng áo",
+  "bep45": "bếp gạch hồng treo xoong chảo",
+  "gacMai": "gác mái có cửa tròn, nắng rọi bụi bay",
+  "gacToi": "như gacMai lúc tối, kèm denCu và bongDoi",
+  "khachNgap": "phòng khách ngập đồ tới cổ, thùng BỎ trống ở giữa",
+  "congBo": "trước cổng buổi sáng, cây chổi trong thùng BỎ; người ở cửa sổ [510,790,.62] và [850,790,.62]",
+  "xeHuTieu43": "xe hủ tiếu gõ ban đêm ở giữa, tay chủ xe khuấy nồi; người đứng hai bên [225,900,.8] và [860,900,.8]",
+  "banNhua": "bàn nhựa đỏ cạnh xe hủ tiếu",
+  "hemTrang": "đường hẻm trăng tròn, nền chạy qua phải",
+  "bepMi": "bếp khuya đèn vàng ấm",
+  "bacThem": "bậc thềm ban đêm, Mít ngó ra từ cửa sổ bên phải (đã vẽ sẵn)",
+  "stMay": "sân thượng lúc trời mây, kèm dayDo và may",
+  "stNang": "sân thượng nắng",
+  "khachNang": "phòng khách cửa sổ lớn nắng chang chang",
+  "sauCua": "sau cánh cửa sân thượng: trái là trong nhà, phải là trời",
+  "vuonRau": "vườn rau chạy qua phải, luống khô thành luống xanh"
  },
  "dao_cu": {
   "goiVo": [
@@ -894,6 +924,230 @@
   "notRuoi": [
    "",
    "nốt ruồi trên má Mít (theo đầu)"
+  ],
+  "dua43": [
+   "",
+   "đôi đũa Mít cầm tay trái (@mit)"
+  ],
+  "to": [
+   "\\d+_\\d+_\\d+_\\d+(_trung)?(_khoi)?(_bong)?",
+   "tô hủ tiếu, x y là đáy tô"
+  ],
+  "toHupBo": [
+   "",
+   "tô kề dưới cằm Bo, vơi dần (@bo)"
+  ],
+  "toHupMit": [
+   "",
+   "tô kề dưới cằm Mít (@mit)"
+  ],
+  "toOmBo": [
+   "(trung|lanh|het)?",
+   "tô Bo ôm trước bụng (@bo)"
+  ],
+  "toOmMit": [
+   "(trung|lanh|het)?",
+   "tô Mít ôm trước bụng (@mit)"
+  ],
+  "tuongGoi43": [
+   "(sofa)?!?",
+   "tường gối giữa hai người"
+  ],
+  "boc": [
+   "",
+   "bốc khói giận trên đầu (theo đầu)"
+  ],
+  "mayDau": [
+   "",
+   "đám mây hồng trên đầu, dấu hiệu người trong mơ (theo đầu)"
+  ],
+  "boMo": [
+   "(cuoi|hoang|xin|them)_\\d+_\\d+_\\d+",
+   "ông Bo trong mơ, ôm tô"
+  ],
+  "gOm": [
+   "(cam|dap!)",
+   "gối Bo cầm, đập lên đầu người bên phải (@bo)"
+  ],
+  "gLong": [
+   "",
+   "gối Bo ôm trong lòng (@bo)"
+  ],
+  "muiThom": [
+   "",
+   "khói thơm lượn qua mặt Mít"
+  ],
+  "ngay": [
+   "",
+   "chữ Z bay lên khi ngủ (theo đầu)"
+  ],
+  "duaDut": [
+   "",
+   "đôi đũa gắp mì đút cho Bo từ bên phải"
+  ],
+  "bongMo": [
+   "",
+   "bong bóng mơ có ông Bo mơ ôm tô không"
+  ],
+  "cuaNha43": [
+   "(dong|mo!|mo|sam!|sam)",
+   "cửa nhà mình ở giữa, sau lưng"
+  ],
+  "rauCa": [
+   "",
+   "bó rau và con cá Bo ôm (@bo)"
+  ],
+  "gioCho": [
+   "",
+   "giỏ đi chợ Mít xách bên phải (@mit)"
+  ],
+  "gioDoc": [
+   "",
+   "dốc ngược giỏ, đồ rơi xuống thềm"
+  ],
+  "doCho43": [
+   "",
+   "đồ chợ nằm trên thềm"
+  ],
+  "mongBo": [
+   "(vo!|lac|keo)",
+   "Bo kẹt cửa sổ nhìn từ ngoài: mông và đuôi"
+  ],
+  "saoTe": [
+   "",
+   "sao xoay trên đầu (theo đầu)"
+  ],
+  "boKet": [
+   "(thay|buon|cuoi|keo)(_noi)?",
+   "đầu và hai tay Bo ló ra cửa sổ nhìn từ trong; _noi thì miệng máy"
+  ],
+  "khungDeo": [
+   "",
+   "khung cửa sổ đeo ngang bụng (@bo)"
+  ],
+  "aoThung": [
+   "(ghe|tay|roi!)",
+   "áo thủng ba lỗ"
+  ],
+  "thungBo": [
+   "(ao|dat)?",
+   "thùng giấy chữ BỎ Bo ôm (@bo) hoặc đặt trên bàn"
+  ],
+  "choi": [
+   "(|dua|len)",
+   "cây chổi Mít cầm (@mit), hoặc đứng giữa lông hướng lên"
+  ],
+  "khanCot": [
+   "",
+   "khăn cột đầu Mít (theo đầu)"
+  ],
+  "noiMop": [
+   "",
+   "nồi móp Bo cầm (@bo)"
+  ],
+  "noiDoi": [
+   "!?",
+   "nồi móp úp trên đầu (theo đầu)"
+  ],
+  "dieu": [
+   "",
+   "con diều rách Bo cầm (@bo)"
+  ],
+  "duGay": [
+   "",
+   "cái dù gãy Mít cầm (@mit)"
+  ],
+  "donDo": [
+   "(1|2!|2)",
+   "đồ cũ chất cao sau lưng"
+  ],
+  "denCu": [
+   "(tat|chop!|sang)",
+   "cây đèn cũ dưới sàn"
+  ],
+  "bongDoi": [
+   "(gan!|gan)",
+   "hai cái bóng trên vách xích lại gần"
+  ],
+  "haiNgon": [
+   "(!)",
+   "Bo giấu tay giơ hai ngón (@bo)"
+  ],
+  "duaBo": [
+   "",
+   "đôi đũa Bo giơ (@bo)"
+  ],
+  "soiDai": [
+   "",
+   "sợi hủ tiếu dài từ tô lên miệng Mít (@mit)"
+  ],
+  "bungTron43": [
+   "",
+   "bụng Mít tròn vo sau khi ăn (@mit)"
+  ],
+  "bungXep": [
+   "",
+   "bụng xẹp kêu ỌT ỌT (@bo)"
+  ],
+  "duaDai": [
+   "",
+   "đôi đũa nối dài thò xuống tô"
+  ],
+  "may": [
+   "(li|sang|cuoi|huyt)>?_\\d+_\\d+_\\d+(_\\d+)?",
+   "đám mây nhỏ có mặt; > là bay từ phải tới"
+  ],
+  "giotMui": [
+   "",
+   "giọt mưa rớt trúng mũi (theo đầu)"
+  ],
+  "dayDo": [
+   "(day|giat!|trong)",
+   "dây phơi phía sau"
+  ],
+  "omBo": [
+   "",
+   "đống đồ Bo ôm (@bo)"
+  ],
+  "omMit": [
+   "",
+   "đống đồ Mít ôm (@mit)"
+  ],
+  "dongDo": [
+   "(roi!?)?",
+   "đống đồ trên ghế dài trước mặt"
+  ],
+  "canCau43": [
+   "\\d+_\\d+_\\d+_\\d+",
+   "cần câu treo chiếc vớ sọc"
+  ],
+  "roRau": [
+   "",
+   "rổ rau Mít ôm (@mit)"
+  ],
+  "gheNam": [
+   "",
+   "hai ghế nằm sau lưng"
+  ],
+  "mepGhe": [
+   "",
+   "mép ghế nằm phía trước"
+  ],
+  "coVo": [
+   "",
+   "cọc treo chiếc vớ ở giữa"
+  ],
+  "toiTroi": [
+   "(|!)",
+   "trời tối dần"
+  ],
+  "notHuyt": [
+   "",
+   "nốt nhạc huýt sáo"
+  ],
+  "bayMay": [
+   "",
+   "cả bầy mây kéo tới, con nhỏ ở giữa"
   ]
  },
  "anh_mau": {
@@ -1829,6 +2083,354 @@
    "hienCam",
    [
     "day"
+   ]
+  ],
+  "dua43": [
+   "bepSang43",
+   [
+    ""
+   ]
+  ],
+  "to": [
+   "bepSang43",
+   [
+    "540_1392_100_96_khoi",
+    "540_1392_0_96_bong"
+   ]
+  ],
+  "toHupBo": [
+   "bepSang43",
+   [
+    ""
+   ]
+  ],
+  "toHupMit": [
+   "bepSang43",
+   [
+    ""
+   ]
+  ],
+  "toOmBo": [
+   "bepSang43",
+   [
+    "trung"
+   ]
+  ],
+  "toOmMit": [
+   "bepSang43",
+   [
+    ""
+   ]
+  ],
+  "tuongGoi43": [
+   "giuongSang43",
+   [
+    "",
+    "sofa"
+   ]
+  ],
+  "boc": [
+   "bepSang43",
+   [
+    "@mit"
+   ]
+  ],
+  "mayDau": [
+   "moTrong",
+   [
+    "@bo"
+   ]
+  ],
+  "boMo": [
+   "moTrong",
+   [
+    "cuoi_540_890_92"
+   ]
+  ],
+  "gOm": [
+   "moTrong",
+   [
+    "cam",
+    "dap!"
+   ]
+  ],
+  "gLong": [
+   "sofaTrua",
+   [
+    ""
+   ]
+  ],
+  "muiThom": [
+   "bepSang43",
+   [
+    ""
+   ]
+  ],
+  "ngay": [
+   "bepSang43",
+   [
+    "@bo"
+   ]
+  ],
+  "duaDut": [
+   "bepNangChieu",
+   [
+    ""
+   ]
+  ],
+  "bongMo": [
+   "bepNangChieu",
+   [
+    ""
+   ]
+  ],
+  "cuaNha43": [
+   "themChieu",
+   [
+    "dong",
+    "mo",
+    "sam"
+   ]
+  ],
+  "rauCa": [
+   "themChieu",
+   [
+    ""
+   ]
+  ],
+  "gioCho": [
+   "themChieu",
+   [
+    ""
+   ]
+  ],
+  "gioDoc": [
+   "themChieu",
+   [
+    ""
+   ]
+  ],
+  "doCho43": [
+   "themChieu",
+   [
+    ""
+   ]
+  ],
+  "mongBo": [
+   "hongNha",
+   [
+    "lac",
+    "keo"
+   ]
+  ],
+  "saoTe": [
+   "bepSang43",
+   [
+    "@mit"
+   ]
+  ],
+  "boKet": [
+   "khachTrong",
+   [
+    "thay",
+    "cuoi"
+   ]
+  ],
+  "khungDeo": [
+   "khachLo",
+   [
+    "@bo"
+   ]
+  ],
+  "aoThung": [
+   "khachGon",
+   [
+    "ghe",
+    "tay"
+   ]
+  ],
+  "thungBo": [
+   "khachGon",
+   [
+    "",
+    "ao"
+   ]
+  ],
+  "choi": [
+   "khachGon",
+   [
+    ""
+   ]
+  ],
+  "khanCot": [
+   "khachGon",
+   [
+    "@mit"
+   ]
+  ],
+  "noiMop": [
+   "bep45",
+   [
+    ""
+   ]
+  ],
+  "noiDoi": [
+   "bep45",
+   [
+    "@bo"
+   ]
+  ],
+  "dieu": [
+   "gacMai",
+   [
+    ""
+   ]
+  ],
+  "duGay": [
+   "gacMai",
+   [
+    ""
+   ]
+  ],
+  "donDo": [
+   "gacMai",
+   [
+    "1",
+    "2"
+   ]
+  ],
+  "denCu": [
+   "gacToi",
+   [
+    "tat",
+    "sang"
+   ]
+  ],
+  "bongDoi": [
+   "gacToi",
+   [
+    "gan"
+   ]
+  ],
+  "haiNgon": [
+   "xeHuTieu43",
+   [
+    ""
+   ]
+  ],
+  "duaBo": [
+   "banNhua",
+   [
+    ""
+   ]
+  ],
+  "soiDai": [
+   "banNhua",
+   [
+    ""
+   ]
+  ],
+  "bungTron43": [
+   "hemTrang",
+   [
+    "@mit"
+   ]
+  ],
+  "bungXep": [
+   "hemTrang",
+   [
+    "@bo"
+   ]
+  ],
+  "duaDai": [
+   "bacThem",
+   [
+    ""
+   ]
+  ],
+  "may": [
+   "stMay",
+   [
+    "li_540_600_92_220",
+    "cuoi_540_600_92"
+   ]
+  ],
+  "giotMui": [
+   "stMay",
+   [
+    "@bo"
+   ]
+  ],
+  "dayDo": [
+   "stNang",
+   [
+    "day"
+   ]
+  ],
+  "omBo": [
+   "stMay",
+   [
+    ""
+   ]
+  ],
+  "omMit": [
+   "stMay",
+   [
+    ""
+   ]
+  ],
+  "dongDo": [
+   "khachNang",
+   [
+    ""
+   ]
+  ],
+  "canCau43": [
+   "sauCua",
+   [
+    "430_1200_830_690"
+   ]
+  ],
+  "roRau": [
+   "vuonRau",
+   [
+    "@mit"
+   ]
+  ],
+  "gheNam": [
+   "stNang",
+   [
+    ""
+   ]
+  ],
+  "mepGhe": [
+   "stNang",
+   [
+    ""
+   ]
+  ],
+  "coVo": [
+   "stNang",
+   [
+    ""
+   ]
+  ],
+  "toiTroi": [
+   "stNang",
+   [
+    ""
+   ]
+  ],
+  "notHuyt": [
+   "stNang",
+   [
+    ""
+   ]
+  ],
+  "bayMay": [
+   "stMay",
+   [
+    ""
    ]
   ]
  },

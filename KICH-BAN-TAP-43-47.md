@@ -1,4 +1,4 @@
-# Kịch bản tập 43–47 (chờ duyệt, chưa dựng)
+# Kịch bản tập 43–47 (đã duyệt và dựng 27/12)
 
 Số trong ngoặc là số giây diễn không lời.
 

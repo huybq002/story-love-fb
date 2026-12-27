@@ -20,5 +20,10 @@
  "ep39": {"khung": "việc nhỏ hỏng dần", "thang": "hòa", "thuong": "không ai", "mo": "bo"},
  "ep40": {"khung": "một câu lặp lại, nghĩa đổi", "thang": "mit", "thuong": "mit", "mo": "mit"},
  "ep41": {"khung": "gần như không lời", "thang": "con muỗi", "thuong": "không ai", "mo": "bo"},
- "ep42": {"khung": "lật bí mật giữa chừng", "thang": "bo", "thuong": "bo", "mo": "mit"}
+ "ep42": {"khung": "lật bí mật giữa chừng", "thang": "bo", "thuong": "bo", "mo": "mit"},
+ "ep43": {"khung": "đổi vai trọn", "thang": "bo", "thuong": "bo", "mo": "bo"},
+ "ep44": {"khung": "việc nhỏ hỏng dần", "thang": "không ai", "thuong": "không ai", "mo": "mit"},
+ "ep45": {"khung": "một câu lặp lại, nghĩa đổi", "thang": "hòa", "thuong": "cả hai", "mo": "bo"},
+ "ep46": {"khung": "người xem biết trước", "thang": "mit", "thuong": "cả hai", "mo": "mit"},
+ "ep47": {"khung": "gần như không lời", "thang": "đám mây", "thuong": "không ai", "mo": "bo"}
 }
