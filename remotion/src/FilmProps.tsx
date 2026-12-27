@@ -2,7 +2,14 @@ import React from "react";
 import { rc, ci, el, tx, heart, poly, LINE } from "./Sets";
 
 /** Đạo cụ vẽ quanh gốc (0,0) ở tỉ lệ 1. Gắn vào nhân vật (on) hoặc đặt tuyệt đối (at). */
-export type PropSpec = { k: string; on?: string; at?: number[]; to?: number[]; dx?: number; dy?: number; s?: number; rot?: number; arc?: number; spin?: number; a?: number; txt?: string };
+export type PropSpec = { k: string; on?: string; at?: number[]; to?: number[]; dx?: number; dy?: number; s?: number; rot?: number; arc?: number; spin?: number; a?: number; txt?: string;
+  /** Tay cầm thật (từ tập 4): h = "L" | "R" | "LR" vẽ tay của nhân vật `on` chạm vào món đồ; w = nửa khoảng cách hai tay; muc = tay dính mực; sau = vẽ sau lưng nhân vật. */
+  h?: string; w?: number; hx?: number; hy?: number; muc?: number; sau?: number };
+
+/** Dấu bàn tay hồng; hai bàn chụm thành trái tim. n = số bàn đã in. */
+const hand1 = (s: number) => <g transform={`translate(${s * 27} 4) rotate(${s * -24}) scale(1.02)`} fill="#ff5a94"><ellipse cx="0" cy="12" rx="27" ry="32" />{[-20, -7, 7, 20].map((a, i) => <ellipse key={a} cx={a * 1.05} cy={-32 - (i === 1 || i === 2 ? 9 : 0)} rx="7.5" ry="17" transform={`rotate(${a * 0.6} ${a} -30)`} />)}<ellipse cx={-s * 30} cy="-2" rx="8" ry="16" transform={`rotate(${s * 42} ${-s * 30} -2)`} /></g>;
+export const handHeart = (x: number, y: number, s: number, n: number) => <g transform={`translate(${x} ${y}) scale(${s})`}>
+  <path d="M0 74 C-110 0 -78 -92 0 -42 C78 -92 110 0 0 74Z" fill="none" stroke="#e8b8a0" strokeWidth="5" strokeDasharray="12 9" />{hand1(1)}{n > 1 && hand1(-1)}</g>;
 
 export const PROPS: Record<string, (f: number, p: PropSpec) => React.ReactNode> = {
   bread: () => <g>{el(0, 0, 50, 26, "#e8b565", 6)}<path d="M-30 -8 q30 -14 60 0" fill="none" stroke="#c98a3a" strokeWidth="5" /></g>,
@@ -54,6 +61,42 @@ export const PROPS: Record<string, (f: number, p: PropSpec) => React.ReactNode> 
   tin: () => <g>{rc(-60, -30, 120, 72, "#5a9ab8", 14, 6)}{rc(-66, -48, 132, 24, "#7ac0d8", 10, 6)}{heart(0, 6, 18, "#fff")}</g>,
   umbrella: () => <g><line x1="0" y1="30" x2="0" y2="-330" stroke="#6b3a2a" strokeWidth="14" strokeLinecap="round" /><path d="M-230 -300 Q0 -590 230 -300 Q172 -336 115 -300 Q57 -336 0 -300 Q-57 -336 -115 -300 Q-172 -336 -230 -300Z" fill="#ffb02a" stroke={LINE} strokeWidth="8" strokeLinejoin="round" /></g>,
   drop: (f) => <g>{[0, 1].map((i) => { const k = (f * 0.03 + i * 0.5) % 1; return <path key={i} transform={`translate(${i * 24 - 12} ${k * 90})`} d="M0 -16 Q12 4 0 12 Q-12 4 0 -16Z" fill="#7ad0ff" stroke={LINE} strokeWidth="4" opacity={1 - k * 0.5} />; })}</g>,
+  // ---- tập 4
+  tay: () => null,
+  badge: () => <g>{rc(-76, -26, 152, 54, "#ffd45e", 10, 6)}{tx(0, 9, 19, "TRƯỞNG NHÓM", "#8a1a1a", "#ffd45e")}</g>,
+  jacket: () => <g>{poly("-92,-56 -128,-30 -146,92 -108,102 -84,10", "#4a5a7e", 8)}{poly("92,-56 128,-30 146,92 108,102 84,10", "#4a5a7e", 8)}{poly("-96,-60 -40,-84 0,-60 40,-84 96,-60 84,96 -84,96", "#4a5a7e", 8)}{poly("-40,-84 0,-60 40,-84 14,24 0,40 -14,24", "#6a7aa2", 6)}{rc(28, 26, 44, 34, "#3a4868", 6, 5)}{ci(0, 62, 6, "#ffd45e", 3)}</g>,
+  aodap: () => <g><path d="M-150 128 Q-172 20 -96 -8 Q0 40 96 -8 Q172 20 150 128 Q84 160 66 60 Q0 88 -66 60 Q-84 160 -150 128Z" fill="#4a5a7e" stroke={LINE} strokeWidth="9" strokeLinejoin="round" /><path d="M-66 60 Q-50 20 -96 -8 M66 60 Q50 20 96 -8" fill="none" stroke="#6a7aa2" strokeWidth="13" strokeLinecap="round" />{rc(92, 70, 44, 34, "#3a4868", 6, 5)}</g>,
+  aoghe: () => <g>{rc(-84, -10, 168, 24, "#8a5a3a", 8)}{rc(-74, 10, 18, 190, "#8a5a3a", 4, 5)}{rc(56, 10, 18, 190, "#8a5a3a", 4, 5)}<path d="M-90 -16 Q0 -52 90 -16 L98 128 L-98 128Z" fill="#4a5a7e" stroke={LINE} strokeWidth="8" strokeLinejoin="round" /><path d="M-26 -34 L0 20 L26 -34" fill="none" stroke="#6a7aa2" strokeWidth="13" />{rc(28, 60, 48, 36, "#3a4868", 6, 5)}</g>,
+  hop: (f, p) => <g>{rc(-120, -85, 240, 170, "#fff3e2", 10, 8)}{poly("-120,-85 120,-85 96,-121 -96,-121", "#ffd9b0", 8)}{handHeart(0, 2, 1, p.a ?? 1)}</g>,
+  thiep: () => <g>{rc(-120, -78, 240, 156, "#fff0f6", 10, 7)}{tx(0, -24, 34, "GIỮ BÀN", "#c62878", "#fff0f6")}{tx(0, 18, 28, "kế cửa sổ", "#3a1a10", "#fff0f6")}{heart(0, 50, 18, "#ff5a94")}</g>,
+  bao2: (f, p) => <g>{rc(-135, -100, 270, 200, "#efe6d0", 6, 7)}{rc(-112, -86, 224, 30, "#cfc2a4", 0, 0)}{[70, 88].map((y) => <line key={y} x1="-110" x2="110" y1={y} y2={y} stroke="#8a7a66" strokeWidth="6" />)}{[-56, 56].map((x) => <g key={x}>{ci(x, 4, 38, p.a ? "#fff" : "#7a4a34", 0)}{p.a ? ci(x, 4, 14, "#3d2018", 0) : null}<circle cx={x} cy={4} r={38} fill="none" stroke={LINE} strokeWidth="6" strokeDasharray="13 6" /></g>)}</g>,
+  baolanh: () => <g>{rc(-135, -100, 270, 200, "#fffdf4", 6, 7)}{rc(-112, -86, 224, 40, "#c62828", 0, 0)}{tx(0, -54, 32, "BÁO MỚI", "#fff", "#c62828")}{[-20, 6, 32, 58, 82].map((y) => <line key={y} x1="-110" x2="110" y1={y} y2={y} stroke="#8a8a8a" strokeWidth="6" />)}</g>,
+  baogap: () => <g>{rc(-60, -30, 120, 90, "#fffdf4", 6, 6)}{rc(-48, -20, 96, 20, "#c62828", 0, 0)}<line x1="-46" x2="46" y1="16" y2="16" stroke="#8a8a8a" strokeWidth="6" /><line x1="-46" x2="46" y1="36" y2="36" stroke="#8a8a8a" strokeWidth="6" /></g>,
+  xebao: () => <g>{rc(-150, 40, 300, 26, "#8a5a3a", 8, 7)}{[-96, 96].map((x) => <g key={x}>{ci(x, 84, 32, "#3a3a46", 7)}{ci(x, 84, 12, "#c9ccd6", 4)}</g>)}<path d="M150 50 L226 -70" stroke={LINE} strokeWidth="14" strokeLinecap="round" />{Array.from({ length: 13 }).map((_, i) => rc(-120 + ((i * 31) % 18), 16 - i * 27, 220, 27, i % 2 ? "#efe6d0" : "#dcd0b4", 3, 5))}<path d="M-6 -308 V40" stroke="#c84a3a" strokeWidth="9" /></g>,
+  vali: () => <g><path d="M-34 -96 V-190 H34 V-96" fill="none" stroke={LINE} strokeWidth="13" strokeLinejoin="round" />{rc(-92, -98, 184, 230, "#3a9a8a", 22, 8)}{[-46, 0, 46].map((x) => <line key={x} x1={x} x2={x} y1="-80" y2="114" stroke="#2a7a6c" strokeWidth="8" />)}{[-60, 60].map((x) => ci(x, 142, 15, "#2a2a30", 5))}</g>,
+  valimo: () => <g>{rc(-190, -190, 380, 130, "#2a7a6c", 18, 8)}{rc(-168, -172, 336, 96, "#f4e2c8", 10, 5)}{rc(-200, -66, 400, 110, "#3a9a8a", 18, 8)}{rc(-176, -92, 150, 44, "#f4f4f8", 10, 6)}{rc(-16, -92, 100, 44, "#7ab0e0", 10, 6)}{rc(94, -88, 80, 40, "#ffe36a", 10, 6)}{rc(-26, -20, 52, 20, "#ffd45e", 5, 5)}</g>,
+  vo: () => <g>{[-24, 22].map((x) => <g key={x} transform={`translate(${x} 0)`}><path d="M-18 -54 H18 V14 Q46 24 44 44 Q30 58 -6 50 Q-22 44 -18 14Z" fill="#8ad0f0" stroke={LINE} strokeWidth="6" strokeLinejoin="round" />{rc(-20, -58, 40, 18, "#fff", 5, 5)}<g transform="translate(0 -12)">{el(0, 0, 11, 6, "#ff8a5a", 3)}{poly("9,0 19,-7 19,7", "#ff8a5a", 3)}</g></g>)}</g>,
+  tui: () => <g><path d="M-30 -88 Q-28 -124 0 -124 Q28 -124 30 -88" fill="none" stroke="#8a5a2a" strokeWidth="9" />{rc(-82, -90, 164, 184, "#e8b878", 6, 8)}{poly("-82,-90 82,-90 82,-56 -82,-56", "#d8a058", 6)}{rc(-68, -28, 136, 84, "#fff", 6, 5)}{tx(0, 10, 34, "ĐỪNG", "#c62828", "#fff")}{tx(0, 46, 34, "MỞ", "#c62828", "#fff")}</g>,
+  giayct: () => <g>{rc(-90, -62, 180, 124, "#fffaf0", 6, 6)}{tx(0, -22, 23, "CÔNG TÁC", "#c62828", "#fffaf0")}{[6, 30].map((y) => <line key={y} x1="-66" x2="66" y1={y} y2={y} stroke="#8a7a66" strokeWidth="6" />)}</g>,
+  phongbi: () => <g>{rc(-90, -54, 180, 108, "#ffe9b8", 6, 7)}<path d="M-90 -54 L0 14 L90 -54" fill="none" stroke={LINE} strokeWidth="6" />{rc(-52, -82, 104, 34, "#8ad8a0", 3, 5)}</g>,
+  tien: () => <g>{[0, 1, 2].map((i) => <g key={i} transform={`rotate(${i * 9 - 9})`}>{rc(-62, -32 - i * 5, 124, 60, "#8ad8a0", 5, 5)}{ci(0, -2 - i * 5, 15, "#d8f8dc", 4)}</g>)}</g>,
+  ongtre: () => <g>{rc(-34, -70, 68, 140, "#c8b050", 12, 7)}{[-22, 26].map((y) => <line key={y} x1="-34" x2="34" y1={y} y2={y} stroke="#8a7a2a" strokeWidth="7" />)}{rc(-22, -96, 44, 34, "#8ad8a0", 3, 5)}</g>,
+  ca: () => <g>{rc(-40, -34, 80, 72, "#d8dce4", 10, 7)}<path d="M40 -18 Q76 -14 70 14 Q64 28 40 22" fill="none" stroke={LINE} strokeWidth="9" /></g>,
+  choi: () => <g><line x1="0" y1="-190" x2="0" y2="60" stroke="#a8743a" strokeWidth="15" strokeLinecap="round" />{poly("-22,56 22,56 62,160 -62,160", "#e8c060", 7)}{[-30, 0, 30].map((x) => <line key={x} x1={x * 0.4} x2={x} y1="66" y2="152" stroke="#b88a30" strokeWidth="6" />)}</g>,
+  ricero: () => <g>{rc(-80, -90, 160, 170, "#c8744a", 44, 7)}{rc(-66, -112, 132, 30, "#e8a878", 10, 6)}{rc(-54, -40, 108, 58, "#fff6e0", 8, 5)}{tx(0, 2, 38, "GẠO", "#6b2a1a", "#fff6e0")}<path d="M-88 -110 Q0 -214 88 -110Z" fill="#e8c070" stroke={LINE} strokeWidth="7" strokeLinejoin="round" /><path d="M-60 -124 Q0 -186 60 -124 M-30 -114 V-164 M30 -114 V-164" fill="none" stroke="#b88a40" strokeWidth="6" />{poly("-4,-182 -58,-214 -58,-152", "#ffd45e", 6)}{poly("4,-182 58,-214 58,-152", "#ffd45e", 6)}{ci(0, -182, 14, "#f2a93a", 5)}</g>,
+  rohang: () => <g>{rc(-110, 0, 220, 74, "#c99a5a", 14, 7)}{[-66, 0, 66].map((x, i) => <g key={x}>{ci(x, -14 - (i % 2) * 16, 34, "#fff6ea", 6)}<path d={`M${x - 16} ${-28 - (i % 2) * 16} q16 -12 32 0`} fill="none" stroke="#e8c8a0" strokeWidth="5" /></g>)}<path d="M-100 4 Q0 -130 100 4" fill="none" stroke="#8a5a2a" strokeWidth="10" /></g>,
+  hopnhan: () => <g>{rc(-40, -30, 80, 66, "#3a6ab0", 12, 7)}{rc(-40, -34, 80, 24, "#5a8ad0", 10, 6)}{ci(0, -8, 8, "#ffd45e", 4)}</g>,
+  khan: () => <g>{poly("-50,-40 44,-50 54,34 6,50 -46,38", "#fff", 7)}<line x1="-34" x2="36" y1="-18" y2="-24" stroke="#ff8a8a" strokeWidth="7" /><line x1="-32" x2="38" y1="14" y2="10" stroke="#ff8a8a" strokeWidth="7" /></g>,
+  chongho: (f, p) => <g>{Array.from({ length: p.a ?? 5 }).map((_, i) => rc(-76 + ((i * 29) % 14), -22 * (i + 1), 152, 22, ["#f4ead6", "#ffd98a", "#bcd8f0", "#f6b8a8"][i % 4], 4, 5))}</g>,
+  dua: (f, p) => <g>{rc(-62, -11, 124, 22, "#ffd98a", 4, 5)}{rc(-62, -31, 124, 22, "#f4ead6", 4, 5)}<path d="M54 -4 Q400 -30 1000 -150" fill="none" stroke={LINE} strokeWidth="14" strokeLinecap="round" />{ci(58, -6, 24, p.txt ?? "#e2a47a", 7)}</g>,
+  ve: () => <g>{poly("-96,-14 84,-14 110,18 -118,18", "#fff", 5)}<path d="M0 12 C-34 0 -24 -12 0 -5 C24 -12 34 0 0 12Z" fill="none" stroke="#ff5a94" strokeWidth="5" /></g>,
+  but: () => <g transform="rotate(28)">{rc(-9, -70, 18, 92, "#ff8a5a", 4, 5)}{poly("-9,22 9,22 0,46", "#f4e2c0", 5)}</g>,
+  cade: () => <g>{rc(-60, -36, 120, 74, "#ffd9a8", 12, 7)}{tx(0, 9, 21, "BÁNH QUY", "#8a4a1a", "#ffd9a8")}</g>,
+  dutay: () => <g><line x1="0" y1="-120" x2="0" y2="70" stroke="#6b3a2a" strokeWidth="11" strokeLinecap="round" /><path d="M-26 -110 L0 -150 L26 -110 L14 40 L-14 40Z" fill="#ff8ac8" stroke={LINE} strokeWidth="7" strokeLinejoin="round" /><path d="M0 70 q0 26 24 22" fill="none" stroke="#6b3a2a" strokeWidth="11" strokeLinecap="round" /></g>,
+  ly: (f, p) => { const a = p.a ?? 0; return <g>{poly("-34,-52 34,-52 26,52 -26,52", "#fdfaf4", 6)}{a < 2 && poly("-31,-32 31,-32 24,47 -24,47", a ? "#f3e6d2" : "#dcb68a", 0)}{a < 2 && [-13, 2, 14, -5].map((x, i) => ci(x, 38 - (i % 2) * 12, 6, "#3a2a2a", 0))}<line x1="6" y1="-52" x2="16" y2="-104" stroke="#ff6a8a" strokeWidth="10" strokeLinecap="round" /></g>; },
+  aophu: () => <g><path d="M-410 96 C-400 -60 -320 -150 -190 -176 L190 -176 C320 -150 400 -60 410 96Z" fill="#4a5a7e" stroke={LINE} strokeWidth="14" strokeLinejoin="round" /><path d="M-300 96 Q-316 0 -250 -70 M300 96 Q316 0 250 -70" fill="none" stroke="#3a4868" strokeWidth="13" strokeLinecap="round" /></g>,
+  vet: () => <g><path d="M-26 -8 Q0 -20 28 -6 M-20 10 Q4 0 24 12" fill="none" stroke="#ff5a94" strokeWidth="13" strokeLinecap="round" opacity="0.85" /></g>,
+  hoihop: (f) => <g>{[0, 1].map((i) => { const k = (f * 0.035 + i * 0.5) % 1; return <path key={i} d={`M${i * 40 - 20} ${-k * 60} q14 -10 0 -26`} fill="none" stroke="#fff" strokeWidth="8" strokeLinecap="round" opacity={1 - k} />; })}</g>,
 };
 
 const BIG = 1.65;

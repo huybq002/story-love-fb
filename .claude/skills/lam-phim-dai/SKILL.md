@@ -63,9 +63,9 @@ python3 tools/dung.py xuat film3
 | Tình cảm | Mít nũng ít nhất 3 lần, Bo đáp ngọt ít nhất 2 lần, một cảnh chậm và lặng |
 
 ## Con số
-- 3 đến 6 phút, 10 đến 24 cảnh, mỗi cảnh dưới 45 giây. Ít nhất 8 nhịp chỉ diễn, không lời.
+- 3 đến 7 phút. Mỗi cảnh dưới 45 giây. Người dùng thấy 14 cảnh là ít: chia mỗi đoạn truyện thành 2–5 cảnh quay (đổi nơi, đổi góc, cận cảnh món đồ), cả tập từ 24 cảnh quay trở lên. Ít nhất 8 nhịp chỉ diễn, không lời.
 - Mỗi lượt khoảng 18 chữ trở xuống. Cứ 3–4 lượt có một câu đùa hoặc cú đảo.
-- Ít nhất một bối cảnh mới mỗi tập. Thêm vào `remotion/src/FilmSets.tsx` và danh sách `FSETS`; đạo cụ vào `FilmProps.tsx`; trang phục vào `Costumes.tsx`; giọng nhân vật mới vào `VN_VOICE` trong `gen.py` và màu phụ đề vào `SUB_COL` trong `Film.tsx`.
+- Ít nhất ba bối cảnh mới mỗi tập. Đồ cầm trên tay phải có tay thật: `PR(..., h="L"|"R"|"LR")`, chỉ vẽ tay thì `PR("tay", ...)`, mẫu `phim/film4.py`. Thêm vào `remotion/src/FilmSets.tsx` và danh sách `FSETS`; đạo cụ vào `FilmProps.tsx`; trang phục vào `Costumes.tsx`; giọng nhân vật mới vào `VN_VOICE` trong `gen.py` và màu phụ đề vào `SUB_COL` trong `Film.tsx`.
 
 ## Lỗi hình đã bị người dùng chê
 Soi riêng các lỗi này trong ảnh xem trước: cột, bàn, quầy che mặt; người bị cắt ở mép khung; đồ cầm tay quá nhỏ; đồ vật thừa vô lý; trà sữa không có bàn; thẻ nơi chốn, chữ hook hoặc câu hỏi cuối đè lên biển hiệu; hai người chỉ đứng nói. Cuộc gọi và tin nhắn: hiện màn hình điện thoại (`scr`), xong mới quay về nhân vật.

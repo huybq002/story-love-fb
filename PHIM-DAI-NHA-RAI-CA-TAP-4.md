@@ -1,4 +1,4 @@
-# NHÀ RÁI CÁ – TẬP 4: "Trưởng nhóm Bo" (chờ duyệt)
+# NHÀ RÁI CÁ – TẬP 4: "Trưởng nhóm Bo" (v1, đã duyệt)
 
 **Nối tập 3:** sếp Hà đề bạt Bo, nhưng chuyến công tác đầu rơi đúng tuần kỷ niệm cưới mà Mít đã đặt bàn. Sếp cho Bo tới mai trả lời. Bo ừ với vợ mà chưa dám nói.
 

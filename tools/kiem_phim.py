@@ -1,7 +1,7 @@
 """Kiem tra phim dai (tools/dung.py goi file nay): loi ky thuat, nhip, va LIEN KET GIUA CAC TAP theo phim/so_mach.json."""
 import glob, json, os, re, sys
 from kiem_tra import GOC, MAT, MAY, so_chu, tong, uoc
-CHU_CAU, GIAY = 18, (180, 360)
+CHU_CAU, GIAY = 18, (180, 430)   # người dùng chỉ đặt mức tối thiểu 3 phút; tập 4 dài gần 7 phút
 
 
 def van(ls): return " ".join(re.sub(r"\s+", " ", " ".join(str(l.get(k) or "") for k in ("text", "cap", "scrn"))).lower() for l in ls)
@@ -85,7 +85,7 @@ def kiem(ma, ls, FILMS, ten, mau=False):
         if l.get("am") and l["am"] not in ("car", "crowd", "gold", "heart", "hum", "night", "rain", "tea", "traffic", "wash"): E(i, f"không có tiếng nền '{l['am']}'")
         if l.get("text"):
             if l["who"] not in VN_VOICE: E(i, f"người nói '{l['who']}' chưa có giọng")
-            elif l["who"] not in cast and not l.get("scr") and not l.get("phone"): E(i, f"'{l['who']}' nói mà không có trong khung hình (thêm vào cast, hoặc phone=True)")
+            elif l["who"] not in cast and not l.get("scr") and not l.get("phone") and not l.get("ngoai"): E(i, f"'{l['who']}' nói mà không có trong khung hình (thêm vào cast, phone=True, hoặc ngoai=True nếu là giọng ngoài khung)")
             if so_chu(l["text"]) > CHU_CAU: (E if so_chu(l["text"]) > 22 else W)(i, f"{so_chu(l['text'])} chữ, tối đa {CHU_CAU}: {l['text']}")
             if len(re.findall(r"[.!?]+(?:\s|$)", l["text"].replace("...", ","))) > 3: E(i, "quá 3 câu trong một lượt")
         for n, v in (l.get("go") or {}).items():

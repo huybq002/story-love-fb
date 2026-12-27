@@ -1,7 +1,7 @@
 import React, { createContext, useContext } from "react";
 import { AbsoluteFill, Audio, Sequence, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Eyes, Brow } from "./Char";
-import { Char } from "./CharOtter";
+import { Char, CAST } from "./CharOtter";
 import { poseOf, smoothPose } from "./rig";
 import { FSETS } from "./FilmSets";
 import { PropSpec, renderProp } from "./FilmProps";
@@ -10,7 +10,7 @@ import { PropSpec, renderProp } from "./FilmProps";
 export type FLine = {
   scene: string; who: string; text: string; cap?: string; t0: number; start: number; end: number; t1: number; env: number[];
   set?: string; cam?: string; cast?: Record<string, number[]>; cos?: Record<string, string>; emo?: Record<string, [string, string]>;
-  anim?: Record<string, string>; flip?: string[]; card?: string; title?: [string, string]; tr?: string; cont?: boolean; arr?: string[]; scr?: string; scrn?: string; scrw?: string; go?: Record<string, number[]>; cf?: number[]; cz?: number; lean?: Record<string, number>; props?: PropSpec[]; mv?: number; hook?: string; endq?: string;
+  anim?: Record<string, string>; flip?: string[]; card?: string; title?: [string, string]; tr?: string; cont?: boolean; arr?: string[]; scr?: string; scrn?: string; scrw?: string; scrh?: string; go?: Record<string, number[]>; cf?: number[]; cz?: number; lean?: Record<string, number>; props?: PropSpec[]; mv?: number; hook?: string; endq?: string;
   pop?: [string, number, number]; phone?: boolean; zoom?: number;
 };
 export type FTimeline = { id: string; fps: number; total: number; lines: FLine[] };
@@ -93,6 +93,12 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
   };
   const pm: Record<string, { x: number; y: number; s: number; moving: boolean }> = {};
   names.forEach((n) => { pm[n] = posOf(n); });
+  // đạo cụ đang có trong khung (giữ tới khi dòng sau khai lại)
+  let ds: PropSpec[] = [], lt0 = 0, lt1 = 1;
+  for (const l of ls) if (l.t0 <= t && l.props) { ds = l.props; lt0 = l.t0; lt1 = l.t1; }
+  const prog = ease(Math.max(0, Math.min(1, (t - lt0) / Math.max(0.3, lt1 - lt0 - 0.2))));
+  const cam_ = (n: string, b: string) => ds.some((d) => d.on === n && d.h?.includes(b));
+  const vt: Record<string, { x: number; y: number; rot: number; b: number }> = {};
   const items = names.map((n, i) => {
     const pos = pm[n];
     const amp = ampAt(ls, tl.fps, n, t);
@@ -122,8 +128,9 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
     let leanv = 0;
     for (const l of ls) if (l.t0 <= t && l.lean && n in l.lean) leanv = l.lean[n];
     const talk = speaking ? Math.sin(f * 0.9) * 0.02 + amp * 0.05 : 0;
+    vt[n] = { x, y: y + (an ? 0 : bob), rot, b: base };
     return {
-      n, feet: y + 420 * base, node: <Char tay="a" key={n} who={n} cast={n} cos={first.cos?.[n]} x={x} y={y + (an ? 0 : bob)} sc={base * (0.8 + 0.2 * popv)} sx={1 - talk} sy={1 + talk}
+      n, feet: y + 420 * base, node: <Char tay="a" anTay={[cam_(n, "L"), cam_(n, "R")]} key={n} who={n} cast={n} cos={first.cos?.[n]} x={x} y={y + (an ? 0 : bob)} sc={base * (0.8 + 0.2 * popv)} sx={1 - talk} sy={1 + talk}
         rot={rot} mouth={amp} pose={pose} tear={pose.cry > 0.5} blink={(f + i * 37) % 100 < 4 ? 0.1 : 1} earRot={Math.sin(f * 0.4 - 1.2) * (speaking ? 9 : 3)}
         arm={speaking ? Math.sin(f * 0.5) * 14 : 0} tilt={Math.sin(f * 0.12 + i) * (speaking ? 5 : 2) + (speaking ? amp * 3 : 0) + leanv} tailRot={Math.sin(f * 0.18 + i) * 9}
         flip={first.flip?.includes(n)} holdPhone={false} shadowY={null} />,
@@ -131,22 +138,26 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
     };
   }).sort((a, b) => a.feet - b.feet);
 
+  const veDo = (pr: PropSpec, i: number) => {
+    if (pr.on && pm[pr.on]) {
+      if (pr.h) {   // tay cầm thật: đồ và tay đi theo đúng dáng người
+        const v = vt[pr.on], mau = CAST[pr.on].head, dx = pr.dx ?? 0, dy = pr.dy ?? 0, w = pr.w ?? 60;
+        return <g key={`h${i}`} transform={`translate(${v.x} ${v.y}) rotate(${v.rot}) scale(${v.b})`}>{renderProp(f, pr, dx, dy, 1, prog)}
+          {[...pr.h].map((c) => { const s = c === "L" ? -1 : 1, x = dx + (pr.h!.length > 1 ? s * w : 0) + (pr.hx ?? 0), y = dy + (pr.hy ?? 0);
+            return <g key={c}><path d={`M${s * 104} 225 Q${(s * 104 + x) / 2 + s * 26} ${(225 + y) / 2 + 26} ${x} ${y}`} fill="none" stroke="#6b3a2a" strokeWidth={12} strokeLinecap="round" /><circle cx={x} cy={y} r={22} fill={mau} stroke="#6b3a2a" strokeWidth={8} />{pr.muc ? <circle cx={x} cy={y} r={14} fill="#ff5a94" /> : null}</g>; })}</g>;
+      }
+      const c = pm[pr.on]; const b = (SCALE[pr.on] ?? 1) * c.s; const bob = Math.sin(f * 0.25) * 2;
+      return renderProp(f, pr, c.x + (pr.dx ?? 0) * b, c.y + bob + (pr.dy ?? 0) * b, b, prog);
+    }
+    return pr.at ? renderProp(f, pr, pr.at[0], pr.at[1], 1, prog) : null;
+  };
   return <Cam dur={dur} cam={first.cam} cf={first.cf} cz={first.cz}>
     {S?.back}
+    {ds.filter((d) => d.sau).map(veDo)}
     {items.map((it) => it.shadow)}
     {items.map((it) => it.node)}
     {S?.front}
-    {(() => {
-      let list: PropSpec[] = [], lt0 = 0, lt1 = 1;
-      for (const l of ls) if (l.t0 <= t && l.props) { list = l.props; lt0 = l.t0; lt1 = l.t1; }
-      const prog = ease(Math.max(0, Math.min(1, (t - lt0) / Math.max(0.3, lt1 - lt0 - 0.2))));
-      return list.map((pr) => {
-        if (pr.on && pm[pr.on]) { const c = pm[pr.on]; const b = (SCALE[pr.on] ?? 1) * c.s; const bob = Math.sin(f * 0.25) * 2;
-          return renderProp(f, pr, c.x + (pr.dx ?? 0) * b, c.y + bob + (pr.dy ?? 0) * b, b, prog); }
-        if (pr.at) return renderProp(f, pr, pr.at[0], pr.at[1], 1, prog);
-        return null;
-      });
-    })()}
+    {ds.filter((d) => !d.sau).map(veDo)}
   </Cam>;
 };
 
@@ -199,7 +210,7 @@ const PhoneScreen: React.FC<{ kind: string; name: string; who: string; t0: numbe
           {kind === "msg" ? <>
             <rect x="730" y="150" width="460" height="780" fill="#eef3fa" />
             <rect x="730" y="150" width="460" height="90" fill="#243a5a" />
-            <text x="960" y="208" textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize="36" fill="#fff">Tin nhắn mới</text>
+            <text x="960" y="208" textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize="36" fill="#fff">{lines[0]?.scrh ?? "Tin nhắn mới"}</text>
             {(name || "").split("|").map((m, i) => { const a = interpolate(f, [8 + i * 22, 20 + i * 22], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }); const [who2, ...rest] = m.split(":"); return <g key={i} opacity={a} transform={`translate(0 ${(1 - a) * 30})`}>
               <rect x="752" y={280 + i * 230} width="416" height="190" rx="26" fill={i % 2 ? "#ffe9b8" : "#fff"} stroke="#8aa" strokeWidth="3" />
               <text x="776" y={322 + i * 230} fontFamily={FONT} fontWeight={900} fontSize="30" fill="#c0392b">{who2}</text>
@@ -306,8 +317,9 @@ export const Film: React.FC<{ tl: FTimeline }> = ({ tl }) => {
           }
           return out;
         })()}
-        {tl.lines.filter((l) => (l.cap ?? l.text)).map((l, i) => {
-          const a = Math.round(l.start * fps), b = Math.round((l.end + 0.2) * fps);
+        {tl.lines.filter((l) => (l.cap ?? l.text)).map((l, i, co) => {
+          const sau = co[i + 1]?.start ?? 1e9;   // phu de truoc tat khi phu de sau hien, khong de len nhau
+          const a = Math.round(l.start * fps), b = Math.round((sau > l.start ? Math.min(l.end + 0.2, sau) : l.end + 0.2) * fps);
           return <Sequence key={i} from={a} durationInFrames={Math.max(6, b - a)}><Sub l={l} /></Sequence>;
         })}
         {tl.lines[0].hook && <Sequence from={0} durationInFrames={Math.round(2.4 * fps)}><HookText text={tl.lines[0].hook} dur={Math.round(2.4 * fps)} /></Sequence>}

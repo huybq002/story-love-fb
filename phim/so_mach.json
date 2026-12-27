@@ -10,7 +10,8 @@
    },
    "nhac": {
     "2": "tiệm Ánh Vàng là tiệm gì á?",
-    "3": "Tiệm Ánh Vàng, anh đặt..."
+    "3": "Tiệm Ánh Vàng, anh đặt...",
+    "4": "Chú Bo, nhẫn đẹp lắm. Còn thiếu tám triệu"
    }
   },
   {
@@ -32,7 +33,8 @@
     "1": "Ngăn kéo thứ ba! Em đừng có mở nha!"
    },
    "nhac": {
-    "3": "Ngăn kéo thứ ba hết linh rồi."
+    "3": "Ngăn kéo thứ ba hết linh rồi.",
+    "4": "Ngăn kéo thứ ba. Khóa lòng. Phủi tay"
    }
   },
   {
@@ -44,7 +46,8 @@
    },
    "nhac": {
     "2": "Câu của ông là câu gì?",
-    "3": "Anh thương... ăn cơm chưa."
+    "3": "Anh thương... ăn cơm chưa.",
+    "4": "Bà Tư... tôi..."
    }
   },
   {
@@ -55,7 +58,8 @@
     "1": "báo cáo của cậu nộp lúc bốn giờ năm mươi chín"
    },
    "nhac": {
-    "3": "Báo cáo bốn giờ năm mươi chín của cậu"
+    "3": "Báo cáo bốn giờ năm mươi chín của cậu",
+    "4": "Bốn giờ năm mươi chín, cậu Bo. Còn một phút nữa."
    }
   },
   {
@@ -67,7 +71,8 @@
    },
    "nhac": {
     "2": "cái logo bánh bao tới đâu rồi cô?",
-    "3": "vậy là logo của em có người thương rồi"
+    "3": "vậy là logo của em có người thương rồi",
+    "4": "Hộp bánh được duyệt rồi bác"
    }
   },
   {
@@ -123,7 +128,8 @@
     "2": "cái nhẫn nhỏ nhất bao nhiêu"
    },
    "nhac": {
-    "3": "Đo giùm... một người bạn."
+    "3": "Đo giùm... một người bạn.",
+    "4": "Trong túi chú có cái hộp nhỏ xíu"
    }
   },
   {
@@ -134,7 +140,8 @@
     "2": "Thứ hai họp riêng. Chuyện quan trọng."
    },
    "nhac": {
-    "3": "thứ hai sếp đòi họp riêng"
+    "3": "thứ hai sếp đòi họp riêng",
+    "4": "Trưởng nhóm được ứng trước phụ cấp. Tám triệu."
    }
   },
   {
@@ -144,7 +151,9 @@
    "gieo": {
     "3": "Tháng mười hai cậu đi công tác liên tục."
    },
-   "nhac": {}
+   "nhac": {
+    "4": "đúng tuần kỷ niệm anh phải đi xa"
+   }
   },
   {
    "ten": "Mít đã đặt bàn kỷ niệm",
@@ -153,7 +162,9 @@
    "gieo": {
     "3": "Em để dành tiền đặt bàn rồi."
    },
-   "nhac": {}
+   "nhac": {
+    "4": "Em trả bàn rồi. Bàn thì ngày nào cũng có, chồng em có một ông."
+   }
   },
   {
    "ten": "Tí giữ bí mật đổi bánh",
@@ -162,7 +173,9 @@
    "gieo": {
     "3": "Quai này giá ba cái bánh."
    },
-   "nhac": {}
+   "nhac": {
+    "4": "Thêm một bí mật nữa hả? Vậy năm cái bánh."
+   }
   },
   {
    "ten": "Sợi chỉ đỏ hồi cưới",
@@ -171,7 +184,9 @@
    "gieo": {
     "3": "Sợi hồi đám cưới. Vợ còn giữ hả?"
    },
-   "nhac": {}
+   "nhac": {
+    "4": "Mít siết lại sợi chỉ đỏ trên ngón chồng"
+   }
   },
   {
    "ten": "Chữ khắc trên nhẫn của Bo",
@@ -180,7 +195,9 @@
    "gieo": {
     "3": "Rồi khắc chữ gì?"
    },
-   "nhac": {}
+   "nhac": {
+    "4": "chiếc của chồng con thứ bảy trả được hông bác?"
+   }
   },
   {
    "ten": "Bà Tư ra hạn tháng mười hai",
@@ -188,6 +205,62 @@
    "han": 6,
    "gieo": {
     "3": "Câu kia tôi chờ tới tháng mười hai thôi."
+   },
+   "nhac": {
+    "4": "Giữ tới đây thôi. Tháng mười hai rồi."
+   }
+  },
+  {
+   "ten": "Cái túi đừng mở, nhẹ hều",
+   "mach": "A",
+   "han": 5,
+   "gieo": {
+    "4": "sao nhẹ hều vậy chồng?"
+   },
+   "nhac": {}
+  },
+  {
+   "ten": "Bo dặn nhỏ bác Vàng, vợ sẽ giận ba ngày",
+   "mach": "A",
+   "han": 5,
+   "gieo": {
+    "4": "Cổ mở ra chắc cổ giận chú ba ngày."
+   },
+   "nhac": {}
+  },
+  {
+   "ten": "Bà Tư mua hết báo, Chú Ba chưa biết",
+   "mach": "B",
+   "han": 5,
+   "gieo": {
+    "4": "Mua hết cho bà. Đừng nói bà mua."
+   },
+   "nhac": {}
+  },
+  {
+   "ten": "Nhẫn trong túi Chú Ba",
+   "mach": "B",
+   "han": 6,
+   "gieo": {
+    "4": "Trong túi chú có cái hộp nhỏ xíu"
+   },
+   "nhac": {}
+  },
+  {
+   "ten": "Cái gật đầu hồi cưới, Mít nghe lén được",
+   "mach": "A",
+   "han": 6,
+   "gieo": {
+    "4": "Con nợ cổ cái gật đó tới giờ."
+   },
+   "nhac": {}
+  },
+  {
+   "ten": "Khách hàng thứ hai của Mít",
+   "mach": "D",
+   "han": 6,
+   "gieo": {
+    "4": "Ổng còn giới thiệu cho con thêm khách nữa á."
    },
    "nhac": {}
   }
