@@ -11,7 +11,9 @@ import { SETS2, PROPS as PROPS2 } from "./Short2";
 import { SETS3, PROPS3, SAU } from "./BoiCanh";
 import { DAU29, PHU29 } from "./BoiCanh29";
 import { DAU33 } from "./BoiCanh33";
-const DAU = [...DAU29, ...DAU33];
+import { DAU38, PHU38 } from "./BoiCanh38";
+const DAU = [...DAU29, ...DAU33, ...DAU38];
+const PHU = [...PHU29, ...PHU38];
 import { DEP, FONT, taiPhong, BongSau, AnhSang } from "./Dep";
 taiPhong();
 const PROPS = { ...PROPS2, ...PROPS3 };
@@ -318,7 +320,7 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
   const S = outs[0];
   const prs = (sau: boolean, phu = false) => (cur.pr ?? []).map((p, i) => {
     const [ten, theo] = p.split("@"), [n, arg = ""] = ten.split(":");
-    if (!PROPS[n] || SAU.includes(n) !== sau || PHU29.includes(n) !== phu) return null;
+    if (!PROPS[n] || SAU.includes(n) !== sau || PHU.includes(n) !== phu) return null;
     const st = theo ? dung[theo === "bo" ? "h" : "w"] : undefined;   // "@bo": di theo Bo, lech so voi cho dung chuan
     if (st && DAU.includes(n)) return <g key={i} transform={`translate(${st.x} ${st.y}) rotate(${st.rot}) scale(${st.sc}) rotate(${st.tilt} 0 165)`}>{PROPS[n](f, lf, arg)}</g>;   // doi tren dau: nghieng theo dau
     return <g key={i} transform={st ? `translate(${st.x - (theo === "bo" ? 290 : 790)} ${st.y - 870})` : undefined}>{PROPS[n](f, lf, arg)}</g>;

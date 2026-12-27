@@ -91,6 +91,33 @@ Mở ảnh trong `thu-vien/` trước khi chọn: `boi-canh.jpg`, `dao-cu.jpg`, 
 | `quanCom` | quán cơm tấm vỉa hè, quầy inox |
 | `banQuan` | bàn nhựa vỉa hè chiều tà, đèn dây |
 | `manChiHai` | cận điện thoại: chị Hai gọi |
+| `banCom` | bàn cơm buổi tối dọn sẵn cá và rau, giữa để trống cho noiMo |
+| `bepChieuNau` | bếp hồi chiều, giữa kệ để trống cho đạo cụ noi |
+| `bepToiNau` | như bepChieuNau nhưng buổi tối |
+| `xomTat` | cả xóm ban đêm, đèn tắt từng nhà (1,6 giây, không có người) |
+| `banNen` | bàn cơm thắp nến lúc cúp điện, nồi cơm dán băng keo |
+| `phongOn` | phòng ngủ khuya, đèn màu nhà bên nháy qua cửa sổ; người nằm ở [330,930] và [750,930] kèm goiKe, chanGiuong |
+| `phongIm` | như phongOn lúc nhạc ngừng |
+| `congKhuya` | cổng nhà bên ban đêm, cửa ở giữa là đạo cụ cuaBen; người đứng ở [250,890] |
+| `congSang` | cổng nhà bên lúc trời sáng |
+| `phongKara` | phòng karaoke: màn hình 12 ĐIỂM, quả cầu, hai thùng loa |
+| `vuonHoa` | vườn hướng dương, bụi hoa bên TRÁI |
+| `congVienChay` | công viên chạy vèo (người chạy sang phải) |
+| `congVien` | công viên, xe kem bên TRÁI |
+| `mepCau` | mép cầu ao buổi chiều, bên TRÁI là nước; Bo đứng [420,830] |
+| `anhCuoi` | cận tấm hình Mít cười (không có nhân vật khác) |
+| `phongSay` | phòng ngủ buổi tối, ngồi trên giường: Bo trước, Mít sau |
+| `giuongMuoi` | phòng ngủ có đèn dây giật bên TRÁI; kèm menXanh (nằm) hoặc nemDung (đứng trên nệm) |
+| `sofaKhuya` | sofa vàng ban đêm, đồng hồ |
+| `trongTu` | trong tủ áo, kèm toi và matToi |
+| `hienMung` | hiên khuya trăng sáng, chiếu trải sàn, kèm mung |
+| `muoiNgu` | con muỗi ngủ một mình giữa giường (không có người) |
+| `sanPhoi` | sân phơi đồ nắng sớm, kèm dayPhoi |
+| `bepTrua` | bếp buổi trưa, tủ lạnh bên TRÁI che một phần Bo |
+| `soHinh` | mắt Bo nhìn: hình Mít trong điện thoại cạnh Mít thật (không có nhân vật khác) |
+| `hienNang` | hiên nhà, nắng trên vách bò từ vàng qua cam |
+| `hienCam` | như hienNang, nắng đã cam |
+| `guongTam` | nhìn từ trong gương phòng tắm |
 
 Các bối cảnh cũ trong `Sets.tsx`, `SetsNew.tsx` chưa căn cho bố cục mới, tránh dùng.
 
@@ -243,6 +270,55 @@ Các bối cảnh cũ trong `Sets.tsx`, `SetsNew.tsx` chưa căn cho bố cục 
 | `vitCho` | phao vịt cột giữa yên xeCho; chom = xe thắng gấp, vịt chồm sát mặt Bo; dat = đặt xuống đất; nha = bị bỏ quên trước thềm (cảnh xe đi xa) |
 | `dayCho` | dây ràng quấn eo hai đứa ngồi xeCho (Bo 420, Mít 735) |
 | `goiKet` | gối xanh mắc trên cây màn cửa, ngay trên đầu Bo; ! = vừa văng tới |
+| `noi` | nồi cơm điện trên kệ, nút ở (570,1187); bat! = vừa bấm, đèn sáng; tat! = vừa bấm, đèn tắt |
+| `noiMo` | nồi mở nắp, gạo còn sống, trên bàn |
+| `napNoi` | nắp nồi trong tay phải Mít (@mit) |
+| `chenDua` | chén không và đôi đũa Bo cầm (@bo) |
+| `otOt2` | chữ ỌT ỌT hai bụng réo |
+| `gapCa` | hai đôi đũa gắp cá |
+| `toi` | lớp tối phủ khung; viết trước matToi |
+| `matToi` | hai con mắt sáng trong tối (theo đầu) |
+| `khungTuong` | khung hình trên tường: rung theo nhạc, rớt |
+| `goiBit` | hai cái gối bịt tai (theo đầu) |
+| `notNhac` | nốt nhạc bay từ cửa sổ |
+| `loaVong` | tiếng loa vọng qua cửa sổ |
+| `nutMen` | nút thắt áo choàng mền (@bo, đi với capeH) |
+| `gKep` | gối ôm kẹp tay trái Mít (@mit); dung = dựng cạnh loa |
+| `cuaBen` | cửa nhà bên; mo = ánh đèn màu; bang = treo bảng CHO TUI NGỦ |
+| `anhMau` | ánh đèn màu hắt lên người đứng trái |
+| `denXom` | cửa sổ cả xóm bật đèn lần lượt |
+| `mic` | mic: chung = hai đứa giành ở giữa; bo, keu = tay Bo (@bo) |
+| `ong` | ong: một con trên đầu (@bo), cả bầy vọt ra, rượt theo |
+| `buiHoa` | hoa hướng dương che trước ngực Bo (@bo) |
+| `kemUp` | cây kem úp ngược trên đầu |
+| `nuocNho` | nước nhỏ giọt từ đầu |
+| `dtChup` | điện thoại Bo giơ chụp (@bo, tay:bo:-/210,215) |
+| `tayNoi` | cánh tay Bo giơ điện thoại khỏi mặt nước (mepCau); yen = đã nhô lên |
+| `khanDau` | khăn lông lau đầu Bo (@bo) |
+| `khanOm` | khăn trùm hai đứa (Bo [430,1000,.9], Mít [690,820,.92]) |
+| `dtNem` | điện thoại nằm trên nệm |
+| `muoi` | con muỗi: x_y = lơ lửng, x_y_x2_y2! = bay |
+| `muoiDau` | muỗi đậu trán, mũi, hoặc núp sau nơ (theo đầu) |
+| `voVe` | chữ VO VE |
+| `nemDung` | nệm khi hai đứa đứng trên giường |
+| `menXanh` | mền xanh, mép trên_mép dưới |
+| `depBo` | chiếc dép Bo cầm (@bo) |
+| `muiDo` | mũi đỏ (theo đầu) |
+| `saoDanh` | sao xoay trên đầu |
+| `hoiThoi` | hơi thổi từ Bo qua Mít |
+| `matNho` | hai con mắt nhỏ xíu mở ra giữa tối; mo = đã mở |
+| `mung` | cái mùng |
+| `kepDo` | kẹp đồ đỏ trên tai (theo đầu) |
+| `dayPhoi` | dây phơi ngang ngực; roi = khăn giữa rớt |
+| `thotRau` | thớt, cà rốt, dao Mít xắt (@mit) |
+| `gheCon` | hai ghế con |
+| `banChai` | bàn chải và bọt (@bo) |
+| `khanChe` | khăn che mặt chừa hai mắt (theo đầu) |
+| `roKhan` | rổ đồ: bo! = bỏ điện thoại vô rồi đậy khăn |
+| `tocRoi` | mấy cọng tóc dựng (theo đầu) |
+| `dtRoi` | điện thoại trên tay Bo lúc rớt xuống ao, vẽ sau mép cầu (@bo) |
+| `taySofa` | hai tay ghế sofaKhuya, viết sau menXanh |
+| `notRuoi` | nốt ruồi trên má Mít (theo đầu) |
 
 ## Biểu cảm (`bo="gian@nhau"`)
 `thuong`, `ngay_tho`, `xin`, `cuoi`, `cuoi_ngai`, `hoang`, `ngo_ngac`, `quat`, `tinh_bo`, `nghi_ngo`, `gian`, `buon`, `khoc`, `ngu`. Hướng nhìn sau `@`: `nhau` (sang người kia), `do` (xuống đạo cụ giữa), `trai`, `phai`, `len`, `xuong`, `thang`.
