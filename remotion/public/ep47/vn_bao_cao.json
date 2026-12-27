@@ -1,0 +1,42 @@
+[
+{
+"said": "Mưa rồi, gom đồ lẹ!",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 10.0,
+"nghe": "mưa rồi gom đồ lẹ",
+"dai": 1.33
+},
+{
+"said": "Ủa, nắng lại rồi kìa.",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 10.0,
+"nghe": "ủa nắng lại rồi kìa",
+"dai": 1.13
+},
+{
+"said": "Nó canh mình đó chồng.",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 10.0,
+"nghe": "nó canh mình đó chồng",
+"dai": 1.1
+},
+{
+"said": "Nó khoái vớ của anh.",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 9.74,
+"nghe": "nó khoai vớ của anh",
+"dai": 1.01
+},
+{
+"said": "Nó cũng dễ thương mà.",
+"voice": "Trúc Ly",
+"ban": 3,
+"chu": 10.0,
+"nghe": "nó cũng dễ thương mà",
+"dai": 1.06
+}
+]

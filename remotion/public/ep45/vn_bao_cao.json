@@ -1,0 +1,82 @@
+[
+{
+"said": "Mình dọn chút xíu là xong.",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 10.0,
+"nghe": "mình dọn chút xíu là xong",
+"dai": 1.25
+},
+{
+"said": "Cái này bỏ được rồi.",
+"voice": "Trúc Ly",
+"ban": 1,
+"chu": 10.0,
+"nghe": "cái này bỏ được rồi",
+"dai": 1.09
+},
+{
+"said": "Áo anh mặc đi hỏi vợ.",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 10.0,
+"nghe": "áo anh mặc đi hỏi vợ",
+"dai": 1.28
+},
+{
+"said": "Vậy cái này bỏ được rồi.",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 10.0,
+"nghe": "vậy cái này bỏ được rồi",
+"dai": 1.18
+},
+{
+"said": "Nồi đầu tiên của tụi mình đó!",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 10.0,
+"nghe": "nồi đầu tiên của tụi mình đó",
+"dai": 1.37
+},
+{
+"said": "Đèn hư rồi, giữ chi vậy?",
+"voice": "Trúc Ly",
+"ban": 1,
+"chu": 10.0,
+"nghe": "đèn hư rồi giữ chi vậy",
+"dai": 1.51
+},
+{
+"said": "Hồi ở trọ, mình có nó.",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 8.84,
+"nghe": "hồi ở trong mình còn nó",
+"dai": 1.44
+},
+{
+"said": "Phải bỏ một món chớ.",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 10.0,
+"nghe": "phải bỏ một món chớ",
+"dai": 1.05
+},
+{
+"said": "Tại nó mà nhà bừa nè.",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 9.73,
+"nghe": "tại nó mà nhà bưa nè",
+"dai": 1.12
+},
+{
+"said": "Cái này bỏ được rồi.",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 10.0,
+"nghe": "cái này bỏ được rồi",
+"dai": 1.03
+}
+]

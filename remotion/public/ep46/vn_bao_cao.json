@@ -1,0 +1,66 @@
+[
+{
+"said": "Em hổng ăn đâu nha.",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 10.0,
+"nghe": "em hổng ăn đâu nha",
+"dai": 1.0
+},
+{
+"said": "Cho em một miếng thôi.",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 10.0,
+"nghe": "cho em một miếng thôi",
+"dai": 0.99
+},
+{
+"said": "Miếng của vợ dài dữ.",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 9.46,
+"nghe": "miếng cụ vợ dài dữ",
+"dai": 1.04
+},
+{
+"said": "Tại tô này ít quá đó.",
+"voice": "Trúc Ly",
+"ban": 3,
+"chu": 10.0,
+"nghe": "tại tô này ít quá đó",
+"dai": 1.21
+},
+{
+"said": "Anh kêu hai tô lận.",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 9.72,
+"nghe": "anh kêu hai tổ lận",
+"dai": 1.01
+},
+{
+"said": "Cho em một miếng thôi.",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 10.0,
+"nghe": "cho em một miếng thôi",
+"dai": 0.99
+},
+{
+"said": "Vợ ăn chung hông?",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 10.0,
+"nghe": "vợ ăn chung hông",
+"dai": 0.92
+},
+{
+"said": "Em hổng ăn đâu nha.",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 10.0,
+"nghe": "em hổng ăn đâu nha",
+"dai": 1.0
+}
+]
