@@ -1,0 +1,82 @@
+[
+{
+"said": "Lùi chút nữa chồng!",
+"voice": "Trúc Ly",
+"ban": 1,
+"chu": 10.0,
+"nghe": "lùi chút nữa chồng",
+"dai": 0.96
+},
+{
+"said": "Chỗ này nè! Lùi chút nữa!",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 10.0,
+"nghe": "chỗ này nè lùi chút nữa",
+"dai": 1.67
+},
+{
+"said": "Chồng ăn kem bằng đầu hả?",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 10.0,
+"nghe": "chồng ăn kem bằng đầu hả",
+"dai": 1.23
+},
+{
+"said": "Lùi chút nữa đi chồng.",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 10.0,
+"nghe": "lùi chút nữa đi chồng",
+"dai": 1.13
+},
+{
+"said": "Sau lưng anh là ao đó.",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 9.52,
+"nghe": "sau lưng anh là áo đỏ",
+"dai": 1.34
+},
+{
+"said": "Chút xíu thôi mà.",
+"voice": "Trúc Ly",
+"ban": 1,
+"chu": 10.0,
+"nghe": "chút xíu thôi mà",
+"dai": 0.93
+},
+{
+"said": "Ba trăm tấm, hổng tấm nào đẹp.",
+"voice": "Trúc Ly",
+"ban": 9,
+"chu": 7.46,
+"nghe": "ba không không tấm hồng tấm nào đẹp",
+"dai": 1.5
+},
+{
+"said": "Còn tấm cuối đó.",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 10.0,
+"nghe": "còn tấm cuối đó",
+"dai": 0.9
+},
+{
+"said": "Lùi chút nữa chồng.",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 10.0,
+"nghe": "lùi chút nữa chồng",
+"dai": 0.94
+},
+{
+"said": "Sau lưng anh là vợ mà.",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 9.76,
+"nghe": "sau lưng anh là vợ ma",
+"dai": 1.36
+}
+]

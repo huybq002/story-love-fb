@@ -1,0 +1,82 @@
+[
+{
+"said": "Em có gì khác hông chồng?",
+"voice": "Trúc Ly",
+"ban": 3,
+"chu": 9.8,
+"nghe": "em có gì khác không chồng",
+"dai": 1.28
+},
+{
+"said": "Có! Em... cao hơn.",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 10.0,
+"nghe": "có em cao hơn",
+"dai": 1.69
+},
+{
+"said": "Em thở kiểu mới hả?",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 9.72,
+"nghe": "em thợ kiểu mới hả",
+"dai": 1.03
+},
+{
+"said": "Chồng còn một lần thôi.",
+"voice": "Trúc Ly",
+"ban": 7,
+"chu": 9.53,
+"nghe": "chồng có một lần thôi",
+"dai": 1.05
+},
+{
+"said": "Chỗ này có nốt ruồi nè.",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 9.77,
+"nghe": "chỗ này có nốt rồi nè",
+"dai": 1.25
+},
+{
+"said": "Có từ hồi cưới lận.",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 10.0,
+"nghe": "có từ hồi cưới lận",
+"dai": 0.96
+},
+{
+"said": "Em đâu có gì khác.",
+"voice": "Trúc Ly",
+"ban": 3,
+"chu": 10.0,
+"nghe": "em đâu có gì khác",
+"dai": 1.05
+},
+{
+"said": "Bữa giờ chồng toàn ngó điện thoại.",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 9.25,
+"nghe": "bữa giờ trồng toàn ngói điện thoại",
+"dai": 1.48
+},
+{
+"said": "Vậy anh có gì khác hông?",
+"voice": "Hải Đăng",
+"ban": 14,
+"chu": 8.29,
+"nghe": "vậy anh có gì khác không",
+"dai": 1.45
+},
+{
+"said": "Có! Chồng... cao hơn.",
+"voice": "Trúc Ly",
+"ban": 8,
+"chu": 10.0,
+"nghe": "có chồng cao hơn",
+"dai": 1.8
+}
+]

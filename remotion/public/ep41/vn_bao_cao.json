@@ -1,0 +1,58 @@
+[
+{
+"said": "Nó kìa!",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 10.0,
+"nghe": "nó kìa",
+"dai": 0.57
+},
+{
+"said": "Ngay tai em nè!",
+"voice": "Trúc Ly",
+"ban": 1,
+"chu": 9.64,
+"nghe": "ngay tại em nè",
+"dai": 0.8
+},
+{
+"said": "Chồng thử coi.",
+"voice": "Trúc Ly",
+"ban": 8,
+"chu": 10.0,
+"nghe": "chồng thử coi",
+"dai": 0.79
+},
+{
+"said": "Sao em hổng thổi?",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 9.69,
+"nghe": "sao em hổng thôi",
+"dai": 0.91
+},
+{
+"said": "Em quên.",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 10.0,
+"nghe": "em quên",
+"dai": 0.58
+},
+{
+"said": "Thôi, cho nó cái phòng!",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 9.76,
+"nghe": "thôi cho nó cái phong",
+"dai": 1.0
+},
+{
+"said": "Vậy là mình thắng rồi.",
+"voice": "Hải Đăng",
+"ban": 3,
+"chu": 10.0,
+"nghe": "vậy là mình thắng rồi",
+"dai": 1.02
+}
+]

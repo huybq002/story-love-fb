@@ -1,0 +1,66 @@
+[
+{
+"said": "Chồng chưa bấm nút hả?",
+"voice": "Trúc Ly",
+"ban": 10,
+"chu": 10.0,
+"nghe": "chồng chưa bấm nút hả",
+"dai": 0.99
+},
+{
+"said": "Anh bấm rồi mà!",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 9.97,
+"nghe": "anh bấm rồi mà",
+"dai": 0.77
+},
+{
+"said": "Em cũng bấm rồi mà!",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 10.0,
+"nghe": "em cũng bấm rồi mà",
+"dai": 0.97
+},
+{
+"said": "Em sợ chồng quên thôi.",
+"voice": "Trúc Ly",
+"ban": 1,
+"chu": 10.0,
+"nghe": "em sợ chồng quên thôi",
+"dai": 1.18
+},
+{
+"said": "Anh cũng sợ vợ quên.",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 10.0,
+"nghe": "anh cũng sợ vợ quên",
+"dai": 1.13
+},
+{
+"said": "Chồng bấm đi, em nhìn.",
+"voice": "Trúc Ly",
+"ban": 3,
+"chu": 7.25,
+"nghe": "trong bấm đi em nhìn",
+"dai": 1.05
+},
+{
+"said": "Giờ đừng ai đụng nha.",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 9.75,
+"nghe": "giờ đừng ai đụng nhà",
+"dai": 1.11
+},
+{
+"said": "Lần này hổng phải anh.",
+"voice": "Hải Đăng",
+"ban": 3,
+"chu": 9.76,
+"nghe": "lần này hông phải anh",
+"dai": 0.98
+}
+]

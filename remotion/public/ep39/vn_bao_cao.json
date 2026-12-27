@@ -1,0 +1,66 @@
+[
+{
+"said": "Mười một giờ rồi đó!",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 10.0,
+"nghe": "mười một giờ rồi đó",
+"dai": 1.1
+},
+{
+"said": "Chồng qua nhắc người ta đi.",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 9.81,
+"nghe": "chồng quá nhắc người ta đi",
+"dai": 1.17
+},
+{
+"said": "A lô. Một hai ba.",
+"voice": "Hải Đăng",
+"ban": 10,
+"chu": 10.0,
+"nghe": "a lô một hai ba",
+"dai": 1.33
+},
+{
+"said": "Chồng tui đó hả trời?",
+"voice": "Trúc Ly",
+"ban": 3,
+"chu": 10.0,
+"nghe": "chồng tui đó hả trời",
+"dai": 1.06
+},
+{
+"said": "Bài này tặng vợ đang ngủ.",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 10.0,
+"nghe": "bài này tặng vợ đang ngủ",
+"dai": 1.29
+},
+{
+"said": "A lô. Tới em chưa?",
+"voice": "Trúc Ly",
+"ban": 1,
+"chu": 10.0,
+"nghe": "a lô tới em chưa",
+"dai": 1.3
+},
+{
+"said": "Chưa, anh còn chín bài.",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 10.0,
+"nghe": "chưa anh còn chín bài",
+"dai": 1.19
+},
+{
+"said": "Người đâu mà khó tính.",
+"voice": "Trúc Ly",
+"ban": 3,
+"chu": 10.0,
+"nghe": "người đâu mà khó tính",
+"dai": 1.06
+}
+]
