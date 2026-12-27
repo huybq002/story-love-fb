@@ -10,7 +10,7 @@ R.im(1.3, bo="hoang@phai", mit="hoang@phai", lam_bo="walk", lam_mit="walk", tien
 K = Canh("C", "congVien", do=MAY, bo=[400, 890, 0.92], mit=[840, 890, 0.92], may="still", nhac="len", chuyen="wipe")
 K.noi("mit", "Chỗ này nè! Lùi chút nữa!", cam="vui", mit="cuoi@nhau", bo="xin@phai", lam_mit="hop")
 K.im(1.7, do=[*MAY, "kemUp:!@bo"], bo_toi=[300, 890, 0.92], bo="hoang@len", mit="ngo_ngac@nhau", tieng=[("hit", 0.15), ("splash", 0.5), ("tick", 1.0)])
-K.noi("mit", "Chồng ăn kem bằng đầu hả?", cam="vui", mit="ngay_tho@nhau", bo="buon@phai", nghi=0.2)
+K.noi("mit", "Chồng ăn kem bằng đầu hả?", cam="vui", do=[*MAY, "kemUp@bo"], mit="ngay_tho@nhau", bo="buon@phai", nghi=0.2)
 C = Canh("D", "mepCau", do=["dtChup@bo", "nuocNho@bo", "tay:bo:-/200,215"], bo=[420, 830, 0.9], mit=[850, 830, 0.9], may="still", nhac="nhe", chuyen="fade")
 C.im(1.3, bo="tinh_bo@xuong", mit="ngo_ngac@len", tieng=[("water", 0.0), ("sparkle", 0.6)])
 C.noi("mit", "Lùi chút nữa đi chồng.", cam="nung", mit="xin@nhau", bo="ngo_ngac@phai")
