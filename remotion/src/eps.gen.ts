@@ -56,4 +56,5 @@ export const EPS = { Ep1: ep1, Ep2: ep2, Ep3: ep3, Ep4: ep4, Ep5: ep5, Ep6: ep6,
 import film1 from "../public/film1/timeline.json";
 import film2 from "../public/film2/timeline.json";
 import film3 from "../public/film3/timeline.json";
-export const PHIM = { Film1: film1, Film2: film2, Film3: film3 } as unknown as Record<string, import("./Film").FTimeline>;
+import film4 from "../public/film4/timeline.json";
+export const PHIM = { Film1: film1, Film2: film2, Film3: film3, Film4: film4 } as unknown as Record<string, import("./Film").FTimeline>;
