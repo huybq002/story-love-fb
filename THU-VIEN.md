@@ -118,6 +118,36 @@ Mở ảnh trong `thu-vien/` trước khi chọn: `boi-canh.jpg`, `dao-cu.jpg`, 
 | `hienNang` | hiên nhà, nắng trên vách bò từ vàng qua cam |
 | `hienCam` | như hienNang, nắng đã cam |
 | `guongTam` | nhìn từ trong gương phòng tắm |
+| `giuongSang43` | giường buổi sáng nắng, mền hồng tim; kèm tuongGoi43, hai người ở [245,900] và [835,900] |
+| `moMay` | giấc mơ mây hồng, có bàn mây phía trước |
+| `moTrong` | giấc mơ mây hồng, không bàn |
+| `bepSang43` | bàn bếp gạch xanh ngọc buổi sáng |
+| `bepNangChieu` | như bepSang43 lúc nắng chiều |
+| `sofaTrua` | sofa xanh rêu ban ngày, người ngồi |
+| `sofaChieu` | như sofaTrua lúc nắng chiều |
+| `themChieu` | thềm trước cửa nhà lúc chiều, cửa là đạo cụ cuaNha43 |
+| `themToi` | như themChieu lúc tối |
+| `hongNha` | hông nhà có cửa sổ ở giữa, bãi cỏ; kèm mongBo |
+| `khachTrong` | phòng khách nhìn từ trong, cửa sổ bên trái (kèm boKet), chùm chìa khóa trên bàn |
+| `khachLo` | như khachTrong khi cửa sổ đã mất khung |
+| `chotCua` | cận tay Bo gạt chốt cửa, không có người |
+| `haiKet` | hai cái đầu kẹt chung lỗ cửa sổ, nhìn từ trong, đã có sẵn hai người |
+| `khachGon` | phòng khách gọn gàng, ghế ở giữa để máng áo |
+| `bep45` | bếp gạch hồng treo xoong chảo |
+| `gacMai` | gác mái có cửa tròn, nắng rọi bụi bay |
+| `gacToi` | như gacMai lúc tối, kèm denCu và bongDoi |
+| `khachNgap` | phòng khách ngập đồ tới cổ, thùng BỎ trống ở giữa |
+| `congBo` | trước cổng buổi sáng, cây chổi trong thùng BỎ; người ở cửa sổ [510,790,.62] và [850,790,.62] |
+| `xeHuTieu43` | xe hủ tiếu gõ ban đêm ở giữa, tay chủ xe khuấy nồi; người đứng hai bên [225,900,.8] và [860,900,.8] |
+| `banNhua` | bàn nhựa đỏ cạnh xe hủ tiếu |
+| `hemTrang` | đường hẻm trăng tròn, nền chạy qua phải |
+| `bepMi` | bếp khuya đèn vàng ấm |
+| `bacThem` | bậc thềm ban đêm, Mít ngó ra từ cửa sổ bên phải (đã vẽ sẵn) |
+| `stMay` | sân thượng lúc trời mây, kèm dayDo và may |
+| `stNang` | sân thượng nắng |
+| `khachNang` | phòng khách cửa sổ lớn nắng chang chang |
+| `sauCua` | sau cánh cửa sân thượng: trái là trong nhà, phải là trời |
+| `vuonRau` | vườn rau chạy qua phải, luống khô thành luống xanh |
 
 Các bối cảnh cũ trong `Sets.tsx`, `SetsNew.tsx` chưa căn cho bố cục mới, tránh dùng.
 
@@ -319,6 +349,62 @@ Các bối cảnh cũ trong `Sets.tsx`, `SetsNew.tsx` chưa căn cho bố cục 
 | `dtRoi` | điện thoại trên tay Bo lúc rớt xuống ao, vẽ sau mép cầu (@bo) |
 | `taySofa` | hai tay ghế sofaKhuya, viết sau menXanh |
 | `notRuoi` | nốt ruồi trên má Mít (theo đầu) |
+| `dua43` | đôi đũa Mít cầm tay trái (@mit) |
+| `to` | tô hủ tiếu, x y là đáy tô |
+| `toHupBo` | tô kề dưới cằm Bo, vơi dần (@bo) |
+| `toHupMit` | tô kề dưới cằm Mít (@mit) |
+| `toOmBo` | tô Bo ôm trước bụng (@bo) |
+| `toOmMit` | tô Mít ôm trước bụng (@mit) |
+| `tuongGoi43` | tường gối giữa hai người |
+| `boc` | bốc khói giận trên đầu (theo đầu) |
+| `mayDau` | đám mây hồng trên đầu, dấu hiệu người trong mơ (theo đầu) |
+| `boMo` | ông Bo trong mơ, ôm tô |
+| `gOm` | gối Bo cầm, đập lên đầu người bên phải (@bo) |
+| `gLong` | gối Bo ôm trong lòng (@bo) |
+| `muiThom` | khói thơm lượn qua mặt Mít |
+| `ngay` | chữ Z bay lên khi ngủ (theo đầu) |
+| `duaDut` | đôi đũa gắp mì đút cho Bo từ bên phải |
+| `bongMo` | bong bóng mơ có ông Bo mơ ôm tô không |
+| `cuaNha43` | cửa nhà mình ở giữa, sau lưng |
+| `rauCa` | bó rau và con cá Bo ôm (@bo) |
+| `gioCho` | giỏ đi chợ Mít xách bên phải (@mit) |
+| `gioDoc` | dốc ngược giỏ, đồ rơi xuống thềm |
+| `doCho43` | đồ chợ nằm trên thềm |
+| `mongBo` | Bo kẹt cửa sổ nhìn từ ngoài: mông và đuôi |
+| `saoTe` | sao xoay trên đầu (theo đầu) |
+| `boKet` | đầu và hai tay Bo ló ra cửa sổ nhìn từ trong; _noi thì miệng máy |
+| `khungDeo` | khung cửa sổ đeo ngang bụng (@bo) |
+| `aoThung` | áo thủng ba lỗ |
+| `thungBo` | thùng giấy chữ BỎ Bo ôm (@bo) hoặc đặt trên bàn |
+| `choi` | cây chổi Mít cầm (@mit), hoặc đứng giữa lông hướng lên |
+| `khanCot` | khăn cột đầu Mít (theo đầu) |
+| `noiMop` | nồi móp Bo cầm (@bo) |
+| `noiDoi` | nồi móp úp trên đầu (theo đầu) |
+| `dieu` | con diều rách Bo cầm (@bo) |
+| `duGay` | cái dù gãy Mít cầm (@mit) |
+| `donDo` | đồ cũ chất cao sau lưng |
+| `denCu` | cây đèn cũ dưới sàn |
+| `bongDoi` | hai cái bóng trên vách xích lại gần |
+| `haiNgon` | Bo giấu tay giơ hai ngón (@bo) |
+| `duaBo` | đôi đũa Bo giơ (@bo) |
+| `soiDai` | sợi hủ tiếu dài từ tô lên miệng Mít (@mit) |
+| `bungTron43` | bụng Mít tròn vo sau khi ăn (@mit) |
+| `bungXep` | bụng xẹp kêu ỌT ỌT (@bo) |
+| `duaDai` | đôi đũa nối dài thò xuống tô |
+| `may` | đám mây nhỏ có mặt; > là bay từ phải tới |
+| `giotMui` | giọt mưa rớt trúng mũi (theo đầu) |
+| `dayDo` | dây phơi phía sau |
+| `omBo` | đống đồ Bo ôm (@bo) |
+| `omMit` | đống đồ Mít ôm (@mit) |
+| `dongDo` | đống đồ trên ghế dài trước mặt |
+| `canCau43` | cần câu treo chiếc vớ sọc |
+| `roRau` | rổ rau Mít ôm (@mit) |
+| `gheNam` | hai ghế nằm sau lưng |
+| `mepGhe` | mép ghế nằm phía trước |
+| `coVo` | cọc treo chiếc vớ ở giữa |
+| `toiTroi` | trời tối dần |
+| `notHuyt` | nốt nhạc huýt sáo |
+| `bayMay` | cả bầy mây kéo tới, con nhỏ ở giữa |
 
 ## Biểu cảm (`bo="gian@nhau"`)
 `thuong`, `ngay_tho`, `xin`, `cuoi`, `cuoi_ngai`, `hoang`, `ngo_ngac`, `quat`, `tinh_bo`, `nghi_ngo`, `gian`, `buon`, `khoc`, `ngu`. Hướng nhìn sau `@`: `nhau` (sang người kia), `do` (xuống đạo cụ giữa), `trai`, `phai`, `len`, `xuong`, `thang`.
