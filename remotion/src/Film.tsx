@@ -20,7 +20,7 @@ const FONT = "Arial, 'Segoe UI', sans-serif";
 const ease = (p: number) => p * p * (3 - 2 * p);
 const W = 1920, H = 1080;
 
-const SUB_COL: Record<string, string> = { bo: "#7ad0ff", mit: "#ff8ac8", tu: "#ffb86a", ti: "#8aff9a", lan: "#d89aff", ha: "#b8c8ff", ba: "#7aeee0", chu: "#ffa8a8", vang: "#ffd27a", "-": "#ffe36a" };
+const SUB_COL: Record<string, string> = { bo: "#7ad0ff", mit: "#ff8ac8", tu: "#ffb86a", ti: "#8aff9a", lan: "#d89aff", ha: "#b8c8ff", ba: "#7aeee0", chu: "#ffa8a8", vang: "#ffd27a", nam: "#d0f07a", tai: "#ffffff", td: "#ffffff", tro: "#ffffff", "-": "#ffe36a" };
 const SCALE: Record<string, number> = { ha: 1.18 };
 
 const CAMS: Record<string, { z0: number; z1: number; px0: number; px1: number; shake: number }> = {
@@ -131,7 +131,7 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
     vt[n] = { x, y: y + (an ? 0 : bob), rot, b: base };
     return {
       n, feet: y + 420 * base, node: <Char tay="a" anTay={[cam_(n, "L"), cam_(n, "R")]} key={n} who={n} cast={n} cos={first.cos?.[n]} x={x} y={y + (an ? 0 : bob)} sc={base * (0.8 + 0.2 * popv)} sx={1 - talk} sy={1 + talk}
-        rot={rot} mouth={amp} pose={pose} tear={pose.cry > 0.5} blink={(f + i * 37) % 100 < 4 ? 0.1 : 1} earRot={Math.sin(f * 0.4 - 1.2) * (speaking ? 9 : 3)}
+        rot={rot} mouth={amp} pose={pose} tear={pose.cry > 0.5} blink={f > 12 && (f + i * 37) % 100 < 4 ? 0.1 : 1} earRot={Math.sin(f * 0.4 - 1.2) * (speaking ? 9 : 3)}
         arm={speaking ? Math.sin(f * 0.5) * 14 : 0} tilt={Math.sin(f * 0.12 + i) * (speaking ? 5 : 2) + (speaking ? amp * 3 : 0) + leanv} tailRot={Math.sin(f * 0.18 + i) * 9}
         flip={first.flip?.includes(n)} holdPhone={false} shadowY={null} />,
       shadow: <ellipse key={`sh${n}`} cx={x} cy={y + 420 * base + 6} rx={150 * base} ry={16 * base} fill="#000" opacity={0.22} />,
@@ -225,12 +225,14 @@ const PhoneScreen: React.FC<{ kind: string; name: string; who: string; t0: numbe
             <circle cx={960} cy={420} r={96} fill={kind === "wife" ? "#ffd0e4" : "#e8c98a"} stroke="#fff" strokeWidth="6" />
             {kind === "gold" && <g><circle cx="960" cy="436" r="42" fill="none" stroke="#7a4a10" strokeWidth="20" /><circle cx="960" cy="436" r="42" fill="none" stroke="#ffd23a" strokeWidth="12" /><path d="M938 394 l22 -30 l22 30 l-22 20 z" fill="#dff6ff" stroke="#7a4a10" strokeWidth="6" /></g>}
             {kind === "wife" && <><clipPath id="avw"><circle cx={960} cy={420} r={93} /></clipPath><g clipPath="url(#avw)"><Char tay="a" who="mit" cast="mit" cos="home" x={960} y={448} sc={0.55} mouth={amp} pose={poseOf("happy" as Eyes, "up" as Brow)} blink={1} /></g></>}
+            {(kind === "mat" || (kind === "goi" && who === "td")) && (() => { const m = who === "td" ? "bo" : who; return <><clipPath id="avm"><circle cx={960} cy={420} r={93} /></clipPath><g clipPath="url(#avm)"><Char tay="a" who={m} cast={m} cos={m === "bo" ? "home" : "main"} x={960} y={446} sc={0.42} mouth={who === "td" ? 0 : amp} pose={poseOf("happy" as Eyes, "none" as Brow)} blink={1} /></g></>; })()}
+            {kind === "goi" && who === "tro" && <><path d="M900 424 L960 372 L1020 424 V474 H900Z" fill="#fff" stroke="#fff" strokeWidth="6" strokeLinejoin="round" /><rect x="942" y="430" width="36" height="44" fill="#7a5a3a" /></>}
             {kind === "call" && <><rect x="915" y="395" width="90" height="62" rx="14" fill="#fff" /><path d="M1005 410 q36 4 0 34" fill="none" stroke="#fff" strokeWidth="9" /><path d="M940 380 q8 -22 0 -38 M970 380 q8 -22 0 -38" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" opacity="0.8" /></>}
             {!ring && Array.from({ length: 21 }).map((_, i) => <rect key={i} x={800 + i * 15} y={620 - (4 + amp * 50 * Math.abs(Math.sin(f * 0.4 + i))) } width="8" height={8 + amp * 100 * Math.abs(Math.sin(f * 0.4 + i))} rx="4" fill="#7ad0ff" />)}
           </>}
           {kind !== "msg" && <text x="960" y="215" textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize="38" fill={kind === "video" ? "#a8326e" : "#fff"}>{name}</text>}
-          {kind !== "msg" && <text x="960" y={kind === "video" ? 890 : 590} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize="30" fill={kind === "video" ? "#a8326e" : "#bfe6ff"}>{ring ? "Đang gọi đến..." : `00:${String(mm + 8).padStart(2, "0")}`}</text>}
-          {ring && kind !== "msg" && <><circle cx="840" cy="830" r="44" fill="#e84a4a" /><circle cx="1080" cy="830" r={44 + Math.sin(f * 0.5) * 4} fill="#3ac85a" /></>}
+          {kind !== "msg" && <text x="960" y={kind === "video" ? 890 : 590} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize="30" fill={kind === "video" ? "#a8326e" : "#bfe6ff"}>{ring ? (kind === "goi" ? "Đang gọi..." : "Đang gọi đến...") : `00:${String(mm + 8).padStart(2, "0")}`}</text>}
+          {ring && kind !== "msg" && <><circle cx={kind === "goi" ? 960 : 840} cy="830" r="44" fill="#e84a4a" />{kind !== "goi" && <circle cx="1080" cy="830" r={44 + Math.sin(f * 0.5) * 4} fill="#3ac85a" />}</>}
         </g>
       </g>
     </svg>

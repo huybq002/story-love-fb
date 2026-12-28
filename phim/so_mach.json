@@ -47,7 +47,8 @@
    "nhac": {
     "2": "Câu của ông là câu gì?",
     "3": "Anh thương... ăn cơm chưa.",
-    "4": "Bà Tư... tôi..."
+    "4": "Bà Tư... tôi...",
+    "5": "Còn câu kia đâu?"
    }
   },
   {
@@ -72,7 +73,8 @@
    "nhac": {
     "2": "cái logo bánh bao tới đâu rồi cô?",
     "3": "vậy là logo của em có người thương rồi",
-    "4": "Hộp bánh được duyệt"
+    "4": "Hộp bánh được duyệt",
+    "5": "Nửa này là tay con!"
    }
   },
   {
@@ -84,7 +86,8 @@
    },
    "nhac": {
     "2": "tốt như cá kho của vợ",
-    "3": "Cá kho của em. Biết rồi, nói hoài."
+    "3": "Cá kho của em. Biết rồi, nói hoài.",
+    "5": "hổng bằng cá kho của vợ"
    }
   },
   {
@@ -174,7 +177,8 @@
     "3": "Quai này giá ba cái bánh."
    },
    "nhac": {
-    "4": "Thêm một bí mật nữa hả? Vậy năm cái bánh."
+    "4": "Thêm một bí mật nữa hả? Vậy năm cái bánh.",
+    "5": "Năm chén rồi đó Tí. Huề nha."
    }
   },
   {
@@ -196,7 +200,8 @@
     "3": "Rồi khắc chữ gì?"
    },
    "nhac": {
-    "4": "chiếc của chồng con thứ bảy trả được hông bác?"
+    "4": "chiếc của chồng con thứ bảy trả được hông bác?",
+    "5": "Thằng Bo đọc chữ này, nó khóc ngập nhà."
    }
   },
   {
@@ -217,7 +222,9 @@
    "gieo": {
     "4": "sao nhẹ hều vậy chồng?"
    },
-   "nhac": {}
+   "nhac": {
+    "5": "Chồng dặn đừng mở. Chứ chồng đâu có dặn đừng ngửi."
+   }
   },
   {
    "ten": "Bo dặn nhỏ bác Vàng, vợ sẽ giận ba ngày",
@@ -226,7 +233,9 @@
    "gieo": {
     "4": "Cổ mở ra chắc cổ giận chú ba ngày."
    },
-   "nhac": {}
+   "nhac": {
+    "5": "Mới bữa đầu. Trúng phóc."
+   }
   },
   {
    "ten": "Bà Tư mua hết báo, Chú Ba chưa biết",
@@ -235,7 +244,9 @@
    "gieo": {
     "4": "Mua hết cho bà. Đừng nói bà mua."
    },
-   "nhac": {}
+   "nhac": {
+    "5": "Báo này... báo của tôi mà."
+   }
   },
   {
    "ten": "Nhẫn trong túi Chú Ba",
@@ -244,7 +255,9 @@
    "gieo": {
     "4": "Trong túi chú có cái hộp nhỏ xíu"
    },
-   "nhac": {}
+   "nhac": {
+    "5": "Của tôi nhỏ hơn!"
+   }
   },
   {
    "ten": "Cái gật đầu hồi cưới, Mít nghe lén được",
@@ -261,6 +274,44 @@
    "han": 6,
    "gieo": {
     "4": "ổng còn giới thiệu cho con thêm khách nữa á."
+   },
+   "nhac": {
+    "5": "Coi cái hộp bánh tôi mới đặt vẽ nè"
+   }
+  },
+  {
+   "ten": "Bo giữa đường bão, mang theo nhẫn của Mít",
+   "mach": "A",
+   "han": 6,
+   "gieo": {
+    "5": "Ai biểu chồng về sớm chi"
+   },
+   "nhac": {}
+  },
+  {
+   "ten": "Cầu ngập, xe đứng bên kia sông",
+   "mach": "A",
+   "han": 6,
+   "gieo": {
+    "5": "cầu ngập rồi! Xe đứng hết bên kia sông!"
+   },
+   "nhac": {}
+  },
+  {
+   "ten": "Chú Ba quên tắt loa",
+   "mach": "B",
+   "han": 6,
+   "gieo": {
+    "5": "Quên tắt loa"
+   },
+   "nhac": {}
+  },
+  {
+   "ten": "Chiếc nhẫn nhỏ của Chú Ba",
+   "mach": "B",
+   "han": 6,
+   "gieo": {
+    "5": "Mấy chục năm báo mà mua được có bây nhiêu"
    },
    "nhac": {}
   }

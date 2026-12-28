@@ -1,4 +1,4 @@
-# NHÀ RÁI CÁ – TẬP 5: "Ba ngày không Bo" (kịch bản bản 2, 24 cảnh, chờ duyệt)
+# NHÀ RÁI CÁ – TẬP 5: "Ba ngày không Bo" (kịch bản bản 2, 24 cảnh, đã duyệt)
 
 **Nối tập 4:** Bo đi công tác ba ngày, để lại cái túi "ĐỪNG MỞ" nhẹ hều. Mít đã lắc, chưa mở.
 

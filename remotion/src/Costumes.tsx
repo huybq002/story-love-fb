@@ -9,7 +9,7 @@ const L = { stroke: LINE, strokeWidth: 7, strokeLinejoin: "round" as const, stro
 export const SLEEVE: Record<string, string> = {
   "bo:work": "#f4f4f8", "bo:home": "#7ab0e0", "bo:pj": "#8ac0e8", "bo:khan": "#ffffff", "mit:dam": "#3ab8a8", "me:main": "#7ab88a",
   "mit:apron": "#c8b4ee", "mit:dress": "#d8404a", "mit:pj": "#ffb8d0", "mit:home": "#ffd45e",
-  "tu:main": "#f4a8a0", "ti:main": "#58b868", "lan:main": "#ff9a4a", "ha:main": "#7a828e", "ba:main": "#2a3a6a", "vang:main": "#8a1a2a",
+  "tu:main": "#f4a8a0", "ti:main": "#58b868", "lan:main": "#ff9a4a", "ha:main": "#7a828e", "ba:main": "#2a3a6a", "vang:main": "#8a1a2a", "nam:main": "#2a9a8a",
 };
 
 export const Clothes: React.FC<{ k: string; id: string }> = ({ k, id }) => {
@@ -105,6 +105,12 @@ export const Clothes: React.FC<{ k: string; id: string }> = ({ k, id }) => {
       <circle cx="46" cy="262" r="16" fill="#ffd45e" {...L} strokeWidth={5} /><path d="M46 252 L50 262 L46 272 L42 262Z" fill="#c88a1a" />
       <rect x="-150" y="340" width="300" height="22" fill="#1a1a22" /><rect x="-16" y="338" width="32" height="26" rx="4" fill="#ffd45e" {...L} strokeWidth={4} />
     </>);
+    case "nam:main": return wrap(<>
+      <rect x="-150" y="150" width="300" height="290" fill="#2a9a8a" />
+      <path d="M-56 168 L0 236 L56 168" fill="#fff0e2" {...L} strokeWidth={6} />
+      {[-48, -26, 0, 26, 48].map((x, i) => <circle key={x} cx={x} cy={[182, 200, 208, 200, 182][i]} r="11" fill="#fffdf4" {...L} strokeWidth={4} />)}
+      <path d="M0 240 V420" stroke="#1a6a5e" strokeWidth={8} />{[280, 330, 380].map((y) => <circle key={y} cx="0" cy={y} r="9" fill="#ffd45e" {...L} strokeWidth={4} />)}
+    </>);
     case "vang:main": return wrap(<>
       <rect x="-150" y="150" width="300" height="290" fill="#f4ead6" />
       <path d="M-64 168 L-30 420 L-150 420 L-150 168Z M64 168 L30 420 L150 420 L150 168Z" fill="#8a1a2a" {...L} strokeWidth={6} />
@@ -118,7 +124,7 @@ export const Clothes: React.FC<{ k: string; id: string }> = ({ k, id }) => {
 
 /** phu kien phia sau mat (khan, mu, tai nghe, duoi toc) */
 export const HeadBack: React.FC<{ k: string; layer: "behind" | "over" }> = ({ k, layer }) => {
-  if ((k === "lan" || k === "me") !== (layer === "behind")) return null;
+  if ((k === "lan" || k === "me" || k === "nam") !== (layer === "behind")) return null;
   switch (k) {
     case "tu": return <g>
       <path d="M-226 40 C-236 -120 -125 -196 0 -196 C125 -196 236 -120 226 40 C190 -24 120 -96 0 -104 C-120 -96 -190 -24 -226 40Z" fill="#d8403a" {...L} strokeWidth={8} />
@@ -136,6 +142,9 @@ export const HeadBack: React.FC<{ k: string; layer: "behind" | "over" }> = ({ k,
       {[-1, 1].map((s) => <rect key={s} x={s * 240 - 22} y="20" width="44" height="86" rx="20" fill="#e8504a" {...L} strokeWidth={7} />)}
       <path d="M-40 -192 q-10 -44 20 -50 M10 -194 q4 -48 36 -40 M52 -186 q30 -26 50 -4" fill="none" stroke="#a87a3a" strokeWidth={14} strokeLinecap="round" />
     </g>;
+    case "nam": return <g>
+      <circle cx="0" cy="-232" r="66" fill="#4a3038" {...L} strokeWidth={9} /><path d="M-30 -250 Q0 -274 30 -250" fill="none" stroke="#7a5560" strokeWidth={8} strokeLinecap="round" /><circle cx="58" cy="-214" r="20" fill="#ff6a8a" {...L} strokeWidth={6} />
+    </g>;
     case "me": return <g>
       <circle cx="0" cy="-226" r="78" fill="#8a78a8" {...L} strokeWidth={9} /><path d="M-40 -252 Q0 -280 40 -252 M-50 -224 Q0 -250 50 -224" fill="none" stroke="#6a5888" strokeWidth={8} strokeLinecap="round" />
     </g>;
@@ -150,6 +159,9 @@ export const HeadBack: React.FC<{ k: string; layer: "behind" | "over" }> = ({ k,
 /** phu kien phia truoc mat (kinh, hoa tai) */
 export const HeadFront: React.FC<{ k: string }> = ({ k }) => {
   switch (k) {
+    case "nam": return <g>
+      {[-1, 1].map((s) => <g key={s}><path d={`M${s * 74 - 66} -8 Q${s * 74} -86 ${s * 74 + 66} -8 Q${s * 74} 78 ${s * 74 - 66} -8Z`} fill="#fff" fillOpacity="0.12" stroke="#b8324a" strokeWidth={10} /><circle cx={s * 222} cy="58" r="14" fill="#fffdf4" {...L} strokeWidth={5} /></g>)}
+    </g>;
     case "me": return <g>
       {[-74, 74].map((x) => <circle key={x} cx={x} cy="4" r="78" fill="#fff" fillOpacity="0.14" {...L} strokeWidth={9} />)}
       <path d="M-6 0 Q0 -8 6 0" fill="none" {...L} strokeWidth={9} />

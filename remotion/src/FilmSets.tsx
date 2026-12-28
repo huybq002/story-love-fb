@@ -3,24 +3,28 @@ import { rc, ci, el, tx, heart, poly, shad, LINE, FONT } from "./Sets";
 import type { SetOut } from "./Sets";
 import { Char } from "./CharOtter";
 import { poseOf } from "./rig";
+import { T5 } from "./FilmSets5";
+import { handHeart } from "./FilmProps";
+/** hộp bánh có trái tim hai dấu tay */
+export const handBox = (n: number) => <g>{rc(-120, -85, 240, 170, "#fff3e2", 10, 8)}{poly("-120,-85 120,-85 96,-121 -96,-121", "#ffd9b0", 8)}{handHeart(0, 2, 1, n)}</g>;
 
 /** Bối cảnh khổ ngang 1920x1080 cho phim dài. Sàn ở y=800. */
-const W = 1920, H = 1080, FL = 800;
-const BG: React.FC<{ id: string; a: string; b: string; h?: number }> = ({ id, a, b, h = FL }) => (
+export const W = 1920, H = 1080, FL = 800;
+export const BG: React.FC<{ id: string; a: string; b: string; h?: number }> = ({ id, a, b, h = FL }) => (
   <><defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient></defs>
     <rect width={W} height={h} fill={`url(#${id})`} /></>
 );
-const floor = (c1: string, c2: string, lines = true) => <>
+export const floor = (c1: string, c2: string, lines = true) => <>
   <rect y={FL} width={W} height={H - FL} fill={c1} />
   {lines && Array.from({ length: 16 }).map((_, i) => <line key={i} x1={i * 130} y1={FL} x2={i * 130 + (i - 7.5) * 60} y2={H} stroke={c2} strokeWidth="5" />)}
   <line x1="0" y1={FL} x2={W} y2={FL} stroke={LINE} strokeWidth="8" />
 </>;
-const win = (x: number, y: number, w: number, h: number, sky = "#bfe6ff", night = false) => <g>
+export const win = (x: number, y: number, w: number, h: number, sky = "#bfe6ff", night = false) => <g>
   {rc(x - 12, y - 12, w + 24, h + 24, "#f4ead6", 10)}{rc(x, y, w, h, sky, 0, 6)}
   {night && Array.from({ length: 12 }).map((_, i) => <circle key={i} cx={x + 30 + (i * 53) % (w - 40)} cy={y + 30 + (i * 37) % (h - 60)} r={3} fill="#fff" />)}
   <line x1={x + w / 2} y1={y} x2={x + w / 2} y2={y + h} stroke="#f4ead6" strokeWidth="10" /><line x1={x} y1={y + h / 2} x2={x + w} y2={y + h / 2} stroke="#f4ead6" strokeWidth="10" />
 </g>;
-const plant = (x: number, y: number, s = 1) => <g transform={`translate(${x} ${y}) scale(${s})`}>
+export const plant = (x: number, y: number, s = 1) => <g transform={`translate(${x} ${y}) scale(${s})`}>
   {poly("-40,0 40,0 30,-70 -30,-70", "#d8794a", 6)}
   {[-50, -20, 10, 40].map((a, i) => <ellipse key={i} cx={a * 0.7} cy={-120 - (i % 2) * 30} rx={16} ry={52} transform={`rotate(${a} ${a * 0.3} -70)`} fill="#4cae5c" stroke={LINE} strokeWidth="5" />)}
 </g>;
@@ -344,11 +348,11 @@ const market_rain = (f: number): SetOut => ({
 });
 
 /* ================= TẬP 4 ================= */
-const toi = (o = 0.3, c = "#0a0a30") => <rect width={W} height={H} fill={c} opacity={o} />;
-const quang = (id: string, x: number, y: number, r: number, c = "#ffd890", o = 0.6) => <>
+export const toi = (o = 0.3, c = "#0a0a30") => <rect width={W} height={H} fill={c} opacity={o} />;
+export const quang = (id: string, x: number, y: number, r: number, c = "#ffd890", o = 0.6) => <>
   <defs><radialGradient id={id} gradientUnits="userSpaceOnUse" cx={x} cy={y} r={r}><stop offset="0" stopColor={c} stopOpacity={o} /><stop offset="1" stopColor={c} stopOpacity="0" /></radialGradient></defs>
   <rect width={W} height={H} fill={`url(#${id})`} /></>;
-const clock = (x: number, y: number, r: number, h: number, dark = false) => { const a = ((h % 12) / 12) * 2 * Math.PI - Math.PI / 2, m = ((h % 1)) * 2 * Math.PI - Math.PI / 2; return <g>
+export const clock = (x: number, y: number, r: number, h: number, dark = false) => { const a = ((h % 12) / 12) * 2 * Math.PI - Math.PI / 2, m = ((h % 1)) * 2 * Math.PI - Math.PI / 2; return <g>
   {ci(x, y, r, dark ? "#e8e4d8" : "#fff", 9)}{Array.from({ length: 12 }).map((_, i) => { const t = (i / 12) * 2 * Math.PI; return <line key={i} x1={x + Math.cos(t) * r * 0.8} y1={y + Math.sin(t) * r * 0.8} x2={x + Math.cos(t) * r * 0.9} y2={y + Math.sin(t) * r * 0.9} stroke="#333" strokeWidth={r * 0.05} />; })}
   <line x1={x} y1={y} x2={x + Math.cos(a) * r * 0.48} y2={y + Math.sin(a) * r * 0.48} stroke="#333" strokeWidth={r * 0.11} strokeLinecap="round" />
   <line x1={x} y1={y} x2={x + Math.cos(m) * r * 0.72} y2={y + Math.sin(m) * r * 0.72} stroke="#c62828" strokeWidth={r * 0.08} strokeLinecap="round" />{ci(x, y, r * 0.08, "#333", 0)}</g>; };
@@ -541,3 +545,4 @@ const T4 = { bep_dem, ba_khung, tiem_truoc, sau_ke, vp_dem, dong_ho, vp_khuya, v
 export const FSETS: Record<string, (f: number) => SetOut> = {
   hall, hall_am, hall_cake, kitchen, desk, office, office2, office_boss, grocery, grocery_cake, grocery_cake2, grocery_night, dining, bedroom, bedroom_open, balcony, street, hall2, kitchen2, grocery2, teashop, teashop_out, goldshop, goldshop_out, market, market_rain, bedroom_day, balcony_night, ...T4,
 };
+for (const k of Object.keys(T5)) FSETS[k] = T5[k];

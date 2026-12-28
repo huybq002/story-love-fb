@@ -1,7 +1,7 @@
 """Kiem tra phim dai (tools/dung.py goi file nay): loi ky thuat, nhip, va LIEN KET GIUA CAC TAP theo phim/so_mach.json."""
 import glob, json, os, re, sys
 from kiem_tra import GOC, MAT, MAY, so_chu, tong, uoc
-CHU_CAU, GIAY = 18, (180, 430)   # người dùng chỉ đặt mức tối thiểu 3 phút; tập 4 dài gần 7 phút
+CHU_CAU, GIAY = 18, (180, 540)   # người dùng chỉ đặt mức tối thiểu 3 phút; tập 4 dài gần 7 phút, tập 5 duyệt 24 cảnh, khoảng 8 phút
 
 
 def van(ls): return " ".join(re.sub(r"\s+", " ", " ".join(str(l.get(k) or "") for k in ("text", "cap", "scrn"))).lower() for l in ls)
