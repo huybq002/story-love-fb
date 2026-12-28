@@ -154,7 +154,7 @@ SOFT = dict(te=(1700, 0.3), sneeze=(3000, 0.4), shutter=(3800, 0.35), beep=(3500
 
 
 # phim dài từ tập 4: các tiếng kim loại hạ nhỏ, bớt the thé (đo ở tập 4 bản 1: gắt hơn lời nói)
-SOFT_PHIM = dict(sparkle=(3000, 0.13), cash=(2800, 0.12), bell=(3000, 0.15), dish=(2600, 0.14), ding=(3000, 0.14), squeak=(2400, 0.14), beep=(2600, 0.16), ring=(2400, 0.14), shutter=(2600, 0.2), tick=(2200, 0.16))
+SOFT_PHIM = dict(sparkle=(3000, 0.13), cash=(2600, 0.08), bell=(2800, 0.1), dish=(2600, 0.14), ding=(3000, 0.14), squeak=(2400, 0.14), beep=(2600, 0.16), ring=(2400, 0.14), shutter=(2600, 0.2), tick=(2200, 0.16))
 
 
 def post(name, x, phim=False):
