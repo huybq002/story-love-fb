@@ -31,6 +31,19 @@
 - **Cảnh cuối:** Sếp Hà muốn Bo làm **trưởng nhóm**, công tác liên tục tháng 12, chuyến đầu **tuần thứ hai**, mai trả lời. Mít gọi: nhớ để trống tuần đó, đã để dành tiền đặt bàn kỷ niệm cưới. Bo nhìn sợi chỉ trên tay: "...Ừ. Anh nhớ mà."
 - **Chưa rõ, tập 4 phải trả lời:** Bo nhận chức hay không, nói gì với vợ? Bo đã gửi số đo cho Bác Vàng kịp đổ khuôn chưa?
 
+**Tập 4 "Trưởng nhóm Bo" (bản 2, người dùng đã chốt, ghi theo phim thật):**
+- Bo tập khai với hũ gạo, chưa kịp khai thì Mít khoe đã giữ được **bàn kế cửa sổ**. Bo tính từ chối chức. Bác Vàng báo **hai chiếc nhẫn đều còn thiếu tám triệu**, thứ bảy trả. Mít và Bo mỗi người gọi một máy, chỉ bác Vàng biết cả hai.
+- Bo **nhận chức trưởng nhóm** để lấy phụ cấp ứng trước tám triệu. Chuyến đi: sáng thứ hai, ba ngày, tuần thứ hai tháng mười hai. Hai vợ chồng nói dối nhau: "làm thêm mua dép", "làm thêm mua nước mắm".
+- Tí biết Mít mua nhẫn cho Bo, đòi thêm **năm cái bánh** (chưa thấy trả đủ).
+- Chú Ba bán hết báo đục lỗ vì cần tiền gấp. **Bà Tư nhờ Tí mua hết, dặn đừng nói; Chú Ba chưa biết ai mua.** Bà coi báo, hiểu hai cái lỗ là để ngó cái ghế bà ngồi.
+- Tối thứ năm Bo gánh việc cả phòng nên trễ hẹn in tay. Mít ngủ gục, nói mớ "hổng ai được in". Bo đắp áo khoác cho vợ rồi tự in nửa trái tim còn lại.
+- Mít thấy bảng tên và giấy công tác trong túi áo, mặt sau là biên nhận tám triệu. **Mít biết Bo ứng tiền vì chiếc nhẫn.** Chị Lan dạy Bo chia việc; Bo xin về lúc 4:59, "phút đó của vợ em".
+- Bo khai chuyện lên chức. Mít đã xếp vali, **trả bàn kỷ niệm**, phạt nắm tay tới sáng. **Bo vẫn không biết Mít biết chuyện nhẫn**; Mít giữ lời nói dối "mua dép".
+- Sáng thứ bảy cả hai trả đủ tiền cho bác Vàng. Mít nấp sau rèm, nghe được "Con nợ cổ cái gật đó tới giờ" và câu của bác "Cổ mở ra chắc cổ giận chú ba ngày". Mít không nghe câu Bo dặn nhỏ. Bo tưởng cái đuôi là mèo thần tài. Hộp bánh trái tim **được duyệt, Mít có thêm khách**.
+- Bến xe: Bà Tư nói "Muốn ngó thì ngó đại đi". Chú Ba **có hộp nhỏ trong túi quần**, chưa kịp nói thì xe bấm còi. Tí suýt lộ chuyện nhẫn, Mít chữa "nhẫn nhịn".
+- **Cảnh cuối:** Bo đi, đeo sợi chỉ đỏ trên ngón, để lại **cái túi dán kín "ĐỪNG MỞ"**. Mít cất ở ngăn kéo thứ ba, rồi lấy ra lắc trước hũ gạo (đội rổ có nơ, đeo cà vạt của Bo): "Sao nhẹ hều vậy chồng?" **Mít chưa mở.**
+- **Chưa rõ, tập 5 phải trả lời:** Trong túi có gì, và Bo dặn bác Vàng điều gì? Hai chiếc nhẫn giờ ai giữ? Mít chịu được mấy ngày?
+
 ## 2. Bốn mạch xuyên mùa
 | Mạch | Hạt giống (T1) | Kết (T6) |
 |---|---|---|
