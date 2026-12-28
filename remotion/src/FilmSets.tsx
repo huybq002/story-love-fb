@@ -493,6 +493,12 @@ const rem_ngoai = (f: number, bien = 12, nhanh = 0.22): SetOut => { const v = Ma
   <g transform={`rotate(${v} 1560 770)`}><path d="M1500 776 Q1690 800 1740 690 Q1762 620 1710 588 Q1722 672 1640 706 Q1580 726 1500 716Z" fill="#c8b4ee" stroke={LINE} strokeWidth="8" strokeLinejoin="round" /></g>
   {rc(1200, 96, 470, 30, "#ffd45e", 12)}{Array.from({ length: 6 }).map((_, i) => <path key={i} d={`M${1216 + i * 73} 124 h73 Q${1300 + i * 73} 430 ${1289 + i * 73 + Math.sin(f * 0.08 + i) * 5} 720 h-73 Q${1206 + i * 73} 430 ${1216 + i * 73} 124Z`} fill={i % 2 ? "#e8a0b8" : "#f4b8cc"} stroke={LINE} strokeWidth="6" />)}
 </>, front: <>{rc(100, 700, 620, 24, "#fff3d0", 8)}{rc(100, 720, 620, 104, "#e8c070", 12)}{poly("124,738 696,738 696,806 124,806", "#bfe6ff", 0, 0.3)}{[0, 1, 2].map((i) => <g key={i}>{ci(220 + i * 190, 776, 17, "none", 7)}{ci(220 + i * 190, 764, 8, "#e8f6ff", 3)}</g>)}</> }; };
+/* ảnh bìa tập 4: rèm và đuôi thật to, quầy sát mép dưới, không có chữ */
+const bia_rem = (): SetOut => ({ back: <>
+  <BG id="brm" a="#a8283a" b="#e0525a" />{quang("brq", 1560, 700, 760, "#ffd98a", 0.75)}{rc(-20, 790, 1960, 320, "#6a1826", 0, 7)}{rc(1300, 60, 700, 736, "#5e1220", 0, 0)}
+  <path d="M1420 730 C1450 880 1640 940 1770 850 C1890 760 1890 560 1772 470 C1800 590 1760 690 1690 720 C1650 740 1600 740 1570 700Z" fill="#c8b4ee" stroke={LINE} strokeWidth="12" strokeLinejoin="round" />
+  {rc(1290, 30, 430, 44, "#ffd45e", 14)}{Array.from({ length: 5 }).map((_, i) => <path key={i} d={`M${1306 + i * 80} 72 h80 Q${1398 + i * 80} 420 ${1386 + i * 80} 760 h-80 Q${1294 + i * 80} 420 ${1306 + i * 80} 72Z`} fill={i % 2 ? "#e8a0b8" : "#f4b8cc"} stroke={LINE} strokeWidth="7" />)}
+</>, front: <>{rc(-40, 880, 1310, 34, "#fff3d0", 8)}{rc(-40, 912, 1290, 240, "#e8c070", 0)}</> });
 /* cửa kính tiệm vàng: bóng Bo in lên kính, chuông rung */
 const cua_vang = (f: number): SetOut => { const k = Math.min(1, f / 14); return { back: <>
   <BG id="cvg" a="#9a2a3a" b="#c8444e" />{rc(620, 120, 680, 690, "#ffd45e", 14)}{rc(660, 160, 600, 650, "#dff2fb", 6)}
@@ -530,7 +536,7 @@ const trong_xe = (f: number): SetOut => { const d = Math.max(0, f - 20) * 7; con
 </> }; };
 const ngan_keo = (f: number): SetOut => ({ back: <>{bedroom(f, false, true).back}{rc(1150, 680, 320, 104, "#5a3a24", 8, 6)}{rc(1130, 720, 360, 84, "#e8b868", 8, 7)}{rc(1290, 752, 40, 14, "#6b3a2a", 6, 0)}</> });
 
-const T4 = { bep_dem, ba_khung, tiem_truoc, sau_ke, vp_dem, dong_ho, vp_khuya, vp_ngay, vp_dung, vp_tra, cua_vang, pho_khuya, ban_7, ban_8, ban_9, ban_10, ban_du, ban_sang, ban_dung, giay_truoc, giay_sau, tiem_bao, lo_bao, cua_vp, ngu_vali, rem_vay, rem_ngoai: (f: number) => rem_ngoai(f), rem_trong, ben_xe, trong_xe, ngan_keo };
+const T4 = { bep_dem, ba_khung, tiem_truoc, sau_ke, vp_dem, dong_ho, vp_khuya, vp_ngay, vp_dung, vp_tra, cua_vang, pho_khuya, ban_7, ban_8, ban_9, ban_10, ban_du, ban_sang, ban_dung, giay_truoc, giay_sau, tiem_bao, lo_bao, cua_vp, ngu_vali, rem_vay, rem_ngoai: (f: number) => rem_ngoai(f), rem_trong, bia_rem, ben_xe, trong_xe, ngan_keo };
 
 export const FSETS: Record<string, (f: number) => SetOut> = {
   hall, hall_am, hall_cake, kitchen, desk, office, office2, office_boss, grocery, grocery_cake, grocery_cake2, grocery_night, dining, bedroom, bedroom_open, balcony, street, hall2, kitchen2, grocery2, teashop, teashop_out, goldshop, goldshop_out, market, market_rain, bedroom_day, balcony_night, ...T4,
