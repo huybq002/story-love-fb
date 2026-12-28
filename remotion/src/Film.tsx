@@ -10,7 +10,7 @@ import { PropSpec, renderProp } from "./FilmProps";
 export type FLine = {
   scene: string; who: string; text: string; cap?: string; t0: number; start: number; end: number; t1: number; env: number[];
   set?: string; cam?: string; cast?: Record<string, number[]>; cos?: Record<string, string>; emo?: Record<string, [string, string]>;
-  anim?: Record<string, string>; flip?: string[]; card?: string; title?: [string, string]; tr?: string; cont?: boolean; arr?: string[]; scr?: string; scrn?: string; scrw?: string; scrh?: string; go?: Record<string, number[]>; cf?: number[]; cz?: number; lean?: Record<string, number>; props?: PropSpec[]; mv?: number; hook?: string; endq?: string;
+  anim?: Record<string, string>; flip?: string[]; card?: string; title?: [string, string]; tr?: string; cont?: boolean; arr?: string[]; scr?: string; scrn?: string; scrw?: string; scrh?: string; go?: Record<string, number[]>; cf?: number[]; cz?: number; cz0?: number; lean?: Record<string, number>; props?: PropSpec[]; mv?: number; hook?: string; endq?: string;
   pop?: [string, number, number]; phone?: boolean; zoom?: number;
 };
 export type FTimeline = { id: string; fps: number; total: number; lines: FLine[] };
@@ -33,10 +33,10 @@ const CAMS: Record<string, { z0: number; z1: number; px0: number; px1: number; s
   shake: { z0: 1.03, z1: 1.03, px0: 0, px1: 0, shake: 12 },
 };
 
-const Cam: React.FC<{ dur: number; cam?: string; cf?: number[]; cz?: number; children: React.ReactNode }> = ({ dur, cam = "drift", cf, cz, children }) => {
+const Cam: React.FC<{ dur: number; cam?: string; cf?: number[]; cz?: number; cz0?: number; children: React.ReactNode }> = ({ dur, cam = "drift", cf, cz, cz0, children }) => {
   const f = useCurrentFrame();
   const c0 = CAMS[cam] ?? CAMS.drift;
-  const c = cz ? { ...c0, z0: 1, z1: cz } : c0;
+  const c = cz ? { ...c0, z0: cz0 ?? 1, z1: cz } : c0;
   const [fx, fy] = cf ?? [W / 2, H / 2];
   const p = ease(Math.min(1, f / Math.max(1, dur)));
   const z = c.z0 + (c.z1 - c.z0) * p;
@@ -151,7 +151,7 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
     }
     return pr.at ? renderProp(f, pr, pr.at[0], pr.at[1], 1, prog) : null;
   };
-  return <Cam dur={dur} cam={first.cam} cf={first.cf} cz={first.cz}>
+  return <Cam dur={dur} cam={first.cam} cf={first.cf} cz={first.cz} cz0={first.cz0}>
     {S?.back}
     {ds.filter((d) => d.sau).map(veDo)}
     {items.map((it) => it.shadow)}
@@ -174,7 +174,7 @@ const Sub: React.FC<{ l: FLine }> = ({ l }) => {
   const flat = chunks.flat();
   const weight = flat.map((w) => w.length + 1);
   const total = weight.reduce((a, b) => a + b, 0);
-  const span = Math.max(0.3, l.end - l.start) * 0.92;
+  const span = Math.max(0.3, l.end - l.start) * (l.who === "-" ? 0.3 : 0.92);   // chữ kể hành động hiện nhanh để kịp đọc
   let acc = 0;
   const at = weight.map((w) => { const v = (acc / total) * span; acc += w; return v; });
   let ci = 0, seen = 0;

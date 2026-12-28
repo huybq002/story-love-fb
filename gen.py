@@ -153,8 +153,12 @@ SOFT = dict(te=(1700, 0.3), sneeze=(3000, 0.4), shutter=(3800, 0.35), beep=(3500
             nav=(3800, 0.3), slap=(2300, 0.3), squeak=(3000, 0.22), wind=(800, 0.18))
 
 
-def post(name, x):
-    fc, pk = SOFT.get(name, (3500, 0.3))
+# phim dài từ tập 4: các tiếng kim loại hạ nhỏ, bớt the thé (đo ở tập 4 bản 1: gắt hơn lời nói)
+SOFT_PHIM = dict(sparkle=(3000, 0.13), cash=(2800, 0.12), bell=(3000, 0.15), dish=(2600, 0.14), ding=(3000, 0.14), squeak=(2400, 0.14), beep=(2600, 0.16), ring=(2400, 0.14), shutter=(2600, 0.2), tick=(2200, 0.16))
+
+
+def post(name, x, phim=False):
+    fc, pk = SOFT_PHIM.get(name) if phim and name in SOFT_PHIM else SOFT.get(name, (3500, 0.3))
     x = fft_lp(np.asarray(x, np.float32), fc)
     if name in ("whoosh", "sizzle", "water", "wash", "cheer", "wind", "splash", "gasp"): x = fft_hp(x, 150)
     n_in, n_out = int(0.008 * SR), min(len(x) // 2, int(0.08 * SR))
@@ -328,7 +332,7 @@ def build(eid, out_id=None, engine="edge"):
     for l in lines: mixin(mix, l["x"] * 0.95, l["start"])
     fx = np.zeros_like(mix)
     for l in lines:
-        for name, off in l.get("sfx", []): mixin(fx, post(name, SFX[name]()), l["t0"] + off)
+        for name, off in l.get("sfx", []): mixin(fx, post(name, SFX[name](), eid in FILMS and int(eid[4:]) >= 4), l["t0"] + off)
     scenes = {}
     for l in lines: scenes.setdefault(l["scene"], [l["t0"], l["t1"]])[1] = l["t1"]
     for sc, (a, b) in scenes.items():

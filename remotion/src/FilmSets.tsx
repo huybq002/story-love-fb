@@ -487,7 +487,8 @@ const ngu_vali = (f: number): SetOut => ({ back: <>
 </> });
 
 /* tiệm vàng nhìn ra tấm rèm: rèm ngắn, lòi cái đuôi tím */
-const rem_ngoai = (f: number): SetOut => { const v = Math.sin(f * 0.22) * 12; return { back: <>
+const rem_vay = (f: number) => rem_ngoai(f, 24, 0.42);
+const rem_ngoai = (f: number, bien = 12, nhanh = 0.22): SetOut => { const v = Math.sin(f * nhanh) * bien; return { back: <>
   {goldshop(f).back}{rc(1130, 120, 700, 680, "#6e1622", 0, 0)}
   <g transform={`rotate(${v} 1560 770)`}><path d="M1500 776 Q1690 800 1740 690 Q1762 620 1710 588 Q1722 672 1640 706 Q1580 726 1500 716Z" fill="#c8b4ee" stroke={LINE} strokeWidth="8" strokeLinejoin="round" /></g>
   {rc(1200, 96, 470, 30, "#ffd45e", 12)}{Array.from({ length: 6 }).map((_, i) => <path key={i} d={`M${1216 + i * 73} 124 h73 Q${1300 + i * 73} 430 ${1289 + i * 73 + Math.sin(f * 0.08 + i) * 5} 720 h-73 Q${1206 + i * 73} 430 ${1216 + i * 73} 124Z`} fill={i % 2 ? "#e8a0b8" : "#f4b8cc"} stroke={LINE} strokeWidth="6" />)}
@@ -523,13 +524,13 @@ const ben_xe = (f: number): SetOut => ({ back: <>
 const trong_xe = (f: number): SetOut => { const d = Math.max(0, f - 20) * 7; const ng = (who: string, x: number, s: number, i: number) => <Char tay="b" who={who} cast={who} cos={who === "mit" ? "dress" : "main"} x={x - d} y={470 - 420 * s + 60} sc={s} pose={poseOf(who === "mit" ? "happy" : "open", who === "mit" ? "worry" : "up")} arm={-95 + Math.sin(f * 0.5 + i) * 24} />; return { back: <>
   <rect width={W} height={H} fill="#e8d4b8" />{rc(0, 0, W, 110, "#c8a888", 0)}
   <svg x={640} y={150} width={1180} height={500} viewBox="0 0 1180 500"><rect width="1180" height="500" fill="#ffe4c8" />{Array.from({ length: 12 }).map((_, i) => <rect key={i} x={i * 230 - d * 0.5} y={120 + (i * 61) % 100} width="180" height="400" fill={["#e8c8b8", "#dcc0c8", "#d0ccd8"][i % 3]} />)}<rect y="440" width="1180" height="80" fill="#b8b4b0" />
-    {ng("ba", 170, 0.46, 1)}{ng("tu", 400, 0.46, 2)}{ng("ti", 630, 0.46, 3)}{ng("mit", 930, 0.58, 0)}</svg>
+    {ng("ba", 170, 0.46, 1)}{ng("tu", 400, 0.46, 2)}{ng("ti", 630, 0.46, 3)}<Char tay="b" who="mit" cast="mit" cos="dress" x={930 - d * 0.45} y={286 - Math.abs(Math.sin(f * 0.35)) * 22} sc={0.58} pose={poseOf("happy", "worry")} arm={-95 + Math.sin(f * 0.5) * 24} /></svg>
   <rect x={640} y={150} width={1180} height={500} rx={26} fill="none" stroke={LINE} strokeWidth="14" />{poly("700,170 820,170 720,640 660,640", "#fff", 0, 0.3)}
   {rc(0, 700, W, 400, "#a87a5a", 0)}{rc(150, 380, 500, 720, "#3a6ab0", 40)}{rc(1250, 740, 460, 400, "#3a6ab0", 40)}
 </> }; };
 const ngan_keo = (f: number): SetOut => ({ back: <>{bedroom(f, false, true).back}{rc(1150, 680, 320, 104, "#5a3a24", 8, 6)}{rc(1130, 720, 360, 84, "#e8b868", 8, 7)}{rc(1290, 752, 40, 14, "#6b3a2a", 6, 0)}</> });
 
-const T4 = { bep_dem, ba_khung, tiem_truoc, sau_ke, vp_dem, dong_ho, vp_khuya, vp_ngay, vp_dung, vp_tra, cua_vang, pho_khuya, ban_7, ban_8, ban_9, ban_10, ban_du, ban_sang, ban_dung, giay_truoc, giay_sau, tiem_bao, lo_bao, cua_vp, ngu_vali, rem_ngoai, rem_trong, ben_xe, trong_xe, ngan_keo };
+const T4 = { bep_dem, ba_khung, tiem_truoc, sau_ke, vp_dem, dong_ho, vp_khuya, vp_ngay, vp_dung, vp_tra, cua_vang, pho_khuya, ban_7, ban_8, ban_9, ban_10, ban_du, ban_sang, ban_dung, giay_truoc, giay_sau, tiem_bao, lo_bao, cua_vp, ngu_vali, rem_vay, rem_ngoai: (f: number) => rem_ngoai(f), rem_trong, ben_xe, trong_xe, ngan_keo };
 
 export const FSETS: Record<string, (f: number) => SetOut> = {
   hall, hall_am, hall_cake, kitchen, desk, office, office2, office_boss, grocery, grocery_cake, grocery_cake2, grocery_night, dining, bedroom, bedroom_open, balcony, street, hall2, kitchen2, grocery2, teashop, teashop_out, goldshop, goldshop_out, market, market_rain, bedroom_day, balcony_night, ...T4,
