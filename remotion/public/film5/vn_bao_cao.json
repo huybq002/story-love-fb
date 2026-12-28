@@ -1,0 +1,962 @@
+[
+{
+"said": "Chồng dặn đừng mở. Chứ chồng đâu có dặn đừng ngửi.",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 9.79,
+"nghe": "chồng dạn đừng mở chứ chồng đâu có dạn đừng ngửi",
+"dai": 2.58
+},
+{
+"said": "Mà ngửi xong hổng coi thì kỳ lắm á.",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 9.71,
+"nghe": "mà người xong hổng coi thì kỳ lắm á",
+"dai": 1.75
+},
+{
+"said": "Chị mở rồi hả?",
+"voice": "Quốc Tuấn",
+"ban": 4,
+"chu": 10.0,
+"nghe": "chị mở rồi hả",
+"dai": 0.87
+},
+{
+"said": "Nó tự mở. Keo này dở.",
+"voice": "Trúc Ly",
+"ban": 3,
+"chu": 7.47,
+"nghe": "nó tự mở keo này rồi",
+"dai": 1.59
+},
+{
+"said": "Hộp... hổng có gì?",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 9.29,
+"nghe": "hợp hồng có gì",
+"dai": 1.54
+},
+{
+"said": "Chắc quà là cái hộp. Đựng vừa một hột cơm á chị.",
+"voice": "Quốc Tuấn",
+"ban": 9,
+"chu": 9.89,
+"nghe": "chắc quả là cái hộp đựng vừa một hột cơm á chị",
+"dai": 3.1
+},
+{
+"said": "Vậy nhẫn của chồng, em cũng giấu luôn!",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 10.0,
+"nghe": "vậy nhẫn của chồng em cũng giấu luôn",
+"dai": 1.77
+},
+{
+"said": "Ba ngày này em hổng nghe máy. Một cuộc cũng hổng.",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 9.36,
+"nghe": "ba ngày này em hỏng ngay máy một cuộc cũng hỏng",
+"dai": 2.48
+},
+{
+"said": "Dẹp hết. Khuất mắt cho đỡ giận.",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 10.0,
+"nghe": "dẹp hết khuất mắt cho đỡ giận",
+"dai": 1.66
+},
+{
+"said": "Nói làm thêm mua dép... mà dép rách vầy nè.",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 10.0,
+"nghe": "nói làm thêm mua dép mà dép rách vầy nè",
+"dai": 2.67
+},
+{
+"said": "Cái gối vô tội. Tha cái gối.",
+"voice": "Trúc Ly",
+"ban": 3,
+"chu": 10.0,
+"nghe": "cái gối vô tội tha cái gối",
+"dai": 1.78
+},
+{
+"said": "Vợ ơi, anh tới nơi rồi nè. Vợ ăn cơm chưa?",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 10.0,
+"nghe": "vợ ơi anh tới nơi rồi nè vợ ăn cơm chưa",
+"dai": 2.58
+},
+{
+"said": "Ủa, sao nghe như có con bò thở vậy ta?",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 10.0,
+"nghe": "ủa sao nghe như có con bò thở vậy ta",
+"dai": 2.14
+},
+{
+"said": "Em hổng có nghe máy. Em cầm giùm điện thoại thôi.",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 9.68,
+"nghe": "em hổng có nghe máy em cầm dùm điện thoại thôi",
+"dai": 2.71
+},
+{
+"said": "Vậy nhờ người cầm giùm nhắn với vợ tôi, tôi nhớ vợ tôi.",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 9.71,
+"nghe": "vậy nhờ người cầm dùm nhắn với vợ tôi tôi nhớ vợ tôi",
+"dai": 3.0
+},
+{
+"said": "Để coi vợ anh có rảnh hông đã.",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 10.0,
+"nghe": "để coi vợ anh có rảnh hông đã",
+"dai": 1.63
+},
+{
+"said": "Vợ mở cái túi rồi phải hông?",
+"voice": "Hải Đăng",
+"ban": 3,
+"chu": 10.0,
+"nghe": "vợ mở cái túi rồi phải hông",
+"dai": 1.42
+},
+{
+"said": "Hổng có! Cái hộp... cái túi còn nguyên!",
+"voice": "Trúc Ly",
+"ban": 13,
+"chu": 10.0,
+"nghe": "hổng có cái hộp cái túi còn nguyên",
+"dai": 2.29
+},
+{
+"said": "Mới bữa đầu. Trúng phóc.",
+"voice": "Hải Đăng",
+"ban": 12,
+"chu": 7.36,
+"nghe": "mới bữa đầu trung pháp",
+"dai": 1.46
+},
+{
+"said": "Ngày một. Em hổng nhớ đâu. Chồng ăn cơm chưa?",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 10.0,
+"nghe": "ngày một em hổng nhớ đâu chồng ăn cơm chưa",
+"dai": 2.91
+},
+{
+"said": "Ăn rồi. Mà ăn một mình nó hổng no.",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 10.0,
+"nghe": "ăn rồi mà ăn một mình nó hổng no",
+"dai": 2.18
+},
+{
+"said": "Vợ chồng mình đúng là nồi nào úp vung nấy.",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 9.76,
+"nghe": "vợ chồng mình đúng là nồi nào út vung nấy",
+"dai": 1.92
+},
+{
+"said": "Bà Tư... tôi thương...",
+"voice": "Minh Đức",
+"ban": 4,
+"chu": 10.0,
+"nghe": "bà tư tôi thương",
+"dai": 1.7
+},
+{
+"said": "Tôi thương... bà con lắm! Nhớ khóa cửa nha!",
+"voice": "Minh Đức",
+"ban": 0,
+"chu": 10.0,
+"nghe": "tôi thương bà con lắm nhớ khóa cửa nha",
+"dai": 3.33
+},
+{
+"said": "Thương gì nói cho hết câu coi.",
+"voice": "Thục Đoan",
+"ban": 2,
+"chu": 9.66,
+"nghe": "thương dì nói cho hết câu coi",
+"dai": 1.55
+},
+{
+"said": "Hắt xì!",
+"voice": "Thục Đoan",
+"ban": 11,
+"chu": 6.0,
+"nghe": "hậu xì",
+"dai": 0.55
+},
+{
+"said": "Chị ơi, bà Tư đóng cửa! Hồi nào giờ bà có đóng bữa nào đâu!",
+"voice": "Quốc Tuấn",
+"ban": 3,
+"chu": 10.0,
+"nghe": "chị ơi bà tư đóng cửa hồi nào giờ bà có đóng bữa nào đâu",
+"dai": 3.41
+},
+{
+"said": "Bà ơi, bà có sao hông?",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 8.26,
+"nghe": "bà ơi bà có sao không",
+"dai": 1.35
+},
+{
+"said": "Bà trúng gió xíu. Đừng vô, bữa nay bà xấu lắm.",
+"voice": "Thục Đoan",
+"ban": 1,
+"chu": 10.0,
+"nghe": "bà trúng gió xíu đừng vô bữa nay bà xấu lắm",
+"dai": 3.67
+},
+{
+"said": "Con xấu hoài mà con vẫn mở cửa đó bà.",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 9.86,
+"nghe": "con xấu hoài mà con vẫn mở cửa đó ba",
+"dai": 1.97
+},
+{
+"said": "Bả... ho nhiều hông?",
+"voice": "Minh Đức",
+"ban": 0,
+"chu": 9.69,
+"nghe": "bà ho nhiều hông",
+"dai": 1.8
+},
+{
+"said": "Dạ nhiều. Con đếm tới hai chục thì con đói.",
+"voice": "Quốc Tuấn",
+"ban": 1,
+"chu": 9.88,
+"nghe": "dạ nhiều con đem tới hai chục thì con đói",
+"dai": 2.64
+},
+{
+"said": "Cô Mít, nấu cháo thì bỏ gạo trước hay bỏ nước trước?",
+"voice": "Minh Đức",
+"ban": 0,
+"chu": 9.8,
+"nghe": "cô myt nấu cháo thì bỏ gạo trước hay bỏ nước trước",
+"dai": 3.5
+},
+{
+"said": "Trời, chú chưa nấu cháo bao giờ hả?",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 10.0,
+"nghe": "trời chú chưa nấu cháo bao giờ hả",
+"dai": 1.62
+},
+{
+"said": "Tôi nấu nước sôi thì giỏi.",
+"voice": "Minh Đức",
+"ban": 2,
+"chu": 10.0,
+"nghe": "tôi nấu nước sôi thì giỏi",
+"dai": 1.4
+},
+{
+"said": "Chú lấy hết đi chú! Nhà con có ai ăn đâu!",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 10.0,
+"nghe": "chú lấy hết đi chú nhà con có ai ăn đâu",
+"dai": 2.28
+},
+{
+"said": "Chị giận anh Bo mà gạo bị đòn.",
+"voice": "Quốc Tuấn",
+"ban": 0,
+"chu": 9.83,
+"nghe": "chỉ giận anh bo mà gạo bị đòn",
+"dai": 1.6
+},
+{
+"said": "Chú vo gạo chưa vậy?",
+"voice": "Quốc Tuấn",
+"ban": 3,
+"chu": 9.74,
+"nghe": "chú vào gạo chưa vậy",
+"dai": 1.16
+},
+{
+"said": "Rồi. Kính mờ, tôi vo theo trí nhớ.",
+"voice": "Minh Đức",
+"ban": 0,
+"chu": 9.84,
+"nghe": "rồi kính mở tôi vo theo trí nhớ",
+"dai": 2.75
+},
+{
+"said": "Cháo chú kêu leng keng kìa.",
+"voice": "Quốc Tuấn",
+"ban": 3,
+"chu": 8.82,
+"nghe": "chào chú kêu lên kênh kìa",
+"dai": 1.55
+},
+{
+"said": "Cái vá đó. Con đói nên con nghe bậy.",
+"voice": "Minh Đức",
+"ban": 1,
+"chu": 9.85,
+"nghe": "cái vả đó con đói nên con nghe bậy",
+"dai": 2.57
+},
+{
+"said": "Khách này khó lắm. Ký xong cậu mới được về, cậu Bo.",
+"voice": "Thái Sơn",
+"ban": 6,
+"chu": 10.0,
+"nghe": "khách này khó lắm ký xong cậu mới được về cậu bo",
+"dai": 3.57
+},
+{
+"said": "Dạ. Em sẽ nói về công ty thiệt hay.",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 10.0,
+"nghe": "dạ em sẽ nói về công ty thiệt hay",
+"dai": 2.43
+},
+{
+"said": "Ngày hai. Nhớ có xíu xiu thôi. Đừng nói ai nghe.",
+"voice": "Trúc Ly",
+"ban": 1,
+"chu": 10.0,
+"nghe": "ngày hai nhớ có xíu xiu thôi đừng nói ai nghe",
+"dai": 3.11
+},
+{
+"said": "Hợp đồng mai tính. Coi cái hộp bánh tôi mới đặt vẽ nè, dễ thương hông?",
+"voice": "Mỹ Duyên",
+"ban": 3,
+"chu": 10.0,
+"nghe": "hợp đồng mai tính coi cái hộp bánh tôi mới đặt vẽ nè dễ thương hông",
+"dai": 4.47
+},
+{
+"said": "Nửa này là tay con!",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 10.0,
+"nghe": "nửa này là tay con",
+"dai": 1.0
+},
+{
+"said": "Cậu nói cái gì?",
+"voice": "Mỹ Duyên",
+"ban": 3,
+"chu": 10.0,
+"nghe": "cậu nói cái gì",
+"dai": 1.14
+},
+{
+"said": "Nửa kia tay vợ con. Nhỏ xíu vậy đó, mà nhéo đau lắm cô.",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 10.0,
+"nghe": "nửa kia tay vợ con nhỏ xíu vậy đó mà nhéo đau lắm cô",
+"dai": 3.32
+},
+{
+"said": "Vợ con vẽ giỏi, kho cá giỏi, giận cũng giỏi nữa.",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 10.0,
+"nghe": "vợ con vẽ giỏi kho cá giỏi giận cũng giỏi nữa",
+"dai": 2.63
+},
+{
+"said": "Cậu khoe vợ nửa tiếng, chưa khoe công ty câu nào.",
+"voice": "Mỹ Duyên",
+"ban": 3,
+"chu": 10.0,
+"nghe": "cậu khoe vợ nửa tiếng chưa khoe công ty câu nào",
+"dai": 3.21
+},
+{
+"said": "Chết. Dạ... công ty con cũng được lắm cô.",
+"voice": "Hải Đăng",
+"ban": 3,
+"chu": 10.0,
+"nghe": "chết dạ công ty con cũng được lắm cô",
+"dai": 2.86
+},
+{
+"said": "Người thương vợ vậy chắc hổng gạt ai. Đưa viết đây, tôi ký.",
+"voice": "Mỹ Duyên",
+"ban": 4,
+"chu": 10.0,
+"nghe": "người thương vợ vậy chắc hổng gạt ai đưa viết đây tôi ký",
+"dai": 4.15
+},
+{
+"said": "Ký bữa nay luôn hả cô? Vậy là mai con được về rồi!",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 9.9,
+"nghe": "kỳ bữa nay luôn hả cô vậy là mai con được về rồi",
+"dai": 2.7
+},
+{
+"said": "Ai cho ông vô?",
+"voice": "Thục Đoan",
+"ban": 1,
+"chu": 10.0,
+"nghe": "ai cho ông vô",
+"dai": 0.84
+},
+{
+"said": "Tôi có gõ cửa. Gõ nhỏ.",
+"voice": "Minh Đức",
+"ban": 3,
+"chu": 10.0,
+"nghe": "tôi có gõ cửa gõ nhỏ",
+"dai": 2.01
+},
+{
+"said": "Quay mặt đi. Tôi chưa chải đầu.",
+"voice": "Thục Đoan",
+"ban": 1,
+"chu": 9.31,
+"nghe": "quay mặt đi tôi chưa trải đầu",
+"dai": 2.23
+},
+{
+"said": "Lạnh quá. Dưới gầm còn cái mền, ông lấy giùm.",
+"voice": "Thục Đoan",
+"ban": 10,
+"chu": 8.02,
+"nghe": "lạnh quá dưới gầm con cái mền ông lấy dùm",
+"dai": 3.08
+},
+{
+"said": "Báo này... báo của tôi mà.",
+"voice": "Minh Đức",
+"ban": 0,
+"chu": 10.0,
+"nghe": "báo này báo của tôi mà",
+"dai": 2.18
+},
+{
+"said": "Tôi mua gói hành!",
+"voice": "Thục Đoan",
+"ban": 1,
+"chu": 10.0,
+"nghe": "tôi mua gói hành",
+"dai": 0.96
+},
+{
+"said": "Gói hành mà bà xếp theo ngày?",
+"voice": "Minh Đức",
+"ban": 3,
+"chu": 9.82,
+"nghe": "gõi hành mà bà xếp theo ngày",
+"dai": 2.03
+},
+{
+"said": "Tôi ngồi coi mấy đêm. Coi có bữa nào nó hổng thủng.",
+"voice": "Thục Đoan",
+"ban": 2,
+"chu": 9.9,
+"nghe": "tôi ngồi coi mấy đêm coi có bữa nào nó hỏng thủng",
+"dai": 3.57
+},
+{
+"said": "Rồi... có hông?",
+"voice": "Minh Đức",
+"ban": 3,
+"chu": 10.0,
+"nghe": "rồi có hông",
+"dai": 1.43
+},
+{
+"said": "Hổng có. Mấy chục năm, hổng sót bữa nào.",
+"voice": "Thục Đoan",
+"ban": 2,
+"chu": 9.46,
+"nghe": "hổng có mấy chục năm hổng sắc bữa nào",
+"dai": 3.34
+},
+{
+"said": "Há miệng. Cháo tôi nấu, hên xui.",
+"voice": "Minh Đức",
+"ban": 1,
+"chu": 9.66,
+"nghe": "há miệng cháu tôi nấu hên xui",
+"dai": 2.55
+},
+{
+"said": "Mà sao bà trúng gió vậy?",
+"voice": "Minh Đức",
+"ban": 3,
+"chu": 10.0,
+"nghe": "mà sao bà trúng gió vậy",
+"dai": 1.39
+},
+{
+"said": "Mở cửa sổ chờ. Cái loa hồi hôm nó nói có nửa câu.",
+"voice": "Thục Đoan",
+"ban": 1,
+"chu": 9.57,
+"nghe": "mở cửa sổ chờ cái lo hồi hôm nay nói có nửa câu",
+"dai": 3.34
+},
+{
+"said": "Ui da, cái răng tôi!",
+"voice": "Thục Đoan",
+"ban": 13,
+"chu": 10.0,
+"nghe": "ui da cái răng tôi",
+"dai": 1.47
+},
+{
+"said": "Ông Ba. Ông... bỏ cái này vô cháo hả?",
+"voice": "Thục Đoan",
+"ban": 0,
+"chu": 9.38,
+"nghe": "ông ba ông bỏ cái này vô tráo hả",
+"dai": 2.89
+},
+{
+"said": "Hổng phải! Cái đó hổng phải của tôi! Của tôi nhỏ hơn!",
+"voice": "Minh Đức",
+"ban": 3,
+"chu": 10.0,
+"nghe": "hổng phải cái đó hổng phải của tôi của tôi nhỏ hơn",
+"dai": 3.59
+},
+{
+"said": "Của ông... nhỏ hơn?",
+"voice": "Thục Đoan",
+"ban": 2,
+"chu": 10.0,
+"nghe": "của ông nhỏ hơn",
+"dai": 1.77
+},
+{
+"said": "Tôi... tôi quên tắt bếp!",
+"voice": "Minh Đức",
+"ban": 3,
+"chu": 10.0,
+"nghe": "tôi tôi quên tắt bếp",
+"dai": 1.73
+},
+{
+"said": "Nhẫn thì tôi biết rồi nghen! Còn câu kia đâu?",
+"voice": "Thục Đoan",
+"ban": 4,
+"chu": 9.42,
+"nghe": "nhẫn thì tôi biết rời ngang còn câu kia đâu",
+"dai": 2.71
+},
+{
+"said": "Nhẫn gì bự dữ. Mà cháo này... gạo nhà con Mít.",
+"voice": "Thục Đoan",
+"ban": 12,
+"chu": 9.39,
+"nghe": "nhẫn gì bự dữ mà cháu này vào nhà con mít",
+"dai": 3.48
+},
+{
+"said": "Ủa... quên tắt bếp thiệt.",
+"voice": "Minh Đức",
+"ban": 3,
+"chu": 10.0,
+"nghe": "ủa quên tắt bếp thiệt",
+"dai": 2.16
+},
+{
+"said": "Nhỏ thiệt. Mấy chục năm báo mà mua được có bây nhiêu.",
+"voice": "Minh Đức",
+"ban": 3,
+"chu": 10.0,
+"nghe": "nhỏ thiệt mấy chục năm báo mà mua được có bây nhiêu",
+"dai": 3.77
+},
+{
+"said": "Cô Mít hả? Bữa nay có cậu kia khoe cô với tôi nửa tiếng.",
+"voice": "Mỹ Duyên",
+"ban": 2,
+"chu": 10.0,
+"nghe": "cô mít hả bữa nay có cậu kia khoe cô với tôi nửa tiếng",
+"dai": 4.16
+},
+{
+"said": "Dạ? Ổng... nói gì con vậy cô?",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 10.0,
+"nghe": "dạ ổng nói gì con vậy cô",
+"dai": 2.18
+},
+{
+"said": "Nói cô vẽ giỏi, kho cá giỏi. Với nhéo đau.",
+"voice": "Mỹ Duyên",
+"ban": 0,
+"chu": 9.74,
+"nghe": "nói cô vệ giỏi khò cá giỏi với nhéo đau",
+"dai": 3.69
+},
+{
+"said": "Dạ con còn đang giận ổng đó cô. Ổng nói con giỏi... mấy lần vậy cô?",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 10.0,
+"nghe": "dạ con còn đang giận ổng đó cô ổng nói con giỏi mấy lần vậy cô",
+"dai": 4.14
+},
+{
+"said": "Lộn nữa rồi.",
+"voice": "Trúc Ly",
+"ban": 1,
+"chu": 10.0,
+"nghe": "lộn nữa rồi",
+"dai": 0.77
+},
+{
+"said": "Ghế này có ai ngồi chưa chị?",
+"voice": "Quốc Tuấn",
+"ban": 5,
+"chu": 10.0,
+"nghe": "ghế này có ai ngồi chưa chị",
+"dai": 1.48
+},
+{
+"said": "Có rồi. Mà người ta đi vắng.",
+"voice": "Trúc Ly",
+"ban": 1,
+"chu": 10.0,
+"nghe": "có rồi mà người ta đi vắng",
+"dai": 1.81
+},
+{
+"said": "Vậy em ăn giùm ảnh. Trừ vô tiền bánh chị thiếu em.",
+"voice": "Quốc Tuấn",
+"ban": 8,
+"chu": 9.26,
+"nghe": "vậy em ăn dùm ảnh trừ vô tiền bánh trị thiếu em",
+"dai": 2.77
+},
+{
+"said": "Năm chén rồi đó Tí. Huề nha.",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 10.0,
+"nghe": "năm chén rồi đó tí huề nha",
+"dai": 1.88
+},
+{
+"said": "Dạ huề. Chị hết giận anh Bo chưa?",
+"voice": "Quốc Tuấn",
+"ban": 2,
+"chu": 9.68,
+"nghe": "dạ huỳ chị hết giận anh bo chưa",
+"dai": 2.27
+},
+{
+"said": "Chưa. Mà vừa giận vừa nhớ, nó mệt gấp đôi.",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 9.74,
+"nghe": "chưa mà vừa giận vừa nhớ nó mẻ gấp đôi",
+"dai": 2.76
+},
+{
+"said": "Tí ơi... nhẫn của anh Bo đâu rồi?",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 10.0,
+"nghe": "tí ơi nhẫn của anh bo đâu rồi",
+"dai": 2.09
+},
+{
+"said": "Chị cất vàng trong gạo hả? Vậy mà em ăn năm chén!",
+"voice": "Quốc Tuấn",
+"ban": 0,
+"chu": 10.0,
+"nghe": "chị cất vàng trong gạo hả vậy mà em ăn năm chén",
+"dai": 2.73
+},
+{
+"said": "Khoan. Hồi sáng chị xúc gạo cho ai?",
+"voice": "Quốc Tuấn",
+"ban": 3,
+"chu": 10.0,
+"nghe": "khoan hồi sáng chị xúc gạo cho ai",
+"dai": 2.35
+},
+{
+"said": "Trời ơi, nồi cháo!",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 9.7,
+"nghe": "trời ơi ngồi cháo",
+"dai": 0.94
+},
+{
+"said": "Anh biết thế nào vợ cũng mở.",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 10.0,
+"nghe": "anh biết thế nào vợ cũng mở",
+"dai": 1.37
+},
+{
+"said": "Nhẫn của vợ anh đem theo. Tối nào nhớ quá, anh lấy ra ngó.",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 9.91,
+"nghe": "nhấn của vợ anh đem theo tối nào nhớ quá anh lấy ra ngó",
+"dai": 3.2
+},
+{
+"said": "Vợ cứ giận anh đi. Giận thì ngày nó qua lẹ hơn nhớ.",
+"voice": "Hải Đăng",
+"ban": 3,
+"chu": 10.0,
+"nghe": "vợ cứ giận anh đi giận thì ngày nó qua lẹ hơn nhớ",
+"dai": 3.15
+},
+{
+"said": "Đồ khờ. Giận cũng lâu y chang à.",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 9.32,
+"nghe": "đồ khờ dẫn cũng lâu y chang à",
+"dai": 2.44
+},
+{
+"said": "Bà ơi! Bà có lỡ ăn trúng chiếc nhẫn hông?",
+"voice": "Quốc Tuấn",
+"ban": 4,
+"chu": 8.85,
+"nghe": "bà ơi bà có lỡ ăn trúng trước nhận hông",
+"dai": 2.34
+},
+{
+"said": "Ăn rồi.",
+"voice": "Thục Đoan",
+"ban": 14,
+"chu": 10.0,
+"nghe": "ăn rồi",
+"dai": 0.53
+},
+{
+"said": "Hết hồn! Con tưởng phải chờ tới mai.",
+"voice": "Quốc Tuấn",
+"ban": 0,
+"chu": 10.0,
+"nghe": "hết hồn con tưởng phải chờ tới mai",
+"dai": 2.24
+},
+{
+"said": "Con kiếm cái này phải hông? Chút xíu nữa là bà nuốt rồi.",
+"voice": "Thục Đoan",
+"ban": 3,
+"chu": 9.82,
+"nghe": "còn kiếm cái này phải không chút xíu nữa là bà nuốt rồi",
+"dai": 3.58
+},
+{
+"said": "Bà hết bệnh rồi hả bà?",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 9.52,
+"nghe": "ba hết bệnh rồi hả ba",
+"dai": 1.27
+},
+{
+"said": "Cháo có vàng, hổng hết sao được.",
+"voice": "Thục Đoan",
+"ban": 2,
+"chu": 9.17,
+"nghe": "cháo có phan hổng hết sao được",
+"dai": 1.76
+},
+{
+"said": "Thằng Bo đọc chữ này, nó khóc ngập nhà.",
+"voice": "Thục Đoan",
+"ban": 0,
+"chu": 9.86,
+"nghe": "thằng bo đọc chữ này nó khóc ngập nha",
+"dai": 2.45
+},
+{
+"said": "Con kê thau sẵn rồi bà. Ủa, còn Chú Ba đâu?",
+"voice": "Trúc Ly",
+"ban": 1,
+"chu": 9.88,
+"nghe": "con kê thâu sẵn rồi bà ủa còn chú ba đâu",
+"dai": 2.66
+},
+{
+"said": "Ổng chạy về tắt bếp. Chạy từ trưa tới giờ.",
+"voice": "Thục Đoan",
+"ban": 4,
+"chu": 9.88,
+"nghe": "ông chạy về tắt bếp chạy từ trưa tới giờ",
+"dai": 2.94
+},
+{
+"said": "Cá này ngon. Mà hổng bằng cá kho của vợ.",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 9.87,
+"nghe": "cá này ngon mà hồng bằng cá kho của vợ",
+"dai": 2.53
+},
+{
+"said": "Hổng có ai ngồi ngó mình, chờ mình khen.",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 9.87,
+"nghe": "hổng có ai ngồi ngõ mình chờ mình khen",
+"dai": 2.04
+},
+{
+"said": "Ngày ba. Em có giận gì thì giờ cũng hết rồi. Về lẹ đi chồng.",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 10.0,
+"nghe": "ngày ba em có giận gì thì giờ cũng hết rồi về lẹ đi chồng",
+"dai": 3.98
+},
+{
+"said": "Đọc trước một ngày thì về trước một ngày!",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 10.0,
+"nghe": "đọc trước một ngày thì về trước một ngày",
+"dai": 1.77
+},
+{
+"said": "Coi hình vợ riết hết pin luôn.",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 9.66,
+"nghe": "coi hình vợ diết hết pin luôn",
+"dai": 1.66
+},
+{
+"said": "Bác tài ơi, sáng mai tới nhà con kịp hông bác? Mai kỷ niệm ngày cưới con.",
+"voice": "Hải Đăng",
+"ban": 3,
+"chu": 10.0,
+"nghe": "bác tài ơi sáng mai tới nhà con kịp hông bác mai kỷ niệm ngày cưới con",
+"dai": 4.27
+},
+{
+"said": "Trời hổng mưa thì kịp.",
+"voice": "Đức Trí",
+"ban": 1,
+"chu": 9.76,
+"nghe": "trời hồng mưa thì kịp",
+"dai": 1.58
+},
+{
+"said": "A lô. Bão vô sớm. Bà con ai ở đâu ở yên đó.",
+"voice": "Minh Đức",
+"ban": 1,
+"chu": 10.0,
+"nghe": "a lô bão vô sớm bà con ai ở đâu ở yên đó",
+"dai": 3.94
+},
+{
+"said": "Nói xong nhớ tắt loa nghen ông.",
+"voice": "Thục Đoan",
+"ban": 7,
+"chu": 9.17,
+"nghe": "nói xong nhớ tắt loạn nhan ông",
+"dai": 1.67
+},
+{
+"said": "Tắt rồi. Lần này... tắt thiệt rồi.",
+"voice": "Minh Đức",
+"ban": 1,
+"chu": 10.0,
+"nghe": "tắt rồi lần này tắt thiệt rồi",
+"dai": 2.88
+},
+{
+"said": "Chồng đi vắng thì mình ăn kỷ niệm với nhau nha.",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 10.0,
+"nghe": "chồng đi vắng thì mình ăn kỷ niệm với nhau nha",
+"dai": 2.07
+},
+{
+"said": "Nghe máy đi chồng. Em hết giận rồi nè.",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 10.0,
+"nghe": "nghe máy đi chồng em hết giận rồi nè",
+"dai": 2.24
+},
+{
+"said": "Thuê bao quý khách vừa gọi hiện không liên lạc được.",
+"voice": "Thùy Dung",
+"ban": 10,
+"chu": 9.9,
+"nghe": "thuê báo quý khách vừa gọi hiện không liên lạc được",
+"dai": 1.98
+},
+{
+"said": "Chắc chồng đang tắm. Tắm... hơi lâu.",
+"voice": "Trúc Ly",
+"ban": 3,
+"chu": 10.0,
+"nghe": "chắc chồng đang tắm tắm hơi lâu",
+"dai": 2.96
+},
+{
+"said": "Anh Bo hả cô? Ảnh trả phòng hồi tối rồi. Nói về cho kịp bữa nay.",
+"voice": "Kim Thanh",
+"ban": 2,
+"chu": 10.0,
+"nghe": "anh bo hả cô ảnh trả phòng hồi tối rồi nói về cho kịp bữa nay",
+"dai": 5.77
+},
+{
+"said": "Chị ơi, cầu ngập rồi! Xe đứng hết bên kia sông!",
+"voice": "Quốc Tuấn",
+"ban": 4,
+"chu": 9.89,
+"nghe": "chị ơi câu ngập rồi xe đứng hết bên kia sông",
+"dai": 2.5
+},
+{
+"said": "Em mới đếm tới bốn mươi tám tiếng thôi. Ai biểu chồng về sớm chi.",
+"voice": "Trúc Ly",
+"ban": 1,
+"chu": 9.84,
+"nghe": "em mời đem tới bốn mươi tám tiếng thôi ai biểu chồng về sớm chi",
+"dai": 3.8
+}
+]
