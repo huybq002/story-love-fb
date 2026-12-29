@@ -5,10 +5,7 @@ Dành cho bất kỳ AI nào (Codex, Cursor, Gemini, Claude...). Trả lời ng�
 Repo làm video hoạt hình về đôi vợ chồng rái cá: tập ngắn dọc 9:16 (dưới 45 giây) và phim dài 16:9 nhiều tập. Hình vẽ bằng code (Remotion), giọng VieNeu chạy trên máy, nhạc và tiếng động tự tổng hợp. Không cần khóa API.
 
 ## 0. Trước tiên: đúng nhánh
-Công việc nằm ở nhánh `claude/nice-hamilton-3udy4w`. Không thấy thư mục `tap/` nghĩa là bạn đang ở nhánh cũ:
-```bash
-git checkout claude/nice-hamilton-3udy4w
-```
+Nhánh `main` có bản dựng được (gộp ngày 29/12/2026). Việc đang làm dở có thể còn nằm ở nhánh khác, ví dụ `claude/...`: xem `git log --all` trước khi sửa.
 
 ## 1. Máy cần gì
 | Thứ | Ghi chú |
@@ -77,7 +74,7 @@ Giọng đọc lại có thể khác bản cũ chút, mốc thời gian đổi t
 | `KICH-BAN-TAP-*.md`, `PHIM-DAI-*.md` | kịch bản chữ |
 | `DANG-YOUTUBE-*.md` | bài đăng |
 
-**Đừng học theo** (lịch sử, cách viết cũ): `KICH-BAN-TAP-7-11*`, `12-16`, `17-21`, `PHIM-DAI-RA-SOAT*`. Mẫu tốt: `KICH-BAN-TAP-29-32.md` (cách trình bày).
+**Đừng học theo** (lịch sử, cách viết cũ): `REVIEW.md` (nói về bản edge-tts cũ), `KICH-BAN-TAP-7-11*`, `12-16`, `17-21`, `PHIM-DAI-RA-SOAT*`. Mẫu tốt: `KICH-BAN-TAP-29-32.md` (cách trình bày).
 
 ## 8. Đang làm tới đâu (cập nhật 29/12/2026)
 - Tập ngắn: tập 48 "Vợ thề hết dỗi" đã dựng, chờ người dùng xem. Tập 49–52 có kịch bản trong `KICH-BAN-TAP-48-52.md`, **chưa được duyệt**.
