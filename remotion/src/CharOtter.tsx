@@ -1,5 +1,6 @@
 import React from "react";
-import { getInputProps } from "remotion";
+import { getInputProps, useCurrentFrame } from "remotion";
+import { camXuc, DauHieu, MiengCam } from "./BieuCam";
 import { KIEU_TAY, TayBuong, type KieuTay } from "./Tay";
 import type { Eyes, Brow } from "./Char";
 import { Pose, poseOf } from "./rig";
@@ -33,9 +34,11 @@ type P = {
   earRot?: number; tay?: KieuTay; ngu?: boolean; arm?: number; holdPhone?: boolean; shadowY?: number | null;
   pose?: Pose; tilt?: number; tailRot?: number; flip?: boolean; tron?: boolean; bags?: number; puff?: number; bowc?: string; mark?: string; anTay?: [boolean, boolean];
   /** khoi: them bong va vet sang cho dau, than (chi video ngan bat). */ khoi?: boolean;
+  /** bieu: lop bieu cam nang cap, xem BieuCam.tsx. */ bieu?: boolean;
 };
 
-export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = "open", brow = "none", look = [0, 0], tear, rot = 0, sx = 1, sy = 1, blink = 1, earRot = 0, arm = 0, holdPhone, shadowY = null, pose, tilt = 0, tailRot = 0, flip = false, bags = 0, puff = 0, bowc, mark, tron = TRON, anTay, khoi = false, tay = KIEU_TAY, ngu = false }) => {
+export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = "open", brow = "none", look = [0, 0], tear, rot = 0, sx = 1, sy = 1, blink = 1, earRot = 0, arm = 0, holdPhone, shadowY = null, pose, tilt = 0, tailRot = 0, flip = false, bags = 0, puff = 0, bowc, mark, tron = TRON, anTay, khoi = false, tay = KIEU_TAY, ngu = false, bieu = false }) => {
+  const f = useCurrentFrame();
   const key = cast ?? who;
   const c = CAST[key] ?? CAST.h;
   const ck = cos || key === "me" ? `${key === "h" ? "bo" : key === "w" ? "mit" : key}:${cos ?? "main"}` : "";
@@ -43,6 +46,9 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
   const mid = (a: number, b: number, w: number) => a + (b - a) * w;
   const L = { stroke: LINE, strokeWidth: 9, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
   const id = `${who}${Math.round(x)}`;
+  const cx = bieu ? camXuc(ps, ngu) : null;
+  const cup = cx && (cx[0] === "buon" || cx[0] === "khoc") ? cx[1] : 0, dung = cx && (cx[0] === "ngac" || cx[0] === "hoang") ? cx[1] : 0;
+  const vay = cx?.[0] === "khoai" ? Math.sin(f * 0.9) * 14 * cx[1] : 0;
 
   const hc = Math.min(1, ps.happy + ps.cry);
   const ss = (a: number, b: number, v: number) => { const k = Math.min(1, Math.max(0, (v - a) / (b - a))); return k * k * (3 - 2 * k); };
@@ -90,6 +96,7 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
   };
   const Mouth = () => {
     const my = 78;
+    if (mouth <= 0.08 && cx) return <MiengCam cam={cx[0]} />;
     if (mouth <= 0.08) {
       const h = ps.happy, cr = ngu ? 0 : ps.cry, n = Math.max(0, 1 - h - cr);
       const endY = my - 8 * h + 12 * cr, ctlY = my + 16 + 28 * h - 34 * cr;
@@ -121,7 +128,7 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
       )}
       <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${sc * sx * (flip ? -1 : 1)} ${sc * sy})`}>
         {/* duoi dai thon */}
-        <g transform={`rotate(${tailRot} 100 360)`}>
+        <g transform={`rotate(${tailRot + vay - 16 * cup} 100 360)`}>
           <path d="M80 372 Q250 410 298 300 Q322 232 272 196 Q290 282 206 322 Q150 346 80 330 Z" fill={c.head} {...L} />
         </g>
         {/* than hat dau */}
@@ -143,7 +150,7 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
         <g transform={`rotate(${tilt} 0 165)`}>
         {/* tai nho hai ben, tre theo dau */}
         {[-1, 1].map((s) => (
-          <g key={s} transform={`rotate(${earRot * s} ${s * 205} -40)`}>
+          <g key={s} transform={`translate(0 ${30 * cup - 16 * dung}) rotate(${(earRot + 22 * cup - 14 * dung) * s} ${s * 205} -40)`}>
             <path d={c.hippo ? `M${s * 150} -150 Q${s * 214} -196 ${s * 206} -128 Q${s * 196} -96 ${s * 160} -110 Z` : `M${s * 188} -60 Q${s * 252} -78 ${s * 240} -10 Q${s * 228} 22 ${s * 196} 10 Z`} fill={c.head} {...L} />
             <path d={`M${s * 205} -42 Q${s * 232} -48 ${s * 226} -14`} fill="none" stroke={c.dark} strokeWidth={8} strokeLinecap="round" />
           </g>
@@ -181,6 +188,7 @@ export const Char: React.FC<P> = ({ who, cast, cos, x, y, sc, mouth = 0, eyes = 
         <ellipse cx={0} cy={52} rx={20} ry={13} fill="#4a2a22" />
         <Mouth />
         {!cos && key !== "me" ? null : <HeadFront k={key} />}
+        {cx && <DauHieu cam={cx[0]} k={cx[1]} f={f} flip={flip} />}
         </g>
       </g>
     </g>

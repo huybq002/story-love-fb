@@ -1,7 +1,7 @@
 import { NetTay } from "./Tay";
 import { SLEEVE } from "./Costumes";
 import React, { createContext, useContext } from "react";
-import { AbsoluteFill, Audio, Sequence, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Sequence, getInputProps, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Eyes, Brow } from "./Char";
 import { Char, CAST } from "./CharOtter";
 import { poseOf, smoothPose } from "./rig";
@@ -227,6 +227,7 @@ const Fork: React.FC<{ k: number; x: number; y: number }> = ({ k, x, y }) => {
   </g>;
 };
 
+const BIEU = (getInputProps() as { bieu?: boolean }).bieu === true;   // bieu cam nang cap, chua bat mac dinh
 const BONG: React.CSSProperties | undefined = DEP ? { filter: "drop-shadow(8px 14px 0 rgba(74,30,48,0.2))" } : undefined;   // bong do cua dao cu
 type Act = ReturnType<typeof useAct>;
 
@@ -300,7 +301,7 @@ const Scene: React.FC<{ sid: string; dur: number }> = ({ sid, dur }) => {
     const tint = who === "h" ? first.tH : first.tW; const cosv = who === "h" ? first.cH : first.cW;
     const an2 = cam[who]?.map((v) => v !== "-") as [boolean, boolean] | undefined;
     dung[who] = { x, y: y + act.bob * (an ? 0 : 1) + panelDy, sc: sc * act.s, rot, tilt: act.tilt };
-    const ch = <Char khoi={DEP} ngu={(who === "h" ? cur.eH : cur.eW) === "sleep"} anTay={an2} who={who} cos={cosv} x={x} y={y + act.bob * (an ? 0 : 1) + panelDy} sc={sc * act.s} sx={act.sx * (Math.abs(spin) < 0.12 ? 0.12 : spin)} sy={act.sy} rot={rot} mouth={act.amp} pose={act.pose} tear={act.tear}
+    const ch = <Char khoi={DEP} bieu={BIEU} ngu={(who === "h" ? cur.eH : cur.eW) === "sleep"} anTay={an2} who={who} cos={cosv} x={x} y={y + act.bob * (an ? 0 : 1) + panelDy} sc={sc * act.s} sx={act.sx * (Math.abs(spin) < 0.12 ? 0.12 : spin)} sy={act.sy} rot={rot} mouth={act.amp} pose={act.pose} tear={act.tear}
       blink={act.blink} earRot={act.earRot} arm={act.arm} tilt={act.tilt} tailRot={act.tailRot} flip={(first.flip ?? "").includes(who)}
       holdPhone={(first.hold ?? "").includes(who)} puff={puff} bowc={who === "w" ? cur.bowW : undefined} mark={who === "h" ? cur.mkH : cur.mkW} shadowY={null} />;
     const cape = who === "h" && first.capeH ? <g transform={`translate(${x} ${y + act.bob}) scale(${sc * act.s})`}><path d={`M-120 180 Q${-230 + Math.sin(f * 0.3) * 20} 380 -170 480 L170 480 Q${230 + Math.sin(f * 0.3) * 20} 380 120 180 Z`} fill={first.capeH} stroke="#6b1010" strokeWidth="9" strokeLinejoin="round" /></g> : null;
