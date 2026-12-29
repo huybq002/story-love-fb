@@ -143,12 +143,10 @@
   "khachNang": "phòng khách cửa sổ lớn nắng chang chang",
   "sauCua": "sau cánh cửa sân thượng: trái là trong nhà, phải là trời",
   "vuonRau": "vườn rau chạy qua phải, luống khô thành luống xanh",
-  "banCong48": "ban công đêm giao thừa có dây đèn, ghế dài gỗ",
-  "banCong48no": "như banCong48 lúc pháo hoa nổ",
-  "phong48sang": "phòng ngủ sáng bảnh, cửa sổ ở giữa hai người, giường bên phải",
-  "phong48toi": "như phong48sang, kéo rèm tối om",
-  "phong48rot": "như phong48sang khi rèm rớt, nắng ập vô",
-  "phong48mat": "như phong48sang khi đã tháo rèm"
+  "banCong48": "ban công đêm giao thừa: pháo hoa, dây đèn, lan can",
+  "phongTV48": "phòng khách đêm: tivi ở giữa (kèm tv48), sô pha, cửa sổ đêm",
+  "gocLich48": "góc tường treo lịch (kèm lich48), bình bông, đèn",
+  "cuaPhong48": "cửa mở vô phòng ngủ tối ở bên trái, đèn hành lang ấm"
  },
  "dao_cu": {
   "goiVo": [
@@ -1155,53 +1153,49 @@
    "",
    "cả bầy mây kéo tới, con nhỏ ở giữa"
   ],
-  "dh48": [
-   "\\d+_\\d+_\\d{4}(>\\d{4})?",
-   "đồng hồ treo nhỏ: dh48:x_y_2100 hoặc 2100>2105 (kim quay)"
+  "tv48": [
+   "\\d+(>\\d+)?",
+   "số đếm ngược trên tivi: tv48:10, 5>3, 0 = pháo hoa"
   ],
-  "nonTiec": [
-   "(bo)?",
-   "nón tiệc chóp nhọn (kèm @mit)"
-  ],
-  "kenThoi": [
-   "(ngam)?",
-   "kèn giấy đang thổi từ miệng Bo (kèm @bo); ngam = ngậm"
-  ],
-  "kenTay": [
-   "",
-   "kèn giấy cầm tay phải Bo (tay:bo:-/190,292)"
-  ],
-  "duoiOm": [
-   "",
-   "đuôi Bo kéo ra trước cho Mít ôm"
-  ],
-  "ghe48": [
+  "ut48": [
    "\\d+_\\d+",
-   "ghế đẩu: ghe48:x_y"
+   "ngón út giơ lên ở đầu bàn tay Mít: ut48:x_y"
   ],
-  "roDen": [
-   "\\d+_\\d+!?",
-   "rổ thưa và đèn pin chiếu đốm sáng lên trần: roDen:x_y; ! = chùm pháo"
+  "ngoeo48": [
+   "\\d+_\\d+",
+   "hai ngón út móc nhau: ngoeo48:x_y"
   ],
-  "roCao": [
-   "\\d+_\\d+!?",
-   "cái rổ giơ cao: roCao:x_y; ! = vung"
+  "dia48": [
+   "\\d+_\\d+",
+   "dĩa mứt dừa: dia48:x_y"
   ],
-  "chiu": [
+  "mieng48": [
+   "\\d+_\\d+",
+   "sợi mứt đang đút: mieng48:x_y"
+  ],
+  "lich48": [
+   "ngay|xe|tet",
+   "cuốn lịch treo giữa hai người"
+  ],
+  "dem48": [
    "",
-   "chữ chíu... cạnh rổ"
+   "số nhảy khi đếm ngón tay"
   ],
-  "remKeo": [
-   "",
-   "hai tấm rèm trượt vô giữa (phong48sang)"
+  "giay48": [
+   "(nam)?",
+   "tờ lịch bay đầy nhà; nam = đã rớt hết"
   ],
-  "remMoc": [
-   "",
-   "thanh treo gác lại, hai tấm rèm kéo vô (phong48mat)"
+  "toTet": [
+   "\\d+_\\d+",
+   "tờ lịch ghi TẾT giơ lên: toTet:x_y"
   ],
-  "nangMui": [
-   "",
-   "vệt nắng rọi trúng mũi (kèm @mit)"
+  "goi48": [
+   "\\d+_\\d+",
+   "cái gối ôm ngang hông: goi48:x_y"
+  ],
+  "duoiKeo48": [
+   "\\d+_\\d+_\\d+_\\d+",
+   "đuôi Bo bị kéo dài: duoiKeo48:x1_y1_x2_y2"
   ]
  },
  "anh_mau": {
@@ -2487,46 +2481,48 @@
     ""
    ]
   ],
-  "dh48": [
-   "phong48sang",
+  "tv48": [
+   "phongTV48",
    [
-    "540_500_2100"
+    "10",
+    "0"
    ]
   ],
-  "ghe48": [
-   "phong48sang",
+  "lich48": [
+   "gocLich48",
    [
-    "250_1125"
+    "ngay",
+    "tet"
    ]
   ],
-  "roDen": [
-   "phong48toi",
+  "dia48": [
+   "phongTV48",
    [
-    "470_1090!"
+    "540_1120"
    ]
   ],
-  "roCao": [
-   "phong48rot",
+  "goi48": [
+   "cuaPhong48",
    [
-    "470_800"
+    "300_1110"
    ]
   ],
-  "nonTiec": [
-   "banCong48",
+  "toTet": [
+   "gocLich48",
    [
-    ""
+    "220_610"
    ]
   ],
-  "remKeo": [
-   "phong48sang",
+  "giay48": [
+   "gocLich48",
    [
-    ""
+    "nam"
    ]
   ],
-  "remMoc": [
-   "phong48mat",
+  "ngoeo48": [
+   "phongTV48",
    [
-    ""
+    "540_1080"
    ]
   ]
  },
