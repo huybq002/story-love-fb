@@ -55,6 +55,7 @@ Soát hành động:
 + Ước · hai đứa ngồi dựa đầu giường · Mít chắp tay, Bo cầm rổ và đèn · lần này tỉnh ngủ nên mới ước được
 + Đổi người · Bo ngủ tựa vai Mít · Mít cầm rổ tay trái, đèn tay phải · Bo thức nguyên đêm canh giờ cho vợ; giờ tới Mít làm cho chồng
 
+Khi dựng (đã đổi): sau nhịp cõng có thêm một nhịp Mít nằm giường, Bo ngồi ghế đẩu canh. Lúc móc rèm Bo đứng nhìn, không giữ ghế. Chữ cuối trên hình: "Giao thừa ai ngủ trước?"
 Câu hỏi cuối: Giao thừa nhà bạn ai ngủ trước?
 
 ## Tập 49: Gửi lộn nhóm

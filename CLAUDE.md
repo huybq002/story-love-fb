@@ -36,6 +36,9 @@ Repo tạo video ngắn dọc 9:16 (Facebook, YouTube) và phim dài 16:9 về �
 - Ý tưởng tập ngắn ưu tiên **chuyện đời thường ai cũng từng gặp** (mẫu người dùng đưa: gọi, nhắn vợ mãi không trả lời, chồng lo sốt vó). Trò thi thố, hiểu lầm chữ vẫn được nếu gần đời thường: người dùng từng loại bộ tập 24–28 rồi lại chọn dựng.
 - Nét vẽ: đầu tròn, má hồng, **không có bàn chân** (người dùng bỏ 24/12); **mắt và tay giữ kiểu cũ** (mắt to tròng trắng; **tay nét mảnh, bàn tay tròn**). Người dùng đã bỏ tay mập và tay ống có màu: đừng đổi tay nữa trừ khi họ yêu cầu rõ. Tay vẽ ở một chỗ duy nhất là `Tay.tsx`: đạo cụ cần tay riêng thì gọi `NetTay`, đừng tự vẽ que. Đã bật mặc định trong `CharOtter.tsx`. Không chép nhân vật của người khác.
 
+## Biểu cảm (`remotion/src/BieuCam.tsx`, người dùng chốt, tự bật cho video ngắn)
+Miệng theo cảm xúc, dấu hiệu kiểu truyện tranh, tai và đuôi cụp. Tự suy từ biểu cảm đã ghi (`bo="gian@nhau"`), mắt giữ kiểu cũ. Khi soi khung: dấu `?`, `!`, gân đỏ không được đè đạo cụ trên đầu. Tắt: `--props='{"bieu":false}'`.
+
 ## Lớp hình đẹp (`remotion/src/Dep.tsx`, tự bật cho video ngắn, không áp cho phim dài)
 Bóng khối trên đầu và thân, bóng đổ sau nhân vật và dưới đạo cụ, ánh sáng phủ khung, mặt bàn gỗ, phông Baloo 2. Muốn bản phẳng cũ: thêm `--props='{"dep":false}'` khi render. Bối cảnh mới phải theo cùng mức chi tiết:
 - Trong nhà: `<Nen tuong="nang">` (có nắng) hoặc `tuong="mat"` (đêm, mưa); dùng sẵn `CuaSo`, `Ke`, `DenTha`, `MatBan`.

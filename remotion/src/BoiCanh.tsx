@@ -4,6 +4,7 @@ import { Nen, CuaSo, KhungAnh, Bang, Ke, DenTha, Cay, MatBan, Ly, net, rc, ci, e
 import { SETS7, PROPS7, SAU33 } from "./BoiCanh33";
 import { SETS8, PROPS8, SAU38 } from "./BoiCanh38";
 import { SETS9, PROPS9, SAU43 } from "./BoiCanh43";
+import { SETS10, PROPS10, SAU48 } from "./BoiCanh48";
 import { SETS6, PROPS6, SAU29 } from "./BoiCanh29";
 import { SETS5 } from "./BoiCanhThem";
 import { SETS4, SAU4, PROPS4 } from "./BoiCanhTet";
@@ -113,7 +114,7 @@ const duongMua: Fn = (f) => ({
   front: <>{mua(f, 46, "#dcecff")}{Math.floor(f / 6) === 4 && rc(0, 0, 1080, 1920, "rgba(255,255,255,0.45)", 0, 0)}</>,
 });
 
-export const SETS3: Record<string, Fn> = { quanCaPhe, banCong, cauAo, aoChieu, aoToi, phongNoel, choLam, phongMit, duongMua, ...SETS4, ...SETS5, ...SETS6, ...SETS7, ...SETS8, ...SETS9 };
+export const SETS3: Record<string, Fn> = { quanCaPhe, banCong, cauAo, aoChieu, aoToi, phongNoel, choLam, phongMit, duongMua, ...SETS4, ...SETS5, ...SETS6, ...SETS7, ...SETS8, ...SETS9, ...SETS10 };
 
 
 /** Dao cu moi: (f = khung hinh trong canh, lf = khung tinh tu dau cau, a = tham so sau dau ":"). */
@@ -225,5 +226,5 @@ const roDo = () => <g transform="translate(500 1600) scale(1.25) translate(-540 
 </g>;
 
 /** Dao cu ve SAU nhan vat (sau lung). */
-export const SAU = ["quaBo", "quaTo", "cuaMo", ...SAU4, ...SAU29, ...SAU33, ...SAU38, ...SAU43];
-export const PROPS3: Record<string, (f: number, lf: number, a: string) => React.ReactNode> = { ly, hop, dienThoai, quaBo, quaTo, quaNho, quaChan, chan, goiVo, tin, khoKho, dtIm, cuaMo, capDau, depBay, depMot, uot, dtMit, roDo, ...PROPS4, ...PROPS6, ...PROPS7, ...PROPS8, ...PROPS9 };
+export const SAU = ["quaBo", "quaTo", "cuaMo", ...SAU4, ...SAU29, ...SAU33, ...SAU38, ...SAU43, ...SAU48];
+export const PROPS3: Record<string, (f: number, lf: number, a: string) => React.ReactNode> = { ly, hop, dienThoai, quaBo, quaTo, quaNho, quaChan, chan, goiVo, tin, khoKho, dtIm, cuaMo, capDau, depBay, depMot, uot, dtMit, roDo, ...PROPS4, ...PROPS6, ...PROPS7, ...PROPS8, ...PROPS9, ...PROPS10 };

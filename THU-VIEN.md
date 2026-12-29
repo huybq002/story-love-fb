@@ -148,6 +148,12 @@ Mở ảnh trong `thu-vien/` trước khi chọn: `boi-canh.jpg`, `dao-cu.jpg`, 
 | `khachNang` | phòng khách cửa sổ lớn nắng chang chang |
 | `sauCua` | sau cánh cửa sân thượng: trái là trong nhà, phải là trời |
 | `vuonRau` | vườn rau chạy qua phải, luống khô thành luống xanh |
+| `banCong48` | ban công đêm giao thừa có dây đèn, ghế dài gỗ |
+| `banCong48no` | như banCong48 lúc pháo hoa nổ |
+| `phong48sang` | phòng ngủ sáng bảnh, cửa sổ ở giữa hai người, giường bên phải |
+| `phong48toi` | như phong48sang, kéo rèm tối om |
+| `phong48rot` | như phong48sang khi rèm rớt, nắng ập vô |
+| `phong48mat` | như phong48sang khi đã tháo rèm |
 
 Các bối cảnh cũ trong `Sets.tsx`, `SetsNew.tsx` chưa căn cho bố cục mới, tránh dùng.
 
@@ -405,6 +411,18 @@ Các bối cảnh cũ trong `Sets.tsx`, `SetsNew.tsx` chưa căn cho bố cục 
 | `toiTroi` | trời tối dần |
 | `notHuyt` | nốt nhạc huýt sáo |
 | `bayMay` | cả bầy mây kéo tới, con nhỏ ở giữa |
+| `dh48` | đồng hồ treo nhỏ: dh48:x_y_2100 hoặc 2100>2105 (kim quay) |
+| `nonTiec` | nón tiệc chóp nhọn (kèm @mit) |
+| `kenThoi` | kèn giấy đang thổi từ miệng Bo (kèm @bo); ngam = ngậm |
+| `kenTay` | kèn giấy cầm tay phải Bo (tay:bo:-/190,292) |
+| `duoiOm` | đuôi Bo kéo ra trước cho Mít ôm |
+| `ghe48` | ghế đẩu: ghe48:x_y |
+| `roDen` | rổ thưa và đèn pin chiếu đốm sáng lên trần: roDen:x_y; ! = chùm pháo |
+| `roCao` | cái rổ giơ cao: roCao:x_y; ! = vung |
+| `chiu` | chữ chíu... cạnh rổ |
+| `remKeo` | hai tấm rèm trượt vô giữa (phong48sang) |
+| `remMoc` | thanh treo gác lại, hai tấm rèm kéo vô (phong48mat) |
+| `nangMui` | vệt nắng rọi trúng mũi (kèm @mit) |
 
 ## Biểu cảm (`bo="gian@nhau"`)
 `thuong`, `ngay_tho`, `xin`, `cuoi`, `cuoi_ngai`, `hoang`, `ngo_ngac`, `quat`, `tinh_bo`, `nghi_ngo`, `gian`, `buon`, `khoc`, `ngu`. Hướng nhìn sau `@`: `nhau` (sang người kia), `do` (xuống đạo cụ giữa), `trai`, `phai`, `len`, `xuong`, `thang`.

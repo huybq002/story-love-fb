@@ -13,7 +13,8 @@ import { DAU29, PHU29 } from "./BoiCanh29";
 import { DAU33 } from "./BoiCanh33";
 import { DAU38, PHU38 } from "./BoiCanh38";
 import { DAU43, PHU43 } from "./BoiCanh43";
-const DAU = [...DAU29, ...DAU33, ...DAU38, ...DAU43];
+import { DAU48 } from "./BoiCanh48";
+const DAU = [...DAU29, ...DAU33, ...DAU38, ...DAU43, ...DAU48];
 const PHU = [...PHU29, ...PHU38, ...PHU43];
 import { DEP, FONT, taiPhong, BongSau, AnhSang } from "./Dep";
 taiPhong();
@@ -227,7 +228,7 @@ const Fork: React.FC<{ k: number; x: number; y: number }> = ({ k, x, y }) => {
   </g>;
 };
 
-const BIEU = (getInputProps() as { bieu?: boolean }).bieu === true;   // bieu cam nang cap, chua bat mac dinh
+const BIEU = (getInputProps() as { bieu?: boolean }).bieu !== false;   // bieu cam nang cap: nguoi dung chot, mac dinh bat (video ngan)
 const BONG: React.CSSProperties | undefined = DEP ? { filter: "drop-shadow(8px 14px 0 rgba(74,30,48,0.2))" } : undefined;   // bong do cua dao cu
 type Act = ReturnType<typeof useAct>;
 

@@ -1,5 +1,5 @@
 // Lop bieu cam nang cap (mieng theo cam xuc, dau hieu kieu truyen tranh, tai cup). Mat giu nguyen kieu cu.
-// Mac dinh TAT: bat bang --props='{"bieu":true}'. Toan bo suy ra tu pose co san nen kich ban cu khong phai sua.
+// Mac dinh BAT cho video ngan (nguoi dung chot); tat bang --props='{"bieu":false}'. Phim dai chua dung. Toan bo suy ra tu pose co san nen kich ban cu khong phai sua.
 import React from "react";
 import type { Pose } from "./rig";
 
