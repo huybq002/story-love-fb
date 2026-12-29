@@ -4,7 +4,7 @@ Số trong ngoặc là số giây diễn không lời.
 
 | Tập | Nhà nào cũng từng... | Điều riêng của nhà này | Tình cảm nằm ở |
 |---|---|---|---|
-| 48 | đòi thức đón giao thừa rồi ngủ từ chín giờ | chồng làm lại đêm giao thừa giữa ban ngày | cái rổ và cây đèn pin làm pháo hoa |
+| 48 | vợ thề năm mới hết dỗi, được ba giây | đổi qua lịch âm để dỗi thêm một tháng | dĩa mứt, và ngón út lén móc lại |
 | 49 | gửi lộn tin nhắn vô nhóm | càng chữa càng lộ, ghi âm luôn | không có đoạn lắng, cười tới cuối |
 | 50 | mất mạng, ngồi nhìn nhau hổng biết làm gì | có mạng lại mà đứa nào cũng giấu | viết chữ lên lưng |
 | 51 | coi chung mà có người coi trước | người bắt lỗi coi tới tập cuối | không có đoạn lắng |
@@ -14,49 +14,55 @@ Số trong ngoặc là số giây diễn không lời.
 
 ---
 
-## Tập 48: Mười hai giờ kêu em
-Hook: **VỢ DẶN 12 GIỜ KÊU**
-Khung: lời nói dối phình to · Ai thắng: Mít · Ai thương: cả hai
-Kiểu gây cười: làm lại đêm giữa ban ngày · Kiểu kết: đổi người làm pháo hoa
-Bối cảnh: ban công đêm giao thừa (ra chờ pháo hoa) → cũng ban công lúc 12 giờ → phòng ngủ sáng bảnh (đêm lạnh nên đã cõng vợ vô) → phòng ngủ kéo rèm tối giả, trần đầy đốm sáng → phòng sáng trưng khi rèm rớt
-Đồ cầm tay: Bo thổi kèn giấy tay phải, cõng vợ thì ngậm kèn. Sau đó Bo cầm cái rổ thưa tay trái, đèn pin tay phải. Mít đội nón tiệc, lúc ước thì chắp hai tay. Cuối tập Mít đỡ rổ tay trái, cầm đèn pin tay phải.
+## Tập 48: Vợ thề hết dỗi
+Hook: **VỢ THỀ HẾT DỖI**
+Khung: một câu lặp lại, nghĩa đổi · Ai thắng: Mít · Ai thương: cả hai
+Kiểu gây cười: cãi cùn đổi lịch · Kiểu kết: quay lại câu đầu
+Bối cảnh: phòng khách đêm 31 (coi tivi đếm ngược) → ban công (Mít dỗi nên bỏ ra ngoài, pháo hoa nổ) → góc treo cuốn lịch (Bo vô coi còn bao lâu) → cửa phòng ngủ (Bo bỏ cuộc đi ngủ, Mít chạy theo)
+Đồ cầm tay: Hai đứa móc ngón út. Bo bưng dĩa mứt tay trái, tay phải đút. Cuốn lịch treo tường, Bo xé bằng tay phải. Bo ôm gối tay trái đi ngủ.
 
-- *(Khung đầu: ban công đêm giao thừa, đồng hồ chỉ 9 giờ. Mít đội nón tiệc ngồi ghế dài, mắt mở thiệt to, chỉ tay dặn chồng.)*
-- Mít: Mười hai giờ kêu em nha.
-- Bo: Vợ còn thức mà.
-- *(1.4 – Bo chưa dứt câu, Mít đã gục lên vai chồng ngáy khò. Đồng hồ 9 giờ 5.)*
-- *(1.8 – 12 giờ. Pháo hoa nổ đầy trời. Bo lay vai vợ, thổi kèn toe. Mít ôm luôn cái đuôi chồng ngủ tiếp.)*
-- *(1.6 – Gió lạnh. Bo cõng vợ vô giường, đắp mền, rồi ngồi canh kế bên.)*
-- *(1.8 – Sáng bảnh. Bo còn ngồi canh, mắt díp lại. Nắng rọi trúng mũi Mít. Bo hết hồn, phóng tới kéo rèm cái rẹt.)*
-- *(1.4 – Phòng tối lại. Bo đứng trên ghế đẩu, vặn kim đồng hồ về 11 giờ 59.)*
-- Mít: Tới giờ chưa chồng?
-- Bo: Còn một phút nè.
-- *(2.0 – Bo rọi đèn pin qua cái rổ thưa. Trần nhà đầy đốm sáng. Bo phồng má: chíu... đùng!)*
-- Mít: Pháo hoa năm nay lạ ghê.
-- Bo: Đài mới đổi kiểu đó.
-- *(1.6 – Bo hăng quá, quơ cái rổ trúng rèm. Rèm rớt cái bịch, nắng ập vô. Bo đứng chết trân.)*
-- Mít: Trời sáng trưng kìa chồng.
-- Bo: Tại vợ dặn kêu mà.
-- *(2.2 – Mít ngó đồng hồ, ngó cái rổ, ngó hai con mắt thâm quầng của chồng. Mím môi cười, rồi leo lên ghế đẩu móc rèm lại.)*
-- Mít: Làm lại đi, em chưa ước.
-- *(1.6 – Tối lại. Đốm sáng nhảy trên trần. Mít nhắm mắt, chắp hai tay.)*
-- Mít: Ước năm nào cũng được kêu vậy.
-- *(3.4 – Mít mở mắt: Bo đã gục trên vai vợ ngủ khò. Mít giữ rổ, rọi đèn pin, làm pháo hoa tiếp cho chồng nằm mơ coi. Giữ hình.)*
+- *(Khung đầu: phòng khách đêm, tivi hiện số 10 thiệt to. Mít dí ngón út sát mặt chồng.)*
+- Mít: Năm mới em hổng dỗi nữa.
+- Bo: Ngoéo tay liền nè.
+- *(1.0 – Hai ngón út móc nhau. Tivi nhảy 5, 4, 3.)*
+- Bo: Thiệt hông đó?
+- *(1.6 – Mít đứng hình. Rút tay cái rẹt. Tivi số 0, pháo hoa nổ ngoài cửa sổ. Mít ngoe nguẩy bỏ ra ban công.)*
+- Mít: Cái này dỗi năm cũ.
+- Bo: Qua mười hai giờ rồi mà.
+- Mít: Anh chọc lúc chưa qua.
+- *(1.4 – Bo gãi đầu, cãi không lại. Chạy vô bưng dĩa mứt ra.)*
+- Bo: Ăn miếng mứt cho qua năm.
+- *(1.4 – Mít há miệng ăn ngon lành. Nhai xong quay mặt đi tiếp.)*
+- Bo: Chừng nào hết năm cũ?
+- Mít: Em xài lịch âm.
+- *(1.8 – Bo chạy vô coi lịch. Tờ ghi 1 tháng 1, dưới ghi nhỏ 24 tháng 11. Bo đếm ngón tay, hết ngón.)*
+- Bo: Còn hơn một tháng lận!
+- Mít: Ừa, ráng dỗ nha.
+- *(1.8 – Bo xé lịch lia lịa. Giấy bay đầy nhà. Bo giơ tờ ghi TẾT, mặt hớn hở.)*
+- Bo: Tới Tết rồi nè!
+- Mít: Xé lịch đâu có tính.
+- *(1.6 – Bo xụi lơ. Ôm gối, lủi thủi đi vô phòng ngủ.)*
+- Bo: Vậy Tết kêu anh dậy dỗ.
+- *(1.4 – Mít hết hồn, chạy theo, nắm đuôi chồng kéo lại.)*
+- Mít: Thôi, em đổi qua lịch tây.
+- Bo: Thiệt hông đó?
+- *(1.6 – Mít đứng hình. Phồng má. Từ từ quay lưng.)*
+- Mít: Cái này dỗi năm cũ.
+- *(3.0 – Bo xị mặt. Mít vẫn quay lưng, mà ngón út lén thò ra sau, móc lấy ngón út chồng. Giữ hình.)*
 
 Soát hành động:
-+ Mít gục · hai đứa ngồi ghế dài ngoài ban công, Bo trái, Mít phải · tay Mít buông, Bo cầm kèn tay phải · hăng quá nên mệt sớm; Bo nhìn thấy nên mới ngó đồng hồ
-+ Kêu lúc 12 giờ · vẫn ngồi trên ghế dài, trời pháo hoa phía sau · tay trái Bo lay vai, tay phải cầm kèn · làm đúng lời dặn; Mít ngủ say nên ôm đuôi ngủ tiếp
-+ Cõng vô · Mít nằm trên lưng Bo rồi nằm xuống giường · hai tay Bo đỡ sau lưng, miệng ngậm kèn · ngoài trời lạnh; Mít ngủ say nên không hay đã đổi chỗ
-+ Kéo rèm · Bo đứng cạnh cửa sổ, Mít còn nằm trên giường nhắm mắt · hai tay kéo rèm · sợ vợ biết lỡ giao thừa; Mít chưa mở mắt nên không thấy trời sáng
-+ Vặn đồng hồ · Bo đứng trên ghế đẩu dưới đồng hồ · tay phải vặn kim, tay trái vịn tường · để vợ tưởng chưa tới giờ; Mít đang dụi mắt
-+ Pháo hoa giả · Bo đứng cạnh giường, Mít ngồi trên nệm ngó lên trần · tay trái cầm rổ, tay phải rọi đèn · nhà không còn pháo nên tự làm
-+ Rèm rớt · Bo đứng sát cửa sổ · tay trái còn giơ rổ · quơ mạnh nên móc trúng rèm; Mít ngồi ngay đó nên thấy hết
-+ Móc rèm lại · Mít đứng trên ghế đẩu cạnh cửa sổ · hai tay móc rèm, Bo đứng giữ ghế · chồng cực vậy thì chơi tiếp cho trọn
-+ Ước · hai đứa ngồi dựa đầu giường · Mít chắp tay, Bo cầm rổ và đèn · lần này tỉnh ngủ nên mới ước được
-+ Đổi người · Bo ngủ tựa vai Mít · Mít cầm rổ tay trái, đèn tay phải · Bo thức nguyên đêm canh giờ cho vợ; giờ tới Mít làm cho chồng
++ Ngoéo tay · hai đứa ngồi sô pha trước tivi, Bo trái, Mít phải · Mít đưa tay trái, Bo đưa tay phải, móc ngón út · vợ thề cho năm mới; hai đứa nhìn nhau
++ Rút tay, bỏ ra ban công · Mít đứng dậy đi qua phải, ra ngoài · rút tay rồi khoanh trước bụng · bị chọc đúng lúc còn 3 giây; Bo thấy nên đi theo
++ Đút mứt · Mít đứng tựa lan can quay lưng, Bo đứng kế bên · Bo tay trái bưng dĩa, tay phải đút; Mít không đụng tay · mứt lấy trong nhà ra để làm hòa
++ Ăn mứt · vẫn ở lan can, Mít hơi nghiêng đầu qua · Bo tay phải đút, Mít chỉ há miệng · thèm thì ăn, dỗi thì vẫn dỗi; Bo ngó thấy quay mặt đi nên hỏi tiếp
++ Coi lịch · Bo đứng trước cuốn lịch treo tường, Mít đi theo đứng sau nhai mứt · tay không, đếm ngón · vợ nói lịch âm nên phải coi còn bao lâu
++ Xé lịch · Bo đứng trước lịch, Mít đứng bên phải · tay phải xé, tay trái giữ cuốn; xong giơ tờ TẾT bằng tay phải · tưởng xé tới Tết là hết năm cũ
++ Đi ngủ · Bo quay đi về phía cửa phòng ngủ · tay trái ôm gối · xé cũng không tính nên bỏ cuộc, đợi Tết
++ Kéo đuôi · Mít đứng sau lưng Bo · hai tay nắm đuôi · sợ bị bỏ dỗi một mình hơn một tháng nên đổi luật
++ Đứng hình lần hai · hai đứa đứng ở cửa phòng ngủ, Mít buông đuôi ra · tay buông rồi xoay lưng · bị hỏi đúng câu cũ; Bo ngó thấy nên xị mặt
++ Ngón út · hai đứa đứng cạnh nhau, Mít quay lưng · tay Mít vòng ra sau móc ngón út Bo · ngoài mặt còn dỗi, trong bụng hết rồi; Bo cảm được nên nhìn xuống
 
-Khi dựng (đã đổi): sau nhịp cõng có thêm một nhịp Mít nằm giường, Bo ngồi ghế đẩu canh. Lúc móc rèm Bo đứng nhìn, không giữ ghế. Chữ cuối trên hình: "Giao thừa ai ngủ trước?"
-Câu hỏi cuối: Giao thừa nhà bạn ai ngủ trước?
+Câu hỏi cuối: Nhà bạn ai thề rồi nuốt lời?
 
 ## Tập 49: Gửi lộn nhóm
 Hook: **GỬI LỘN NHÓM GIA ĐÌNH**
