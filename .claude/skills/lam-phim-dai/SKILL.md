@@ -36,7 +36,7 @@ Người dùng chọn hoặc sửa. **Dừng chờ duyệt.** Duyệt xong ghi t
 
 **3. Viết kịch bản chữ** vào `PHIM-DAI-NHA-RAI-CA-TAP-N.md` (mẫu trình bày: tập 2). Tự chấm theo bảng dưới, gửi duyệt. **Chưa duyệt thì chưa dựng.**
 
-**4. Viết `phim/filmN.py`**, cách viết xem `phim/_mau.py`. Tên bối cảnh, đạo cụ, trang phục có thật: `python3 tools/dung.py ten`. Ghi câu trích vào `phim/so_mach.json`: hạt giống tập này trả hoặc nhắc thì thêm vào `nhac`, hạt giống mới thì thêm dòng có `han`.
+**4. Viết `phim/filmN.py`**, cách viết xem `phim/_mau.py`. Đồ nghề chung (câu thoại `C`, tay cầm, máy quay tự động) lấy từ `phim/_chung.py`, mẫu mới nhất là `phim/film5.py`. Tên bối cảnh, đạo cụ, trang phục có thật: `python3 tools/dung.py ten`. Ghi câu trích vào `phim/so_mach.json`: hạt giống tập này trả hoặc nhắc thì thêm vào `nhac`, hạt giống mới thì thêm dòng có `han`.
 
 **5. Kiểm, xem, dựng:**
 ```bash
@@ -47,7 +47,7 @@ python3 tools/dung.py xuat film3
 ```
 **Giọng (người dùng đã duyệt cách này ở tập 3):** cuối `phim/filmN.py` chép bảng `NHIP` và vòng lặp của `phim/film3.py`, chỉnh theo từng câu: nghỉ sau câu (cãi, chen lời: âm hoặc dưới 0.15; chuyện buồn: trên 0.8), âm lượng (thì thầm nhỏ, quát to), khoảng ngắt ở chỗ "...". `tools/dien.py` đọc mỗi câu nhiều lần rồi chọn bản hay nhất (cần `.venv-nghe`, `cai_dat.sh` cài sẵn). Không tự gắn `[thở dài]`, `[hắng giọng]`, `[cười]` theo tâm trạng: chỉ ghi `cue=` cho vài câu thật cần. Không chỉnh cao độ, tốc độ giọng. Sau `giong`, đọc `remotion/public/filmN/vn_bao_cao.json`, câu điểm thấp thì ghi phút cho người dùng nghe.
 
-`kiem` phải hết LỖI. `xem`: mở **tất cả** ảnh `xem/film3_*.jpg`, ghi ô hỏng, sửa, xem lại ít nhất 2 vòng. `giong` và `xuat` lâu: chạy nền.
+`kiem` phải hết LỖI. `xem`: mở **tất cả** ảnh `xem/film3_*.jpg`, ghi ô hỏng, sửa, xem lại ít nhất 2 vòng. `giong` và `xuat` lâu: chạy nền, đặt giới hạn 2 giờ (tập 5, 120 câu: `giong` hơn 1 giờ, `xuat` 13 phút). `giong` bị ngắt giữa chừng thì xóa `remotion/public/filmN/vn_*.wav` rồi chạy lại: bản đọc trong `.giong_tam/` được dùng tiếp.
 
 **6. Sau khi người dùng chốt video:** ghi "chuyện đã xảy ra" của tập N vào mục 1 storyboard, dòng bắt đầu bằng `**Tập N "Tên tập"`. Ghi theo phim thật: ai biết gì, ai chưa biết gì, đồ vật nào đang ở đâu. Commit, push. File wav, mp4 không commit.
 

@@ -44,6 +44,20 @@
 - **Cảnh cuối:** Bo đi, đeo sợi chỉ đỏ trên ngón, để lại **cái túi dán kín "ĐỪNG MỞ"**. Mít cất ở ngăn kéo thứ ba, rồi lấy ra lắc trước hũ gạo (đội rổ có nơ, đeo cà vạt của Bo): "Sao nhẹ hều vậy chồng?" **Mít chưa mở.**
 - **Chưa rõ, tập 5 phải trả lời:** Trong túi có gì, và Bo dặn bác Vàng điều gì? Hai chiếc nhẫn giờ ai giữ? Mít chịu được mấy ngày?
 
+**Tập 5 "Ba ngày không Bo" (người dùng đã chốt, ghi theo phim thật):**
+- Trưa thứ hai Mít mở túi: **hộp nhẫn đỏ rỗng**. Tí thấy. Mít giận, giấu **nhẫn của Bo** vô hũ gạo, xếp đồ Bo vô thùng (trừ cái gối), thấy đôi dép của Bo rách thiệt.
+- Tối thứ hai Bo gọi, Mít nói "em cầm giùm điện thoại thôi", lỡ miệng "cái hộp... cái túi". Bo đoán trúng vợ đã mở. Mít giấu trong vali Bo ba đôi vớ cá kèm giấy: ngày một, ngày hai, ngày ba.
+- Khuya đó Chú Ba tập nói với cây chổi, **quên tắt loa**, cả xóm nghe "Tôi thương... bà con lắm". Bà Tư mở cửa sổ chờ nốt nửa câu nên trúng gió, sáng thứ ba đóng tiệm.
+- Mít xúc gạo cho Chú Ba nấu cháo, **nhẫn của Bo lọt theo**. Chú Ba thấy chồng báo dưới gầm giường: **chú biết Bà Tư mua hết báo**, và bà nói "Mấy chục năm, hổng sót bữa nào".
+- Bà Tư cắn trúng nhẫn. Chú Ba lỡ miệng "Của tôi nhỏ hơn!": **Bà Tư biết chú có nhẫn, vẫn đòi "câu kia đâu"**. Chú bỏ chạy, nồi cháo khét, một mình lau chiếc nhẫn nhỏ. Bà chưa thấy chiếc đó.
+- **Cô Năm** (chủ tiệm quà, đeo kính đỏ, búi tóc) là khách khó của công ty Bo, cũng là khách mới của Mít. Bo khoe vợ nửa tiếng, cô ký ngay hôm thứ ba, rồi gọi kể cho Mít nghe.
+- Tối thứ ba Tí ăn năm chén, **huề nợ bánh**, và biết chuyện nhẫn trong hũ gạo. Hộp rơi, lòi thư Bo giấu dưới lớp lót: "Nhẫn của vợ anh đem theo... Vợ cứ giận anh đi." **Mít hết giận.**
+- Bà Tư trả nhẫn, đã đọc chữ khắc ("Thằng Bo đọc chữ này, nó khóc ngập nhà"). **Khán giả chưa được thấy chữ.** Mít cất nhẫn của Bo vào hộp đỏ.
+- Bo mở trước đôi vớ ngày ba, trả phòng về trong đêm. **Điện thoại hết pin**, xe gặp mưa lớn.
+- Sáng thứ tư, đúng ngày kỷ niệm, bão vô sớm. Bà Tư đội nón lá cho Chú Ba. Mít nấu cá kho, dọn hai chén, gọi Bo không được; nhà trọ báo Bo đã đi; Tí báo cầu ngập, xe đứng bên kia sông. **Cảnh cuối: cúp điện, Mít ngồi bên hũ gạo.**
+- **Đồ vật đang ở đâu:** Bo giữ nhẫn của Mít; Mít giữ nhẫn của Bo; Chú Ba giữ nhẫn nhỏ và nón lá của Bà Tư.
+- **Ai chưa biết gì:** Bo chưa biết có nhẫn cho mình, chưa biết Mít biết chuyện nhẫn từ lâu. Mít chưa biết Bo ở đâu.
+
 ## 2. Bốn mạch xuyên mùa
 | Mạch | Hạt giống (T1) | Kết (T6) |
 |---|---|---|
@@ -57,8 +71,8 @@ Mạch phụ nhẹ: Tí đói → ăn dần thành "đầu bếp tập sự"; La
 - **T2 "Chiến dịch Cá Cắn Câu":** Mít hết kiên nhẫn, lập biệt đội theo dõi Bo. Bà Tư đi cùng để né Chú Ba (và ngược lại: cả hai thật ra muốn gần nhau). Hiểu lầm Lan/phong bì (trả tiền bánh). Tiệm Ánh Vàng là tiệm vàng. Bà Tư trả lời thư: "Thư hay lắm. Câu của ông là câu gì? Nói đi." **Hook T3:** Ánh Vàng gửi thùng hàng cho Mít: vòng giấy đo cỡ nhẫn + thư nhờ Mít tự đo.
 - **T3 "Đo ngón tay":** Mít biết hết nhưng giả vờ; Tí thấy Mít mở hộp nên giữ bí mật đổi lấy bánh. Bo đo tay vợ hỏng nhiều cách (ngủ, bột nặn, cọng hành); Mít lấy được vòng đo, cuối tập tự đo tay Bo và đặt thêm một chiếc. Hé ra hồi cưới Bo chỉ cột cho vợ sợi chỉ đỏ (Mít còn giữ), Bo đo được tay vợ bằng chính sợi đó. Chú Ba cũng muốn đo tay Bà Tư, rủ được đi chợ chiều; bà ra hạn "chờ tới tháng mười hai". **Hook T4:** sếp Hà đề bạt Bo, chuyến công tác đầu trùng tuần kỷ niệm.
 - **T4 "Trưởng nhóm Bo":** Bo tính từ chức vì cái bàn kỷ niệm, nhưng nhẫn còn thiếu tám triệu nên nhận chức lấy tiền ứng trước; giấu vợ. Mít nhận việc hộp bánh gấp để trả nhẫn cho chồng. Hẹn tối thứ năm in tay lên hộp, Bo gánh việc cả phòng nên quên. Bảng tên trong túi áo khoác khai hết; Mít xếp vali, trả bàn. Chú Ba bán hết báo lấy tiền mua nhẫn, Bà Tư lén mua lại và hiểu ra hai cái lỗ. Mít nấp sau rèm tiệm vàng nghe Bo nói "nợ cái gật đầu". **Hook T5:** Bo đi công tác 3 ngày, để lại cái túi "đừng mở", nhẹ hều.
-- **T5 "Ba ngày không Bo":** (cốt truyện đã duyệt) Mít mở túi ngay trưa đầu: **hộp nhẫn rỗng**, giận, giấu nhẫn của Bo vô hũ gạo. Khuya đó Chú Ba tập nói mà quên tắt loa, Bà Tư mở cửa sổ chờ nốt nửa câu nên trúng gió; Mít xúc gạo cho Chú Ba nấu cháo, nhẫn theo vô nồi. Chú Ba thấy báo mình dưới gầm giường bà; bà cắn trúng nhẫn, chú lỡ miệng "Của tôi nhỏ hơn". Bo gặp khách có hộp bánh hai dấu tay, ký sớm một ngày. Mít tìm thấy thư giấu dưới lớp lót hộp. Bo mở trước đôi vớ ngày ba, về trong đêm. **Hook T6:** sáng kỷ niệm bão vô sớm, Bo trả phòng rồi mà không liên lạc được.
-- **T6 "Kỷ niệm 12":** cầu ngập, Bo kẹt bên kia sông cùng chiếc nhẫn. Cả xóm mất điện, thắp đèn chờ; sếp Hà chạy xe đi đón: "Tôi còn nợ vợ cậu một phút". Chú Ba gọi Bo qua loa ở chốt, quên tắt, lỡ nói "Anh thương em" cho cả xóm nghe. Bo và Mít trao nhẫn, lộ chữ khắc; Mít khai mình biết từ T1. **Hook mùa 2:** thùng hàng thứ ba "Gửi Bo và Mít. Người gửi: Ba Mẹ" (hai ông bà sắp thăm).
+- **T5 "Ba ngày không Bo":** (đã dựng, đã chốt) Mít mở túi ngay trưa đầu: **hộp nhẫn rỗng**, giận, giấu nhẫn của Bo vô hũ gạo. Khuya đó Chú Ba tập nói mà quên tắt loa, Bà Tư mở cửa sổ chờ nốt nửa câu nên trúng gió; Mít xúc gạo cho Chú Ba nấu cháo, nhẫn theo vô nồi. Chú Ba thấy báo mình dưới gầm giường bà; bà cắn trúng nhẫn, chú lỡ miệng "Của tôi nhỏ hơn". Bo gặp khách có hộp bánh hai dấu tay, ký sớm một ngày. Mít tìm thấy thư giấu dưới lớp lót hộp. Bo mở trước đôi vớ ngày ba, về trong đêm. **Hook T6:** sáng kỷ niệm bão vô sớm, Bo trả phòng rồi mà không liên lạc được.
+- **T6 "Kỷ niệm 12":** cầu ngập, Bo kẹt bên kia sông cùng chiếc nhẫn. Cả xóm mất điện, thắp đèn chờ; sếp Hà chạy xe đi đón: "Tôi còn nợ vợ cậu một phút". Chú Ba gọi Bo qua loa ở chốt, quên tắt, lỡ nói "Anh thương em" cho cả xóm nghe. Bo và Mít trao nhẫn, lộ chữ khắc; Mít khai mình biết từ T1. **Phải giải trước khi viết:** điện thoại Bo đã hết pin và loa ở chốt không tới được bên kia sông, nên Chú Ba không gọi Bo bằng hai cách đó được; Chú Ba đã quên tắt loa một lần, lần này cần cú lật khác. **Hook mùa 2:** thùng hàng thứ ba "Gửi Bo và Mít. Người gửi: Ba Mẹ" (hai ông bà sắp thăm).
 
 ## 4. Bảng gag/callback xuyên tập
 | Gag | Gieo | Trả |
