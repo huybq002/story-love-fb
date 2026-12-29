@@ -1,0 +1,82 @@
+[
+{
+"said": "Mười hai giờ kêu em nha.",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 10.0,
+"nghe": "mười hai giờ kêu em nha",
+"dai": 1.16
+},
+{
+"said": "Vợ còn thức mà.",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 10.0,
+"nghe": "vợ còn thức mà",
+"dai": 0.86
+},
+{
+"said": "Tới giờ chưa chồng?",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 9.72,
+"nghe": "tối giờ chưa chồng",
+"dai": 0.95
+},
+{
+"said": "Còn một phút nè.",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 10.0,
+"nghe": "còn một phút nè",
+"dai": 0.82
+},
+{
+"said": "Pháo hoa năm nay lạ ghê.",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 10.0,
+"nghe": "pháo hoa năm nay lạ ghê",
+"dai": 1.16
+},
+{
+"said": "Đài mới đổi kiểu đó.",
+"voice": "Hải Đăng",
+"ban": 0,
+"chu": 10.0,
+"nghe": "đài mới đổi kiểu đó",
+"dai": 1.05
+},
+{
+"said": "Trời sáng trưng kìa chồng.",
+"voice": "Trúc Ly",
+"ban": 15,
+"chu": 9.2,
+"nghe": "trời sáng chưng kìa chồng",
+"dai": 1.2
+},
+{
+"said": "Tại vợ dặn kêu mà.",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 9.41,
+"nghe": "tại vụ dặn kêu mà",
+"dai": 1.11
+},
+{
+"said": "Làm lại đi, em chưa ước.",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 10.0,
+"nghe": "làm lại đi em chưa ước",
+"dai": 1.23
+},
+{
+"said": "Ước năm nào cũng được kêu vậy.",
+"voice": "Trúc Ly",
+"ban": 0,
+"chu": 10.0,
+"nghe": "ước năm nào cũng được kêu vậy",
+"dai": 1.36
+}
+]
