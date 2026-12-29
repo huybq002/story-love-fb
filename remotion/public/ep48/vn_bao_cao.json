@@ -1,82 +1,138 @@
 [
 {
-"said": "Mười hai giờ kêu em nha.",
+"said": "Năm mới em hổng dỗi nữa.",
 "voice": "Trúc Ly",
 "ban": 0,
-"chu": 10.0,
-"nghe": "mười hai giờ kêu em nha",
-"dai": 1.16
+"chu": 9.57,
+"nghe": "năm mới em hổng rỗi nữa",
+"dai": 1.21
 },
 {
-"said": "Vợ còn thức mà.",
+"said": "Ngoéo tay liền nè.",
 "voice": "Hải Đăng",
-"ban": 0,
-"chu": 10.0,
-"nghe": "vợ còn thức mà",
-"dai": 0.86
+"ban": 3,
+"chu": 7.25,
+"nghe": "méo tay liền nè",
+"dai": 0.81
 },
 {
-"said": "Tới giờ chưa chồng?",
+"said": "Thiệt hông đó?",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 10.0,
+"nghe": "thiệt hông đó",
+"dai": 0.67
+},
+{
+"said": "Cái này dỗi năm cũ.",
 "voice": "Trúc Ly",
 "ban": 4,
-"chu": 9.72,
-"nghe": "tối giờ chưa chồng",
-"dai": 0.95
+"chu": 10.0,
+"nghe": "cái này dỗi năm cũ",
+"dai": 1.08
 },
 {
-"said": "Còn một phút nè.",
+"said": "Qua mười hai giờ rồi mà.",
 "voice": "Hải Đăng",
 "ban": 1,
-"chu": 10.0,
-"nghe": "còn một phút nè",
-"dai": 0.82
+"chu": 9.94,
+"nghe": "qua mười hai giờ rồi mà",
+"dai": 1.1
 },
 {
-"said": "Pháo hoa năm nay lạ ghê.",
+"said": "Anh chọc lúc chưa qua.",
 "voice": "Trúc Ly",
-"ban": 2,
-"chu": 10.0,
-"nghe": "pháo hoa năm nay lạ ghê",
-"dai": 1.16
-},
-{
-"said": "Đài mới đổi kiểu đó.",
-"voice": "Hải Đăng",
-"ban": 0,
-"chu": 10.0,
-"nghe": "đài mới đổi kiểu đó",
-"dai": 1.05
-},
-{
-"said": "Trời sáng trưng kìa chồng.",
-"voice": "Trúc Ly",
-"ban": 15,
-"chu": 9.2,
-"nghe": "trời sáng chưng kìa chồng",
-"dai": 1.2
-},
-{
-"said": "Tại vợ dặn kêu mà.",
-"voice": "Hải Đăng",
-"ban": 1,
-"chu": 9.41,
-"nghe": "tại vụ dặn kêu mà",
+"ban": 4,
+"chu": 9.29,
+"nghe": "anh chào lúc chưa qua",
 "dai": 1.11
 },
 {
-"said": "Làm lại đi, em chưa ước.",
-"voice": "Trúc Ly",
-"ban": 4,
+"said": "Ăn miếng mứt cho qua năm.",
+"voice": "Hải Đăng",
+"ban": 2,
 "chu": 10.0,
-"nghe": "làm lại đi em chưa ước",
-"dai": 1.23
+"nghe": "ăn miếng mứt cho qua năm",
+"dai": 1.12
 },
 {
-"said": "Ước năm nào cũng được kêu vậy.",
+"said": "Chừng nào hết năm cũ?",
+"voice": "Hải Đăng",
+"ban": 3,
+"chu": 10.0,
+"nghe": "chừng nào hết năm cũ",
+"dai": 1.08
+},
+{
+"said": "Em xài lịch âm.",
 "voice": "Trúc Ly",
 "ban": 0,
 "chu": 10.0,
-"nghe": "ước năm nào cũng được kêu vậy",
-"dai": 1.36
+"nghe": "em xài lịch âm",
+"dai": 0.88
+},
+{
+"said": "Còn hơn một tháng lận!",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 10.0,
+"nghe": "còn hơn một tháng lận",
+"dai": 0.99
+},
+{
+"said": "Ừa, ráng dỗ nha.",
+"voice": "Trúc Ly",
+"ban": 14,
+"chu": 8.93,
+"nghe": "ừa dàng dỗ nha",
+"dai": 1.02
+},
+{
+"said": "Tới Tết rồi nè!",
+"voice": "Hải Đăng",
+"ban": 2,
+"chu": 9.85,
+"nghe": "tới tết rồi nè",
+"dai": 0.73
+},
+{
+"said": "Xé lịch đâu có tính.",
+"voice": "Trúc Ly",
+"ban": 2,
+"chu": 10.0,
+"nghe": "xé lịch đâu có tính",
+"dai": 1.12
+},
+{
+"said": "Vậy Tết kêu anh dậy dỗ.",
+"voice": "Hải Đăng",
+"ban": 4,
+"chu": 10.0,
+"nghe": "vậy tết kêu anh dậy dỗ",
+"dai": 1.26
+},
+{
+"said": "Thôi, em đổi qua lịch tây.",
+"voice": "Trúc Ly",
+"ban": 1,
+"chu": 10.0,
+"nghe": "thôi em đổi qua lịch tây",
+"dai": 1.33
+},
+{
+"said": "Thiệt hông đó?",
+"voice": "Hải Đăng",
+"ban": 1,
+"chu": 10.0,
+"nghe": "thiệt hông đó",
+"dai": 0.67
+},
+{
+"said": "Cái này dỗi năm cũ.",
+"voice": "Trúc Ly",
+"ban": 4,
+"chu": 10.0,
+"nghe": "cái này dỗi năm cũ",
+"dai": 1.08
 }
 ]
