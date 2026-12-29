@@ -1,1 +1,1 @@
-VIDEO ĐẦU NHÂN VẬT LÁI XE ĐANG BỊ SAI, thêm rule sau khi xong kịch bản cần phân tích logic các action để tránh gây lỗi này, kịch bản cần logic và chặt chẽ mụt xíu, tuy nhiên vẫn giữ nét vô tư dễ thương
+chuyển repo sang private và commit push các tài liệu để các AI khác có thể dựng video được

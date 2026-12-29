@@ -2,6 +2,8 @@
 
 Video hoạt hình cặp rái cá Bo và Mít: tập ngắn 9:16 và phim dài 16:9.
 
+**AI nào vào đây cũng bắt đầu từ [`AGENTS.md`](AGENTS.md).**
+
 ```bash
 bash tools/cai_dat.sh
 ```

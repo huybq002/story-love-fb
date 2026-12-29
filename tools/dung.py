@@ -40,7 +40,8 @@ def nhap(ma, ls):
 def ghep(o, cot, ten, w=300, chu=34):
     """o: [(file, nhan)] -> anh luoi co nhan."""
     from PIL import Image, ImageDraw, ImageFont
-    fo = ImageFont.truetype(next(p for p in ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"] if os.path.exists(p)), 15)
+    phong = next((p for p in ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf", "/System/Library/Fonts/Supplemental/Arial Unicode.ttf", "/System/Library/Fonts/Supplemental/Arial.ttf"] if os.path.exists(p)), None)
+    fo = ImageFont.truetype(phong, 15) if phong else ImageFont.load_default()
     ims = [Image.open(f).convert("RGB") for f, _ in o]; h = round(w * ims[0].height / ims[0].width); hang = math.ceil(len(o) / cot)
     A = Image.new("RGB", (cot * w, hang * (h + 44)), "#111"); d = ImageDraw.Draw(A)
     for i, (im, (_, n)) in enumerate(zip(ims, o)):
